@@ -1,32 +1,36 @@
 {
   "hub_name": "Agency Tools",
   "repo_name": "agency-tools",
-  "current_version": "v1.2.0-hub",
-  "updated_at": "2026-12-25",
-  "updated_at_utc": "2026-12-25T16:52:27.923855+00:00",
+  "current_version": "v2.2.1-shield",
+  "updated_at": "2026-12-26",
+  "updated_at_utc": "2026-12-25T21:37:24.626199+00:00",
   "author": "Mubeen",
-  "last_target": "slow_english",
-  "changelog_roman_urdu": "A-to-Z Slow English Scene Breakdown OS (9 channels, 5 agents, 10s Dual-Beat, MCP GUI) + Agency 3-Layer Sync Shield",
+  "last_target": "all",
+  "changelog_roman_urdu": "Agency 3-Layer Sync Shield v2.0: ALL 4 Systems (added YT Growth Strategist OS SYS_007), Mandatory Drive/Sheets Sign-In Onboarding, Auto-Bootstrap Config, Real Auto-Pull, Drive Inbox Fallback & 07_Team_Change_Audit_Log",
   "drive_sheet_pending": false,
   "systems": {
     "niche_factory": {
-      "version": "v2.2.0-hub",
+      "version": "v2.2.1-shield",
       "folder": "01_Niche_Factory_OS"
     },
     "video_editor": {
-      "version": "v2.2.0-hub",
+      "version": "v2.2.1-shield",
       "folder": "02_Video_Editor_OS"
     },
     "slow_english": {
-      "version": "v1.2.0-hub",
+      "version": "v2.2.1-shield",
       "folder": "03_Slow_English_Breakdown_OS"
+    },
+    "yt_growth": {
+      "version": "v2.2.1-shield",
+      "folder": "04_YT_Growth_Strategist_OS"
     }
   },
-  "file_count": 135,
+  "file_count": 165,
   "files_sha256": {
-    "00_SHARED_SYNC/agency_sync.py": "a19b6096ee84e31b487ec0444be2d2407b6a34b8afffe8b9e549b6622d82e387",
+    "00_SHARED_SYNC/agency_sync.py": "f9b3fe923191bd6217980d9ba1672c1439d7d2c6842d3a45e69eaf47986d13dc",
     "00_SHARED_SYNC/plugins/agency-3layer-sync/plugin.json": "ca975f038d4dd0bb3d92008f4ae7fe1c783ddddeba15d0388434b80692cf2cb4",
-    "00_SHARED_SYNC/plugins/agency-3layer-sync/rules/AGENTS.md": "f3c91305ee84b5085d41ee30a0b4c9853b7fa083731b7a0c0a3a0f3cc5556f3f",
+    "00_SHARED_SYNC/plugins/agency-3layer-sync/rules/AGENTS.md": "d1ef0582e0c8a6d9febd632d72e23a45ddf73630a68761d4a07eb59f64615633",
     "00_SHARED_SYNC/plugins/agency-3layer-sync/skills/agency-3layer-sync/SKILL.md": "15b6db371da0498f50370eaa158cc8c60aa9d70151cc548513919b4bb8dd5043",
     "01_Niche_Factory_OS/core/_TEMPLATE/01_act_ideas.txt": "c5f0c98f04a7f1adaba7d488933af39108aad49f6e5de1575f4c5570f1cc7cd2",
     "01_Niche_Factory_OS/core/_TEMPLATE/02_scene_breakdown_maker.txt": "db3202d5319e79b1dc7e16b7d336ca5f8b2687ee5fd847812df4e7cbd7b8d40b",
@@ -158,6 +162,36 @@
     "03_Slow_English_Breakdown_OS/studio/non baby.txt": "f1e847af23ffaf3e919c0fe0f21b619a1b161c98601d086f8ac1bfed101a7a2d",
     "03_Slow_English_Breakdown_OS/studio/OPEN_GUI_1_COLLECTOR.bat": "c4a02413cfedbb4ba6c6d5dfd50320fc00d833a0fe5c507630c6e9384b56aff7",
     "03_Slow_English_Breakdown_OS/studio/OPEN_GUI_2_REVIEW.bat": "1ffae2d1d255b788fcd86420fd15ca5539a784dee265db3fd215f188138a237b",
-    "03_Slow_English_Breakdown_OS/studio/RUN_INTEGRITY_CHECK.bat": "1faf3066b9cedc3ffe4913603ff489a0ce128995df1bdb9c46a60e3af7336d86"
+    "03_Slow_English_Breakdown_OS/studio/RUN_INTEGRITY_CHECK.bat": "1faf3066b9cedc3ffe4913603ff489a0ce128995df1bdb9c46a60e3af7336d86",
+    "04_YT_Growth_Strategist_OS/plugins/yt-agency-intelligence/.env.example": "2bc6ef73d9d5eb892031519a55eb0a945f7fa48bf222c7c8c941e9aa74d61e44",
+    "04_YT_Growth_Strategist_OS/plugins/yt-agency-intelligence/agents/01_market_discovery_and_intake.md": "165d9658c212e5a0b7f149626c5d8e39270e38088c332be153f5a674bfd7d605",
+    "04_YT_Growth_Strategist_OS/plugins/yt-agency-intelligence/agents/02_self_audit_and_video_watcher.md": "069e2e005f193c557e3053a61ba1a1f7e3c56f437f8c90cf1724b3fc4029aec2",
+    "04_YT_Growth_Strategist_OS/plugins/yt-agency-intelligence/agents/03_deep_roman_urdu_playbook.md": "9874f8c1ca04ef110c2c98b968fdcb4e949aba1318bafe610e9663657348dee3",
+    "04_YT_Growth_Strategist_OS/plugins/yt-agency-intelligence/agents/04_visual_dashboard_builder.md": "19f1edf375884116bf2702b0f4ff84156160c959e394376d4af9540e12a1524d",
+    "04_YT_Growth_Strategist_OS/plugins/yt-agency-intelligence/agents/05_qa_and_delivery.md": "9c645e7abe744e9636d062487697b8f8a0c3cd90b993e52b7decdd06c7cb1208",
+    "04_YT_Growth_Strategist_OS/plugins/yt-agency-intelligence/assets/logo.svg": "db0f6f475ccd86f933abeb3b6d1a08ab767618f8168bbb3eb3051f8332009c73",
+    "04_YT_Growth_Strategist_OS/plugins/yt-agency-intelligence/gui/studio.html": "7a055bb11667bff321e64fa32bf77d8a9207c5755e056e06800522de1db20417",
+    "04_YT_Growth_Strategist_OS/plugins/yt-agency-intelligence/main.py": "900b23c55e17a443795296c98f1154f5f81f03a3ba2edcb6ae8ca7121754075b",
+    "04_YT_Growth_Strategist_OS/plugins/yt-agency-intelligence/mcp_config.json": "9248a16c1a2fd926b32b6e52bebf15fe8d8a3294b169296eaae28837c3285252",
+    "04_YT_Growth_Strategist_OS/plugins/yt-agency-intelligence/plugin.json": "21a4b54a590684e9402ebb93b7e350f8525c6a2aa3262a4cb4e8407e51ca9a00",
+    "04_YT_Growth_Strategist_OS/plugins/yt-agency-intelligence/PROJECT_STATE.md": "57299b2f08bb4fbeb4d0689664ea8d71fa216fb94ea9052d919075a2c2718737",
+    "04_YT_Growth_Strategist_OS/plugins/yt-agency-intelligence/README.md": "ff7949adcdd43bbb8742a94e38792ca2fa2aeffa63d23dcbc524f99eea7dbf1e",
+    "04_YT_Growth_Strategist_OS/plugins/yt-agency-intelligence/rules/AGENTS.md": "c8e3ab91293bb16325013b83dd1497e54c1103840c2b2a55506d94b1eb93caa8",
+    "04_YT_Growth_Strategist_OS/plugins/yt-agency-intelligence/scripts/bridge_exporter.py": "27bc84b8f70f69c0cf09e5e916e3ef9bcb78a0fbf2d0b29ed0d4de04884e5366",
+    "04_YT_Growth_Strategist_OS/plugins/yt-agency-intelligence/scripts/competitor_discovery.py": "31aaa9c293e719ee488b60b16a35f0c8b3e72d3236110d6eb9170dd18564fbc2",
+    "04_YT_Growth_Strategist_OS/plugins/yt-agency-intelligence/scripts/create_conv_from_job.py": "b27065852654ee6c01edf6747923ec8e62d4c3fe64ad2112d198e52311d241c8",
+    "04_YT_Growth_Strategist_OS/plugins/yt-agency-intelligence/scripts/dual_report_builder.py": "9cd9897f0d9f915bfcd9de5a8ada916e85b2d9a70eabbc90de7447af5cd3755f",
+    "04_YT_Growth_Strategist_OS/plugins/yt-agency-intelligence/scripts/env_loader.py": "30984b7c5b16da96d9ee4aee5cb4ff8419529456afce21ac61e79326afa9634b",
+    "04_YT_Growth_Strategist_OS/plugins/yt-agency-intelligence/scripts/gemini_watcher.py": "bd020d7a20b042808613745314b1c178ba0fe1e7d8b9c8ec12eba9be9ad797c5",
+    "04_YT_Growth_Strategist_OS/plugins/yt-agency-intelligence/scripts/job_store.py": "f3e17e7de785aba7911e3622e44a03ee678d863d7941346d3a4923381fa6a528",
+    "04_YT_Growth_Strategist_OS/plugins/yt-agency-intelligence/scripts/local_video_analyzer.py": "e7c695004d1d47c985c91e8cfb219a3a81cdaee65187272bda85260966ca4e46",
+    "04_YT_Growth_Strategist_OS/plugins/yt-agency-intelligence/scripts/mcp_server.py": "552df75101d6700acf894c1e3087940c9360edbd53da0b0613c07367b83db745",
+    "04_YT_Growth_Strategist_OS/plugins/yt-agency-intelligence/scripts/memory_store.py": "f59c14a6f1d2f1097d9a88f6f6f59a08c506fd5b4322f84a3be980062e558d72",
+    "04_YT_Growth_Strategist_OS/plugins/yt-agency-intelligence/scripts/metrics_engine.py": "c3bfb24601dcea5cc6d903a84b1be19e59bbe2d0b1db1ee90bb461cad7778517",
+    "04_YT_Growth_Strategist_OS/plugins/yt-agency-intelligence/scripts/new_chat_launcher.py": "c7cdcca0a73cba3d3c81b9e46ab889cd9ea0bfb4d0b50eac365ad87f5fd3cb1a",
+    "04_YT_Growth_Strategist_OS/plugins/yt-agency-intelligence/scripts/report_builder.py": "1491904e2c1ddc5a2f88e8fcd9c71944fcd4aa258d346653a208602ae01c2b17",
+    "04_YT_Growth_Strategist_OS/plugins/yt-agency-intelligence/scripts/vault_store.py": "678d5436b5b8bbb5fe0ecde40656b89fe3fe19bd54b70f49d4cbb524e94a128c",
+    "04_YT_Growth_Strategist_OS/plugins/yt-agency-intelligence/scripts/yt_fetcher.py": "303cadaaae3047b94412d06a16adc849f181f93691f776f61eadb8edd01d3e15",
+    "04_YT_Growth_Strategist_OS/plugins/yt-agency-intelligence/skills/yt-agency-os/SKILL.md": "55cf8f29487c4aa50769f629a8827d2591914b37f9320506ef9e0fcf302e5aa6"
   }
 }

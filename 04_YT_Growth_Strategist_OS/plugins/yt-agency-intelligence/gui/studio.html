@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>YT Growth Strategist v3.0</title>
+<style>
+  :root {
+    --bg: #050a14;
+    --card: #0e1628;
+    --card2: #152038;
+    --border: #243249;
+    --text: var(--color-text-primary, #f1f5f9);
+    --muted: var(--color-text-secondary, #94a3b8);
+    --dim: #64748b;
+    --blue: #3b82f6;
+    --green: #10b981;
+    --amber: #f59e0b;
+    --purple: #8b5cf6;
+    --red: #ef4444;
+    --font-ui: var(--font-sans, "Segoe UI", system-ui, -apple-system, sans-serif);
+    --font-code: var(--font-mono, ui-monospace, Consolas, monospace);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 12px;
+    background: var(--bg); color: var(--text);
+    font-family: var(--font-ui); font-size: 13px; line-height: 1.45;
+  }
+  .wrap { max-width: 1080px; margin: 0 auto; }
+  .card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 13px; padding: 13px 15px; margin-bottom: 10px;
+  }
+  .between { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .brand { display: flex; align-items: center; gap: 10px; }
+  .logo-badge {
+    width: 38px; height: 38px; border-radius: 10px; display: grid; place-items: center;
+    background: linear-gradient(135deg, #3b82f6, #8b5cf6); color: #fff; font-weight: 900; font-size: 15px;
+  }
+  .title { font-size: 16px; font-weight: 800; letter-spacing: -0.02em; }
+  .sub { font-size: 11.5px; color: var(--muted); }
+  .pill {
+    display: inline-flex; align-items: center; gap: 4px; padding: 3px 9px;
+    border-radius: 999px; font-size: 11px; font-weight: 700;
+    border: 1px solid var(--border); background: var(--card2); white-space: nowrap;
+  }
+  .ok { color: #34d399; border-color: #065f46; background: rgba(16,185,129,0.1); }
+  .warn { color: #fbbf24; border-color: #78350f; background: rgba(245,158,11,0.1); }
+  .bad { color: #f87171; border-color: #7f1d1d; background: rgba(239,68,68,0.1); }
+  .info { color: #60a5fa; border-color: #1e40af; background: rgba(59,130,246,0.1); }
+  .purp { color: #c084fc; border-color: #581c87; background: rgba(139,92,246,0.1); }
+
+  /* Live Working Status Bar */
+  .live-bar {
+    background: linear-gradient(135deg, #0d1a33, #111c33);
+    border: 1px solid #2b4066; border-radius: 13px; padding: 12px 14px; margin-bottom: 10px;
+  }
+  .prog-track {
+    width: 100%; height: 10px; border-radius: 999px; background: #070d1a;
+    border: 1px solid var(--border); overflow: hidden; margin: 8px 0;
+  }
+  .prog-fill {
+    height: 100%; border-radius: 999px; width: 0%;
+    background: linear-gradient(90deg, #3b82f6, #06b6d4, #10b981);
+    transition: width 0.35s ease;
+  }
+  .prog-fill.err { background: linear-gradient(90deg, #ef4444, #f97316); }
+  .stages { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-top: 8px; }
+  @media (max-width: 680px) { .stages { grid-template-columns: repeat(2, 1fr); } }
+  .st-box {
+    background: #081020; border: 1px solid #1e2d48; border-radius: 8px; padding: 6px 8px;
+    font-size: 10.5px; color: var(--dim); text-align: center; font-weight: 700;
+  }
+  .st-box.active { border-color: #3b82f6; color: #93c5fd; background: rgba(59,130,246,0.12); }
+  .st-box.done { border-color: #065f46; color: #34d399; background: rgba(16,185,129,0.09); }
+
+  /* Tabs */
+  .tabs {
+    display: flex; gap: 6px; flex-wrap: wrap; background: var(--card);
+    border: 1px solid var(--border); border-radius: 10px; padding: 5px; margin-bottom: 10px;
+  }
+  .tab-btn {
+    background: transparent; color: var(--muted); border: 1px solid transparent;
+    border-radius: 7px; padding: 7px 13px; cursor: pointer; font-weight: 700; font-size: 12px;
+  }
+  .tab-btn:hover { color: var(--text); background: var(--card2); }
+  .tab-btn.active { background: var(--blue); color: #fff; }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+
+  /* Inputs & Buttons */
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  @media (max-width: 680px) { .grid-2 { grid-template-columns: 1fr; } }
+  label.lbl { display: block; font-size: 11.5px; font-weight: 700; color: #cbd5e1; margin-bottom: 4px; }
+  input, select, textarea {
+    width: 100%; background: #070d1a; color: var(--text); border: 1px solid var(--border);
+    border-radius: 8px; padding: 8px 10px; font-size: 12px; font-family: inherit; outline: none;
+  }
+  input:focus, select:focus, textarea:focus { border-color: var(--blue); }
+  textarea { resize: vertical; min-height: 78px; font-family: var(--font-code); font-size: 11.5px; }
+  .btn {
+    border: 1px solid var(--border); background: var(--card2); color: var(--text);
+    border-radius: 8px; padding: 8px 13px; font-weight: 700; font-size: 12px; cursor: pointer;
+    transition: transform .08s, border-color .15s;
+  }
+  .btn:hover { border-color: var(--blue); }
+  .btn:active { transform: scale(0.98); }
+  .btn-primary { background: linear-gradient(135deg, #2563eb, #3b82f6); border-color: #3b82f6; color: #fff; }
+  .btn-green { background: linear-gradient(135deg, #059669, #10b981); border-color: #10b981; color: #fff; }
+  .btn-sm { padding: 5px 9px; font-size: 11px; }
+  .check-lbl { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; cursor: pointer; color: #cbd5e1; }
+  .check-lbl input { width: auto; accent-color: var(--blue); }
+
+  /* KPI Strip */
+  .kpi-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 8px; margin-bottom: 10px; }
+  .kpi { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 8px 11px; }
+  .kpi .k { font-size: 10.5px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+  .kpi .v { font-size: 16px; font-weight: 800; margin-top: 2px; }
+
+  /* Cards & Lists */
+  .item-row {
+    display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
+    background: #081020; border: 1px solid #1e2d48; border-radius: 10px; padding: 9px 11px; margin-bottom: 7px;
+  }
+  .muted { color: var(--muted); font-size: 11.5px; }
+  pre.prompt-preview {
+    background: #060c18; border: 1px solid var(--border); border-radius: 8px; padding: 9px;
+    font-family: var(--font-code); font-size: 11px; white-space: pre-wrap; max-height: 180px; overflow: auto; margin: 8px 0 0;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <!-- Header -->
+  <div class="card between">
+    <div class="brand">
+      <div class="logo-badge">YG</div>
+      <div>
+        <div class="title">YT Growth Strategist <span class="pill purp">v3.0</span></div>
+        <div class="sub">Intake &amp; Live Status Bar ONLY · 100% Zero External API · Zero /swarm · Runs Sequentially in Antigravity Chat</div>
+      </div>
+    </div>
+    <div class="row">
+      <span id="connPill" class="pill warn">Connecting…</span>
+      <span class="pill ok">0 API Keys Used</span>
+    </div>
+  </div>
+
+  <!-- Live Working Status Bar -->
+  <div class="live-bar">
+    <div class="between">
+      <div>
+        <span id="liveDot" class="pill info">IDLE</span>
+        <b id="livePhase" style="margin-left:6px">Ready — Links save karein aur Chat mein Sequential Audit launch karein</b>
+      </div>
+      <div class="row">
+        <b id="livePct" style="font-size:14px;color:#60a5fa">0%</b>
+        <button class="btn btn-sm" onclick="refreshState()">↻ Refresh</button>
+      </div>
+    </div>
+    <div class="prog-track"><div id="progFill" class="prog-fill"></div></div>
+    <div class="between muted">
+      <span id="liveJobMeta">No active job yet</span>
+      <span id="liveError" style="color:#f87171"></span>
+    </div>
+    <div class="stages">
+      <div id="st1" class="st-box">01 · Auto-Fetch &amp; Outliers</div>
+      <div id="st2" class="st-box">02 · FFmpeg + Whisper Watch</div>
+      <div id="st3" class="st-box">03 · Memory &amp; Strategy</div>
+      <div id="st4" class="st-box">04 · Dual HTML Reports</div>
+      <div id="st5" class="st-box">05 · QA &amp; Live Debrief</div>
+    </div>
+    <div id="activeOutputs" class="row" style="margin-top:8px;display:none"></div>
+  </div>
+
+  <!-- CLI Readiness & Stats Strip -->
+  <div class="kpi-row">
+    <div class="kpi"><div class="k">yt-dlp</div><div id="tYtdlp" class="v" style="color:#34d399">—</div></div>
+    <div class="kpi"><div class="k">FFmpeg</div><div id="tFfmpeg" class="v">—</div></div>
+    <div class="kpi"><div class="k">Whisper</div><div id="tWhisper" class="v">—</div></div>
+    <div class="kpi"><div class="k">My Channels</div><div id="kMy" class="v">0</div></div>
+    <div class="kpi"><div class="k">Competitors</div><div id="kComp" class="v">0</div></div>
+    <div class="kpi"><div class="k">Memory Weeks</div><div id="kMem" class="v">0</div></div>
+  </div>
+
+  <!-- Tabs -->
+  <div class="tabs">
+    <button class="tab-btn active" onclick="showTab('tabIntake', this)">1. Links Intake &amp; Launch Chat</button>
+    <button class="tab-btn" onclick="showTab('tabReports', this)">2. Reports &amp; Live Jobs</button>
+    <button class="tab-btn" onclick="showTab('tabChannels', this)">3. Saved Channels</button>
+  </div>
+
+  <!-- TAB 1: INTAKE ONLY (GUI never runs heavy work!) -->
+  <div id="tabIntake" class="tab-panel active">
+    <div class="card">
+      <div class="grid-2" style="margin-bottom:10px">
+        <div>
+          <label class="lbl">Channel Group</label>
+          <select id="groupSelect" onchange="onGroupChange()"></select>
+        </div>
+        <div>
+          <label class="lbl">Local Output Folder (Zero-Overwrite Runs)</label>
+          <input id="outputRoot" type="text" placeholder="D:\YT_Growth_Strategist" onchange="saveDraft()" />
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-bottom:10px">
+        <div>
+          <label class="lbl">My Channel Links (1 per line)</label>
+          <textarea id="myLinks" placeholder="https://www.youtube.com/@YourChannel" oninput="saveDraft()"></textarea>
+        </div>
+        <div>
+          <label class="lbl">Competitor Channel Links (1 per line — optional if discovering)</label>
+          <textarea id="compLinks" placeholder="https://www.youtube.com/@Competitor" oninput="saveDraft()"></textarea>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-bottom:10px">
+        <div>
+          <label class="lbl">Niche Discovery Keywords (auto-find 3x+ booming competitors)</label>
+          <textarea id="keywordsBox" style="min-height:60px" placeholder="baby slow english story A2&#10;easy english listening toddler story" oninput="saveDraft()"></textarea>
+        </div>
+        <div>
+          <label class="lbl">Optional YT Studio Ground-Truth (CTR %, AVD, drop second)</label>
+          <textarea id="studioNotes" style="min-height:60px" placeholder="Optional: e.g. Latest video CTR 4.2%, AVD 3:10, biggest drop at 0:42" oninput="saveDraft()"></textarea>
+        </div>
+      </div>
+
+      <div class="row" style="margin-bottom:11px;gap:14px">
+        <label class="check-lbl"><input id="chkDiscover" type="checkbox" checked onchange="saveDraft()" /> Auto-discover booming competitors (&gt;=3x)</label>
+        <label class="check-lbl"><input id="chkWhisper" type="checkbox" onchange="saveDraft()" /> Force local Whisper transcript (auto-captions used first)</label>
+      </div>
+
+      <div class="row">
+        <button class="btn" onclick="saveLinksOnly()">💾 Save Links (links.json)</button>
+        <button class="btn btn-primary" onclick="launchAudit('current')">▶ Lock &amp; Run Audit in This Chat</button>
+        <button class="btn btn-green" onclick="launchAudit('new')">✨ Launch in Fresh New Chat</button>
+        <button class="btn" onclick="copyLastPrompt()">📋 Copy Prompt</button>
+      </div>
+      <div id="intakeStatus" class="muted" style="margin-top:8px">Notice: GUI sirf links collect karta hai aur live status bar dikhata hai — poori video analysis, FFmpeg, Whisper aur dono HTML files Antigravity Chat ke andar cleanly banti hain.</div>
+
+      <details id="promptDetails" style="margin-top:8px">
+        <summary class="muted" style="cursor:pointer">View Locked Sequential Chat Prompt (Zero-API · Zero-/swarm)</summary>
+        <pre id="promptPreview" class="prompt-preview">(Click Lock &amp; Run or Launch in Fresh New Chat to generate locked prompt)</pre>
+      </details>
+    </div>
+  </div>
+
+  <!-- TAB 2: COMPLETED DUAL HTML REPORTS & LIVE JOBS -->
+  <div id="tabReports" class="tab-panel">
+    <div class="card">
+      <div class="between" style="margin-bottom:8px">
+        <h3 style="margin:0;font-size:14px">Completed Audits (Dual HTML Dashboards)</h3>
+        <button class="btn btn-sm" onclick="refreshState()">↻ Refresh</button>
+      </div>
+      <div id="historyList" class="muted">No completed audits yet.</div>
+    </div>
+    <div class="card">
+      <h3 style="margin:0 0 8px;font-size:14px">Recent Jobs Queue</h3>
+      <div id="jobsList" class="muted">No jobs yet.</div>
+    </div>
+  </div>
+
+  <!-- TAB 3: SAVED CHANNELS OVERVIEW -->
+  <div id="tabChannels" class="tab-panel">
+    <div class="grid-2">
+      <div class="card">
+        <h3 style="margin:0 0 8px;font-size:14px">My Channels (Last Synced Snapshot)</h3>
+        <div id="ourCards" class="muted">None saved.</div>
+      </div>
+      <div class="card">
+        <h3 style="margin:0 0 8px;font-size:14px">Saved Competitors</h3>
+        <div id="compCards" class="muted">None saved.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+let rpcId = 1;
+const pending = new Map();
+let hostCapabilities = {};
+let state = null;
+let activeJobId = "";
+let lastPrompt = "";
+let pollTimer = null;
+
+function esc(s) {
+  return String(s ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+}
+function fmt(n) {
+  if (n === null || n === undefined || n === "") return "—";
+  const v = Number(n);
+  if (!Number.isFinite(v)) return "—";
+  if (v >= 1e6) return (v / 1e6).toFixed(2) + "M";
+  if (v >= 1e3) return (v / 1e3).toFixed(1) + "K";
+  return String(Math.round(v));
+}
+function rpc(method, params) {
+  const id = rpcId++;
+  return new Promise((resolve, reject) => {
+    pending.set(id, { resolve, reject });
+    window.parent.postMessage({ jsonrpc: "2.0", id, method, params }, "*");
+  });
+}
+function notify(method, params) {
+  window.parent.postMessage({ jsonrpc: "2.0", method, params }, "*");
+}
+window.addEventListener("message", ev => {
+  const m = ev.data;
+  if (!m || typeof m !== "object" || m.id === undefined || !pending.has(m.id)) return;
+  const p = pending.get(m.id);
+  pending.delete(m.id);
+  if (m.error) p.reject(new Error(m.error.message || "RPC Error"));
+  else p.resolve(m.result);
+});
+
+async function callTool(name, args = {}) {
+  const res = await rpc("tools/call", { name, arguments: args });
+  if (res?.isError) throw new Error(res?.content?.[0]?.text || "Tool Error");
+  return res?.structuredContent || res || {};
+}
+
+function showTab(id, btn) {
+  document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+  document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+  document.getElementById(id).classList.add("active");
+  if (btn) btn.classList.add("active");
+}
+
+async function copySafe(text) {
+  try { await navigator.clipboard.writeText(text); } catch {
+    const ta = document.createElement("textarea");
+    ta.value = text; document.body.appendChild(ta); ta.select();
+    try { document.execCommand("copy"); } catch {} ta.remove();
+  }
+}
+
+function updateLiveBar(job) {
+  const dot = document.getElementById("liveDot");
+  const phase = document.getElementById("livePhase");
+  const pctEl = document.getElementById("livePct");
+  const fill = document.getElementById("progFill");
+  const meta = document.getElementById("liveJobMeta");
+  const errEl = document.getElementById("liveError");
+  const outRow = document.getElementById("activeOutputs");
+
+  if (!job || !job.job_id) {
+    dot.className = "pill info"; dot.textContent = "IDLE";
+    phase.textContent = "Ready — Links save karein aur Sequential Audit launch karein";
+    pctEl.textContent = "0%"; fill.style.width = "0%"; fill.className = "prog-fill";
+    meta.textContent = "No active job yet"; errEl.textContent = "";
+    outRow.style.display = "none";
+    ["st1","st2","st3","st4","st5"].forEach(id => document.getElementById(id).className = "st-box");
+    return;
+  }
+
+  activeJobId = job.job_id;
+  const pct = Number(job.percent || 0);
+  const st = String(job.status || "queued").toLowerCase();
+  dot.className = "pill " + (st === "completed" ? "ok" : st === "running" ? "info" : st === "error" ? "bad" : "warn");
+  dot.textContent = st.toUpperCase();
+  phase.textContent = job.current_phase || "Queued";
+  pctEl.textContent = pct + "%";
+  fill.style.width = Math.max(0, Math.min(100, pct)) + "%";
+  fill.className = "prog-fill" + (st === "error" ? " err" : "");
+  meta.textContent = `Job: ${job.job_id} · Group: ${job.group_name || job.group_key} · Updated: ${(job.updated_at || "").replace("T", " ")}`;
+  errEl.textContent = job.error ? "Error: " + job.error : "";
+
+  const thresholds = [20, 45, 70, 90, 100];
+  ["st1","st2","st3","st4","st5"].forEach((id, i) => {
+    const el = document.getElementById(id);
+    if (st === "completed" || pct >= thresholds[i]) el.className = "st-box done";
+    else if (st === "running" && pct >= (i === 0 ? 0 : thresholds[i - 1])) el.className = "st-box active";
+    else el.className = "st-box";
+  });
+
+  const btns = [];
+  if (job.visual_guide_html) btns.push(`<button class="btn btn-sm btn-primary" onclick="openFile(${JSON.stringify(job.visual_guide_html)})">📊 01 Visual Mistakes HTML</button>`);
+  if (job.strategy_playbook_html) btns.push(`<button class="btn btn-sm btn-green" onclick="openFile(${JSON.stringify(job.strategy_playbook_html)})">🧠 02 Growth Playbook HTML</button>`);
+  if (job.bridge_paths?.brief_md) btns.push(`<button class="btn btn-sm" onclick="openFile(${JSON.stringify(job.bridge_paths.brief_md)})">📝 Next Brief MD</button>`);
+  if (job.local_output_dir && st === "completed") btns.push(`<button class="btn btn-sm" onclick="openFile(${JSON.stringify(job.local_output_dir)})">📁 Open Folder</button>`);
+  outRow.innerHTML = btns.join("");
+  outRow.style.display = btns.length ? "flex" : "none";
+
+  if (st === "running") startPolling();
+  else stopPolling();
+}
+
+function startPolling() {
+  if (pollTimer) return;
+  pollTimer = setInterval(refreshState, 4000);
+}
+function stopPolling() {
+  if (pollTimer) { clearInterval(pollTimer); pollTimer = null; }
+}
+
+function applyState(st) {
+  state = st;
+  const sel = document.getElementById("groupSelect");
+  sel.innerHTML = (st.groups || []).map(g => `<option value="${esc(g.key)}" ${g.key === st.selected_group ? "selected" : ""}>${esc(g.name)} (${esc(g.niche)})</option>`).join("");
+
+  document.getElementById("myLinks").value = st.my_urls_text || "";
+  document.getElementById("compLinks").value = st.comp_urls_text || "";
+  document.getElementById("keywordsBox").value = st.keywords_text || "";
+  if (!document.getElementById("outputRoot").value) document.getElementById("outputRoot").value = st.default_local_root || "D:\\YT_Growth_Strategist";
+
+  const t = st.cli_tools || {};
+  document.getElementById("tYtdlp").textContent = t.yt_dlp ? "READY" : "MISS";
+  document.getElementById("tYtdlp").style.color = t.yt_dlp ? "#34d399" : "#f87171";
+  document.getElementById("tFfmpeg").textContent = t.ffmpeg ? "READY" : "MISS";
+  document.getElementById("tFfmpeg").style.color = t.ffmpeg ? "#34d399" : "#f87171";
+  document.getElementById("tWhisper").textContent = (t.whisper || t.faster_whisper) ? "READY" : "CAPTIONS";
+  document.getElementById("tWhisper").style.color = (t.whisper || t.faster_whisper) ? "#34d399" : "#fbbf24";
+
+  document.getElementById("kMy").textContent = String((st.our_cards || []).length);
+  document.getElementById("kComp").textContent = String(st.comp_total_count || 0);
+  document.getElementById("kMem").textContent = String(st.memory_runs_count || 0);
+
+  updateLiveBar(st.active_job);
+
+  // Completed history
+  const hl = document.getElementById("historyList");
+  const hist = st.completed_history || [];
+  hl.innerHTML = hist.length ? hist.map(h => `
+    <div class="item-row">
+      <div>
+        <b>${esc(h.group_name || h.job_id)}</b> <span class="pill ok">${esc(h.completed_at || "")}</span>
+        <div class="muted">${h.my_count || 0} My · ${h.comp_count || 0} Comps · ${esc(h.job_id)}</div>
+      </div>
+      <div class="row">
+        ${h.visual_guide_html ? `<button class="btn btn-sm btn-primary" onclick="openFile(${JSON.stringify(h.visual_guide_html)})">01 Visual HTML</button>` : ""}
+        ${h.strategy_playbook_html ? `<button class="btn btn-sm btn-green" onclick="openFile(${JSON.stringify(h.strategy_playbook_html)})">02 Playbook HTML</button>` : ""}
+        ${h.brief_md ? `<button class="btn btn-sm" onclick="openFile(${JSON.stringify(h.brief_md)})">Brief MD</button>` : ""}
+        ${h.local_output_dir ? `<button class="btn btn-sm" onclick="openFile(${JSON.stringify(h.local_output_dir)})">Folder</button>` : ""}
+      </div>
+    </div>`).join("") : '<div class="muted">No completed audits yet.</div>';
+
+  // Recent jobs
+  const jl = document.getElementById("jobsList");
+  const jobs = st.jobs_live || [];
+  jl.innerHTML = jobs.length ? jobs.map(j => `
+    <div class="item-row">
+      <div><b>${esc(j.job_id)}</b> <span class="pill ${j.status==="completed"?"ok":j.status==="running"?"info":"warn"}">${esc(j.status)} · ${j.percent||0}%</span>
+      <div class="muted">${esc(j.current_phase || "")}</div></div>
+      <div class="row">${j.local_output_dir ? `<button class="btn btn-sm" onclick="openFile(${JSON.stringify(j.local_output_dir)})">Folder</button>` : ""}</div>
+    </div>`).join("") : '<div class="muted">No jobs yet.</div>';
+
+  // Channel cards
+  document.getElementById("ourCards").innerHTML = (st.our_cards || []).map(c => `
+    <div class="item-row">
+      <div><b>${esc(c.name)}</b><div class="muted">Subs: ${fmt(c.subs)} · Avg: ${fmt(c.avg_views)} · V/S: ${c.vs_ratio ?? "—"}x · Rep Risk: ${c.rep_risk}%</div></div>
+      <span class="pill ${c.synced?"ok":"warn"}">${c.synced ? `Score ${c.score}` : "Unsynced"}</span>
+    </div>`).join("") || '<div class="muted">None saved yet.</div>';
+
+  document.getElementById("compCards").innerHTML = (st.comp_cards || []).map(c => `
+    <div class="item-row">
+      <div><b>${esc(c.name)}</b> ${c.discovered ? '<span class="pill purp">NEW</span>' : ""}<div class="muted">Subs: ${fmt(c.subs)} · Avg: ${fmt(c.avg_views)}</div></div>
+      <span class="pill ${c.synced?"ok":"info"}">${c.synced ? `Score ${c.score}` : "Queued"}</span>
+    </div>`).join("") || '<div class="muted">None saved yet.</div>';
+}
+
+async function refreshState() {
+  try {
+    const gk = document.getElementById("groupSelect").value || "";
+    const st = await callTool("get_intelligence_state", { group_key: gk });
+    applyState(st);
+  } catch {}
+}
+
+async function onGroupChange() {
+  const gk = document.getElementById("groupSelect").value;
+  await saveDraft();
+  const st = await callTool("get_intelligence_state", { group_key: gk });
+  applyState(st);
+}
+
+async function saveDraft() {
+  try {
+    await callTool("save_draft_state", {
+      draft: {
+        selected_group: document.getElementById("groupSelect").value,
+        output_root: document.getElementById("outputRoot").value,
+        studio_notes: document.getElementById("studioNotes").value,
+        discover_new: document.getElementById("chkDiscover").checked,
+        use_whisper: document.getElementById("chkWhisper").checked
+      }
+    });
+  } catch {}
+}
+
+async function saveLinksOnly() {
+  const gk = document.getElementById("groupSelect").value;
+  const stMsg = document.getElementById("intakeStatus");
+  stMsg.textContent = "Saving links & keywords to vault + workspace/links.json…";
+  try {
+    const r = await callTool("save_group_bulk", {
+      group_key: gk,
+      my_links_text: document.getElementById("myLinks").value,
+      comp_links_text: document.getElementById("compLinks").value,
+      keywords_text: document.getElementById("keywordsBox").value
+    });
+    if (r.state) applyState(r.state);
+    stMsg.textContent = "✅ Saved! links.json updated. Ab 'Lock & Run Audit in This Chat' click karein.";
+  } catch (e) { stMsg.textContent = "Save error: " + e.message; }
+}
+
+async function launchAudit(target) {
+  const gk = document.getElementById("groupSelect").value;
+  const stMsg = document.getElementById("intakeStatus");
+  stMsg.textContent = "Locking Zero-API Sequential Job…";
+  try {
+    const r = await callTool("setup_intelligence_job", {
+      group_key: gk,
+      my_links_text: document.getElementById("myLinks").value,
+      comp_links_text: document.getElementById("compLinks").value,
+      keywords_text: document.getElementById("keywordsBox").value,
+      studio_metrics_notes: document.getElementById("studioNotes").value,
+      discover_new: document.getElementById("chkDiscover").checked,
+      use_whisper: document.getElementById("chkWhisper").checked,
+      local_root: document.getElementById("outputRoot").value
+    });
+    if (r.state) applyState(r.state);
+    const job = r.job || {};
+    lastPrompt = job.master_chat_prompt || "";
+    document.getElementById("promptPreview").textContent = lastPrompt;
+    await copySafe(lastPrompt);
+
+    const canMsg = !hostCapabilities || Object.keys(hostCapabilities).length === 0 || Boolean(hostCapabilities.message);
+    if (!canMsg) {
+      if (target === "new") {
+        const res = await callTool("launch_new_chat", { prompt_text: lastPrompt, title: "YT Growth Strategist Audit" });
+        stMsg.textContent = res.ok
+          ? `✨ Fresh New Chat launched [${job.job_id}]! Status bar live updates dikhayega.`
+          : `Job [${job.job_id}] locked & copied — chat mein Ctrl+V karein!`;
+      } else {
+        document.getElementById("promptDetails").open = true;
+        stMsg.textContent = `Job [${job.job_id}] locked & copied — chat mein Ctrl+V kar ke enter dabayein!`;
+      }
+      return;
+    }
+
+    const params = { role: "user", content: [{ type: "text", text: lastPrompt }] };
+    if (target === "new") params._meta = { "com.google.antigravity/message": { target: "new" } };
+    await rpc("ui/message", params);
+    stMsg.textContent = target === "new"
+      ? `✨ Fresh New Chat started [${job.job_id}]! Live Working Status Bar upar track karega.`
+      : `▶ Sequential Zero-API Audit chat mein start ho gaya [${job.job_id}]!`;
+    startPolling();
+  } catch (e) {
+    stMsg.textContent = "Launch note: " + e.message + " (Prompt clipboard par copy hai — Ctrl+V karein!)";
+  }
+}
+
+async function copyLastPrompt() {
+  if (lastPrompt) {
+    await copySafe(lastPrompt);
+    document.getElementById("intakeStatus").textContent = "📋 Prompt copied to clipboard!";
+  } else {
+    document.getElementById("intakeStatus").textContent = "Pehle 'Lock & Run Audit' click karein taake job lock ho.";
+  }
+}
+async function openFile(p) { if (p) await callTool("open_pc_file", { path: p }); }
+
+(async function init() {
+  try {
+    const initRes = await rpc("ui/initialize", {
+      appInfo: { name: "yt-growth-strategist", version: "3.0.0" },
+      appCapabilities: { tools: { listChanged: false } },
+      protocolVersion: "2026-01-26"
+    });
+    hostCapabilities = initRes?.hostCapabilities || {};
+    notify("ui/notifications/initialized", {});
+    document.getElementById("connPill").className = "pill ok";
+    document.getElementById("connPill").textContent = "Ready";
+    new ResizeObserver(() => notify("ui/notifications/size-changed", {
+      width: document.documentElement.scrollWidth,
+      height: Math.min(820, document.documentElement.scrollHeight)
+    })).observe(document.body);
+
+    const st = await callTool("get_intelligence_state", {});
+    const draft = st.ui_draft || {};
+    if (draft.selected_group && (st.groups || []).some(g => g.key === draft.selected_group)) {
+      applyState(await callTool("get_intelligence_state", { group_key: draft.selected_group }));
+    } else {
+      applyState(st);
+    }
+    if (draft.output_root) document.getElementById("outputRoot").value = draft.output_root;
+    if (draft.studio_notes) document.getElementById("studioNotes").value = draft.studio_notes;
+    if (typeof draft.discover_new === "boolean") document.getElementById("chkDiscover").checked = draft.discover_new;
+    if (typeof draft.use_whisper === "boolean") document.getElementById("chkWhisper").checked = draft.use_whisper;
+  } catch (e) {
+    document.getElementById("connPill").className = "pill bad";
+    document.getElementById("connPill").textContent = "Offline";
+  }
+})();
+</script>
+</body>
+</html>

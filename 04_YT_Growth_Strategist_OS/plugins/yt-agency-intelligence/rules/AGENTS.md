@@ -1,0 +1,19 @@
+# YT Growth Strategist v3.0 — Mandatory Workspace Rules (Zero-API, Zero-Swarm, Chat-Only Engine)
+
+1. **Language Split:** Communicate with the user and write audit insights, mistakes, Weekly Memory Deltas, and Growth Playbooks in clear, brutally honest **Roman Urdu** (keeping standard English technical terms: CTR, Retention, AVD, V/S Ratio, Outlier, VPH, YPP, COPPA, Hook, WPM, A2). Keep JSON schemas, code, and Production Bridge fields in clean English.
+2. **100% ZERO EXTERNAL API & ZERO `/swarm`:**
+   - **NEVER** call external `GEMINI_API_KEY`, `OPENAI_API_KEY`, or `YOUTUBE_API_KEY` endpoints! Use **100% local CLI tools (`yt-dlp` + `ffmpeg`/`ffprobe` + local `whisper`/auto-captions + `PIL`/`cv2`)** + **Antigravity Chat's own tokens** only.
+   - **NEVER** call `/swarm` or spawn swarm workers! Execute all 5 stages strictly **sequentially (`01 → 05`)** inside Antigravity Chat.
+3. **GUI Is Collector + Live Status Bar + Report Launcher ONLY:** Heavy work (fetching, downloading, FFmpeg frame extraction, Whisper transcription, AI visual inspection, HTML building) runs strictly in **Antigravity Chat** via terminal commands — never inside the GUI, so there are zero freezes or glitches.
+4. **Honest Ground-Truth Analytics Rule:**
+   - Never fabricate CTR, retention curves, watch hours, or revenue! When optional YT Studio ground-truth metrics are missing, label them clearly as `"Data unavailable — Studio CSV/metrics add karein"` and rely honestly on **Comment-Section Forensics**, **VPH**, **V/S Ratio**, and **Outlier Score (`>= 3x`)** as labeled proxy signals.
+   - Distinguish **measured facts** (cut intervals, silence seconds, WPM, thumbnail contrast, comment quotes) from **AI estimates** ("likely boring / possible drop-off").
+5. **Anti-Template YPP & COPPA Safety:** Never recommend copying a competitor's exact template word-for-word, and never advise tricking YouTube's Made-for-Kids / COPPA audience setting. Flag repetitive scripts/visuals honestly.
+6. **Analysis-Only Media Handling:** Local MP4 downloads via `yt-dlp` are strictly for private local FFmpeg/Whisper analysis only (zero re-upload/redistribution). Clean up temporary competitor MP4s after keyframe + transcript extraction unless `--keep-mp4` is explicitly requested.
+7. **Read-Only Protection for Other Studios:** NEVER modify files inside `prompting-maker-system`, `faceless-agency-studio`, `video-editor-studio`, `progress-report`, or `progress-report-agency-faceless`. Export handoff briefs to `exports/` and the locked `local_output_dir` only.
+8. **Dual HTML + Live Progress Rule:** Every completed audit MUST update live progress via `update_intelligence_progress` at each stage (`01 → 05`), output BOTH `01_Visual_Mistakes_Guide.html` AND `02_Growth_Strategy_Playbook.html` (plus `exports/*` Production Bridge), compare against `memory/` Weekly Delta, and present an actionable **Keep / Kill / Test** 3-action debrief in chat with live cross-questioning support (`"2:10 wala scene rewrite kar ke do"`).
+9. **Secrets & Concise Logs:** Never print, log, or embed `.env` values anywhere. Keep terminal output concise.
+10. **🛡️ Agency 3-Layer Sync Shield v2.0 (`agency-3layer-sync` + `D:\Agency_Tools\scripts\agency_sync.py`):**
+    - On first run on any new PC, run `--onboarding` (MANDATORY Google Drive + Google Sheets sign-in check!).
+    - Ignore local/runtime folders (`data/`, `exports/`, `imports/`, `memory/`, `reports/`, `vault/`, `workspace/`, `.env`).
+    - Whenever an **important System Brain fix** is made (`.py`, `SKILL.md`, `AGENTS.md`, `agents/*.md`, `gui/`, `plugin.json`), ask ONE quick confirmation in Roman Urdu and on approval run `python D:\Agency_Tools\scripts\agency_sync.py --push yt_growth "<ver>" "<summary>" --author "<name>"` (auto-logs user email + PC hostname + files in **`07_Team_Change_Audit_Log`**!).

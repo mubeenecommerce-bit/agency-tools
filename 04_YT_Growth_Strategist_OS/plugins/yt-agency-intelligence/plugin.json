@@ -1,0 +1,12 @@
+{
+  "name": "yt-agency-intelligence",
+  "displayName": "YT Growth Strategist",
+  "version": "3.0.0",
+  "logo": "assets/logo.svg",
+  "description": "YT Growth Strategist v3.0 - Zero-API, Zero-Swarm, Links-Only YouTube Growth & Visual Audit Studio powered by local yt-dlp + FFmpeg + Whisper + Antigravity Chat tokens. Builds dual offline VidIQ/TubeBuddy-inspired HTML dashboards (01_Visual_Mistakes_Guide.html + 02_Growth_Strategy_Playbook.html), Weekly Memory Delta, YPP/COPPA Shield, Comment Forensics, and Production Bridge exports.",
+  "suggestedPrompts": [
+    "Open YT Growth Strategist.",
+    "Run Weekly Full Audit for Baby Slow English Channels.",
+    "Check local CLI readiness and inspect my latest YouTube links."
+  ]
+}

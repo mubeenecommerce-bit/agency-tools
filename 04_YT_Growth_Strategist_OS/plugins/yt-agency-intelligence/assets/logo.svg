@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2563EB"/>
+      <stop offset="55%" stop-color="#4F46E5"/>
+      <stop offset="100%" stop-color="#7C3AED"/>
+    </linearGradient>
+    <linearGradient id="arrowGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#34D399"/>
+      <stop offset="100%" stop-color="#A7F3D0"/>
+    </linearGradient>
+  </defs>
+  <!-- Rounded square badge with ~10% outer margin -->
+  <rect x="24" y="24" width="208" height="208" rx="46" fill="url(#bgGrad)"/>
+  <rect x="30" y="30" width="196" height="196" rx="40" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="3"/>
+  <!-- Stylized YouTube play triangle -->
+  <polygon points="86,74 86,144 146,109" fill="#FFFFFF" opacity="0.96"/>
+  <!-- Growth analytics trend bars -->
+  <rect x="64" y="168" width="22" height="30" rx="6" fill="rgba(255,255,255,0.35)"/>
+  <rect x="98" y="152" width="22" height="46" rx="6" fill="rgba(255,255,255,0.55)"/>
+  <rect x="132" y="132" width="22" height="66" rx="6" fill="rgba(255,255,255,0.75)"/>
+  <rect x="166" y="106" width="22" height="92" rx="6" fill="url(#arrowGrad)"/>
+  <!-- Rising growth arrow -->
+  <path d="M58 158 L108 134 L142 142 L188 80" fill="none" stroke="url(#arrowGrad)" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M164 80 L188 80 L188 104" fill="none" stroke="#A7F3D0" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

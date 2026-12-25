@@ -1,9 +1,20 @@
-# 🛡️ Agency 3-Layer Sync Shield — Global Rule
+# 🛡️ Agency 3-Layer Sync Shield v2.0 — Permanent Global Law (ALL Systems, Present & Future)
 
-Every important System Brain update across **`01_Niche_Factory_OS`**, **`02_Video_Editor_OS`**, and **`03_Slow_English_Breakdown_OS`** MUST pass through **`D:\Agency_Tools\scripts\agency_sync.py`** (`agency-3layer-sync` skill):
-1. **Layer 1 (Clean & Verify):** Importance Gate confirmation + Zero media/secret/runtime leak audit + `git pull --rebase` + SHA-256 manifest.
-2. **Layer 2 (Team Repo):** Single unified GitHub monorepo `https://github.com/mubeenecommerce-bit/agency-tools`.
-3. **Layer 3 (Zero-Clutter Cloud):** In-place replace of the single `*_LATEST.zip` inside Drive `01_SHARING_LATEST/` + `02_SYSTEM_MIRRORS/` + Master Google Sheet Tabs `06_Systems_&_Plugins_Hub` & `04_Global_Changelog`.
+> **PERMANENT MEMORY:** Every existing AND future Agency OS system (`01_Niche_Factory_OS`, `02_Video_Editor_OS`, `03_Slow_English_Breakdown_OS`, `04_YT_Growth_Strategist_OS`, plus any future system!) MUST obey this 3-Layer + Mandatory Sign-In + Auto-Save law!
 
-Whenever an important System Brain file changes, ask ONE quick confirmation in Roman Urdu:
-*"🛡️ 3-Layer Sync Shield: Important fix detect hui hai ([files]). Kya main isay Layer 1→2→3 (`agency-tools` GitHub + Google Drive + Master Sheet) se auto-sync kar doon?"*
+1. **MANDATORY First-Run Sign-In Gate (`--onboarding`):**
+   - On ANY new laptop or downloaded copy, run **`python D:\Agency_Tools\scripts\agency_sync.py --onboarding`** FIRST.
+   - **MUST require Google Drive (`gdrive`) + Google Sheets (`gsheets`) sign-in** (and tell the user clearly in Roman Urdu to sign in via Antigravity Plugins Manager if missing!).
+   - Once signed in, automatically fetch `agency_sync_config.json` from Google Drive (`00_BOOTSTRAP_CONFIG/`) — **zero manual Drive/Sheet ID pasting**!
+   - GitHub Collaborator sign-in (`gh`) is optional: if missing, **Drive-First Inbox Fallback (`05_TEAM_INBOX_UPDATES/`)** auto-saves updates so zero work is lost!
+2. **Layer 1 — Clean & Verify:** Importance Gate confirmation + zero media/secret/runtime leak audit (`jobs/`, `workspace/`, `data/`, `exports/`, `reports/`, `vault/`, `memory/`, `.env`, `.mp4`, `.wav`) + `git pull --rebase` + SHA-256 manifest.
+3. **Layer 2 — Unified GitHub Hub:** Single repo `https://github.com/mubeenecommerce-bit/agency-tools` (`01_Niche_Factory_OS/`, `02_Video_Editor_OS/`, `03_Slow_English_Breakdown_OS/`, `04_YT_Growth_Strategist_OS/`, `00_SHARED_SYNC/`). Non-owner PCs auto-pull changed files on `--verify-and-pull`!
+4. **Layer 3 — Zero-Clutter Cloud + Backend Email Audit Log:**
+   - In-place replace of single `*_LATEST.zip` inside Drive `01_SHARING_LATEST/`.
+   - Auto-update Master Google Sheet Tabs:
+     - `06_Systems_&_Plugins_Hub` (live version, author/email, date, links)
+     - `04_Global_Changelog` (summary)
+     - **`07_Team_Change_Audit_Log`** (exact **`User_Email`**, `Author_Name`, `PC_Hostname`, `Changed_Files`, `GitHub_Status`, `Drive_Status`, `Sheet_Status`!)
+
+Whenever an important System Brain file changes in ANY system, ask ONE quick confirmation in Roman Urdu:
+*"🛡️ 3-Layer Sync Shield: Important fix detect hui hai ([files]). Kya main isay Auto-Save (GitHub + Google Drive + Master Sheet `07_Team_Change_Audit_Log`) par sync kar doon?"*
