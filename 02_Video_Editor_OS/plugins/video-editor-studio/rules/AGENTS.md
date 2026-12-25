@@ -17,7 +17,8 @@
 6. **Independent `VERIFY VIDEO` Gate & Proof-Based Mastery Promotion (Agent 05):**
    - Never trust the editor's own QC blindly! Run `verify_final_video.py` (`gaps>1.5s`, `black>=0.3s`, `freeze>=2.0s`, `A/V drift>0.5s`, `stuck>10s` + `_sync_report.html`). Label uninspected frames **`CHECK NAHI HUA`** — never fake `HAAN`!
    - Log objective proof into `channels/<key>/proof_log.json` (Level 3 `Mastered` requires >=3 refs + 3 consecutive clean passes; failure resets `proof_streak=0` + logs lesson). Fix ONLY flagged scenes via `patch_recipe_scene`.
-7. **Two-Way Team Auto-Sync & Importance Gate (`D:\Video_Editor_Studio\scripts\auto_sync.py`):**
+7. **Unified Agency Tools Auto-Sync & Importance Gate (`D:\Agency_Tools\scripts\agency_sync.py`):**
+   - Single Hub Repo: `https://github.com/mubeenecommerce-bit/agency-tools` (`01_Niche_Factory_OS/`, `02_Video_Editor_OS/`, `00_SHARED_SYNC/`).
    - Ignore trivial/local-only files (videos, audio, `active_job.json`, logs, configs).
-   - Whenever an **important System Brain fix** is made (`.py`, `SKILL.md`, `AGENTS.md`, `editing_lessons.md`, `style.md`, `motion_templates/`), ask ONE quick confirmation in Roman Urdu: *"🔔 Important fix detect hui hai ([files]). Kya main isay GitHub + Google Drive (`01_SHARING_LATEST`) par push kar doon taake poori team ke paas auto-update chala jaye?"*
-   - On approval, run `auto_sync.py --push "<ver>" "<summary>" --author "<name>"` (auto `git pull --rebase` first!) + replace `Video_Editor_OS_LATEST.zip` in Drive `01_SHARING_LATEST/`. On startup run `--verify-and-pull`.
+   - Whenever an **important System Brain fix** is made (`.py`, `SKILL.md`, `AGENTS.md`, `editing_lessons.md`, `style.md`, `motion_templates/`), ask ONE quick confirmation in Roman Urdu: *"🔔 Important fix detect hui hai ([files]). Kya main isay `agency-tools` GitHub + Google Drive + Master Sheet par auto-sync kar doon?"*
+   - On approval, run `python D:\Agency_Tools\scripts\agency_sync.py --push video_editor "<ver>" "<summary>" --author "<name>"` (auto `git pull --rebase`, GitHub push, Drive `01_SHARING_LATEST` in-place replace, AND Sheet Tab 06/04 update!). On startup run `--verify-and-pull`.

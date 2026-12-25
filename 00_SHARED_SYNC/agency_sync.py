@@ -66,6 +66,7 @@ PLUGINS_ROOT = Path.home() / ".gemini" / "config" / "plugins"
 
 NF_ROOT = Path(r"D:\Niche_Factory_Studio") if Path("D:\\").exists() else (Path.home() / "Niche_Factory_Studio")
 VE_ROOT = Path(r"D:\Video_Editor_Studio") if Path("D:\\").exists() else (Path.home() / "Video_Editor_Studio")
+SE_ROOT = Path(r"D:\scene brekadwon sysetm") if Path("D:\\").exists() else (Path.home() / "scene brekadwon sysetm")
 
 TEXT_EXTS = {".md", ".txt", ".json", ".py", ".bat", ".js", ".css", ".html", ".svg"}
 FORBIDDEN_EXTS = {
@@ -78,7 +79,7 @@ FORBIDDEN_PARTS = {
     "__pycache__", "workspace", "_yt_cache", "inspections", "style_profiles",
     "transcripts", "backups", ".git", "node_modules", "Music_Slow_English",
     "Music_Faceless", "SFX", "Video_Editor_Studio_Exports", "Video_Editor_Assets",
-    "test_2min", "config",
+    "test_2min", "config", "jobs", "gui_data", "memory", "final", "batches",
 }
 FORBIDDEN_NAMES = {
     ".env", "active_job.json", "completed_history.json", "editor_config.json",
@@ -174,13 +175,13 @@ def _copy_clean_tree(src_root: Path, dst_root: Path, skip_root_dirs: tuple[str, 
 
 
 def stage_unified_repo() -> dict:
-    for sub in ("00_SHARED_SYNC", "01_Niche_Factory_OS", "02_Video_Editor_OS"):
+    for sub in ("00_SHARED_SYNC", "01_Niche_Factory_OS", "02_Video_Editor_OS", "03_Slow_English_Breakdown_OS"):
         t = REPO_DIR / sub
         if t.exists():
             shutil.rmtree(t)
         t.mkdir(parents=True, exist_ok=True)
 
-    counts: dict[str, int] = {"niche_factory": 0, "video_editor": 0, "shared": 0}
+    counts: dict[str, int] = {"niche_factory": 0, "video_editor": 0, "slow_english": 0, "shared": 0}
 
     # 1. Niche Factory OS
     nf_dst = REPO_DIR / "01_Niche_Factory_OS"
@@ -220,18 +221,33 @@ def stage_unified_repo() -> dict:
         _copy_sanitized(VE_ROOT / "scripts" / "auto_sync.py", ve_dst / "scripts" / "auto_sync.py")
         counts["video_editor"] += 1
 
-    # 3. Shared unified sync script
+    # 3. Slow English Scene Breakdown OS (A to Z System Brain — jobs/gui_data/memory/zips strictly excluded!)
+    se_dst = REPO_DIR / "03_Slow_English_Breakdown_OS"
+    counts["slow_english"] += _copy_clean_tree(
+        SE_ROOT,
+        se_dst / "studio",
+        skip_root_dirs=("jobs", "gui_data", "memory"),
+    )
+    counts["slow_english"] += _copy_clean_tree(
+        PLUGINS_ROOT / "scene-breakdown-studio",
+        se_dst / "plugins" / "scene-breakdown-studio",
+    )
+
+    # 4. Shared unified sync script + Agency 3-Layer Sync Shield skill
     self_p = AGENCY_ROOT / "scripts" / "agency_sync.py"
     if self_p.is_file():
         _copy_sanitized(self_p, REPO_DIR / "00_SHARED_SYNC" / "agency_sync.py")
         counts["shared"] += 1
+    shield_plugin = PLUGINS_ROOT / "agency-3layer-sync"
+    if shield_plugin.is_dir():
+        counts["shared"] += _copy_clean_tree(shield_plugin, REPO_DIR / "00_SHARED_SYNC" / "plugins" / "agency-3layer-sync")
 
     return counts
 
 
 def build_manifest() -> dict[str, str]:
     mf: dict[str, str] = {}
-    for sub in ("00_SHARED_SYNC", "01_Niche_Factory_OS", "02_Video_Editor_OS"):
+    for sub in ("00_SHARED_SYNC", "01_Niche_Factory_OS", "02_Video_Editor_OS", "03_Slow_English_Breakdown_OS"):
         base = REPO_DIR / sub
         if not base.exists():
             continue
@@ -271,7 +287,14 @@ def build_latest_zip(system_key: str) -> Path | None:
     info = (cfg.get("drive_latest_zips") or {}).get(system_key)
     if not info:
         return None
-    sub = "01_Niche_Factory_OS" if system_key == "niche_factory" else "02_Video_Editor_OS"
+    sub_map = {
+        "niche_factory": "01_Niche_Factory_OS",
+        "video_editor": "02_Video_Editor_OS",
+        "slow_english": "03_Slow_English_Breakdown_OS",
+    }
+    sub = sub_map.get(system_key, "")
+    if not sub:
+        return None
     src_dir = REPO_DIR / sub
     dst_zip = Path(info["local_path"])
     dst_zip.parent.mkdir(parents=True, exist_ok=True)
@@ -312,12 +335,23 @@ def sync_drive_and_sheet(system_keys: list[str], ver_obj: dict, summary: str, au
                 continue
             zip_p = build_latest_zip(sk)
             fid = info.get("file_id", "")
-            if zip_p and zip_p.is_file() and fid:
-                ok, out = _run_cli_retry(["gdrive", "mutate", "update", fid, str(zip_p)])
-                if ok:
-                    result["drive_updated"].append(f"{info['filename']} ({fid})")
-                else:
-                    result["drive_errors"].append(f"{info['filename']}: {out}")
+            if zip_p and zip_p.is_file():
+                if fid:
+                    ok, out = _run_cli_retry(["gdrive", "mutate", "update", fid, str(zip_p)])
+                    if ok:
+                        result["drive_updated"].append(f"{info['filename']} ({fid})")
+                    else:
+                        result["drive_errors"].append(f"{info['filename']}: {out}")
+                elif cfg.get("drive_sharing_latest_folder_id"):
+                    ok, out = _run_cli_retry(["gdrive", "mutate", "upload", str(zip_p), "--parent", cfg["drive_sharing_latest_folder_id"]])
+                    m = re.search(r"ID:\s*([A-Za-z0-9_\-]+)", out)
+                    if ok and m:
+                        new_id = m.group(1)
+                        cfg["drive_latest_zips"][sk]["file_id"] = new_id
+                        CONFIG_PATH.write_text(json.dumps(cfg, indent=2), encoding="utf-8")
+                        result["drive_updated"].append(f"{info['filename']} (NEW ID: {new_id})")
+                    else:
+                        result["drive_errors"].append(f"{info['filename']}: {out}")
                 time.sleep(2)
     else:
         result["drive_errors"].append("gdrive CLI not available on this PC (Owner PC will auto-sync on next --verify-and-pull)")
@@ -380,7 +414,7 @@ def sync_drive_and_sheet(system_keys: list[str], ver_obj: dict, summary: str, au
 
 def push_update(system_target: str, version: str, summary: str, author: str = "") -> dict:
     author_name = (author or os.getenv("AGENCY_AUTHOR") or getpass.getuser() or "Team").strip()
-    targets = ["niche_factory", "video_editor"] if system_target == "all" else [system_target]
+    targets = ["niche_factory", "video_editor", "slow_english"] if system_target == "all" else [system_target]
     git_exe = _find_git()
     rebase_msg = "skipped"
     if git_exe and (REPO_DIR / ".git").exists():
@@ -394,7 +428,9 @@ def push_update(system_target: str, version: str, summary: str, author: str = ""
     systems_meta = dict(prev_ver.get("systems") or {
         "niche_factory": {"version": "v3.2.1", "folder": "01_Niche_Factory_OS"},
         "video_editor": {"version": "v2.2.0", "folder": "02_Video_Editor_OS"},
+        "slow_english": {"version": "v1.2.0", "folder": "03_Slow_English_Breakdown_OS"},
     })
+    systems_meta.setdefault("slow_english", {"version": "v1.2.0", "folder": "03_Slow_English_Breakdown_OS"})
     for tk in targets:
         systems_meta.setdefault(tk, {})["version"] = version
 
@@ -488,7 +524,7 @@ def verify_and_pull() -> int:
         git_exe = _find_git()
         if git_exe and (REPO_DIR / ".git").exists():
             subprocess.run([git_exe, "-C", str(REPO_DIR), "pull", "--rebase", "origin", "main"], check=False)
-        cloud = sync_drive_and_sheet(["niche_factory", "video_editor"], remote, remote.get("changelog_roman_urdu", ""), author)
+        cloud = sync_drive_and_sheet(["niche_factory", "video_editor", "slow_english"], remote, remote.get("changelog_roman_urdu", ""), author)
         print("Auto-catch-up result:", json.dumps(cloud, indent=2))
     elif local_ver == remote_ver:
         print(f"OK: AGENCY TOOLS SYNCED ({remote_ver} | {remote.get('file_count', 0)} files SHA-256 verified).")

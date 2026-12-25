@@ -1,0 +1,10 @@
+{
+  "name": "agency-3layer-sync",
+  "displayName": "🛡️ Agency 3-Layer Sync Shield",
+  "version": "1.0.0",
+  "description": "Pre-Sync Gate & Unified 3-Layer Sync Protocol (Layer 1: Clean & Verify Gate -> Layer 2: Unified GitHub Hub `agency-tools` -> Layer 3: Zero-Clutter Google Drive + Master Sheet) across Niche Factory OS, Video Editor OS, and Slow English Breakdown OS.",
+  "suggestedPrompts": [
+    "Run Agency 3-Layer Sync Shield importance check across all systems.",
+    "Explain the 3-Layer Sync Shield status for all 3 agency OS systems."
+  ]
+}

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <defs>
+    <linearGradient id="sunBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FEF3C7"/>
+      <stop offset="100%" stop-color="#FDE68A"/>
+    </linearGradient>
+    <linearGradient id="amberGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F59E0B"/>
+      <stop offset="100%" stop-color="#D97706"/>
+    </linearGradient>
+  </defs>
+  <!-- Crisp rounded white-gold tile -->
+  <rect x="6" y="6" width="116" height="116" rx="28" fill="url(#sunBg)" stroke="#F59E0B" stroke-width="4"/>
+  <!-- Clapperboard body -->
+  <rect x="24" y="48" width="80" height="54" rx="10" fill="#FFFFFF" stroke="#1E293B" stroke-width="4.5"/>
+  <!-- Clapperboard top bar -->
+  <g transform="rotate(-7 24 44)">
+    <rect x="22" y="28" width="82" height="18" rx="6" fill="#1E293B"/>
+    <path d="M36 28 L46 28 L39 46 L29 46 Z" fill="#FBBF24"/>
+    <path d="M58 28 L68 28 L61 46 L51 46 Z" fill="#FBBF24"/>
+    <path d="M80 28 L90 28 L83 46 L73 46 Z" fill="#FBBF24"/>
+  </g>
+  <!-- Play / Scene lines inside crisp white card -->
+  <circle cx="48" cy="75" r="12" fill="url(#amberGrad)"/>
+  <polygon points="45,69 45,81 55,75" fill="#FFFFFF"/>
+  <rect x="68" y="66" width="24" height="5" rx="2.5" fill="#1E293B"/>
+  <rect x="68" y="75" width="18" height="5" rx="2.5" fill="#64748B"/>
+  <rect x="68" y="84" width="22" height="5" rx="2.5" fill="#F59E0B"/>
+  <!-- Sparkle -->
+  <path d="M101 20 L103.5 27 L110.5 29.5 L103.5 32 L101 39 L98.5 32 L91.5 29.5 L98.5 27 Z" fill="#D97706"/>
+</svg>

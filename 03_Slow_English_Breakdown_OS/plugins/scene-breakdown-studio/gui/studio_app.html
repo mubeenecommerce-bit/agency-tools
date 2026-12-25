@@ -1,0 +1,1479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>🎬 Slow English Scene Breakdown Studio</title>
+  <style>
+    :root {
+      --bg: #FAF9F6;
+      --bg-glow: rgba(251, 191, 36, 0.16);
+      --card: #FFFFFF;
+      --soft: #F6F4EE;
+      --soft-hover: #EFECE3;
+      --line: #E6E2D8;
+      --line-strong: #D5CEBF;
+      --ink: #1C1917;
+      --ink-2: #44403C;
+      --mu: #78716C;
+      --gold: #F59E0B;
+      --gold-bright: #FBBF24;
+      --gold-deep: #B45309;
+      --gold-soft: #FEF3C7;
+      --gold-tint: #FFFBEB;
+      --charcoal: #1E293B;
+      --grn: #059669;
+      --grn-bg: #ECFDF5;
+      --grn-line: #A7F3D0;
+      --red: #DC2626;
+      --red-bg: #FEF2F2;
+      --red-line: #FECACA;
+      --blue: #0284C7;
+      --blue-bg: #F0F9FF;
+      --blue-line: #BAE6FD;
+      --shadow-sm: 0 2px 6px rgba(28, 25, 23, 0.04);
+      --shadow-md: 0 8px 24px rgba(28, 25, 23, 0.06);
+      --shadow-gold: 0 4px 14px rgba(245, 158, 11, 0.28);
+      --radius: 14px;
+      --radius-sm: 9px;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background:
+        radial-gradient(900px 340px at 85% -8%, var(--bg-glow), transparent 70%),
+        radial-gradient(640px 260px at 8% 0%, rgba(254, 243, 199, 0.65), transparent 65%),
+        var(--bg);
+      color: var(--ink);
+      font: 13.5px/1.48 "Segoe UI", "Inter", system-ui, -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ==================== HEADER ==================== */
+    header {
+      position: sticky; top: 0; z-index: 20;
+      display: flex; align-items: center; gap: 9px; flex-wrap: wrap;
+      padding: 11px 16px;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+      box-shadow: 0 1px 0 rgba(28,25,23,0.03);
+    }
+    .brand { display: flex; align-items: center; gap: 9px; }
+    .brand-icon {
+      width: 30px; height: 30px; border-radius: 9px;
+      background: linear-gradient(135deg, #FEF3C7, #FDE68A);
+      border: 1.5px solid var(--gold);
+      display: grid; place-items: center; font-size: 16px;
+      box-shadow: 0 2px 8px rgba(245, 158, 11, 0.2);
+    }
+    h1 { font-size: 15.5px; margin: 0; font-weight: 800; letter-spacing: -0.2px; color: var(--ink); }
+    h1 span { color: var(--gold-deep); }
+    .sp { flex: 1; }
+
+    /* ==================== LAYOUT ==================== */
+    main { max-width: 960px; margin: 0 auto; padding: 14px 12px 28px; display: grid; gap: 13px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 15px 17px;
+      box-shadow: var(--shadow-md);
+    }
+    .card-hd { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+    .card-hd h2 { margin: 0; font-size: 14.5px; font-weight: 750; color: var(--ink); display: flex; gap: 9px; align-items: center; }
+    .card-hd h2 i {
+      font-style: normal; width: 24px; height: 24px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--gold-bright), var(--gold));
+      color: var(--ink); display: grid; place-items: center; font-size: 12px; font-weight: 850;
+      box-shadow: 0 2px 6px rgba(245, 158, 11, 0.3);
+    }
+
+    .grid2 { display: grid; grid-template-columns: 1.2fr 1fr; gap: 10px; align-items: end; }
+    .grid3 { display: grid; grid-template-columns: 1.3fr 1fr 0.9fr; gap: 9px; align-items: end; }
+    .grid4 { display: grid; grid-template-columns: 1.15fr 0.92fr 0.88fr 0.85fr; gap: 9px; align-items: end; }
+    .field-lbl {
+      display: block; font-size: 10.5px; font-weight: 750; color: var(--mu);
+      margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.45px;
+    }
+    .row { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; }
+
+    /* ==================== INPUTS ==================== */
+    select, input, textarea, button { font: inherit; color: var(--ink); }
+    select, input[type="text"], input[type="number"] {
+      background: var(--soft); border: 1.5px solid var(--line);
+      border-radius: var(--radius-sm); padding: 7px 10px; width: 100%; font-size: 12.5px;
+      transition: border-color .15s, background .15s, box-shadow .15s;
+    }
+    select:hover, input[type="text"]:hover, input[type="number"]:hover, textarea:hover {
+      border-color: var(--line-strong);
+    }
+    textarea {
+      width: 100%; min-height: 126px; margin-top: 6px;
+      background: var(--soft); border: 1.5px solid var(--line); border-radius: 10px;
+      padding: 10px 12px; resize: vertical;
+      font: 12.5px/1.5 Consolas, ui-monospace, monospace; color: var(--ink);
+    }
+    textarea:focus, select:focus, input:focus {
+      outline: none; background: #FFFFFF; border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(251, 191, 36, 0.25);
+    }
+
+    /* ==================== BUTTONS ==================== */
+    button {
+      cursor: pointer; border: 1.5px solid var(--line); background: #FFFFFF;
+      color: var(--ink-2); border-radius: var(--radius-sm);
+      padding: 6px 11.5px; font-weight: 700; font-size: 12px;
+      box-shadow: var(--shadow-sm);
+      transition: all .15s ease;
+    }
+    button:hover:not(:disabled) {
+      border-color: var(--gold); background: var(--gold-tint); color: var(--ink);
+      transform: translateY(-1px);
+    }
+    button:active:not(:disabled) { transform: translateY(0); }
+    button:disabled { opacity: .45; cursor: not-allowed; box-shadow: none; }
+
+    .pri-gold {
+      background: linear-gradient(135deg, #FBBF24, #F59E0B);
+      border-color: #D97706; color: #1C1917; font-weight: 800;
+      box-shadow: var(--shadow-gold);
+    }
+    .pri-gold:hover:not(:disabled) {
+      background: linear-gradient(135deg, #FCD34D, #F59E0B);
+      border-color: #B45309; color: #1C1917;
+      box-shadow: 0 6px 18px rgba(245, 158, 11, 0.36);
+    }
+    .pri-dark {
+      background: var(--charcoal); border-color: var(--charcoal); color: #FFFFFF; font-weight: 750;
+    }
+    .pri-dark:hover:not(:disabled) {
+      background: #0F172A; border-color: #0F172A; color: #FEF3C7;
+    }
+    .pri-grn {
+      background: var(--grn-bg); border-color: #6EE7B7; color: #047857; font-weight: 750;
+    }
+    .pri-grn:hover:not(:disabled) { background: #D1FAE5; border-color: var(--grn); color: #065F46; }
+    .ghost { background: transparent; border-color: transparent; box-shadow: none; color: var(--ink-2); }
+    .ghost:hover:not(:disabled) { background: var(--soft); border-color: var(--line); }
+    .danger { background: var(--red-bg); border-color: var(--red-line); color: var(--red); box-shadow: none; }
+    .danger:hover:not(:disabled) { background: #FEE2E2; border-color: var(--red); color: #B91C1C; }
+
+    /* ==================== BADGES ==================== */
+    .badge {
+      padding: 3px 9px; border-radius: 99px; font-size: 11px; font-weight: 700;
+      border: 1px solid var(--line); background: var(--soft); color: var(--ink-2);
+      display: inline-flex; align-items: center; gap: 4px; white-space: nowrap;
+    }
+    .badge.gold { color: var(--gold-deep); border-color: #FCD34D; background: var(--gold-soft); }
+    .badge.grn { color: #047857; border-color: var(--grn-line); background: var(--grn-bg); }
+    .badge.blue { color: var(--blue); border-color: var(--blue-line); background: var(--blue-bg); }
+    .badge.red { color: var(--red); border-color: var(--red-line); background: var(--red-bg); }
+
+    /* ==================== SEGMENTED NAV & MODE ==================== */
+    .nav-seg, .seg {
+      display: flex; background: var(--soft); border: 1.5px solid var(--line);
+      border-radius: 10px; padding: 2.5px; gap: 2px;
+    }
+    .nav-seg button, .seg button {
+      flex: 1; border: 0; border-radius: 7px; background: transparent;
+      padding: 5px 10px; font-size: 11.5px; font-weight: 700; color: var(--mu);
+      box-shadow: none; white-space: nowrap; transform: none !important;
+    }
+    .nav-seg button.on, .seg button.on {
+      background: #FFFFFF; color: var(--ink);
+      box-shadow: 0 1px 4px rgba(28, 25, 23, 0.08), inset 0 0 0 1px var(--gold-bright);
+    }
+
+    /* ==================== CHANNEL & DAY TABS ==================== */
+    .ch-bar {
+      display: flex; gap: 7px; flex-wrap: wrap; align-items: center;
+      padding: 8px; border-radius: 11px; background: var(--soft); border: 1px solid var(--line);
+    }
+    .ch-tab {
+      display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px;
+      border-radius: 9px; border: 1.5px solid var(--line); background: #FFFFFF;
+      font-size: 12px; font-weight: 700; cursor: pointer; color: var(--ink-2);
+    }
+    .ch-tab.on {
+      border-color: var(--gold); background: var(--gold-soft); color: var(--ink);
+      box-shadow: 0 2px 8px rgba(245, 158, 11, 0.2);
+    }
+    .ch-tab small { font-size: 10.5px; opacity: .75; font-weight: 600; }
+    .ch-tab.add-ch {
+      border-style: dashed; border-color: var(--gold-deep); color: var(--gold-deep);
+      background: var(--gold-tint); box-shadow: none;
+    }
+
+    .days-bar { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; margin-top: 11px; }
+    .pill {
+      display: inline-flex; align-items: center; gap: 6px; padding: 5px 11px;
+      border-radius: 99px; border: 1.5px solid var(--line); background: #FFFFFF;
+      font-size: 11.5px; font-weight: 700; cursor: pointer; color: var(--ink-2);
+    }
+    .pill.on { border-color: var(--charcoal); background: var(--charcoal); color: #FFFFFF; }
+    .pill.on small { color: #FCD34D; }
+    .pill small { color: var(--mu); font-size: 10.5px; font-weight: 600; }
+    .pill.add-day { border-style: dashed; border-color: var(--gold); color: var(--gold-deep); background: var(--gold-tint); box-shadow: none; }
+    .dot { width: 7px; height: 7px; border-radius: 50%; background: #D6D3D1; }
+    .dot.f { background: var(--grn); box-shadow: 0 0 0 2px rgba(5,150,105,0.18); }
+
+    .ch-box {
+      margin-top: 11px; padding: 13px 14px; border-radius: 12px;
+      background: #FFFFFF; border: 1px solid var(--line);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.8);
+    }
+
+    /* LIVE SYSTEM LOCK BANNER */
+    .lock-banner {
+      display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+      margin-top: 9px; padding: 7px 11px; border-radius: 9px;
+      background: var(--gold-tint); border: 1px solid #FCD34D;
+      font-size: 11.5px; color: #78350F; font-weight: 600;
+    }
+    .lock-banner b { color: #1C1917; }
+    .lock-banner code { background: #FFFFFF; border: 1px solid #FDE68A; color: #92400E; padding: 1px 6px; border-radius: 5px; }
+
+    .story-row {
+      margin-top: 8px; padding: 10px 11px; border-radius: 10px;
+      background: var(--soft); border: 1px solid var(--line); display: grid; gap: 7px;
+    }
+    .est-box {
+      padding: 7px 8px; border-radius: var(--radius-sm); text-align: center; font-size: 11.5px; font-weight: 800;
+      color: var(--gold-deep); border: 1.5px solid #FCD34D; background: var(--gold-soft);
+    }
+    .meta { display: flex; gap: 8px; align-items: center; margin-top: 7px; color: var(--mu); font-size: 11.5px; flex-wrap: wrap; }
+    .deliv-strip { font-size: 11.5px; color: var(--ink-2); margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--line-strong); }
+
+    .sum-chips { display: flex; gap: 7px; flex-wrap: wrap; margin-bottom: 10px; }
+    .sum-chip {
+      padding: 4px 10px; border-radius: 8px; background: var(--soft);
+      border: 1px solid var(--line); font-size: 11.5px; color: var(--ink-2); font-weight: 600;
+    }
+    .sum-chip.ok { border-color: var(--grn-line); background: var(--grn-bg); color: #047857; }
+
+    .folder-bar {
+      display: flex; gap: 7px; align-items: center; flex-wrap: wrap;
+      background: var(--soft); border: 1.5px solid var(--line); border-radius: 10px; padding: 7px 10px;
+    }
+    .folder-bar code {
+      flex: 1; min-width: 160px; background: none; border: none;
+      color: var(--charcoal); font-weight: 700; font-size: 11.5px; word-break: break-all;
+    }
+    code {
+      background: var(--soft); border: 1px solid var(--line);
+      padding: 1px 5px; border-radius: 5px; font-size: 11px; color: var(--ink);
+    }
+
+    .big {
+      width: 100%; padding: 12px 16px; font-size: 14px; font-weight: 850;
+      margin-top: 11px; border-radius: 11px; letter-spacing: 0.1px;
+    }
+
+    .choice-panel {
+      margin-top: 12px; padding: 14px 15px; border-radius: 12px;
+      background: linear-gradient(135deg, #FFFBEB, #FFFFFF);
+      border: 2px solid var(--gold);
+      box-shadow: 0 8px 26px rgba(245, 158, 11, 0.14);
+    }
+    .choice-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
+    .choice-btn {
+      padding: 12px 14px; font-size: 13px; font-weight: 800; border-radius: 10px;
+      display: flex; flex-direction: column; align-items: center; gap: 3px; text-align: center;
+    }
+    .choice-btn small { font-weight: 500; font-size: 10.5px; opacity: .86; }
+
+    /* REVIEW CARDS */
+    .code-pre {
+      background: var(--soft); border: 1px solid var(--line); border-radius: 10px;
+      padding: 11px; font: 11.5px/1.5 Consolas, ui-monospace, monospace;
+      color: var(--ink); white-space: pre-wrap; word-break: break-word; max-height: 360px; overflow-y: auto;
+    }
+    .scene-card {
+      background: #FFFFFF; border: 1.5px solid var(--line); border-radius: 10px;
+      padding: 10px 12px; margin-bottom: 8px; box-shadow: var(--shadow-sm);
+    }
+    .scene-card:hover { border-color: #FCD34D; }
+    .scene-hd { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 4px; }
+    .story-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 9px; margin-bottom: 11px; }
+    .err-box { margin-top: 9px; padding: 9px 12px; border-radius: 9px; background: var(--red-bg); border: 1px solid var(--red-line); color: var(--red); font-size: 12px; font-weight: 600; }
+
+    /* REF IMAGE CHIPS */
+    .ref-chip {
+      display: inline-flex; align-items: center; gap: 6px; padding: 4px 8px;
+      background: var(--soft); border: 1px solid var(--line); border-radius: 8px; font-size: 11px;
+    }
+    .ref-chip img { width: 28px; height: 28px; object-fit: cover; border-radius: 5px; border: 1px solid var(--line-strong); }
+
+    /* DRAWER & MODALS */
+    #drawer {
+      position: fixed; top: 0; right: 0; width: 350px; max-width: 100%; height: 100%;
+      background: #FFFFFF; border-left: 1px solid var(--line); padding: 16px;
+      box-shadow: -10px 0 36px rgba(28, 25, 23, 0.12);
+      transform: translateX(105%); transition: transform .2s ease; z-index: 30; overflow-y: auto;
+    }
+    #drawer.open { transform: none; }
+    #drawer h3 { margin: 0; font-size: 14.5px; color: var(--ink); }
+    #drawer label { display: block; margin: 11px 0 4px; color: var(--mu); font-size: 11px; font-weight: 750; text-transform: uppercase; }
+    .modal-bg {
+      position: fixed; inset: 0; background: rgba(28, 25, 23, 0.38); backdrop-filter: blur(4px);
+      display: none; align-items: center; justify-content: center; padding: 14px; z-index: 40;
+    }
+    .modal-bg.open { display: flex; }
+    .modal {
+      background: #FFFFFF; border: 1px solid var(--line); border-radius: 15px;
+      width: 100%; max-width: 580px; max-height: 86vh; overflow-y: auto; padding: 16px 18px;
+      box-shadow: 0 20px 54px rgba(28, 25, 23, 0.18);
+    }
+    .fs-item {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 7px 11px; border: 1px solid var(--line); border-radius: 8px;
+      background: var(--soft); margin-bottom: 5px; cursor: pointer; font-size: 12.5px; font-weight: 600;
+    }
+    .fs-item:hover { border-color: var(--gold); background: var(--gold-tint); }
+    #toast {
+      position: fixed; bottom: 16px; left: 50%; transform: translate(-50%, 24px);
+      background: var(--charcoal); border: 1.5px solid var(--gold); padding: 8px 16px;
+      border-radius: 99px; opacity: 0; pointer-events: none; transition: .18s; z-index: 50;
+      font-size: 12px; font-weight: 700; color: #FFFFFF; box-shadow: 0 8px 24px rgba(0,0,0,0.18);
+    }
+    #toast.on { opacity: 1; transform: translate(-50%, 0); }
+    .hide { display: none !important; }
+    @media (max-width: 700px) {
+      .grid2, .grid3, .grid4, .choice-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="brand-icon">🎬</div>
+      <h1>Slow English <span>Breakdown</span></h1>
+    </div>
+    <span class="badge grn" id="connBadge">⏳ Connecting...</span>
+    <span class="badge gold">⚡ 5-Agent · Zero-API</span>
+    <span class="sp"></span>
+    <div class="nav-seg">
+      <button id="navCollectBtn" class="on" type="button">📥 Collector</button>
+      <button id="navReviewBtn" type="button">📊 Review &amp; QA</button>
+    </div>
+    <button id="openPromptBtn" class="ghost" type="button" title="System Prompt (.md)">📜 Prompt</button>
+    <button id="openOutBtn" class="ghost" type="button" title="Open Output Folder">📂 Folder</button>
+    <button id="gearBtn" class="ghost" type="button" title="Settings">⚙️</button>
+  </header>
+
+  <!-- ==================== VIEW 1: COLLECTOR ==================== -->
+  <main id="viewCollect">
+    <section class="card">
+      <div class="card-hd">
+        <h2><i>1</i>Channels &amp; Days (Topics Collector)</h2>
+        <span class="sp"></span>
+        <button id="quick4Btn" type="button" style="padding:4px 9px;font-size:11.5px;">✨ 4 Core</button>
+        <button id="quickAllBtn" type="button" style="padding:4px 9px;font-size:11.5px;">＋ All</button>
+        <button id="newCustomChBtn" type="button" style="padding:4px 9px;font-size:11.5px;">＋ Custom</button>
+        <span class="badge gold" id="totalBadge">1 Ch · 0 filled</span>
+      </div>
+
+      <div class="ch-bar" id="channelsBar"></div>
+
+      <div class="ch-box">
+        <div class="grid3">
+          <div>
+            <span class="field-lbl" id="activeChSlotLbl">Channel 1 of 1</span>
+            <select id="slotChannelSel"></select>
+          </div>
+          <div>
+            <span class="field-lbl">System Prompt (.md)</span>
+            <select id="slotSystemSel"></select>
+          </div>
+          <div>
+            <span class="field-lbl">Mode (All in Chat)</span>
+            <div class="seg">
+              <button id="modeBreakdownBtn" class="on" type="button">🎬 Breakdown</button>
+              <button id="modePhase0Btn" type="button">🔎 Phase 0</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- LIVE STRICT SYSTEM ISOLATION LOCK BANNER -->
+        <div id="systemLockBanner" class="lock-banner"></div>
+
+        <div class="days-bar" id="daysBar"></div>
+
+        <div class="grid4" style="margin-top:10px;">
+          <div>
+            <span class="field-lbl" id="dayTitleLbl">Day 1 Optional Title</span>
+            <input id="dayTitleInput" type="text" placeholder="e.g., Day 1 — Funny Stories..." />
+          </div>
+          <div>
+            <span class="field-lbl">Clip Mode (6s / 10s)</span>
+            <select id="dayDurationSel">
+              <option value="auto">⭐ Auto Default</option>
+              <option value="10s">🎬 10s Dual-Beat (Anti-Repeat)</option>
+              <option value="6s">⚡ 6s Single-Beat</option>
+            </select>
+          </div>
+          <div>
+            <span class="field-lbl">Scene Count</span>
+            <select id="daySceneSel">
+              <option value="auto">⭐ Auto Default</option>
+              <option value="36">36 Scenes (6m @ 10s)</option>
+              <option value="60">60 Scenes (10m @ 10s / 6m @ 6s)</option>
+              <option value="120">120 Scenes</option>
+              <option value="180">180 Scenes</option>
+              <option value="240">240 Scenes</option>
+              <option value="480">480 Scenes</option>
+              <option value="custom">Custom...</option>
+            </select>
+          </div>
+          <div>
+            <span class="field-lbl">Estimate</span>
+            <div id="dayEstBadge" class="est-box">240 sc · 6s</div>
+          </div>
+        </div>
+        <div class="grid2" style="margin-top:7px;">
+          <div id="customScWrap" class="hide">
+            <span class="field-lbl">Custom Scene Count</span>
+            <input id="dayCustomSc" type="number" min="10" max="2000" placeholder="e.g., 65 or 360" />
+          </div>
+          <div>
+            <span class="field-lbl">Count Scope</span>
+            <select id="dayScopeSel">
+              <option value="per_story">Per Story</option>
+              <option value="total_day">Total Day</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="row" style="margin-top:10px; justify-content:space-between;">
+          <span class="field-lbl" style="margin:0;" id="dayTextLbl">Day 1 Stories / Topics</span>
+          <div class="row">
+            <button id="addStoryBtn" type="button" style="padding:4px 9px;font-size:11.5px;">＋ Add Story</button>
+            <button id="loadTxtBtn" type="button" style="padding:4px 9px;font-size:11.5px;">📄 Load .txt/.md</button>
+            <button id="refImgBtn" type="button" style="padding:4px 9px;font-size:11.5px;">🖼️ Ref Image</button>
+            <input id="refImgInput" type="file" accept="image/*" multiple class="hide" />
+            <button id="removeChBtn" class="danger" type="button" style="padding:4px 9px;font-size:11.5px;" disabled>✕ Channel</button>
+            <button id="removeDayBtn" class="danger hide" type="button" style="padding:4px 9px;font-size:11.5px;">✕ Day</button>
+          </div>
+        </div>
+
+        <div id="refImagesWrap" class="row" style="margin-top:6px;"></div>
+        <div id="storiesWrap"></div>
+
+        <span class="field-lbl" style="margin-top:10px;">Bulk Raw Paste (Saari Stories Ek Saath — Agent Khud Split Karega)</span>
+        <textarea id="dayTextarea" placeholder="Yahan Day ke topics, outlines, ya 4–8 stories ek saath paste karein...&#10;&#10;• Ek hi channel mein Day 2, Day 3 chahiye? Upar '+ Add Day' dabayein.&#10;• Multiple channels chahiye? Upar '+ Add Channel' ya '✨ 4 Core' dabayein."></textarea>
+
+        <div class="meta">
+          <span>Pure collector only — Zero AI, Zero API, Zero /swarm. Saara breakdown Antigravity Chat (5-Agent) mein chalega.</span>
+          <span class="sp"></span>
+          <span class="badge" id="dayCharsBadge">0 chars</span>
+        </div>
+        <div class="deliv-strip" id="delivStrip"></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-hd">
+        <h2><i>2</i>Output Folder &amp; Start in Chat</h2>
+        <span class="sp"></span>
+        <button id="saveDraftBtn" type="button" style="padding:4px 10px;font-size:11.5px;">💾 Save Draft</button>
+        <span class="badge grn" id="draftBadge">Ready</span>
+      </div>
+
+      <div class="sum-chips" id="summaryChips"></div>
+
+      <div class="grid2" style="margin-bottom:10px;">
+        <div>
+          <span class="field-lbl">Batch Label</span>
+          <input id="batchLabelInput" type="text" value="Day_1" placeholder="e.g., Day_1" />
+        </div>
+        <div>
+          <span class="field-lbl">Extra Instructions (Optional)</span>
+          <input id="extraInput" type="text" placeholder="e.g., Story 2 beach setting rakho..." />
+        </div>
+      </div>
+
+      <span class="field-lbl">Save Folder Setting (Permanently Saved)</span>
+      <div class="folder-bar">
+        <code id="outPathText">D:\scene brekadwon sysetm\jobs</code>
+        <button id="browseBtn" type="button">📁 Browse</button>
+        <button id="drivesBtn" type="button">💻 Drives</button>
+        <button id="openFolderBarBtn" type="button">📂 Open</button>
+      </div>
+
+      <button id="saveAndReadyBtn" class="big pri-gold" type="button" disabled>💾 Save Input &amp; Prepare Chat</button>
+      <div id="readyHint" class="meta" style="margin-top:6px;">Kam az kam 1 Channel ke Day 1 mein koi topic ya story likhein.</div>
+      <div id="errBox" class="err-box hide"></div>
+
+      <div id="launchBox" class="choice-panel hide">
+        <div class="row">
+          <span class="badge grn" id="jobIdBadge">SAVED</span>
+          <span style="font-weight:800;font-size:13px;color:var(--ink);">Ready! Ab Chat choose karein:</span>
+          <span class="sp"></span>
+          <button id="openJobOutBtn" type="button" style="padding:3.5px 9px;font-size:11.5px;">📂 Open</button>
+          <button id="editDaysBtn" type="button" style="padding:3.5px 9px;font-size:11.5px;">✏️ Edit</button>
+        </div>
+        <div id="receiptText" class="meta" style="margin-top:6px;"></div>
+        <div class="choice-grid">
+          <button id="startThisChatBtn" class="choice-btn pri-gold" type="button">
+            <span>⚡ Start in This Chat</span>
+            <small>5-Agent + Strict System Lock yahin run karega</small>
+          </button>
+          <button id="startNewChatBtn" class="choice-btn pri-dark" type="button">
+            <span>✨ Start Fresh New Chat</span>
+            <small>Clean naya chat khol kar run karega</small>
+          </button>
+        </div>
+        <div class="row" style="margin-top:9px;">
+          <button id="copyPromptBtn" type="button" style="font-size:11.5px;">📋 Copy Command</button>
+          <button id="togglePromptBtn" type="button" style="font-size:11.5px;">👁 Preview Prompt</button>
+        </div>
+        <textarea id="promptPreview" class="hide" readonly style="min-height:110px;font-size:11.5px;"></textarea>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== VIEW 2: REVIEW & QA ==================== -->
+  <main id="viewReview" class="hide">
+    <section class="card">
+      <div class="card-hd">
+        <h2><i>✓</i>Review &amp; QA Dashboard</h2>
+        <span class="sp"></span>
+        <select id="selReviewJob" style="width:240px;"></select>
+        <button id="refreshJobsBtn" type="button">🔄 Refresh</button>
+        <button id="openRevFolderBtn" type="button">📂 Folder</button>
+      </div>
+
+      <div id="reviewMetricsRow" class="row" style="margin-bottom:10px;"></div>
+      <div id="reviewStoriesRow" class="story-grid"></div>
+
+      <div class="ch-bar" style="justify-content:space-between; margin-bottom:11px;">
+        <div class="row">
+          <button id="tabRevScenes" class="pri-gold" type="button">🎬 Scenes</button>
+          <button id="tabRevOverlay" type="button">🏷️ Overlay</button>
+          <button id="tabRevVO" type="button">🎙️ ElevenLabs</button>
+          <button id="tabRevReport" type="button">📊 report.json</button>
+        </div>
+        <div class="row">
+          <select id="selStoryFilter" style="width:125px;padding:4px 7px;font-size:11.5px;"><option value="">All Stories</option></select>
+          <input id="inpSearchScenes" type="text" placeholder="🔍 Search..." style="width:140px;padding:4.5px 9px;" />
+          <button id="approveJobBtn" class="pri-grn" type="button">✅ Approve</button>
+          <button id="openRevModalBtn" class="pri-gold" type="button">✏️ Changes (<span id="cntFlagged">0</span>)</button>
+        </div>
+      </div>
+
+      <div id="revPanelScenes"></div>
+      <div id="revPanelOverlay" class="hide">
+        <div style="margin-bottom:7px;"><button id="copyOvBtn" type="button">📋 Copy Overlay Sheet</button></div>
+        <div id="boxOverlayText" class="code-pre">No editor_overlay_sheet.txt yet.</div>
+      </div>
+      <div id="revPanelVO" class="hide">
+        <div style="margin-bottom:7px;"><button id="copyVoBtn" type="button">📋 Copy ElevenLabs Dialogue</button></div>
+        <div id="boxVOText" class="code-pre">No elevenlabs_dialogue.txt yet.</div>
+      </div>
+      <div id="revPanelReport" class="hide">
+        <div id="boxReportJson" class="code-pre">{}</div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== SETTINGS DRAWER ==================== -->
+  <aside id="drawer">
+    <div class="row" style="margin-bottom:10px;">
+      <h3>⚙️ Studio Settings</h3>
+      <span class="sp"></span>
+      <button id="closeDrawerBtn" class="ghost" type="button">✕</button>
+    </div>
+    <label>Permanent Output Folder</label>
+    <input id="settingsOutInput" type="text" />
+    <label>Batch Size (Scenes per Chunk)</label>
+    <select id="settingsBatchSel">
+      <option value="20">20 Scenes / Batch</option>
+      <option value="30">30 Scenes / Batch (Recommended)</option>
+      <option value="40">40 Scenes / Batch</option>
+    </select>
+    <label>Workspace Root (Read-Only)</label>
+    <input id="settingsRootInput" type="text" readonly />
+    <button id="saveSettingsBtn" class="pri-gold" type="button" style="width:100%;margin-top:14px;">💾 Save Settings</button>
+  </aside>
+
+  <!-- ==================== FOLDER EXPLORER MODAL ==================== -->
+  <div id="folderModal" class="modal-bg">
+    <div class="modal">
+      <div class="row" style="margin-bottom:8px;">
+        <strong>💻 Browse Local PC Folder</strong>
+        <span class="sp"></span>
+        <button id="closeFolderModalBtn" class="ghost" type="button">✕</button>
+      </div>
+      <div id="fsPathText" style="font:11.5px Consolas,monospace;color:var(--gold-deep);font-weight:700;margin-bottom:8px;">This PC</div>
+      <div class="row" style="margin-bottom:8px;">
+        <button id="fsDrivesBtn" type="button">💻 Drives</button>
+        <button id="fsUpBtn" type="button">⬆️ Up</button>
+        <button id="fsSelectBtn" class="pri-gold" type="button">✅ Select This Folder</button>
+      </div>
+      <div id="fsQuickRow" class="row" style="margin-bottom:8px;"></div>
+      <div class="row" style="margin-bottom:8px;">
+        <input id="fsNewName" type="text" placeholder="New folder name..." style="flex:1;" />
+        <button id="fsCreateBtn" type="button">📁+ Create</button>
+      </div>
+      <div id="fsList" style="max-height:240px;overflow-y:auto;"></div>
+    </div>
+  </div>
+
+  <!-- ==================== CUSTOM CHANNEL MODAL ==================== -->
+  <div id="customChModal" class="modal-bg">
+    <div class="modal">
+      <div class="row" style="margin-bottom:10px;">
+        <strong>➕ Add Custom Channel</strong>
+        <span class="sp"></span>
+        <button id="closeCustomChBtn" class="ghost" type="button">✕</button>
+      </div>
+      <div class="grid2" style="margin-bottom:8px;">
+        <div><span class="field-lbl">Channel Name *</span><input id="ccName" type="text" placeholder="e.g., My Stories Channel" /></div>
+        <div><span class="field-lbl">Handle</span><input id="ccHandle" type="text" placeholder="@MyChannel" /></div>
+      </div>
+      <div class="grid4" style="margin-bottom:8px;">
+        <div><span class="field-lbl">Default Scenes</span><input id="ccScenes" type="number" value="60" /></div>
+        <div><span class="field-lbl">Clip Seconds</span><select id="ccClip"><option value="6">6s Single-Beat</option><option value="10" selected>10s Dual-Beat</option></select></div>
+        <div><span class="field-lbl">Word Cap (6s)</span><input id="ccWordCap" type="number" value="12" /></div>
+        <div><span class="field-lbl">Word Cap (10s)</span><input id="ccWordCap10s" type="number" value="18" /></div>
+      </div>
+      <span class="field-lbl">System Prompt (.md — Verbatim)</span>
+      <textarea id="ccPrompt" placeholder="Paste your channel's Scene Breakdown rules..."></textarea>
+      <div class="row" style="justify-content:flex-end; margin-top:10px;">
+        <button id="saveCustomChBtn" class="pri-gold" type="button">💾 Save Channel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== SYSTEM PROMPT MODAL ==================== -->
+  <div id="promptModal" class="modal-bg">
+    <div class="modal">
+      <div class="row" style="margin-bottom:8px;">
+        <strong id="promptModalTitle">📜 System Prompt (.md)</strong>
+        <span class="sp"></span>
+        <button id="closePromptModalBtn" class="ghost" type="button">✕</button>
+      </div>
+      <div class="meta" style="margin:0 0 8px;">Auto-backup <code>systems/backups/</code> mein banta hai — zero accidental overwrite!</div>
+      <div class="grid2" style="margin-bottom:6px;">
+        <div><span class="field-lbl">Load System</span><select id="pmSysSel"></select></div>
+        <div><span class="field-lbl">Save As Name</span><input id="pmSaveAs" type="text" value="main" /></div>
+      </div>
+      <textarea id="pmText" style="min-height:240px;font-size:11.5px;"></textarea>
+      <div class="row" style="justify-content:flex-end; margin-top:10px;">
+        <button id="savePromptBtn" class="pri-gold" type="button">💾 Save Verbatim</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== REVISION MODAL ==================== -->
+  <div id="revModal" class="modal-bg">
+    <div class="modal">
+      <div class="row" style="margin-bottom:8px;">
+        <strong>✏️ Send Surgical Revisions to Chat</strong>
+        <span class="sp"></span>
+        <button id="closeRevModalBtn" class="ghost" type="button">✕</button>
+      </div>
+      <div id="revListWrap" style="margin-bottom:8px;"></div>
+      <div class="grid3" style="margin-bottom:10px;">
+        <div><span class="field-lbl">Story ID</span><input id="revStory" type="text" placeholder="s01" /></div>
+        <div><span class="field-lbl">Scene / Range</span><input id="revRange" type="text" placeholder="14-16" /></div>
+        <div><span class="field-lbl">Instruction</span><input id="revNote" type="text" placeholder="Make gag funnier" /></div>
+      </div>
+      <div class="row" style="justify-content:flex-end;">
+        <button id="submitRevBtn" class="pri-gold" type="button">🚀 Save &amp; Send to Chat</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast"></div>
+
+  <script>
+    // ---- MCP App JSON-RPC Bridge ----
+    const pendingRpc = new Map();
+    let rpcId = 1;
+    function postToHost(msg) { window.parent.postMessage(msg, "*"); }
+    function rpc(method, params) {
+      const id = rpcId++;
+      return new Promise((resolve, reject) => {
+        const timer = setTimeout(() => {
+          if (pendingRpc.has(id)) {
+            pendingRpc.delete(id);
+            reject(new Error(`Timeout: ${method}`));
+          }
+        }, 45000);
+        pendingRpc.set(id, { resolve, reject, timer });
+        postToHost({ jsonrpc: "2.0", id, method, params: params || {} });
+      });
+    }
+    function notify(method, params) { postToHost({ jsonrpc: "2.0", method, params: params || {} }); }
+
+    window.addEventListener("message", (ev) => {
+      const msg = ev.data;
+      if (!msg || typeof msg !== "object" || msg.jsonrpc !== "2.0") return;
+      if (msg.id !== undefined && msg.method) {
+        postToHost({ jsonrpc: "2.0", id: msg.id, result: {} });
+        return;
+      }
+      if (msg.method === "ui/notifications/tool-result" && msg.params?.structuredContent?.channels) {
+        applyState(msg.params.structuredContent);
+        return;
+      }
+      if (msg.id !== undefined && pendingRpc.has(msg.id)) {
+        const entry = pendingRpc.get(msg.id);
+        clearTimeout(entry.timer);
+        pendingRpc.delete(msg.id);
+        if (msg.error) entry.reject(new Error(msg.error.message || "RPC error"));
+        else entry.resolve(msg.result);
+      }
+    });
+
+    async function callTool(name, args) {
+      const res = await rpc("tools/call", { name, arguments: args || {} });
+      if (res?.isError) {
+        const txt = (res.content || []).map(x => x.text || "").join(" ").trim() || `${name} failed`;
+        throw new Error(txt);
+      }
+      return res?.structuredContent || res || {};
+    }
+
+    // ---- State ----
+    const CORE_4_IDS = ["tony_baby", "anna_daisy", "robert_family", "miller_gvb"];
+    const $ = (id) => document.getElementById(id);
+    let channels = [];
+    let settings = {};
+    let outputRoot = "D:\\scene brekadwon sysetm\\jobs";
+    let workspaceRoot = "D:\\scene brekadwon sysetm";
+    let nextId = 10;
+    let slots = [];
+    let activeSlotIdx = 0;
+    let references = [];
+    let lockedJob = null;
+    let fsState = { current_path: "", parent_path: "", quick_places: [], drives: [], folders: [] };
+    let revState = { jobs: [], currentJobDir: "", scenes: [], report: {}, showAll: false, flagged: {} };
+
+    function toast(msg) {
+      const el = $("toast");
+      el.textContent = msg;
+      el.classList.add("on");
+      clearTimeout(window._tT);
+      window._tT = setTimeout(() => el.classList.remove("on"), 2600);
+    }
+    function esc(s) {
+      return String(s ?? "").replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+    }
+    function getCh(id) {
+      return channels.find(c => c.id === id) || channels[0] || {
+        id: "tony_baby", name: "Tony Baby", default_scenes: 240, default_clip_sec: 6, systems: ["main"], cluster: "cluster2", master_file: "cluster2_baby_multi_v8.md", card_format: "16-Field Production Cards", lighting_codes: "L-01..L-06", outputs_preview: "",
+      };
+    }
+    function shortCh(id) { return String(getCh(id).name || id).replace(/\s*\([^)]*\)/g, "").trim(); }
+    function makeDay(num = 1) {
+      return { id: nextId++, dayNum: num, title: "", durationMode: "auto", sceneMode: "auto", customScenes: "", countScope: "per_story", raw_text: "", stories: [] };
+    }
+    function effDurMode(ch, d) {
+      if (d && (d.durationMode === "10s" || d.durationMode === "6s")) return d.durationMode;
+      return ch.default_duration_mode || ((Number(ch.default_clip_sec || 10) >= 8) ? "10s" : "6s");
+    }
+    function effClipSec(ch, d) {
+      return effDurMode(ch, d) === "10s" ? 10 : 6;
+    }
+    function effWordCap(ch, d) {
+      const dm = effDurMode(ch, d);
+      if (dm === "10s") return Number(ch.word_cap_10s || ch.mode_10s?.word_cap || 18);
+      return Number(ch.mode_6s?.word_cap || ch.word_cap || 12);
+    }
+    function makeSlot(cid) {
+      const c = getCh(cid);
+      return { id: nextId++, channel_id: c.id, system: (c.systems && c.systems[0]) || "main", mode: "Breakdown", activeDayIdx: 0, days: [makeDay(1)] };
+    }
+    function curSlot() {
+      if (!slots.length) slots.push(makeSlot(channels[0]?.id || "tony_baby"));
+      if (activeSlotIdx >= slots.length) activeSlotIdx = Math.max(0, slots.length - 1);
+      return slots[activeSlotIdx];
+    }
+    function curDay() {
+      const s = curSlot();
+      if (s.activeDayIdx >= s.days.length) s.activeDayIdx = Math.max(0, s.days.length - 1);
+      return s.days[s.activeDayIdx];
+    }
+    function dayFilled(d) {
+      if ((d.raw_text || "").trim()) return true;
+      return (d.stories || []).some(st => (st.title || "").trim() || (st.idea || "").trim());
+    }
+    function effScenes(ch, d) {
+      if (d.sceneMode === "auto") return Number(ch.default_scenes || 120);
+      if (d.sceneMode === "custom") return Math.max(10, parseInt(d.customScenes || ch.default_scenes || 120, 10) || 120);
+      return parseInt(d.sceneMode, 10) || Number(ch.default_scenes || 120);
+    }
+
+    function applyState(st) {
+      if (Array.isArray(st.channels) && st.channels.length) channels = st.channels;
+      if (st.settings) settings = st.settings;
+      if (st.workspace_root) workspaceRoot = st.workspace_root;
+      if (st.default_output_folder) {
+        outputRoot = st.default_output_folder;
+        $("outPathText").textContent = outputRoot;
+        $("settingsOutInput").value = outputRoot;
+      }
+      $("settingsRootInput").value = workspaceRoot;
+      if (settings.batch_size) $("settingsBatchSel").value = String(settings.batch_size);
+      $("quickAllBtn").textContent = `＋ All ${channels.length}`;
+
+      if (!slots.length) {
+        if (st.draft && Array.isArray(st.draft.slots) && st.draft.slots.length) {
+          slots = st.draft.slots;
+          if (st.draft.batch_label) $("batchLabelInput").value = st.draft.batch_label;
+          if (st.draft.extra_instructions) $("extraInput").value = st.draft.extra_instructions;
+        } else {
+          slots = [makeSlot(channels[0]?.id || "tony_baby")];
+        }
+      }
+      if (Array.isArray(st.jobs)) populateJobsSelect(st.jobs, st.review_job_dir);
+      renderChannelSelect();
+      renderAll();
+      if (st.initial_view === "review") switchView("review", st.review_job_dir);
+    }
+
+    function switchView(v, jobDirOpt) {
+      const isRev = v === "review";
+      $("viewCollect").classList.toggle("hide", isRev);
+      $("viewReview").classList.toggle("hide", !isRev);
+      $("navCollectBtn").classList.toggle("on", !isRev);
+      $("navReviewBtn").classList.toggle("on", isRev);
+      if (isRev) loadReview(jobDirOpt || $("selReviewJob").value || "");
+    }
+
+    function renderChannelSelect() {
+      $("slotChannelSel").innerHTML = channels.map(c =>
+        `<option value="${esc(c.id)}">${esc(c.name)} (${c.default_scenes} sc · ${c.default_clip_sec}s)</option>`
+      ).join("");
+    }
+
+    function renderAll() {
+      const bar = $("channelsBar");
+      bar.innerHTML = "";
+      slots.forEach((s, idx) => {
+        const fc = s.days.filter(dayFilled).length;
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "ch-tab" + (idx === activeSlotIdx ? " on" : "");
+        b.innerHTML = `<span class="dot ${fc ? "f" : ""}"></span><span>${esc(shortCh(s.channel_id))}</span><small>${fc}/${s.days.length}d</small>`;
+        b.onclick = () => { activeSlotIdx = idx; renderAll(); };
+        bar.appendChild(b);
+      });
+      const addCh = document.createElement("button");
+      addCh.type = "button";
+      addCh.className = "ch-tab add-ch";
+      addCh.textContent = "＋ Add Channel";
+      addCh.onclick = () => {
+        const used = new Set(slots.map(x => x.channel_id));
+        const nxt = channels.find(c => !used.has(c.id)) || channels[0];
+        slots.push(makeSlot(nxt.id));
+        activeSlotIdx = slots.length - 1;
+        renderAll();
+      };
+      bar.appendChild(addCh);
+
+      const s = curSlot();
+      const ch = getCh(s.channel_id);
+      const dBar = $("daysBar");
+      dBar.innerHTML = "";
+      s.days.forEach((d, idx) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "pill" + (idx === s.activeDayIdx ? " on" : "");
+        b.innerHTML = `<span class="dot ${dayFilled(d) ? "f" : ""}"></span><span>Day ${idx + 1}</span><small>${effScenes(ch, d)} sc</small>`;
+        b.onclick = () => { s.activeDayIdx = idx; renderAll(); };
+        dBar.appendChild(b);
+      });
+      const addDay = document.createElement("button");
+      addDay.type = "button";
+      addDay.className = "pill add-day";
+      addDay.textContent = "＋ Add Day";
+      addDay.onclick = () => {
+        s.days.push(makeDay(s.days.length + 1));
+        s.activeDayIdx = s.days.length - 1;
+        renderAll();
+        $("dayTextarea").focus();
+      };
+      dBar.appendChild(addDay);
+
+      const d = curDay();
+      const dNum = s.activeDayIdx + 1;
+      $("activeChSlotLbl").textContent = `Channel ${activeSlotIdx + 1} of ${slots.length}`;
+      $("slotChannelSel").value = s.channel_id;
+      const syss = ch.systems || ["main"];
+      $("slotSystemSel").innerHTML = syss.map(x => `<option value="${esc(x)}">${esc(x)}.md</option>`).join("");
+      if (!syss.includes(s.system)) s.system = syss[0];
+      $("slotSystemSel").value = s.system;
+      $("modeBreakdownBtn").classList.toggle("on", s.mode === "Breakdown");
+      $("modePhase0Btn").classList.toggle("on", s.mode === "Phase 0");
+      $("removeChBtn").disabled = slots.length <= 1;
+      $("removeDayBtn").classList.toggle("hide", s.days.length <= 1);
+
+      // Strict System Isolation + Duration Mode Visual Lock Banner
+      const mfile = ch.master_file || `${s.system}.md`;
+      const dm = effDurMode(ch, d);
+      const cap6 = Number(ch.mode_6s?.word_cap || ch.word_cap || 12);
+      const cap10 = Number(ch.word_cap_10s || ch.mode_10s?.word_cap || 18);
+      const activeCap = effWordCap(ch, d);
+      const dmBadge = dm === "10s"
+        ? `<span class="badge gold">🎬 10s Dual-Beat &le;${activeCap}w · 6m=36sc · 10m=60sc</span>`
+        : `<span class="badge blue">⚡ 6s Single-Beat &le;${activeCap}w · 6m=60sc</span>`;
+      $("systemLockBanner").innerHTML =
+        `<span>🔒 <b>Locked System:</b> <code>${esc(mfile)}</code></span>` +
+        `<span class="badge blue">${esc(ch.cluster || "custom")}</span>` +
+        `<span class="badge">${esc(ch.card_format || "Custom")}</span>` +
+        `<span class="badge">${esc(ch.lighting_codes || "Custom")}</span>` +
+        dmBadge +
+        `<span class="badge">6s&le;${cap6}w | 10s&le;${cap10}w</span>` +
+        `<span style="margin-left:auto;color:#047857;">✅ Zero-Leak + Other clusters blocked</span>`;
+
+      $("dayTitleLbl").textContent = `${shortCh(s.channel_id)} · Day ${dNum} Optional Title`;
+      $("dayTextLbl").textContent = `${shortCh(s.channel_id)} · Day ${dNum} Stories / Topics`;
+      $("dayTitleInput").value = d.title || "";
+      $("dayDurationSel").value = d.durationMode || "auto";
+      $("daySceneSel").value = d.sceneMode || "auto";
+      $("customScWrap").classList.toggle("hide", d.sceneMode !== "custom");
+      $("dayCustomSc").value = d.customScenes || "";
+      $("dayScopeSel").value = d.countScope || "per_story";
+      $("dayEstBadge").textContent = `${effScenes(ch, d)} sc · ${effClipSec(ch, d)}s (${dm === "10s" ? "Dual" : "Single"})`;
+      $("dayTextarea").value = d.raw_text || "";
+      $("dayCharsBadge").textContent = `${(d.raw_text || "").length.toLocaleString()} chars`;
+      $("delivStrip").innerHTML = ch.outputs_preview ? `<b>${esc(shortCh(ch.id))} outputs:</b> ${esc(ch.outputs_preview)}` : "";
+
+      renderRefs();
+      renderStories(d);
+      renderTotals();
+    }
+
+    function renderRefs() {
+      const w = $("refImagesWrap");
+      if (!references.length) { w.innerHTML = ""; return; }
+      w.innerHTML = references.map((r, i) => `
+        <span class="ref-chip">
+          <img src="${esc(r.data_url)}" alt="" />
+          <span>${esc(r.name)} (${esc(r.scope)})</span>
+          <button type="button" class="danger" style="padding:1px 5px;font-size:10px;" data-del-ref="${i}">✕</button>
+        </span>`).join("");
+      w.querySelectorAll("[data-del-ref]").forEach(btn => {
+        btn.onclick = () => { references.splice(Number(btn.dataset.delRef), 1); renderRefs(); };
+      });
+    }
+
+    function renderStories(d) {
+      const w = $("storiesWrap");
+      const list = d.stories || [];
+      if (!list.length) { w.innerHTML = ""; return; }
+      w.innerHTML = list.map((st, idx) => `
+        <div class="story-row">
+          <div class="row">
+            <strong style="font-size:11.5px;color:var(--gold-deep);">Story ${idx + 1}</strong>
+            <span class="sp"></span>
+            <button type="button" class="danger" style="padding:2px 7px;font-size:10.5px;" data-del-story="${idx}">✕</button>
+          </div>
+          <div class="grid2">
+            <input type="text" placeholder="Story Title..." value="${esc(st.title || "")}" data-st-idx="${idx}" data-st-field="title" />
+            <input type="text" placeholder="Notes (optional)..." value="${esc(st.notes || "")}" data-st-idx="${idx}" data-st-field="notes" />
+          </div>
+          <input type="text" placeholder="Story Idea / Plot..." value="${esc(st.idea || "")}" data-st-idx="${idx}" data-st-field="idea" />
+        </div>
+      `).join("");
+      w.querySelectorAll("[data-del-story]").forEach(btn => {
+        btn.onclick = () => { d.stories.splice(Number(btn.dataset.delStory), 1); renderAll(); };
+      });
+      w.querySelectorAll("[data-st-idx]").forEach(inp => {
+        inp.oninput = () => { d.stories[Number(inp.dataset.stIdx)][inp.dataset.stField] = inp.value; renderTotals(); };
+      });
+    }
+
+    function invalidateLaunchBox() {
+      if (lockedJob) {
+        lockedJob = null;
+        $("launchBox").classList.add("hide");
+      }
+    }
+    function renderTotals() {
+      let totalFilled = 0;
+      const chips = [];
+      slots.forEach(s => {
+        const fc = s.days.filter(dayFilled).length;
+        totalFilled += fc;
+        chips.push(`<span class="sum-chip ${fc ? "ok" : ""}">${esc(shortCh(s.channel_id))}: <b>${fc}</b>/${s.days.length}d</span>`);
+      });
+      $("summaryChips").innerHTML = chips.join("");
+      $("totalBadge").textContent = `${slots.length} Ch · ${totalFilled} filled`;
+      $("saveAndReadyBtn").disabled = totalFilled === 0;
+      $("readyHint").textContent = totalFilled === 0
+        ? "Kam az kam 1 Channel ke Day 1 mein koi topic ya story likhein."
+        : `${totalFilled} Day(s) save honge — saara breakdown Antigravity Chat (5-Agent + Strict System Lock) mein chalega!`;
+    }
+
+    // ---- Collector Events ----
+    $("navCollectBtn").onclick = () => switchView("collect");
+    $("navReviewBtn").onclick = () => switchView("review");
+    $("quick4Btn").onclick = () => {
+      const used = new Set(slots.map(x => x.channel_id));
+      let added = 0;
+      CORE_4_IDS.forEach(id => {
+        if (channels.some(c => c.id === id) && !used.has(id)) { slots.push(makeSlot(id)); used.add(id); added++; }
+      });
+      renderAll();
+      toast(added ? `Added ${added} Core channel(s)!` : "All 4 Core already added!");
+    };
+    $("quickAllBtn").onclick = () => {
+      const used = new Set(slots.map(x => x.channel_id));
+      let added = 0;
+      channels.forEach(c => { if (!used.has(c.id)) { slots.push(makeSlot(c.id)); used.add(c.id); added++; } });
+      renderAll();
+      toast(added ? `Added ${added} channel(s)!` : "All channels already added!");
+    };
+    $("slotChannelSel").onchange = (e) => {
+      const s = curSlot();
+      s.channel_id = e.target.value;
+      const c = getCh(s.channel_id);
+      s.system = (c.systems && c.systems[0]) || "main";
+      invalidateLaunchBox();
+      renderAll();
+      toast(`Switched & locked to ${c.name}`);
+    };
+    $("slotSystemSel").onchange = (e) => { curSlot().system = e.target.value; invalidateLaunchBox(); renderAll(); };
+    $("modeBreakdownBtn").onclick = () => { curSlot().mode = "Breakdown"; invalidateLaunchBox(); renderAll(); };
+    $("modePhase0Btn").onclick = () => { curSlot().mode = "Phase 0"; invalidateLaunchBox(); renderAll(); };
+    $("removeChBtn").onclick = () => { if (slots.length > 1) { slots.splice(activeSlotIdx, 1); activeSlotIdx = Math.max(0, activeSlotIdx - 1); invalidateLaunchBox(); renderAll(); } };
+    $("removeDayBtn").onclick = () => { const s = curSlot(); if (s.days.length > 1) { s.days.splice(s.activeDayIdx, 1); s.activeDayIdx = Math.max(0, s.activeDayIdx - 1); invalidateLaunchBox(); renderAll(); } };
+    $("dayTitleInput").oninput = (e) => { curDay().title = e.target.value; invalidateLaunchBox(); };
+    $("dayDurationSel").onchange = (e) => { curDay().durationMode = e.target.value; invalidateLaunchBox(); renderAll(); };
+    $("daySceneSel").onchange = (e) => { curDay().sceneMode = e.target.value; invalidateLaunchBox(); renderAll(); };
+    $("dayCustomSc").oninput = (e) => { curDay().customScenes = e.target.value; invalidateLaunchBox(); renderAll(); };
+    $("dayScopeSel").onchange = (e) => { curDay().countScope = e.target.value; invalidateLaunchBox(); };
+    $("dayTextarea").oninput = (e) => {
+      curDay().raw_text = e.target.value;
+      $("dayCharsBadge").textContent = `${e.target.value.length.toLocaleString()} chars`;
+      invalidateLaunchBox();
+      renderTotals();
+    };
+    $("addStoryBtn").onclick = () => { const d = curDay(); d.stories = d.stories || []; d.stories.push({ title: "", idea: "", notes: "" }); renderAll(); };
+    $("loadTxtBtn").onclick = async () => {
+      try {
+        const res = await callTool("pick_text_files", {});
+        if (res.files && res.files.length) {
+          const d = curDay();
+          const joined = res.files.map(f => f.text).join("\n\n");
+          d.raw_text = d.raw_text ? (d.raw_text + "\n\n" + joined) : joined;
+          renderAll();
+          toast(`Loaded ${res.files.length} file(s)!`);
+        }
+      } catch (e) { toast("Load failed: " + e.message); }
+    };
+    $("refImgBtn").onclick = () => $("refImgInput").click();
+    $("refImgInput").onchange = (ev) => {
+      const files = Array.from(ev.target.files || []);
+      const cid = curSlot().channel_id;
+      files.forEach(f => {
+        const reader = new FileReader();
+        reader.onload = () => { references.push({ name: f.name, scope: "job", channel_id: cid, data_url: reader.result }); renderRefs(); };
+        reader.readAsDataURL(f);
+      });
+      ev.target.value = "";
+    };
+
+    // ---- Folder, Settings, Draft, Prompt & Custom Channel ----
+    async function persistFolder(p) {
+      const res = await callTool("save_folder_setting", { output_folder: p });
+      if (res.settings?.output_folder) {
+        outputRoot = res.settings.output_folder;
+        $("outPathText").textContent = outputRoot;
+        $("settingsOutInput").value = outputRoot;
+        toast("Folder permanently saved!");
+      }
+    }
+    $("browseBtn").onclick = async () => {
+      const res = await callTool("pick_windows_folder", { initial_dir: outputRoot });
+      if (res.path) { outputRoot = res.path; $("outPathText").textContent = outputRoot; $("settingsOutInput").value = outputRoot; toast("Output folder saved!"); }
+      else { $("folderModal").classList.add("open"); browseFs(outputRoot); }
+    };
+    $("drivesBtn").onclick = () => { $("folderModal").classList.add("open"); browseFs(""); };
+    $("openOutBtn").onclick = () => callTool("open_pc_folder", { path: outputRoot });
+    $("openFolderBarBtn").onclick = () => callTool("open_pc_folder", { path: outputRoot });
+    $("closeFolderModalBtn").onclick = () => $("folderModal").classList.remove("open");
+    $("fsDrivesBtn").onclick = () => browseFs("");
+    $("fsUpBtn").onclick = () => browseFs(fsState.parent_path || "");
+    $("fsSelectBtn").onclick = async () => { if (!fsState.current_path) return; await persistFolder(fsState.current_path); $("folderModal").classList.remove("open"); };
+    $("fsCreateBtn").onclick = async () => {
+      const name = ($("fsNewName").value || "").trim();
+      if (!name || !fsState.current_path) return;
+      const res = await callTool("create_pc_folder", { parent_path: fsState.current_path, folder_name: name });
+      if (res.ok) { $("fsNewName").value = ""; browseFs(res.path); toast("Folder created!"); }
+    };
+    async function browseFs(p) {
+      const res = await callTool("list_pc_folders", { path: p || "" });
+      fsState = res;
+      $("fsPathText").textContent = res.current_path || "This PC (Drives)";
+      $("fsUpBtn").disabled = !res.current_path;
+      $("fsSelectBtn").disabled = !res.current_path;
+      $("fsQuickRow").innerHTML = "";
+      (res.quick_places || []).forEach(q => {
+        const b = document.createElement("button"); b.type = "button"; b.textContent = q.name; b.style.fontSize = "11px";
+        b.onclick = () => browseFs(q.path); $("fsQuickRow").appendChild(b);
+      });
+      const list = $("fsList"); list.innerHTML = "";
+      (res.drives || []).forEach(d => {
+        const el = document.createElement("div"); el.className = "fs-item"; el.innerHTML = `<span>💽 ${esc(d.name)}</span><span>→</span>`;
+        el.onclick = () => browseFs(d.path); list.appendChild(el);
+      });
+      (res.folders || []).forEach(f => {
+        const el = document.createElement("div"); el.className = "fs-item"; el.innerHTML = `<span>📁 ${esc(f.name)}</span><span>→</span>`;
+        el.onclick = () => browseFs(f.path); list.appendChild(el);
+      });
+    }
+
+    $("gearBtn").onclick = () => $("drawer").classList.add("open");
+    $("closeDrawerBtn").onclick = () => $("drawer").classList.remove("open");
+    $("saveSettingsBtn").onclick = async () => {
+      await callTool("save_studio_settings", {
+        updates: { output_folder: $("settingsOutInput").value.trim() || outputRoot, batch_size: Number($("settingsBatchSel").value || 30) }
+      });
+      outputRoot = $("settingsOutInput").value.trim() || outputRoot;
+      $("outPathText").textContent = outputRoot;
+      $("drawer").classList.remove("open");
+      toast("Settings saved!");
+    };
+    $("saveDraftBtn").onclick = async () => {
+      const res = await callTool("save_draft", { draft: { slots, batch_label: $("batchLabelInput").value, extra_instructions: $("extraInput").value } });
+      $("draftBadge").textContent = `Saved ${res.saved_at || ""}`;
+      toast("Draft saved!");
+    };
+
+    $("newCustomChBtn").onclick = () => $("customChModal").classList.add("open");
+    $("closeCustomChBtn").onclick = () => $("customChModal").classList.remove("open");
+    $("saveCustomChBtn").onclick = async () => {
+      const name = ($("ccName").value || "").trim();
+      if (!name) { toast("Channel name required!"); return; }
+      const res = await callTool("add_custom_channel", {
+        name, handle: $("ccHandle").value.trim(), default_scenes: Number($("ccScenes").value || 60),
+        default_clip_sec: Number($("ccClip").value || 10), word_cap: Number($("ccWordCap").value || 12),
+        word_cap_10s: Number($("ccWordCap10s").value || 18), system_prompt: $("ccPrompt").value,
+      });
+      if (res.ok && res.state) {
+        applyState(res.state);
+        slots.push(makeSlot(res.channel.id));
+        activeSlotIdx = slots.length - 1;
+        renderAll();
+        $("customChModal").classList.remove("open");
+        toast(`Saved custom channel: ${name}!`);
+      }
+    };
+
+    $("openPromptBtn").onclick = async () => {
+      const s = curSlot();
+      const ch = getCh(s.channel_id);
+      $("promptModalTitle").textContent = `📜 ${ch.name} — System Prompt`;
+      const syss = ch.systems || ["main"];
+      $("pmSysSel").innerHTML = syss.map(x => `<option value="${esc(x)}">${esc(x)}.md</option>`).join("");
+      $("pmSysSel").value = syss.includes(s.system) ? s.system : syss[0];
+      $("pmSaveAs").value = $("pmSysSel").value;
+      const r = await callTool("get_channel_prompt", { channel_id: ch.id, system_name: $("pmSysSel").value });
+      $("pmText").value = r.prompt || "";
+      $("promptModal").classList.add("open");
+    };
+    $("pmSysSel").onchange = async () => {
+      const ch = getCh(curSlot().channel_id);
+      $("pmSaveAs").value = $("pmSysSel").value;
+      const r = await callTool("get_channel_prompt", { channel_id: ch.id, system_name: $("pmSysSel").value });
+      $("pmText").value = r.prompt || "";
+    };
+    $("closePromptModalBtn").onclick = () => $("promptModal").classList.remove("open");
+    $("savePromptBtn").onclick = async () => {
+      const s = curSlot();
+      const sname = ($("pmSaveAs").value || "main").trim();
+      const r = await callTool("save_channel_prompt", { channel_id: s.channel_id, system_name: sname, prompt: $("pmText").value });
+      if (r.ok) {
+        getCh(s.channel_id).systems = r.systems || ["main"];
+        s.system = r.system;
+        renderAll();
+        $("promptModal").classList.remove("open");
+        toast(`Saved ${r.system}.md verbatim (backup created)!`);
+      }
+    };
+
+    // ---- Save Job & Start in Chat ----
+    async function copyText(txt) {
+      if (navigator.clipboard?.writeText) { try { await navigator.clipboard.writeText(txt); return true; } catch (_) {} }
+      const ta = document.createElement("textarea"); ta.value = txt; ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select(); let ok = false; try { ok = document.execCommand("copy"); } catch (_) {} document.body.removeChild(ta); return ok;
+    }
+
+    $("saveAndReadyBtn").onclick = async () => {
+      $("errBox").classList.add("hide");
+      const queue = [];
+      slots.forEach(s => {
+        const ch = getCh(s.channel_id);
+        const days = s.days.filter(dayFilled).map((d, idx) => ({
+          day_number: d.dayNum || (idx + 1), title: (d.title || "").trim(), target_scenes: effScenes(ch, d),
+          duration_mode: effDurMode(ch, d), clip_duration_sec: effClipSec(ch, d),
+          count_scope: d.countScope || "per_story",
+          stories: d.stories || [], raw_paste: d.raw_text || "",
+        }));
+        if (days.length) {
+          queue.push({ channel_id: ch.id, channel_name: ch.name, cluster: ch.cluster, system: s.system || "main", mode: s.mode, word_cap: ch.word_cap, word_cap_10s: ch.word_cap_10s || ch.mode_10s?.word_cap || 18, days });
+        }
+      });
+      if (!queue.length) return;
+      const btn = $("saveAndReadyBtn");
+      btn.disabled = true; btn.textContent = "⏳ Saving locked job.json...";
+      try {
+        const res = await callTool("save_breakdown_job", {
+          channels_queue: queue,
+          batch_label: ($("batchLabelInput").value || "Day_1").trim(),
+          output_folder: outputRoot,
+          extra_instructions: ($("extraInput").value || "").trim(),
+          references,
+        });
+        lockedJob = res.job;
+        if (Array.isArray(res.jobs)) populateJobsSelect(res.jobs, lockedJob.job_dir);
+        $("jobIdBadge").textContent = lockedJob.job_id;
+        const lockSum = (lockedJob.channels_queue || []).map(c => `<b>${esc(c.channel_name)}</b> → <code>${esc(c.master_file || c.system + '.md')}</code>`).join(" · ");
+        $("receiptText").innerHTML = `Saved <code>${esc(lockedJob.job_json)}</code><br/>🔒 ${lockSum}`;
+        $("promptPreview").value = lockedJob.master_chat_prompt || "";
+        $("launchBox").classList.remove("hide");
+        toast("Job locked & saved! Ab Start in Chat dabayein.");
+      } catch (e) {
+        $("errBox").textContent = "Error: " + e.message;
+        $("errBox").classList.remove("hide");
+      } finally {
+        btn.disabled = false; btn.textContent = "💾 Save Input & Prepare Chat";
+      }
+    };
+
+    async function sendToChat(prompt, target) {
+      if (!prompt) return;
+      // Fire copy in parallel so clipboard never blocks the MCP App ui/message user-gesture RPC!
+      copyText(prompt).catch(() => {});
+      const params = { role: "user", content: [{ type: "text", text: prompt }] };
+      if (target === "new") params._meta = { "com.google.antigravity/message": { target: "new" } };
+      try {
+        const res = await Promise.race([
+          rpc("ui/message", params),
+          new Promise((_, rej) => setTimeout(() => rej(new Error("ui/message timeout")), 8000)),
+        ]);
+        if (res?.isError) throw new Error((res.content || []).map(x => x.text || "").join(" ") || "Host rejected ui/message");
+        toast(target === "new" ? "✨ Fresh New Chat started!" : "⚡ Started in This Chat!");
+      } catch (err) {
+        $("promptPreview").value = prompt;
+        $("promptPreview").classList.remove("hide");
+        try { $("promptPreview").focus(); $("promptPreview").select(); } catch (_) {}
+        $("errBox").textContent = "Auto-send unavailable in this host (" + (err?.message || "fallback") + "). Command auto-copied — chat mein Ctrl+V karke Enter dabayein!";
+        $("errBox").classList.remove("hide");
+        toast("📋 Auto-copied! Chat mein Ctrl+V dabayein.");
+      }
+    }
+    $("startThisChatBtn").onclick = () => lockedJob && sendToChat(lockedJob.master_chat_prompt, "current");
+    $("startNewChatBtn").onclick = () => lockedJob && sendToChat(lockedJob.master_chat_prompt, "new");
+    $("copyPromptBtn").onclick = async () => { if (lockedJob) { await copyText(lockedJob.master_chat_prompt); toast("📋 Copied!"); } };
+    $("togglePromptBtn").onclick = () => $("promptPreview").classList.toggle("hide");
+    $("openJobOutBtn").onclick = () => callTool("open_pc_folder", { path: lockedJob?.job_dir || outputRoot });
+    $("editDaysBtn").onclick = () => { $("launchBox").classList.add("hide"); $("dayTextarea").focus(); };
+
+    // ---- VIEW 2: REVIEW & QA ----
+    function populateJobsSelect(jobs, preferred) {
+      revState.jobs = jobs || [];
+      const sel = $("selReviewJob");
+      if (!revState.jobs.length) { sel.innerHTML = `<option value="">No jobs yet</option>`; return; }
+      sel.innerHTML = revState.jobs.map(j => `<option value="${esc(j.path)}">${esc(j.job_id)} ${j.has_final ? "✅" : "⏳"}</option>`).join("");
+      if (preferred) {
+        const match = revState.jobs.find(j => j.path.toLowerCase() === preferred.toLowerCase());
+        if (match) sel.value = match.path;
+      }
+    }
+
+    async function loadReview(jobPath) {
+      try {
+        const res = await callTool("load_review_job", { job_dir: jobPath || "" });
+        if (Array.isArray(res.jobs)) populateJobsSelect(res.jobs, res.job_path);
+        if (!res.ok) {
+          $("reviewMetricsRow").innerHTML = `<span class="badge gold">Koi completed job abhi nahi mila</span>`;
+          $("reviewStoriesRow").innerHTML = "";
+          $("revPanelScenes").innerHTML = `<div class="scene-card" style="color:var(--mu);">Collector se apna pehla job submit karein.</div>`;
+          return;
+        }
+        revState.currentJobDir = res.job_path;
+        revState.scenes = res.scenes || [];
+        revState.report = res.report || {};
+        revState.showAll = false;
+        revState.flagged = {};
+        $("cntFlagged").textContent = "0";
+        $("boxOverlayText").textContent = res.overlay_sheet || "No editor_overlay_sheet.txt yet.";
+        $("boxVOText").textContent = res.voiceover_script || "No elevenlabs_dialogue.txt yet.";
+        $("boxReportJson").textContent = JSON.stringify(res.report || {}, null, 2);
+
+        const sids = [...new Set(revState.scenes.map(x => x.story_id).filter(Boolean))];
+        $("selStoryFilter").innerHTML = `<option value="">All Stories (${sids.length})</option>` +
+          sids.map(id => `<option value="${esc(id)}">${esc(id.toUpperCase())}</option>`).join("");
+
+        const rep = res.report || {};
+        const m = rep.metrics || {};
+        const st = rep.status || (revState.scenes.length ? "READY" : "WAITING");
+        $("reviewMetricsRow").innerHTML = `
+          <span class="badge ${st === "PASS" ? "grn" : (st === "FAIL" ? "red" : "blue")}">Status: ${esc(st)}</span>
+          <span class="badge gold">Scenes: ${esc(rep.total_scenes ?? revState.scenes.length)}</span>
+          <span class="badge">Errors: ${esc(rep.error_count ?? "—")}</span>
+          <span class="badge">ECU: ${esc(m.ecu_percent ?? rep.ecu_percent ?? "—")}</span>
+          <span class="badge">Silent: ${esc(m.silent_beats ?? rep.silent_beats ?? "—")}</span>
+          <span class="badge">Max Chars: ${esc(m.max_chars_per_frame ?? "—")}</span>
+          <span class="badge grn">Rule #0: ${esc(rep.master_integrity_status ?? "—")}</span>
+        `;
+        const repDays = (rep.days && rep.days.length) ? rep.days : ((res.days_manifest && res.days_manifest.days) || []);
+        if (repDays.length) {
+          $("reviewStoriesRow").innerHTML = repDays.map(x => {
+            const stt = x.status || "PASS";
+            const ok = stt === "PASS" || stt === "READY";
+            const act = x.actual_scenes ?? x.scenes_count ?? 0;
+            const exp = x.expected_scenes ?? act;
+            const epTxt = (x.episodes || []).map(e => esc(e.title)).join(" · ");
+            return `
+              <div class="scene-card" style="margin:0;border-left:4px solid ${ok ? 'var(--grn)' : 'var(--red)'};">
+                <div class="scene-hd">
+                  <strong>${esc((x.label || ("Day_" + x.day_number)).replace("_", " "))}</strong>
+                  <span class="badge ${ok ? "grn" : "red"}">${esc(stt)} · ${act}/${exp} sc</span>
+                </div>
+                ${epTxt ? `<div style="font-size:11px;color:var(--mu);margin-bottom:6px;">${epTxt}</div>` : ""}
+                <div class="row">
+                  ${x.txt_file ? `<button type="button" class="pri-gold" style="padding:3px 8px;font-size:11px;" data-open-file="${esc(x.txt_file)}">📄 Open ${esc(x.label)}.txt</button>` : ""}
+                  ${x.overlay_file ? `<button type="button" style="padding:3px 7px;font-size:11px;" data-open-file="${esc(x.overlay_file)}">🏷️ Overlay</button>` : ""}
+                  ${x.vo_file ? `<button type="button" style="padding:3px 7px;font-size:11px;" data-open-file="${esc(x.vo_file)}">🎙️ VO</button>` : ""}
+                  ${x.folder ? `<button type="button" class="pri-grn" style="padding:3px 7px;font-size:11px;" data-open-dir="${esc(x.folder)}">📂</button>` : ""}
+                </div>
+              </div>
+            `;
+          }).join("");
+          $("reviewStoriesRow").querySelectorAll("[data-open-file]").forEach(b => {
+            b.onclick = () => callTool("open_pc_file", { path: b.dataset.openFile });
+          });
+          $("reviewStoriesRow").querySelectorAll("[data-open-dir]").forEach(b => {
+            b.onclick = () => callTool("open_pc_folder", { path: b.dataset.openDir });
+          });
+        } else {
+          $("reviewStoriesRow").innerHTML = (rep.stories || []).map(x => `
+            <div class="scene-card" style="margin:0;border-color:${x.status === "PASS" ? "var(--grn-line)" : "var(--red-line)"};">
+              <div class="scene-hd"><strong>${esc(x.story_id)} ${esc(x.story_title || "")}</strong><span class="badge ${x.status === "PASS" ? "grn" : "red"}">${esc(x.status)}</span></div>
+              <div style="font-size:11.5px;color:var(--mu);">${esc(x.channel_id)} · ${esc(x.actual_scenes)}/${esc(x.expected_scenes)} sc · Err ${esc(x.errors)} · Warn ${esc(x.warnings)}</div>
+            </div>
+          `).join("");
+        }
+        renderReviewScenes();
+      } catch (e) { toast("Load error: " + e.message); }
+    }
+
+    function renderReviewScenes() {
+      const q = ($("inpSearchScenes").value || "").toLowerCase();
+      const sf = $("selStoryFilter").value || "";
+      const list = revState.scenes.filter(s => (!sf || s.story_id === sf) && (!q || JSON.stringify(s).toLowerCase().includes(q)));
+      if (!list.length) { $("revPanelScenes").innerHTML = `<div class="scene-card" style="color:var(--mu);">No scenes match.</div>`; return; }
+      const lim = revState.showAll ? list.length : 80;
+      let html = list.slice(0, lim).map((s, i) => {
+        const sid = s.story_id || "s01"; const num = s.scene_number || (i + 1); const key = `${sid}#${num}`;
+        const fl = revState.flagged[key];
+        return `
+          <div class="scene-card">
+            <div class="scene-hd">
+              <strong>${esc(sid.toUpperCase())} · Sc ${esc(num)} — ${esc(s.title || "")}</strong>
+              <span class="row">
+                ${s.duration_mode === "10s" ? `<span class="badge gold" style="font-size:10px;padding:1.5px 6px;">10s Dual</span>` : (s.duration_mode === "6s" ? `<span class="badge blue" style="font-size:10px;padding:1.5px 6px;">6s</span>` : "")}
+                <button type="button" class="${fl ? "pri-gold" : ""}" style="padding:2px 8px;font-size:11px;" data-flag-sid="${esc(sid)}" data-flag-num="${esc(num)}">${fl ? "🚩 Flagged" : "🏳️ Flag"}</button>
+              </span>
+            </div>
+            ${s.camera_flow ? `<div style="font-size:11.5px;color:var(--blue);font-weight:600;">🎥 ${esc(s.camera_flow)}</div>` : ""}
+            ${s.action_half_1 ? `<div style="font-size:11.5px;color:var(--ink-2);margin-top:2px;"><b>0–5s:</b> ${esc(s.action_half_1)}${s.sfx_mid_bridge ? ` · <b>SFX Bridge:</b> ${esc(s.sfx_mid_bridge)}` : ""}${s.action_half_2 ? ` · <b>5–10s:</b> ${esc(s.action_half_2)}` : ""}</div>` : (s.action ? `<div style="font-size:12px;color:var(--ink-2);margin-top:2px;">${esc(s.action)}</div>` : "")}
+            ${(s.line_1_text && s.line_2_text) ? `<div style="font-size:12px;color:var(--gold-deep);margin-top:2px;"><b>${esc(s.line_1_speaker || s.speaker || "")}:</b> "${esc(s.line_1_text)}" &rarr; <b>${esc(s.line_2_speaker || s.speaker || "")}:</b> "${esc(s.line_2_text)}" (${esc(s.word_count ?? 0)}w)</div>` : (s.dialogue ? `<div style="font-size:12.5px;color:var(--gold-deep);margin-top:2px;"><b>${esc(s.speaker || "")}:</b> "${esc(s.dialogue)}" (${esc(s.word_count ?? 0)}w)</div>` : `<div style="font-size:11.5px;color:var(--grn);margin-top:2px;font-weight:600;">🔇 [SILENT BEAT — 0 WORDS]</div>`)}
+          </div>`;
+      }).join("");
+      if (list.length > lim) html += `<div style="text-align:center;"><button id="showAllScBtn" type="button">Show All ${list.length} Scenes</button></div>`;
+      $("revPanelScenes").innerHTML = html;
+      $("revPanelScenes").querySelectorAll("[data-flag-num]").forEach(btn => {
+        btn.onclick = () => {
+          const sid = btn.dataset.flagSid, num = btn.dataset.flagNum, k = `${sid}#${num}`;
+          if (revState.flagged[k]) delete revState.flagged[k];
+          else { const note = prompt(`${sid.toUpperCase()} Scene ${num} mein kya change?`, "Make reaction funnier + Face-Zoom"); if (note === null) return; revState.flagged[k] = { story_id: sid, scene: num, instruction: note }; }
+          $("cntFlagged").textContent = String(Object.keys(revState.flagged).length);
+          renderReviewScenes();
+        };
+      });
+      if ($("showAllScBtn")) $("showAllScBtn").onclick = () => { revState.showAll = true; renderReviewScenes(); };
+    }
+
+    function setRevTab(t) {
+      ["scenes", "overlay", "vo", "report"].forEach(k => {
+        const cap = k === "vo" ? "VO" : (k.charAt(0).toUpperCase() + k.slice(1));
+        $("revPanel" + cap).classList.toggle("hide", k !== t);
+        $("tabRev" + cap).classList.toggle("pri-gold", k === t);
+      });
+    }
+    $("tabRevScenes").onclick = () => setRevTab("scenes");
+    $("tabRevOverlay").onclick = () => setRevTab("overlay");
+    $("tabRevVO").onclick = () => setRevTab("vo");
+    $("tabRevReport").onclick = () => setRevTab("report");
+    $("selReviewJob").onchange = () => loadReview($("selReviewJob").value);
+    $("refreshJobsBtn").onclick = () => loadReview($("selReviewJob").value);
+    $("openRevFolderBtn").onclick = () => callTool("open_pc_folder", { path: revState.currentJobDir || outputRoot });
+    $("inpSearchScenes").oninput = renderReviewScenes;
+    $("selStoryFilter").onchange = renderReviewScenes;
+    $("copyOvBtn").onclick = async () => { await copyText($("boxOverlayText").textContent); toast("Copied!"); };
+    $("copyVoBtn").onclick = async () => { await copyText($("boxVOText").textContent); toast("Copied!"); };
+    $("approveJobBtn").onclick = async () => {
+      if (!revState.currentJobDir) return;
+      const r = await callTool("save_revision", { job_dir: revState.currentJobDir, action: "approve", note: "Approved via Review Dashboard" });
+      if (r.ok) toast("Job APPROVED ✅");
+    };
+    $("openRevModalBtn").onclick = () => {
+      const items = Object.values(revState.flagged);
+      $("revListWrap").innerHTML = items.length ? items.map(e => `<div class="scene-card"><b>${esc(e.story_id)} Sc ${esc(e.scene)}:</b> ${esc(e.instruction)}</div>`).join("") : `<div class="meta">Manual range neeche likh sakte hain.</div>`;
+      $("revModal").classList.add("open");
+    };
+    $("closeRevModalBtn").onclick = () => $("revModal").classList.remove("open");
+    $("submitRevBtn").onclick = async () => {
+      const list = Object.values(revState.flagged);
+      if ($("revRange").value.trim() && $("revNote").value.trim()) list.push({ story_id: $("revStory").value.trim() || "s01", scene: $("revRange").value.trim(), instruction: $("revNote").value.trim() });
+      if (!list.length) { toast("Kam az kam 1 change add karein."); return; }
+      const r = await callTool("save_revision", { job_dir: revState.currentJobDir, action: "revise", revisions: list });
+      if (r.ok) { $("revModal").classList.remove("open"); sendToChat(r.trigger_prompt, "current"); }
+    };
+
+    // ---- Boot ----
+    async function init() {
+      try {
+        await rpc("ui/initialize", {
+          appInfo: { name: "slow-english-scene-breakdown", version: "1.1.0" },
+          appCapabilities: { tools: { listChanged: false } },
+          protocolVersion: "2026-01-26",
+        });
+        notify("ui/notifications/initialized", {});
+        $("connBadge").className = "badge grn";
+        $("connBadge").textContent = "🟢 Ready";
+
+        let raf = 0;
+        new ResizeObserver(() => {
+          if (raf) return;
+          raf = requestAnimationFrame(() => {
+            raf = 0;
+            notify("ui/notifications/size-changed", {
+              width: document.documentElement.scrollWidth,
+              height: Math.min(820, document.documentElement.scrollHeight),
+            });
+          });
+        }).observe(document.body);
+
+        const st = await callTool("get_studio_state", {});
+        applyState(st);
+      } catch (err) {
+        $("connBadge").className = "badge red";
+        $("connBadge").textContent = "🔴 Offline";
+        console.error(err);
+      }
+    }
+    init();
+  </script>
+</body>
+</html>

@@ -1,0 +1,90 @@
+{
+  "id": "miller_gvb",
+  "name": "Miller Good vs Bad",
+  "handle": "@MillerFamilyEnglishTV",
+  "cluster": "cluster3",
+  "cluster_label": "Cluster 3: GvB Adult v11.0",
+  "family_tag": "MILLER_GVB",
+  "core": true,
+  "master_file": "cluster3_gvb_adult_v11.md",
+  "default_system": "main",
+  "available_systems": [
+    "main",
+    "v12_elastic_mirror"
+  ],
+  "elastic_v12_module": ".agents/skills/scene-breakdown/references/mode_10s_modules/cluster3_v12_elastic_parallel_mirror.md",
+  "elastic_cast_enabled": true,
+  "allow_new_villains": true,
+  "core_anchor_duo": {
+    "bad_lead": "Zoe (face, hair, voice locked; age/role/world/wardrobe elastic 18-26)",
+    "good_lead": "Maya (face, hair, voice locked; age/role/world/wardrobe elastic 18-26)"
+  },
+  "hook_strength_mode": "taboo-contrast-35s",
+  "default_parallel_mirror_scenes_10s": "96-108",
+  "story_worlds": [
+    "World A: Home & Family Drama (Parents ACTIVE)",
+    "World B: Social Milestones & Ceremonies (Parents optional)",
+    "World C: Campus, Work & Public Etiquette (0% Parents)",
+    "World D: Luxury Lifestyle & Travel (0% Parents)"
+  ],
+  "blocked_venues_60d": [
+    "School Bus",
+    "Airport",
+    "Hospital Pharmacy",
+    "Pool & Zoo",
+    "Ice Cream & Bakery",
+    "Restaurant & Store",
+    "Subway & Bus"
+  ],
+  "ypp_fortress": {
+    "mid_video_outro_banned": true,
+    "mid_story_lecture_banned": true,
+    "end_vocab_words": 5,
+    "end_comment_bait": "Team Maya 💙 vs Team Zoe 🩷 + 1 dilemma question",
+    "bts_proof_video_recommended": true
+  },
+  "default_scenes": 120,
+  "daily_target_scenes": 120,
+  "default_clip_sec": 10,
+  "default_stories_per_day": 1,
+  "default_duration_label": "20m (120 clips · 10s) / 216 Mega-Arc",
+  "workflow_tag": "Omni 1.2 / Antigravity",
+  "word_cap": 13,
+  "word_target": "6-11w",
+  "max_chars_per_frame": 3,
+  "lighting_codes": "ML-K1..ML-K6",
+  "hook_type": "gvb-stunt-abc",
+  "card_format": "14-Line Pro Cards (Elastic 2-Lead Adults 18-26 · v11.0 Classic OR v12.0 Parallel Mirror · New Villains Allowed)",
+  "expected_fields": 14,
+  "outputs_preview": "bible.md (Story-First Outfits & Props) · plan.md (Stunt A/B/C + 3 Grand Entrances) · final/scenes.md/.csv/.jsonl · Overlay · ElevenLabs",
+  "default_duration_mode": "10s",
+  "mode_6s": {
+    "word_target": "7-11w",
+    "word_cap": 13,
+    "action_talk_ratio": "45:55",
+    "wpm": "110-115",
+    "silent_per_60": "2-3",
+    "scenes_6m": 60,
+    "scenes_10m": "110-120",
+    "scenes_15m": "160-170",
+    "scenes_20m": "200-216",
+    "danger_max_scenes": 2,
+    "dual_beat": false
+  },
+  "mode_10s": {
+    "word_target": "14-20w",
+    "word_cap": 22,
+    "action_talk_ratio": "50:50",
+    "wpm": "110-115",
+    "silent_per_36": "2-3",
+    "scenes_6m": 36,
+    "scenes_10m": "60-65",
+    "scenes_15m": "90-95",
+    "scenes_20m": "110-120",
+    "danger_max_scenes": 1,
+    "last_word_by_sec": 9.3,
+    "cut_at_sec": 5.0,
+    "dual_beat": true
+  },
+  "word_cap_10s": 22
+}
