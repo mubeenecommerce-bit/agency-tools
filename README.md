@@ -8,7 +8,8 @@
 |---|---|---|---|
 | `01_Niche_Factory_OS/` | **Niche Factory OS** (`new-niche-system-maker`) | `v3.2.1` | New YouTube niche blueprint maker (3 Specialist Agents, Flow 3.1 Shield, 2-min test gate) |
 | `02_Video_Editor_OS/` | **Video Editor OS** (`video-editor-studio`) | `v2.2.0` | Visual-First Zero-Drift Video Editor (5 Agents, ID-Lock Sync, Anti-Freeze, `-14 LUFS`, Motion Graphics, Proof Log) |
-| `00_SHARED_SYNC/` | **Unified Auto-Sync Engine** | `v1.0` | Single `agency_sync.py` jo GitHub + Google Drive (`01_SHARING_LATEST` + `02_SYSTEM_MIRRORS`) + Master Google Sheet auto-sync karta hai |
+| `03_Slow_English_Breakdown_OS/` | **Slow English Scene Breakdown OS** (`scene-breakdown-studio`) | `v1.2.0` | 9 Slow English Channels + 5 Agents + `10s Dual-Beat` + `6s` Modes + MCP GUI (`D:\scene brekadwon sysetm\`) |
+| `00_SHARED_SYNC/` | **🛡️ Agency 3-Layer Sync Shield** (`agency-3layer-sync`) | `v1.0.0` | Layer 1 (Clean & Verify Gate) → Layer 2 (`agency-tools` GitHub) → Layer 3 (Zero-Clutter Drive + Master Sheet) |
 
 ## 🔒 Strictly Local-Only (Kabhi Yahan Upload Nahi Hota)
 - Exported videos (`.mp4`, `.mov`, `.webm`, `.mkv`), clips, reference videos, images (`.png`, `.jpg`, `.webp`)

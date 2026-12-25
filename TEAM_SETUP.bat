@@ -11,10 +11,12 @@ if exist "D:\" (
     set "AGENCY_ROOT=D:\Agency_Tools"
     set "NF_ROOT=D:\Niche_Factory_Studio"
     set "VE_ROOT=D:\Video_Editor_Studio"
+    set "SE_ROOT=D:\scene brekadwon sysetm"
 ) else (
     set "AGENCY_ROOT=%USERPROFILE%\Agency_Tools"
     set "NF_ROOT=%USERPROFILE%\Niche_Factory_Studio"
     set "VE_ROOT=%USERPROFILE%\Video_Editor_Studio"
+    set "SE_ROOT=%USERPROFILE%\scene brekadwon sysetm"
 )
 set "PLUGIN_DST=%USERPROFILE%\.gemini\config\plugins"
 set "REPO_DIR=%~dp0"
@@ -31,11 +33,16 @@ echo [2/4] Installing Video Editor OS (02_Video_Editor_OS)...
 if exist "%REPO_DIR%02_Video_Editor_OS\plugins" xcopy /E /I /Y "%REPO_DIR%02_Video_Editor_OS\plugins" "%PLUGIN_DST%" >nul
 if exist "%REPO_DIR%02_Video_Editor_OS\scripts" xcopy /E /I /Y "%REPO_DIR%02_Video_Editor_OS\scripts" "%VE_ROOT%\scripts" >nul
 
-echo [3/4] Installing Unified Sync Script (00_SHARED_SYNC)...
+echo [3/5] Installing Slow English Scene Breakdown OS (03_Slow_English_Breakdown_OS)...
+if exist "%REPO_DIR%03_Slow_English_Breakdown_OS\plugins" xcopy /E /I /Y "%REPO_DIR%03_Slow_English_Breakdown_OS\plugins" "%PLUGIN_DST%" >nul
+if exist "%REPO_DIR%03_Slow_English_Breakdown_OS\studio" xcopy /E /I /Y "%REPO_DIR%03_Slow_English_Breakdown_OS\studio" "%SE_ROOT%" >nul
+
+echo [4/5] Installing Agency 3-Layer Sync Shield (00_SHARED_SYNC)...
 if exist "%REPO_DIR%00_SHARED_SYNC\agency_sync.py" copy /Y "%REPO_DIR%00_SHARED_SYNC\agency_sync.py" "%AGENCY_ROOT%\scripts\agency_sync.py" >nul
 if exist "%REPO_DIR%00_SHARED_SYNC\agency_version.json" copy /Y "%REPO_DIR%00_SHARED_SYNC\agency_version.json" "%AGENCY_ROOT%\agency_version.json" >nul
+if exist "%REPO_DIR%00_SHARED_SYNC\plugins" xcopy /E /I /Y "%REPO_DIR%00_SHARED_SYNC\plugins" "%PLUGIN_DST%" >nul
 
-echo [4/4] Registering Windows Logon Auto-Sync Check...
+echo [5/5] Registering Windows Logon Auto-Sync Check...
 set "AUTO_CMD=python \"%AGENCY_ROOT%\scripts\agency_sync.py\" --verify-and-pull"
 schtasks /Create /TN "AgencyToolsAutoSync" /TR "%AUTO_CMD%" /SC ONLOGON /F >nul 2>&1
 
