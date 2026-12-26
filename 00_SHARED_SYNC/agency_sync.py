@@ -78,6 +78,7 @@ REPO_DIR = AGENCY_ROOT / "repo"
 CONFIG_DIR = AGENCY_ROOT / "config"
 CONFIG_PATH = CONFIG_DIR / "agency_sync_config.json"
 USER_PROFILE_PATH = CONFIG_DIR / "user_profile.json"
+APPLIED_INBOX_PATH = CONFIG_DIR / "applied_inbox.json"
 LOCAL_VER_PATH = AGENCY_ROOT / "agency_version.json"
 PLUGINS_ROOT = Path.home() / ".gemini" / "config" / "plugins"
 
@@ -720,11 +721,55 @@ def push_update(system_target: str, version: str, summary: str, author: str = ""
     }
 
 
+def _apply_zip_bytes(data: bytes, target_filter: str = "") -> int:
+    """Extract System Brain files from a GitHub OR Team-Inbox ZIP safely (never touches local media/jobs/secrets!)."""
+    updated = 0
+    with zipfile.ZipFile(io.BytesIO(data)) as zf:
+        names = zf.namelist()
+        first = names[0] if names else ""
+        root_prefix = (first.split("/")[0] + "/") if (first and not first.startswith(("00_", "01_", "02_", "03_", "04_", "README", "TEAM_SETUP"))) else ""
+        for m in zf.infolist():
+            if m.is_dir():
+                continue
+            rel = m.filename[len(root_prefix):] if (root_prefix and m.filename.startswith(root_prefix)) else m.filename
+            if rel in ("README.md", "TEAM_SETUP.bat", ".gitignore", "00_SHARED_SYNC/agency_version.json"):
+                continue
+            if target_filter and SYSTEM_SUBDIRS.get(target_filter) and not rel.startswith((SYSTEM_SUBDIRS[target_filter] + "/", "00_SHARED_SYNC/")):
+                continue
+            dest: Path | None = None
+            if rel.startswith("01_Niche_Factory_OS/plugins/"):
+                dest = PLUGINS_ROOT / rel[len("01_Niche_Factory_OS/plugins/"):]
+            elif rel.startswith("01_Niche_Factory_OS/core/"):
+                sub = rel[len("01_Niche_Factory_OS/core/"):]
+                dest = (NF_ROOT / "niches" / sub) if sub.startswith("_TEMPLATE/") else (NF_ROOT / sub)
+            elif rel.startswith("01_Niche_Factory_OS/scripts/"):
+                dest = NF_ROOT / "scripts" / rel[len("01_Niche_Factory_OS/scripts/"):]
+            elif rel.startswith("02_Video_Editor_OS/plugins/"):
+                dest = PLUGINS_ROOT / rel[len("02_Video_Editor_OS/plugins/"):]
+            elif rel.startswith("02_Video_Editor_OS/scripts/"):
+                dest = VE_ROOT / "scripts" / rel[len("02_Video_Editor_OS/scripts/"):]
+            elif rel.startswith("03_Slow_English_Breakdown_OS/plugins/"):
+                dest = PLUGINS_ROOT / rel[len("03_Slow_English_Breakdown_OS/plugins/"):]
+            elif rel.startswith("03_Slow_English_Breakdown_OS/studio/"):
+                dest = SE_ROOT / rel[len("03_Slow_English_Breakdown_OS/studio/"):]
+            elif rel.startswith("04_YT_Growth_Strategist_OS/plugins/"):
+                dest = PLUGINS_ROOT / rel[len("04_YT_Growth_Strategist_OS/plugins/"):]
+            elif rel.startswith("00_SHARED_SYNC/plugins/"):
+                dest = PLUGINS_ROOT / rel[len("00_SHARED_SYNC/plugins/"):]
+            elif rel == "00_SHARED_SYNC/agency_sync.py":
+                dest = AGENCY_ROOT / "scripts" / "agency_sync.py"
+            if dest and not _is_forbidden(dest):
+                dest.parent.mkdir(parents=True, exist_ok=True)
+                dest.write_bytes(zf.read(m))
+                updated += 1
+    return updated
+
+
 def _apply_remote_zip(zip_url: str, remote_mf: dict[str, str], local_mf: dict[str, str]) -> int:
     """REAL Auto-Pull: downloads agency-tools main.zip and updates changed System Brain files locally."""
-    updated = 0
     with urllib.request.urlopen(zip_url, timeout=60) as resp:
         data = resp.read()
+    updated = 0
     with zipfile.ZipFile(io.BytesIO(data)) as zf:
         root_prefix = zf.namelist()[0].split("/")[0] + "/"
         for m in zf.infolist():
@@ -762,6 +807,99 @@ def _apply_remote_zip(zip_url: str, remote_mf: dict[str, str], local_mf: dict[st
                 dest.write_bytes(zf.read(m))
                 updated += 1
     return updated
+
+
+def sync_team_inbox_updates(cfg: dict, system_filter: str = "") -> list[dict]:
+    """ALL team PCs (Mubeen, Arsalan, Adeel) auto-pull unapplied teammate ZIPs from Drive `05_TEAM_INBOX_UPDATES/`!"""
+    inbox_id = cfg.get("drive_team_inbox_folder_id", "")
+    if not inbox_id or not shutil.which("gdrive"):
+        return []
+    ok, out = _run_cli_retry(["gdrive", "readonly", "ls", inbox_id, "--json"], retries=2, delay=4)
+    if not ok or not out.strip():
+        return []
+    try:
+        items = json.loads(out)
+    except Exception:
+        return []
+    applied_list: list[str] = []
+    if APPLIED_INBOX_PATH.is_file():
+        try:
+            applied_list = json.loads(APPLIED_INBOX_PATH.read_text(encoding="utf-8-sig"))
+        except Exception:
+            applied_list = []
+    applied_set = set(applied_list)
+    pulled: list[dict] = []
+    items_sorted = sorted(items, key=lambda x: str(x.get("modifiedTime", "")))
+    for it in items_sorted:
+        fid = str(it.get("id") or "")
+        name = str(it.get("name") or "")
+        if not fid or not name.lower().endswith(".zip") or fid in applied_set:
+            continue
+        if system_filter and not name.lower().startswith(system_filter.lower()):
+            continue
+        tf = Path(tempfile.gettempdir()) / f"ve_inbox_{fid}.zip"
+        dok, _ = _run_cli_retry(["gdrive", "readonly", "download", fid, "--out", str(tf)], retries=2, delay=4)
+        if dok and tf.is_file():
+            cnt = _apply_zip_bytes(tf.read_bytes(), target_filter=system_filter)
+            applied_set.add(fid)
+            applied_list.append(fid)
+            pulled.append({"file": name, "id": fid, "files_updated": cnt, "modified": it.get("modifiedTime", "")})
+            tf.unlink(missing_ok=True)
+    if pulled:
+        CONFIG_DIR.mkdir(parents=True, exist_ok=True)
+        APPLIED_INBOX_PATH.write_text(json.dumps(applied_list, indent=2), encoding="utf-8")
+    return pulled
+
+
+def read_sheet_recent_changes(cfg: dict, system_key: str = "video_editor", limit: int = 5) -> list[dict]:
+    """Read latest team changes for `system_key` from `AGENCY_MASTER_PILLAR_SHEET` -> `07_Team_Change_Audit_Log`!"""
+    sid = cfg.get("sheet_id", "")
+    if not sid or not shutil.which("gsheets"):
+        return []
+    ok, out = _run_cli_retry(["gsheets", "readonly", "read", sid, "07_Team_Change_Audit_Log!A1:N200", "--json"], retries=2, delay=4)
+    if not ok or not out.strip():
+        return []
+    try:
+        rows = json.loads(out)
+    except Exception:
+        return []
+    if not isinstance(rows, list) or len(rows) < 2:
+        return []
+    hdr = rows[0]
+    matched: list[dict] = []
+    for r in rows[1:]:
+        rec = {hdr[i]: (r[i] if i < len(r) else "") for i in range(len(hdr))}
+        sk_val = str(rec.get("System_Key", "")).lower()
+        if not system_key or system_key == "all" or system_key.lower() in sk_val or "all" in sk_val:
+            matched.append(rec)
+    return matched[-limit:]
+
+
+def check_system_status(system_key: str = "video_editor") -> int:
+    """Startup hook for ANY system (especially Video Editor Studio):
+    1) Pull GitHub `agency-tools` updates (non-owner PCs auto-overwrite changed files)
+    2) Auto-apply ANY teammate update ZIPs from Drive `05_TEAM_INBOX_UPDATES/`
+    3) Read `AGENCY_MASTER_PILLAR_SHEET` (`07_Team_Change_Audit_Log`) & print WHO changed WHAT recently!
+    """
+    cfg = _load_cfg()
+    print("=" * 72)
+    print(f"  AGENCY MASTER PILLAR CHECK — `{system_key}`")
+    print("=" * 72)
+    verify_and_pull()
+    inbox_pulled = sync_team_inbox_updates(cfg, system_filter=system_key)
+    if inbox_pulled:
+        print(f"AUTO-APPLIED {len(inbox_pulled)} teammate Drive Inbox update(s):")
+        for p in inbox_pulled:
+            print(f"  + {p['file']} ({p['files_updated']} files updated!)")
+    recent = read_sheet_recent_changes(cfg, system_key=system_key, limit=5)
+    if recent:
+        print(f"\nRecent `{system_key}` Changes (from Master Sheet `07_Team_Change_Audit_Log`):")
+        for r in recent:
+            print(f"  - [{r.get('Local_Date')}] {r.get('Version')} | {r.get('Author_Name')} ({r.get('User_Email')}) | {r.get('Change_Summary', '')[:120]}")
+    else:
+        print("\n(No recent audit log rows found — verify gsheets sign-in if needed.)")
+    print("=" * 72)
+    return 0
 
 
 def verify_and_pull() -> int:
@@ -834,10 +972,13 @@ def main() -> None:
     ap.add_argument("--audit", action="store_true")
     ap.add_argument("--check-important", action="store_true")
     ap.add_argument("--push", nargs=3, metavar=("SYSTEM", "VERSION", "SUMMARY"))
+    ap.add_argument("--check-system", default="", metavar="SYSTEM", help="Pull GitHub + Drive Inbox + print recent Master Sheet changes for this system")
     ap.add_argument("--verify-and-pull", action="store_true")
     args = ap.parse_args()
 
     try:
+        if args.check_system:
+            sys.exit(check_system_status(args.check_system))
         if args.onboarding:
             sys.exit(run_onboarding(email_override=args.email, name_override=args.author))
         if args.whoami:

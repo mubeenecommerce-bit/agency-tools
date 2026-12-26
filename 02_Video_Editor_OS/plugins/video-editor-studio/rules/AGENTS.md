@@ -17,8 +17,9 @@
 6. **Independent `VERIFY VIDEO` Gate & Proof-Based Mastery Promotion (Agent 05):**
    - Never trust the editor's own QC blindly! Run `verify_final_video.py` (`gaps>1.5s`, `black>=0.3s`, `freeze>=2.0s`, `A/V drift>0.5s`, `stuck>10s` + `_sync_report.html`). Label uninspected frames **`CHECK NAHI HUA`** — never fake `HAAN`!
    - Log objective proof into `channels/<key>/proof_log.json` (Level 3 `Mastered` requires >=3 refs + 3 consecutive clean passes; failure resets `proof_streak=0` + logs lesson). Fix ONLY flagged scenes via `patch_recipe_scene`.
-7. **Unified Agency Tools Auto-Sync & Importance Gate (`D:\Agency_Tools\scripts\agency_sync.py`):**
-   - Single Hub Repo: `https://github.com/mubeenecommerce-bit/agency-tools` (`01_Niche_Factory_OS/`, `02_Video_Editor_OS/`, `00_SHARED_SYNC/`).
+7. **Unified Agency Tools Auto-Sync & Mandatory Master Pillar Startup Check (`D:\Agency_Tools\scripts\agency_sync.py`):**
+   - **ON EVERY START / USE OF VIDEO EDITOR STUDIO (MANDATORY):** Run `python D:\Agency_Tools\scripts\agency_sync.py --check-system video_editor` FIRST — it pulls GitHub `agency-tools` updates, auto-applies any teammate update ZIP from Drive `05_TEAM_INBOX_UPDATES/`, AND reads **`AGENCY_MASTER_PILLAR_SHEET` → `07_Team_Change_Audit_Log`** so you ALWAYS see who changed what (Mubeen / Arsalan / Adeel) and stay 100% updated!
+   - If Google Drive/Sheets sign-in is missing on a new PC, run `--onboarding` and guide the user to sign in via Antigravity Plugins Manager FIRST (zero manual ID pasting!).
    - Ignore trivial/local-only files (videos, audio, `active_job.json`, logs, configs).
-   - Whenever an **important System Brain fix** is made (`.py`, `SKILL.md`, `AGENTS.md`, `editing_lessons.md`, `style.md`, `motion_templates/`), ask ONE quick confirmation in Roman Urdu: *"🔔 Important fix detect hui hai ([files]). Kya main isay `agency-tools` GitHub + Google Drive + Master Sheet par auto-sync kar doon?"*
-   - On approval, run `python D:\Agency_Tools\scripts\agency_sync.py --push video_editor "<ver>" "<summary>" --author "<name>"` (auto `git pull --rebase`, GitHub push, Drive `01_SHARING_LATEST` in-place replace, AND Sheet Tab 06/04 update!). On startup run `--verify-and-pull`.
+   - Whenever an **important System Brain fix** is made (`.py`, `SKILL.md`, `AGENTS.md`, `editing_lessons.md`, `style.md`, `motion_templates/`), ask ONE quick confirmation in Roman Urdu: *"🛡️ 3-Layer Sync Shield: Important fix detect hui hai ([files]). Kya main isay Auto-Save (GitHub + Google Drive + Master Sheet `07_Team_Change_Audit_Log`) par sync kar doon?"*
+   - On approval, run `python D:\Agency_Tools\scripts\agency_sync.py --push video_editor "<ver>" "<summary>" --author "<name>"`.

@@ -7,6 +7,10 @@ description: >-
 
 # Video Editor Studio OS v2.2 (Visual-First · Zero-Drift · Self-Strengthening)
 
+## Mandatory Startup Pillar Sync (EVERY Session / Run!)
+- **FIRST STEP before any edit job:** Run `python D:\Agency_Tools\scripts\agency_sync.py --check-system video_editor` to pull GitHub `agency-tools` updates, auto-apply any teammate update ZIP from Drive `05_TEAM_INBOX_UPDATES/`, and display the latest **`AGENCY_MASTER_PILLAR_SHEET` → `07_Team_Change_Audit_Log`** entries (showing exact author/email/changes from Mubeen, Arsalan, Adeel, etc.).
+- If Drive/Sheets is not signed in on a new PC, run `--onboarding` FIRST!
+
 ## Model & Mode Policy (NO `/swarm` Default)
 - **Single OR Multi-Video Batches (1 to 7+ Videos):** Run sequentially (`V01` -> `V02` -> ... -> `VN`) via Python + FFmpeg + local Whisper. Zero `/swarm` waste!
 - **Strict Channel Isolation:** ALWAYS read ONLY `channels/<channel_key>/style.md` + `lessons.md` + `skill_memory.json` + `proof_log.json` for the active channel!
