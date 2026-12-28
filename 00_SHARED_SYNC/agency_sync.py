@@ -108,11 +108,14 @@ FORBIDDEN_PARTS = {
     "Music_Faceless", "SFX", "Video_Editor_Studio_Exports", "Video_Editor_Assets",
     "test_2min", "config", "jobs", "gui_data", "memory", "final", "batches",
     "data", "exports", "imports", "reports", "vault", "video_cache", "snapshots",
+    "jarvis-hq-os", "JARVIS_HQ", "00_OWNER_ONLY_JARVIS_VAULT",
 }
 FORBIDDEN_NAMES = {
     ".env", "active_job.json", "completed_history.json", "editor_config.json",
     "error_log.json", "render_state.json", "sync_config.json", "agency_sync_config.json",
     "owner_lock.json", "user_profile.json", "master_pillar_config.json", "cloud_backup_manifest.json",
+    "owner_secret_vault.json", "jarvis_brain.db", "jarvis_registry.json", "jarvis_hashes.json",
+    "jarvis_cloud_config.json", "jarvis_master_headquarters.xlsx",
 }
 
 EMAIL_RE = re.compile(r"[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,}")
@@ -137,6 +140,14 @@ SECRET_RES = (
     re.compile(r"-----BEGIN [A-Z ]*PRIVATE KEY-----"),
     re.compile(r"arslanautomation9293@gmail\.com", re.I),
     re.compile(r"mubeenecommerce@gmail\.com", re.I),
+    # HARD OWNER-ONLY JARVIS LEAK BLOCKER
+    re.compile(r"jarvis-hq-os", re.I),
+    re.compile(r"00_OWNER_ONLY_JARVIS_VAULT", re.I),
+    re.compile(r"owner_secret_vault\.json", re.I),
+    re.compile(r"JARVIS_COMMAND_CENTER_DB", re.I),
+    re.compile(r"JARVIS_MASTER_SYSTEM_BIBLE", re.I),
+    re.compile(r"D:\\\\?JARVIS_HQ", re.I),
+    re.compile(r"1fDi44qz1D_Xa2L2wY8O4cTRP8VMRY2MXYOMonLidtrA"),
 )
 IMPORTANT_TOKENS = (
     ".py", "SKILL.md", "AGENTS.md", "editing_lessons.md", "style.md", "lessons.md",
@@ -440,6 +451,16 @@ def audit_repo() -> dict:
     issues: list[str] = []
     checked = 0
     dynamic_secret_ids: list[str] = list(PRIVATE_IDS)
+    jarvis_vault = Path(r"D:\JARVIS_HQ\config\owner_secret_vault.json")
+    if jarvis_vault.exists():
+        try:
+            jv = json.loads(jarvis_vault.read_text(encoding="utf-8-sig"))
+            for jk in ("jarvis_vault_folder", "jarvis_sheet", "jarvis_bible_doc"):
+                jid = (jv.get(jk) or {}).get("id")
+                if jid and jid not in dynamic_secret_ids:
+                    dynamic_secret_ids.append(jid)
+        except Exception:
+            pass
     for p in sorted(REPO_DIR.rglob("*")):
         if ".git" in p.parts or not p.is_file():
             continue

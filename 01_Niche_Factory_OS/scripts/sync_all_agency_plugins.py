@@ -1,12 +1,12 @@
-"""Unified 5-Plugin Auto-Sync Bridge (v5.1) — Master Hub -> ALL Agency Plugins.
+"""Unified 5-Plugin Auto-Sync Bridge (v12.0) — Master Hub -> ALL Agency Plugins.
 
 Enforces Agent 00A (YPP Shield >=90/100, 0 collisions) + Agent 00B (EDIT_BLUEPRINT.json)
 before syncing every channel into:
   1. Faceless Scene Breakdown Maker (custom_channels.json + v51_channels_index.json + mirrors)
-  2. Video Editor Studio (auto-generated EDIT_BLUEPRINT section in faceless_presets.md + v51_blueprints_index.json)
+  2. Faceless Editor Studio v12.0 (`faceless-editor-studio` + `D:\\Faceless_Editor_Studio\\database\\` — STRICTLY Faceless ONLY, ZERO Blender, Cloud-GPU First)
   3. Prompting System / Prompting Maker (v51_channel_specs_index.json pointer manifest)
   4. YT Growth Strategist (v51_packaging_index.json pointer manifest)
-  5. Mirrors updated plugins to D:\\Skills md design\\
+  5. Mirrors updated plugins & v12.0 lean skills to `D:\\Skills md design\\`
 """
 
 from __future__ import annotations
@@ -27,7 +27,8 @@ import agency_channel_loader as loader  # noqa: E402
 
 PLUGINS_ROOT = Path.home() / ".gemini" / "config" / "plugins"
 FSBM_ROOT = PLUGINS_ROOT / "faceless-agency-studio"
-VE_ROOT = PLUGINS_ROOT / "video-editor-studio"
+FE_ROOT = PLUGINS_ROOT / "faceless-editor-studio"
+FE_STUDIO_DIR = Path(r"D:\Faceless_Editor_Studio")
 FPS_ROOT = PLUGINS_ROOT / "faceless-prompt-studio"
 PM_ROOT = PLUGINS_ROOT / "prompting-maker-system"
 YT_ROOT = PLUGINS_ROOT / "yt-agency-intelligence"
@@ -48,8 +49,8 @@ def _write_json(path: Path, data: Any) -> None:
     path.write_text(json.dumps(data, indent=2, ensure_ascii=False), encoding="utf-8")
 
 
-def _update_ve_presets_md(channels: list[dict[str, Any]], now_iso: str) -> None:
-    presets_p = VE_ROOT / "channel_systems" / "faceless_presets.md"
+def _update_fe_presets_md(channels: list[dict[str, Any]], now_iso: str) -> None:
+    presets_p = FE_ROOT / "channel_systems" / "faceless_presets.md"
     if not presets_p.exists():
         return
     txt = presets_p.read_text(encoding="utf-8")
@@ -113,8 +114,8 @@ def _mirror_plugin(plugin_name: str) -> None:
             if sp.is_file():
                 dp.parent.mkdir(parents=True, exist_ok=True)
                 shutil.copy2(sp, dp)
-    if plugin_name == "video-editor-studio":
-        for sub in ["channel_systems/faceless_presets.md", "workspace/v51_blueprints_index.json"]:
+    if plugin_name == "faceless-editor-studio":
+        for sub in ["workspace/v51_blueprints_index.json", "workspace/visual_dna_index.json"]:
             sp = src / sub
             dp = dst / sub
             if sp.is_file():
@@ -122,14 +123,15 @@ def _mirror_plugin(plugin_name: str) -> None:
                 shutil.copy2(sp, dp)
 
 
-def _trigger_ve_v10_autoplug(
+def _trigger_fe_v12_autoplug(
     channels: list[dict[str, Any]],
     auto_added_keys: list[str],
     explicit_slug: str = "",
     dry_run: bool = False,
 ) -> list[dict[str, Any]]:
-    """Lightweight, non-breaking v10.1 hook into Video Editor Studio `on_new_channel_added.py`."""
-    hook_script = VE_ROOT / "scripts" / "on_new_channel_added.py"
+    """Lightweight, non-breaking v12.0 hook into isolated Faceless Editor Studio `auto_plug_faceless_channel.py`."""
+    fe_scripts = FE_ROOT / "scripts"
+    hook_script = fe_scripts / "auto_plug_faceless_channel.py"
     if not hook_script.is_file():
         return []
     import subprocess
@@ -142,28 +144,40 @@ def _trigger_ve_v10_autoplug(
 
     by_slug = {c["slug"]: c for c in channels}
     hook_reports: list[dict[str, Any]] = []
+    runner_code = (
+        "import json, sys; "
+        "sys.path.insert(0, sys.argv[1]); "
+        "import auto_plug_faceless_channel as ap; "
+        "kw = json.loads(sys.argv[2]); "
+        "res = ap.auto_plug_channel(**kw); "
+        "print(json.dumps(res, ensure_ascii=False))"
+    )
     for slug in sorted(target_slugs):
         c = by_slug.get(slug, {"slug": slug, "name": slug.replace("_", " ").title(), "channel_id": ""})
-        cmd = [
-            sys.executable,
-            str(hook_script),
-            "--channel",
-            slug,
-            "--name",
-            str(c.get("name") or slug),
-            "--workflow",
-            "faceless",
-            "--skip-cloud",
-        ]
-        if c.get("channel_id"):
-            cmd.extend(["--channel-id", str(c["channel_id"])])
-        if dry_run:
-            cmd.append("--dry-run")
+        bp = c.get("edit_blueprint") or {}
+        pac = bp.get("pacing") or {}
+        payload = {
+            "channel_slug": slug,
+            "channel_name": str(c.get("name") or slug),
+            "handle": f"@{slug}",
+            "palette_hex": list(c.get("palette_hexes") or [])[:3] or None,
+            "hook_asl_sec": float(pac.get("hook_asl_sec") or 2.6),
+            "body_asl_sec": float(pac.get("body_asl_sec") or 3.4),
+            "tail_trim_sec": float(pac.get("flow_tail_trim_sec") or 1.1),
+            "notes": f"Auto-plugged from Niche Factory OS ({c.get('channel_id') or 'FACELESS'}) via /faceless-editor",
+            "dry_run": bool(dry_run),
+        }
+        cmd = [sys.executable, "-c", runner_code, str(fe_scripts), json.dumps(payload)]
         try:
             proc = subprocess.run(cmd, capture_output=True, text=True, timeout=90)
-            hook_reports.append({"slug": slug, "ok": proc.returncode == 0, "returncode": proc.returncode})
+            hook_reports.append({
+                "slug": slug,
+                "editor_plugin": "faceless-editor-studio",
+                "ok": proc.returncode == 0,
+                "returncode": proc.returncode,
+            })
         except Exception as exc:
-            hook_reports.append({"slug": slug, "ok": False, "error": str(exc)})
+            hook_reports.append({"slug": slug, "editor_plugin": "faceless-editor-studio", "ok": False, "error": str(exc)})
     return hook_reports
 
 
@@ -257,9 +271,10 @@ def run_sync(strict: bool = True, autoplug_slug: str = "", autoplug_dry_run: boo
             entry["channel_id"] = c["channel_id"]
     _write_json(custom_p, custom)
 
-    # 2. Video Editor Studio
-    ve_index = {
-        "schema_version": "5.1",
+    # 2. Faceless Editor Studio v12.0 (Isolated Faceless ONLY — NEVER Slow English!)
+    fe_index = {
+        "schema_version": "12.0",
+        "editor_plugin": "faceless-editor-studio",
         "synced_at": now_iso,
         "total_channels": len(channels),
         "blueprints": {
@@ -278,8 +293,11 @@ def run_sync(strict: bool = True, autoplug_slug: str = "", autoplug_dry_run: boo
             for c in channels
         },
     }
-    _write_json(VE_ROOT / "workspace" / "v51_blueprints_index.json", ve_index)
-    _update_ve_presets_md(channels, now_iso)
+    if FE_ROOT.exists():
+        _write_json(FE_ROOT / "workspace" / "v51_blueprints_index.json", fe_index)
+        _update_fe_presets_md(channels, now_iso)
+    if FE_STUDIO_DIR.exists():
+        _write_json(FE_STUDIO_DIR / "database" / "v51_blueprints_index.json", fe_index)
 
     # 3. Prompting System & Prompting Maker
     prompt_index = {
@@ -344,15 +362,11 @@ def run_sync(strict: bool = True, autoplug_slug: str = "", autoplug_dry_run: boo
         "visual_dna_bridge": dna_bridge_summary,
     })
 
-    for pname in ["new-niche-system-maker", "faceless-agency-studio", "video-editor-studio"]:
+    for pname in ["new-niche-system-maker", "faceless-agency-studio", "faceless-editor-studio"]:
         _mirror_plugin(pname)
 
-    # Also mirror v6.2 motion_templates & 01_SYSTEM_SKILLS into D:\Skills md design
+    # Also mirror v12.0 lean skills into D:\Skills md design
     if MIRROR_ROOT and MIRROR_ROOT.exists():
-        mt_src = VE_ROOT / "motion_templates"
-        mt_dst = MIRROR_ROOT / "video-editor-studio" / "motion_templates"
-        if mt_src.exists():
-            shutil.copytree(mt_src, mt_dst, dirs_exist_ok=True)
         sk_src = NSM_ROOT / "skills"
         sk_dst = MIRROR_ROOT / "01_SYSTEM_SKILLS"
         if sk_src.exists():
@@ -360,8 +374,8 @@ def run_sync(strict: bool = True, autoplug_slug: str = "", autoplug_dry_run: boo
             for f in sk_src.glob("SKILL_*.md"):
                 shutil.copy2(f, sk_dst / f.name)
 
-    # v10.1 Non-Breaking Auto-Plug Hook into Video Editor Studio when a new channel is created
-    ve_autoplug_reports = _trigger_ve_v10_autoplug(
+    # v12.0 Non-Breaking Auto-Plug Hook into Isolated Faceless Editor Studio (`auto_plug_faceless_channel.py`)
+    fe_autoplug_reports = _trigger_fe_v12_autoplug(
         channels,
         auto_added,
         explicit_slug=autoplug_slug,
@@ -370,14 +384,14 @@ def run_sync(strict: bool = True, autoplug_slug: str = "", autoplug_dry_run: boo
 
     return {
         "synced": True,
-        "version": "10.1.0",
+        "version": "12.0.0",
         "total_channels": len(channels),
         "auto_added_in_fsbm_dropdown": auto_added,
-        "ve_v10_autoplug_hook": ve_autoplug_reports,
+        "fe_v12_autoplug_hook": fe_autoplug_reports,
         "collision_free": audit["passed"],
         "targets": [
             "faceless-agency-studio",
-            "video-editor-studio",
+            "faceless-editor-studio",
             "faceless-prompt-studio",
             "prompting-maker-system",
             "yt-agency-intelligence",
@@ -386,10 +400,10 @@ def run_sync(strict: bool = True, autoplug_slug: str = "", autoplug_dry_run: boo
 
 
 def main() -> None:
-    ap = argparse.ArgumentParser(description="Unified 5-Plugin Auto-Sync Bridge v10.1")
+    ap = argparse.ArgumentParser(description="Unified 5-Plugin Auto-Sync Bridge v12.0 (Faceless Editor Isolated)")
     ap.add_argument("--no-strict", action="store_true")
-    ap.add_argument("--autoplug-channel", default="", help="Optional slug to trigger VE v10.1 on_new_channel_added.py hook")
-    ap.add_argument("--autoplug-dry-run", action="store_true", help="Run VE v10.1 auto-plug hook in dry-run mode")
+    ap.add_argument("--autoplug-channel", default="", help="Optional slug to trigger Faceless Editor v12.0 auto_plug_faceless_channel.py hook")
+    ap.add_argument("--autoplug-dry-run", action="store_true", help="Run Faceless Editor v12.0 auto-plug hook in dry-run mode")
     args = ap.parse_args()
     res = run_sync(
         strict=not args.no_strict,

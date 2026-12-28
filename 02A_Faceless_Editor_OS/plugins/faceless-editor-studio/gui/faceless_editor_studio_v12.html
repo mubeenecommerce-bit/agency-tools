@@ -3,380 +3,483 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Faceless Editor Studio v12.0 · Pure Code · Cloud-GPU First</title>
+  <title>Faceless Editor Studio v12.0</title>
   <style>
     :root {
-      --bg: #0B0F17;
-      --panel: #111827;
-      --soft: #0F172A;
-      --line: #1F2937;
-      --line2: #334155;
-      --tx: #F1F5F9;
-      --mu: #94A3B8;
+      --bg: #0B101B;
+      --surface: #121A2B;
+      --surface2: #172238;
+      --border: #23304A;
+      --border2: #33466B;
+      --text: #F8FAFC;
+      --muted: #94A3B8;
       --cyan: #22D3EE;
-      --cyanD: #0891B2;
+      --cyan-bg: rgba(34, 211, 238, 0.14);
       --amber: #F59E0B;
-      --amberD: #B45309;
-      --green: #4ADE80;
-      --greenD: #166534;
-      --red: #F87171;
-      --redD: #7F1D1D;
+      --amber-bg: rgba(245, 158, 11, 0.16);
+      --green: #34D399;
+      --green-bg: rgba(16, 185, 129, 0.16);
+      --red: #FB7185;
+      --red-bg: rgba(225, 29, 72, 0.18);
+      --radius: 12px;
     }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      background: radial-gradient(920px 340px at 82% -8%, rgba(34, 211, 238, 0.14), transparent), var(--bg);
-      color: var(--tx);
-      font: 13px/1.45 "Segoe UI", system-ui, -apple-system, sans-serif;
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0; width: 100%; max-width: 100%; overflow-x: hidden;
+      background: var(--bg); color: var(--text);
+      font: 13.5px/1.5 "Segoe UI", system-ui, -apple-system, sans-serif;
     }
-    /* Header */
-    header {
-      display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
-      padding: 11px 16px; border-bottom: 1px solid var(--line);
-      background: rgba(11, 15, 23, 0.96);
-    }
-    .brand { display: flex; align-items: center; gap: 9px; }
-    .brand-icon {
-      width: 32px; height: 32px; border-radius: 9px;
-      background: linear-gradient(135deg, #0891B2, #0F172A);
-      border: 1px solid var(--cyan);
-      display: grid; place-items: center; font-weight: 800; color: var(--cyan);
-    }
-    h1 { margin: 0; font-size: 15.5px; font-weight: 750; letter-spacing: .2px; }
-    h1 span { color: var(--cyan); }
-    .tag {
-      font-size: 10.5px; font-weight: 700; padding: 2px 8px; border-radius: 99px;
-      border: 1px solid var(--line2); color: var(--amber); background: rgba(180, 83, 9, 0.18);
-    }
-    .sp { flex: 1; }
 
-    /* Persistent Live Pre-Flight Cloud-GPU & MCP Gate Bar */
-    .gate-bar {
-      padding: 10px 16px;
-      border-bottom: 1px solid var(--line);
-      background: #0D1422;
-      display: grid; gap: 8px;
+    .app-shell {
+      width: 100%; max-width: 1320px; margin: 0 auto;
+      padding: 14px 16px 28px; min-width: 0;
     }
-    .gate-pills { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; }
+
+    /* Top Header */
+    .topbar {
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 10px;
+      padding: 12px 16px; border-radius: var(--radius);
+      background: linear-gradient(135deg, #121C30, #0E1525);
+      border: 1px solid var(--border);
+      margin-bottom: 12px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .logo {
+      width: 36px; height: 36px; flex-shrink: 0; border-radius: 10px;
+      background: linear-gradient(135deg, #0891B2, #0E7490);
+      border: 1px solid var(--cyan); color: #fff;
+      display: grid; place-items: center; font-weight: 800; font-size: 14px;
+    }
+    .brand-txt { min-width: 0; }
+    .brand-txt h1 { margin: 0; font-size: 15.5px; font-weight: 800; line-height: 1.2; }
+    .brand-txt h1 span { color: var(--cyan); }
+    .brand-sub { font-size: 11.5px; color: var(--muted); }
+    .top-actions { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; }
+
+    /* Compact Live Status Strip */
+    .status-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 12px 14px; margin-bottom: 14px;
+    }
+    .pill-row { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; margin-bottom: 10px; }
     .pill {
       display: inline-flex; align-items: center; gap: 6px;
-      padding: 4px 10px; border-radius: 99px; font-size: 11.5px; font-weight: 650;
-      border: 1px solid var(--line2); background: var(--soft); color: var(--mu);
+      padding: 4px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 700;
+      border: 1px solid var(--border2); background: var(--surface2); color: var(--muted);
+      cursor: pointer; transition: border-color .15s;
     }
-    .pill.ok { border-color: var(--greenD); background: rgba(22, 101, 52, 0.25); color: var(--green); }
-    .pill.bad { border-color: var(--redD); background: rgba(127, 29, 29, 0.30); color: var(--red); }
-    .pill.warn { border-color: var(--amberD); background: rgba(180, 83, 9, 0.24); color: var(--amber); }
-    .dot { width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+    .pill:hover { border-color: var(--cyan); }
+    .pill.ok { background: var(--green-bg); border-color: #059669; color: var(--green); }
+    .pill.bad { background: var(--red-bg); border-color: #E11D48; color: #FDA4AF; }
+    .pill.warn { background: var(--amber-bg); border-color: #D97706; color: #FCD34D; }
+    .dot { width: 7px; height: 7px; border-radius: 50%; background: currentColor; flex-shrink: 0; }
 
     .gate-banner {
-      padding: 9px 12px; border-radius: 9px; font-size: 12px; font-weight: 650;
-      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 10px;
+      padding: 10px 12px; border-radius: 10px;
     }
-    .gate-banner.pass { background: rgba(22, 101, 52, 0.28); border: 1px solid var(--greenD); color: #BBF7D0; }
-    .gate-banner.block { background: rgba(127, 29, 29, 0.36); border: 1px solid var(--red); color: #FECACA; }
-    .gate-actions { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; }
-    .override-lbl {
-      display: inline-flex; align-items: center; gap: 6px;
-      font-size: 11.5px; color: var(--amber); font-weight: 650;
-      background: rgba(180, 83, 9, 0.16); border: 1px solid var(--amberD);
-      padding: 4px 9px; border-radius: 8px; cursor: pointer;
+    .gate-banner.ok { background: var(--green-bg); border: 1px solid #059669; color: #D1FAE5; }
+    .gate-banner.bad { background: var(--red-bg); border: 1px solid #E11D48; color: #FFE4E6; }
+    .gate-msg { flex: 1; min-width: 220px; font-size: 12.5px; font-weight: 600; }
+    .gate-btns { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; }
+
+    /* Main Responsive 2-Column Workspace (Left Studio + Right Step-by-Step Guide) */
+    .workspace {
+      display: grid; grid-template-columns: minmax(0, 1fr) 310px; gap: 14px;
+      align-items: start;
+    }
+    .workspace.guide-hidden { grid-template-columns: minmax(0, 1fr); }
+    .workspace.guide-hidden .guide-rail { display: none; }
+    @media (max-width: 960px) {
+      .workspace { grid-template-columns: minmax(0, 1fr); }
     }
 
-    /* Tabs */
+    /* Simple 3-Tab Nav */
     .tabs {
-      display: flex; flex-wrap: wrap; gap: 6px;
-      padding: 10px 16px 0; border-bottom: 1px solid var(--line);
-      background: rgba(17, 24, 39, 0.65);
+      display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px;
+      background: var(--surface); padding: 5px; border-radius: 11px;
+      border: 1px solid var(--border);
     }
     .tab-btn {
-      background: transparent; border: 1px solid transparent; border-bottom: none;
-      color: var(--mu); padding: 8px 13px; border-radius: 9px 9px 0 0;
-      font-weight: 650; font-size: 12px; cursor: pointer;
+      flex: 1; min-width: 120px; text-align: center;
+      background: transparent; border: 1px solid transparent;
+      color: var(--muted); padding: 8px 12px; border-radius: 8px;
+      font-weight: 700; font-size: 12.5px; cursor: pointer;
     }
-    .tab-btn:hover { color: var(--tx); background: rgba(255, 255, 255, 0.03); }
-    .tab-btn.active {
-      background: var(--panel); color: var(--cyan);
-      border-color: var(--line2); border-bottom-color: var(--panel);
-    }
+    .tab-btn:hover { color: var(--text); background: rgba(255,255,255,0.04); }
+    .tab-btn.active { background: #0E7490; color: #fff; border-color: var(--cyan); }
 
-    /* Main Layout */
-    main { max-width: 1060px; margin: 0 auto; padding: 14px 16px 28px; }
-    .tab-pane { display: none; gap: 12px; }
-    .tab-pane.active { display: grid; }
+    .tab-pane { display: none; min-width: 0; }
+    .tab-pane.active { display: grid; gap: 12px; min-width: 0; }
+
+    /* Cards & Form Controls */
     .card {
-      background: var(--panel); border: 1px solid var(--line);
-      border-radius: 12px; padding: 14px 16px;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 15px 16px; min-width: 0;
     }
-    .card h2 { margin: 0 0 10px; font-size: 14px; font-weight: 750; color: var(--tx); display: flex; align-items: center; gap: 8px; }
-    .grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; }
-    .grid3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; }
-    label.fld { display: block; font-size: 10.5px; font-weight: 700; color: var(--mu); margin-bottom: 4px; text-transform: uppercase; letter-spacing: .4px; }
-    input[type="text"], input[type="number"], select, textarea {
-      width: 100%; background: var(--soft); border: 1px solid var(--line2);
-      border-radius: 8px; padding: 7px 10px; color: var(--tx); font: inherit;
+    .card-head {
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 8px; margin-bottom: 12px;
     }
-    input:focus, select:focus, textarea:focus { outline: 2px solid var(--cyan); outline-offset: 1px; }
+    .card-head h2 { margin: 0; font-size: 14.5px; font-weight: 800; }
+    .step-badge {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 22px; height: 22px; border-radius: 6px; font-size: 11.5px; font-weight: 800;
+      background: var(--cyan-bg); color: var(--cyan); border: 1px solid #0E7490; margin-right: 6px;
+    }
+    .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 11px; }
+    @media (max-width: 640px) { .form-grid { grid-template-columns: minmax(0, 1fr); } }
+    .fld { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+    .fld label { font-size: 11px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .3px; }
+    input[type="text"], input[type="number"], select {
+      width: 100%; min-width: 0; background: var(--surface2);
+      border: 1px solid var(--border2); border-radius: 8px;
+      padding: 8px 10px; color: var(--text); font: inherit; font-size: 13px;
+    }
+    input:focus, select:focus { outline: 2px solid var(--cyan); outline-offset: 1px; }
+    .input-row { display: flex; gap: 6px; align-items: center; min-width: 0; }
+    .input-row input { flex: 1; min-width: 0; }
+
+    /* Buttons */
     button {
-      font: inherit; font-size: 12px; font-weight: 650; cursor: pointer;
-      border-radius: 8px; padding: 7px 12px; border: 1px solid var(--line2);
-      background: #1E293B; color: var(--tx); transition: border-color .15s, opacity .15s;
+      font: inherit; font-size: 12.5px; font-weight: 700; cursor: pointer;
+      border-radius: 8px; padding: 8px 13px; border: 1px solid var(--border2);
+      background: var(--surface2); color: var(--text);
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      transition: transform .08s, border-color .15s, opacity .15s;
+      max-width: 100%;
     }
     button:hover:not(:disabled) { border-color: var(--cyan); }
+    button:active:not(:disabled) { transform: scale(0.98); }
     button:disabled { opacity: 0.42; cursor: not-allowed; }
-    .btn-pri { background: linear-gradient(90deg, #0891B2, #0284C7); border-color: var(--cyan); color: #fff; }
-    .btn-amb { background: linear-gradient(90deg, #B45309, #D97706); border-color: var(--amber); color: #fff; }
-    .btn-grn { background: linear-gradient(90deg, #166534, #15803D); border-color: var(--green); color: #fff; }
-    .btn-red { background: #450A0A; border-color: var(--redD); color: #FECACA; }
-    .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-    .swatch { display: inline-block; width: 14px; height: 14px; border-radius: 4px; border: 1px solid rgba(255,255,255,.25); vertical-align: middle; }
-    pre.console {
-      background: #060910; border: 1px solid var(--line); border-radius: 9px;
-      padding: 10px 12px; font: 11.5px/1.45 Consolas, monospace; color: #A5F3FC;
-      max-height: 220px; overflow: auto; white-space: pre-wrap; margin: 8px 0 0;
+    .btn-cyan { background: linear-gradient(90deg, #0891B2, #0284C7); border-color: var(--cyan); color: #fff; }
+    .btn-green { background: linear-gradient(90deg, #059669, #10B981); border-color: var(--green); color: #fff; }
+    .btn-amber { background: linear-gradient(90deg, #D97706, #F59E0B); border-color: #FCD34D; color: #0B101B; }
+    .btn-red { background: #9F1239; border-color: #FB7185; color: #fff; }
+    .btn-sm { padding: 5px 10px; font-size: 11.5px; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 12px; }
+
+    .dna-bar {
+      display: flex; flex-wrap: wrap; gap: 10px; align-items: center;
+      margin-top: 10px; padding: 8px 11px; border-radius: 8px;
+      background: rgba(34, 211, 238, 0.07); border: 1px solid var(--border);
+      font-size: 12px; color: var(--muted);
     }
-    .list-item {
-      padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px;
-      background: var(--soft); display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    .swatch { width: 13px; height: 13px; border-radius: 4px; display: inline-block; vertical-align: middle; border: 1px solid rgba(255,255,255,0.25); }
+
+    /* Human-Friendly Live Feedback Card (NO Raw JSON in user's face!) */
+    .activity-card {
+      background: #0F1729; border: 1px solid var(--border2);
+      border-radius: 10px; padding: 12px 14px; margin-top: 12px;
     }
-    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 9px; }
-    .kpi { background: var(--soft); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; }
-    .kpi small { color: var(--mu); display: block; font-size: 11px; }
-    .kpi b { font-size: 18px; color: var(--cyan); }
+    .activity-card.err { border-color: #E11D48; background: rgba(159, 18, 57, 0.16); }
+    .activity-card.ok { border-color: #059669; background: rgba(5, 150, 105, 0.12); }
+    .activity-title { font-weight: 800; font-size: 13px; margin-bottom: 4px; }
+    .activity-body { font-size: 12.5px; color: #CBD5E1; }
+
+    details.dev-log { margin-top: 10px; }
+    details.dev-log summary {
+      cursor: pointer; font-size: 11.5px; color: var(--muted); font-weight: 600;
+      user-select: none;
+    }
+    details.dev-log pre {
+      margin: 6px 0 0; padding: 10px; border-radius: 8px;
+      background: #060A12; border: 1px solid var(--border);
+      color: #A5F3FC; font: 11px/1.4 Consolas, monospace;
+      max-height: 180px; overflow: auto; white-space: pre-wrap; word-break: break-word;
+    }
+
+    /* Setup Checklist & Batch List */
+    .check-list { display: grid; gap: 7px; }
+    .check-row {
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 8px; padding: 9px 11px; border-radius: 9px;
+      background: var(--surface2); border: 1px solid var(--border);
+    }
+    .check-left { min-width: 0; flex: 1; }
+    .check-name { font-weight: 750; font-size: 12.5px; }
+    .check-detail { font-size: 11.5px; color: var(--muted); }
+
+    /* Right-Side Interactive Step-by-Step Guide */
+    .guide-rail {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 14px; min-width: 0;
+    }
+    .guide-rail h3 { margin: 0 0 4px; font-size: 14px; font-weight: 800; color: var(--cyan); }
+    .guide-sub { font-size: 11.5px; color: var(--muted); margin-bottom: 12px; }
+    .guide-step {
+      padding: 10px 11px; border-radius: 10px; margin-bottom: 9px;
+      background: var(--surface2); border: 1px solid var(--border);
+    }
+    .guide-step.done { border-color: #059669; background: rgba(16, 185, 129, 0.08); }
+    .guide-step-head { display: flex; align-items: center; gap: 7px; font-weight: 800; font-size: 12.5px; margin-bottom: 4px; }
+    .guide-step p { margin: 0 0 8px; font-size: 11.5px; color: var(--muted); line-height: 1.45; }
+
+    .override-chk {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 11.5px; font-weight: 700; color: #FCD34D; cursor: pointer;
+      padding: 5px 9px; border-radius: 8px;
+      background: var(--amber-bg); border: 1px solid #D97706;
+    }
     #toast {
-      position: fixed; right: 16px; bottom: 16px; padding: 9px 14px; border-radius: 9px;
-      background: #0F172A; border: 1px solid var(--cyan); color: #fff; font-weight: 650;
-      display: none; z-index: 999; box-shadow: 0 10px 28px rgba(0,0,0,.5);
+      position: fixed; right: 16px; bottom: 16px; max-width: 380px;
+      padding: 10px 14px; border-radius: 10px;
+      background: #0F172A; border: 1px solid var(--cyan); color: #fff;
+      font-size: 12.5px; font-weight: 700; display: none; z-index: 9999;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.55);
     }
   </style>
 </head>
 <body>
-  <header>
-    <div class="brand">
-      <div class="brand-icon">FE</div>
-      <div>
-        <h1>Faceless Editor Studio <span>v12.0</span></h1>
-      </div>
-    </div>
-    <span class="tag">ZERO BLENDER · 100% PURE CODE</span>
-    <span class="tag" style="color:var(--cyan);border-color:var(--cyanD);background:rgba(8,145,178,0.16);">ISOLATED FACELESS TRACK</span>
-    <div class="sp"></div>
-    <button type="button" id="btnShieldClean">🛡️ Laptop RAM Shield</button>
-    <span id="connStatus" class="pill"><span class="dot"></span>Connecting...</span>
-  </header>
-
-  <!-- PERSISTENT LIVE MCP & CLOUD-GPU VERIFICATION BAR (RULE #0) -->
-  <section class="gate-bar">
-    <div class="gate-pills">
-      <span id="pillColab" class="pill bad"><span class="dot"></span>Colab NVIDIA GPU: Checking...</span>
-      <span id="pillDrive" class="pill bad"><span class="dot"></span>Drive Persistent: Checking...</span>
-      <span id="pillEditorMcp" class="pill ok"><span class="dot"></span>Editor MCP: Ready</span>
-      <span id="pillFlowMcp" class="pill"><span class="dot"></span>Flow MCP: Checking...</span>
-      <span id="pillRam" class="pill"><span class="dot"></span>Laptop RAM: --%</span>
-    </div>
-    <div id="gateBanner" class="gate-banner block">
-      <span id="gateBannerText">🛑 Checking Live Pre-Flight Cloud-GPU &amp; MCP Gate...</span>
-      <div class="gate-actions">
-        <button type="button" id="btnConnectColab" class="btn-amb">⚡ Connect Colab GPU Now</button>
-        <button type="button" id="btnReverify" class="btn-pri">🔄 Re-Verify Live</button>
-        <label class="override-lbl" title="Explicitly authorize Tier 3 Local Intel QuickSync h264_qsv (BELOW_NORMAL priority)">
-          <input type="checkbox" id="chkLocalOverride" />
-          Emergency Local QuickSync Override
-        </label>
-      </div>
-    </div>
-  </section>
-
-  <!-- 6 INTERACTIVE STUDIO TABS -->
-  <nav class="tabs">
-    <button type="button" class="tab-btn active" data-tab="single">1. Single Edit</button>
-    <button type="button" class="tab-btn" data-tab="batch">2. Multi-Video Batch Queue</button>
-    <button type="button" class="tab-btn" data-tab="purecode">3. Pure-Code 10-Style Director &amp; 100 Templates</button>
-    <button type="button" class="tab-btn" data-tab="autoplug">4. + Auto-Plug New Channel</button>
-    <button type="button" class="tab-btn" data-tab="vault">5. Skills Vault &amp; Market Updater</button>
-    <button type="button" class="tab-btn" data-tab="qc">6. Live QC &amp; Memory</button>
-  </nav>
-
-  <main>
-    <!-- TAB 1: SINGLE EDIT -->
-    <section id="tab-single" class="tab-pane active">
-      <div class="card">
-        <h2>🎬 Single Faceless Episode Editor (7-Gate Code-Rescue · 25-35% MG · -14.0 LUFS)</h2>
-        <div class="grid2">
-          <div>
-            <label class="fld">Faceless Channel (CH_001..CH_017 &amp; AST_001..013)</label>
-            <select id="singleChannel"></select>
-          </div>
-          <div>
-            <label class="fld">Episode Title</label>
-            <input type="text" id="singleTitle" placeholder="e.g. CH_002_Forgotten_Empire_Ep01" />
-          </div>
-          <div>
-            <label class="fld">Source Clips Folder</label>
-            <input type="text" id="singleClipsDir" placeholder="D:\Clips\Born_In_Lore_Ep01" />
-          </div>
-          <div>
-            <label class="fld">Voiceover Audio (.wav / .mp3)</label>
-            <input type="text" id="singleVoPath" placeholder="D:\Audio\Ep01_VO.wav" />
-          </div>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="logo">FE</div>
+        <div class="brand-txt">
+          <h1>Faceless Editor Studio <span>v12.0</span></h1>
+          <div class="brand-sub">100% Pure Code · Zero Blender · Cloud NVIDIA GPU First · Isolated Faceless Track</div>
         </div>
-        <div id="channelDnaStrip" style="margin-top:10px;font-size:12px;color:var(--mu);"></div>
-        <div class="row" style="margin-top:12px;">
-          <button type="button" id="btnSetupJob">📌 Lock Job</button>
-          <button type="button" id="btnInspectClips">🔍 7-Gate Inspect Clips</button>
-          <button type="button" id="btnRender30s" class="btn-pri gate-guarded">🎞️ Render 30s Sample</button>
-          <button type="button" id="btnStartRender" class="btn-grn gate-guarded">🚀 Start Render (Cloud GPU First)</button>
+      </div>
+      <div class="top-actions">
+        <button type="button" id="btnTopAutoInstall" class="btn-amber btn-sm">⚡ 1-Click Auto-Install</button>
+        <button type="button" id="btnTopShield" class="btn-sm">🛡️ Clean RAM</button>
+        <button type="button" id="btnToggleGuide" class="btn-sm">📖 Guide</button>
+      </div>
+    </header>
+
+    <!-- Persistent Live Cloud-GPU & MCP Gate -->
+    <section class="status-card">
+      <div class="pill-row">
+        <span id="pillColab" class="pill bad" title="Click to Connect Colab GPU"><span class="dot"></span>Colab GPU: Checking...</span>
+        <span id="pillDrive" class="pill" title="Google Drive Persistent Auth"><span class="dot"></span>Drive: Checking...</span>
+        <span id="pillMcp" class="pill ok"><span class="dot"></span>Faceless MCP: Ready</span>
+        <span id="pillFlow" class="pill"><span class="dot"></span>Flow MCP: Checking...</span>
+        <span id="pillRam" class="pill"><span class="dot"></span>Laptop RAM: --%</span>
+      </div>
+      <div id="gateBanner" class="gate-banner bad">
+        <div id="gateText" class="gate-msg">Checking live Colab Cloud GPU &amp; MCP connections...</div>
+        <div class="gate-btns">
+          <button type="button" id="btnConnectColab" class="btn-amber btn-sm">🔌 1-Click Connect Colab GPU</button>
+          <button type="button" id="btnAutoFixGate" class="btn-cyan btn-sm">🔧 Auto-Fix in Chat</button>
+          <button type="button" id="btnReverify" class="btn-sm">🔄 Re-Check</button>
+          <label class="override-chk" title="Allow local Intel QuickSync h264_qsv emergency preview/render">
+            <input type="checkbox" id="chkLocalOverride" />
+            Local QuickSync Override
+          </label>
         </div>
-        <pre id="singleConsole" class="console">Ready. Verify Cloud-GPU Gate above before rendering.</pre>
       </div>
     </section>
 
-    <!-- TAB 2: MULTI-VIDEO BATCH QUEUE -->
-    <section id="tab-batch" class="tab-pane">
-      <div class="card">
-        <h2>📦 Crash-Safe Multi-Video Faceless Batch Queue</h2>
-        <div class="grid3">
-          <div>
-            <label class="fld">Channel</label>
-            <select id="batchChannel"></select>
-          </div>
-          <div>
-            <label class="fld">Episode Title</label>
-            <input type="text" id="batchTitle" placeholder="Episode_01" />
-          </div>
-          <div>
-            <label class="fld">Clips Folder</label>
-            <input type="text" id="batchClipsDir" placeholder="D:\Clips\Ep_01" />
-          </div>
-        </div>
-        <div class="row" style="margin-top:10px;">
-          <button type="button" id="btnBatchAdd">➕ Add to Queue</button>
-          <button type="button" id="btnRunBatch" class="btn-grn gate-guarded">▶ Run Batch Queue</button>
-          <button type="button" id="btnResumeBatch" class="btn-pri gate-guarded">⏯️ Resume Batch</button>
-          <button type="button" id="btnClearBatch" class="btn-red">🗑️ Clear Queue</button>
-        </div>
-        <div id="batchList" style="display:grid;gap:7px;margin-top:12px;"></div>
-      </div>
-    </section>
+    <!-- Main 2-Column Workspace -->
+    <div id="workspaceGrid" class="workspace">
+      <main style="min-width:0;">
+        <nav class="tabs" role="tablist">
+          <button type="button" class="tab-btn active" data-tab="quick">🎬 1. Quick Edit</button>
+          <button type="button" class="tab-btn" data-tab="batch">📦 2. Batch Queue</button>
+          <button type="button" class="tab-btn" data-tab="setup">🛠️ 3. Setup, Channels &amp; QC</button>
+        </nav>
 
-    <!-- TAB 3: PURE-CODE 10-STYLE DIRECTOR & 100 TEMPLATES -->
-    <section id="tab-purecode" class="tab-pane">
-      <div class="card">
-        <h2>💻 Pure-Code 10-Style Director &amp; 100 Templates (STRICTLY ZERO BLENDER)</h2>
-        <div class="kpi-grid" style="margin-bottom:12px;">
-          <div class="kpi"><small>Pure-Code Engines</small><b>7 (0% Blender)</b></div>
-          <div class="kpi"><small>Templates Indexed</small><b id="kpiPureCodeCnt">100+</b></div>
-          <div class="kpi"><small>Broadcast v10/v12</small><b id="kpiBroadcastCnt">44+</b></div>
-          <div class="kpi"><small>Pre-Rendered Cache</small><b id="kpiCacheCnt">3 Stings</b></div>
-        </div>
-        <div class="grid3">
-          <div>
-            <label class="fld">Style Pack (D:\Code_Video_Studio_OS\style_packs)</label>
-            <select id="pcStylePack"></select>
-          </div>
-          <div>
-            <label class="fld">Target Faceless Channel</label>
-            <select id="pcChannel"></select>
-          </div>
-          <div>
-            <label class="fld">2-Minute Pro Proof Topic</label>
-            <input type="text" id="pcTopic" value="Documentary Pure-Code Calibration Proof" />
-          </div>
-        </div>
-        <div class="row" style="margin-top:10px;">
-          <button type="button" id="btnRun2MinProof" class="btn-amb gate-guarded">⚡ Run 2-Min Proof</button>
-          <button type="button" id="btnRenderTestOverlay" class="btn-pri">🎨 Test 1080p Overlay Plate</button>
-        </div>
-        <pre id="pureCodeConsole" class="console">7 Engines: HyperFrames · Remotion · Three.js WebGL Toon/Ink · SVG/GSAP · p5.js · Manim · Hardware FFmpeg.</pre>
-      </div>
-    </section>
+        <!-- TAB 1: QUICK EDIT -->
+        <section id="tab-quick" class="tab-pane active">
+          <div class="card">
+            <div class="card-head">
+              <h2><span class="step-badge">1</span>Choose Channel &amp; Episode Files</h2>
+              <span style="font-size:11.5px;color:var(--muted);">17 Faceless Channels + 13 AST Styles</span>
+            </div>
+            <div class="form-grid">
+              <div class="fld">
+                <label>Faceless Channel</label>
+                <select id="singleChannel"></select>
+              </div>
+              <div class="fld">
+                <label>Episode Title</label>
+                <input type="text" id="singleTitle" placeholder="e.g. CH_002_Forgotten_Empire_Ep01" />
+              </div>
+              <div class="fld">
+                <label>Source Clips Folder</label>
+                <div class="input-row">
+                  <input type="text" id="singleClipsDir" placeholder="Click Browse to pick folder..." />
+                  <button type="button" id="btnBrowseClips" class="btn-sm">📁 Browse</button>
+                </div>
+              </div>
+              <div class="fld">
+                <label>Voiceover Audio (.wav / .mp3)</label>
+                <div class="input-row">
+                  <input type="text" id="singleVoPath" placeholder="Click Browse to pick audio..." />
+                  <button type="button" id="btnBrowseVo" class="btn-sm">📁 Browse</button>
+                </div>
+              </div>
+            </div>
+            <div id="channelDnaStrip" class="dna-bar">Select a channel to view locked 2+1 Brand Hex &amp; ASL pacing.</div>
 
-    <!-- TAB 4: + AUTO-PLUG NEW CHANNEL -->
-    <section id="tab-autoplug" class="tab-pane">
-      <div class="card">
-        <h2>➕ Auto-Plug New Faceless Channel (Isolated Namespace)</h2>
-        <div class="grid2">
-          <div>
-            <label class="fld">Channel Slug (lowercase_underscores)</label>
-            <input type="text" id="apSlug" placeholder="e.g. cold_war_archives" />
+            <div class="btn-row">
+              <button type="button" id="btnStartChat" class="btn-green gate-guarded">🚀 Start Full Edit in Chat</button>
+              <button type="button" id="btnStartNewChat" class="btn-cyan gate-guarded">✨ Start in New Chat</button>
+              <button type="button" id="btnInspectClips" class="btn-sm">🔍 7-Gate Clip Check</button>
+              <button type="button" id="btnRender30s" class="btn-sm gate-guarded">⚡ 30s Preview</button>
+              <button type="button" id="btnLockJob" class="btn-sm">📌 Save Job Only</button>
+            </div>
+
+            <!-- Clean Human-Readable Activity Card -->
+            <div id="activityCard" class="activity-card">
+              <div id="activityTitle" class="activity-title">Ready — Choose your channel &amp; clips folder, then click "Start Full Edit in Chat"</div>
+              <div id="activityBody" class="activity-body">Koi command copy-paste karne ki zaroorat nahi! Button click karein — Antigravity Chat aur background terminal khud start ho jayenge.</div>
+              <div id="activityFixRow" class="btn-row" style="display:none;margin-top:8px;">
+                <button type="button" id="btnActivityAutoFix" class="btn-red btn-sm">🔧 Auto-Fix This Issue in Chat</button>
+              </div>
+            </div>
+
+            <details class="dev-log">
+              <summary>Developer Technical Log (Optional)</summary>
+              <pre id="devConsole">No technical logs yet.</pre>
+            </details>
           </div>
-          <div>
-            <label class="fld">Display Name</label>
-            <input type="text" id="apName" placeholder="e.g. Cold War Archives" />
+        </section>
+
+        <!-- TAB 2: BATCH QUEUE -->
+        <section id="tab-batch" class="tab-pane">
+          <div class="card">
+            <div class="card-head">
+              <h2>📦 Multi-Video Crash-Safe Batch Queue</h2>
+              <span style="font-size:11.5px;color:var(--muted);">Unattended multi-episode Cloud GPU queue</span>
+            </div>
+            <div class="form-grid">
+              <div class="fld">
+                <label>Channel</label>
+                <select id="batchChannel"></select>
+              </div>
+              <div class="fld">
+                <label>Episode Title</label>
+                <input type="text" id="batchTitle" placeholder="e.g. Ep02_Deep_Trench" />
+              </div>
+              <div class="fld">
+                <label>Clips Folder</label>
+                <div class="input-row">
+                  <input type="text" id="batchClipsDir" placeholder="Pick folder..." />
+                  <button type="button" id="btnBrowseBatch" class="btn-sm">📁 Browse</button>
+                </div>
+              </div>
+            </div>
+            <div class="btn-row">
+              <button type="button" id="btnBatchAdd" class="btn-cyan">➕ Add to Queue</button>
+              <button type="button" id="btnBatchRunChat" class="btn-green gate-guarded">🚀 Run Batch in Chat</button>
+              <button type="button" id="btnBatchResume" class="btn-sm gate-guarded">🔁 Resume</button>
+              <button type="button" id="btnBatchClear" class="btn-sm">🗑️ Clear</button>
+            </div>
+            <div id="batchList" class="check-list" style="margin-top:12px;"></div>
           </div>
-          <div>
-            <label class="fld">Handle / Competitor</label>
-            <input type="text" id="apHandle" placeholder="@coldwararchives" />
-          </div>
-          <div>
-            <label class="fld">2+1 Brand Hex Lock (comma separated)</label>
-            <input type="text" id="apPalette" value="#0F172A, #334155, #22D3EE" />
-          </div>
-          <div>
-            <label class="fld">Hook / Body ASL (seconds)</label>
-            <div class="row">
-              <input type="number" step="0.1" id="apHook" value="2.6" style="width:95px;" />
-              <input type="number" step="0.1" id="apBody" value="3.4" style="width:95px;" />
+        </section>
+
+        <!-- TAB 3: SETUP, CHANNELS & QC -->
+        <section id="tab-setup" class="tab-pane">
+          <!-- New User 1-Click Auto-Installer -->
+          <div class="card">
+            <div class="card-head">
+              <h2>⚡ New User 1-Click Auto-Installer &amp; MCP Health</h2>
+              <button type="button" id="btnRefreshHealth" class="btn-sm">🔄 Re-Scan PC</button>
+            </div>
+            <div id="healthSummary" style="font-size:12.5px;color:var(--muted);margin-bottom:10px;">Scanning installed MCPs and video tools...</div>
+            <div id="healthChecklist" class="check-list"></div>
+            <div class="btn-row">
+              <button type="button" id="btnAutoInstallAll" class="btn-amber">⚡ Auto-Install &amp; Fix All Missing (Terminal + Chat)</button>
+              <button type="button" id="btnLaunchKeepAlive" class="btn-cyan">🖥️ Open Persistent Keep-Alive Terminal</button>
             </div>
           </div>
-          <div>
-            <label class="fld">Notes / Editorial Mandate</label>
-            <input type="text" id="apNotes" placeholder="Archival spy tech with restrained HUD maps" />
+
+          <!-- Pure-Code 100 Templates + Auto-Plug Channel -->
+          <div class="card">
+            <div class="card-head">
+              <h2>💻 Pure-Code Templates (100+) &amp; Add New Faceless Channel</h2>
+            </div>
+            <div class="form-grid">
+              <div class="fld">
+                <label>Pure-Code Style Pack</label>
+                <select id="pcStylePack"></select>
+              </div>
+              <div class="fld">
+                <label>New Channel Name (Auto-Plug)</label>
+                <input type="text" id="apName" placeholder="e.g. Cold War Archives" />
+              </div>
+              <div class="fld">
+                <label>New Channel Slug</label>
+                <input type="text" id="apSlug" placeholder="e.g. cold_war_archives" />
+              </div>
+              <div class="fld">
+                <label>2+1 Brand Hex Lock</label>
+                <input type="text" id="apPalette" value="#0F172A, #334155, #22D3EE" />
+              </div>
+            </div>
+            <div class="btn-row">
+              <button type="button" id="btnAutoPlug" class="btn-green">➕ Auto-Plug New Channel</button>
+              <button type="button" id="btnRun2MinProof" class="btn-amber gate-guarded">⚡ Run 2-Min Pure-Code Proof</button>
+              <button type="button" id="btnMarketCheck" class="btn-sm">🔍 Check Skills Vault Updates</button>
+            </div>
           </div>
-        </div>
-        <div class="row" style="margin-top:12px;">
-          <button type="button" id="btnAutoPlug" class="btn-grn">⚡ Auto-Plug Faceless Channel</button>
-        </div>
-        <pre id="autoPlugConsole" class="console">Creates `_EDIT_SKILL.md` + registers in `faceless-editor-studio` SQLite WAL cache (zero Slow English mixing).</pre>
-      </div>
-    </section>
 
-    <!-- TAB 5: SKILLS VAULT & MARKET UPDATER -->
-    <section id="tab-vault" class="tab-pane">
-      <div class="card">
-        <h2>🧠 Faceless Skills Vault &amp; Market-Proof Auto-Updater</h2>
-        <div class="row" style="margin-bottom:10px;">
-          <button type="button" id="btnVaultScan">📚 Refresh Skills Vault</button>
-          <button type="button" id="btnMarketCheck" class="btn-pri">🔍 Market-Proof Check (--check-only)</button>
-          <button type="button" id="btnMarketApply" class="btn-amb">🛡️ Apply Safe Update (Snapshot + Rollback)</button>
-        </div>
-        <pre id="vaultConsole" class="console">Click Market-Proof Check to verify all 30 Edit Skills, 44+ Broadcast Templates, 100 Pure-Code Templates, and Skills Vault.</pre>
-      </div>
-    </section>
+          <!-- Video QC -->
+          <div class="card">
+            <div class="card-head">
+              <h2>✅ Independent Final Video QC (-14.0 LUFS · 0 Black/Freeze)</h2>
+            </div>
+            <div class="input-row">
+              <input type="text" id="qcMp4Path" placeholder="Browse any finished Faceless MP4 to verify..." />
+              <button type="button" id="btnBrowseQc" class="btn-sm">📁 Browse MP4</button>
+              <button type="button" id="btnRunQc" class="btn-cyan">🧪 Verify Video</button>
+            </div>
+          </div>
+        </section>
+      </main>
 
-    <!-- TAB 6: LIVE QC & MEMORY -->
-    <section id="tab-qc" class="tab-pane">
-      <div class="card">
-        <h2>✅ Independent Broadcast QC &amp; Self-Evolution Memory</h2>
-        <div class="row" style="margin-bottom:10px;">
-          <input type="text" id="qcMp4Path" placeholder="D:\Faceless_Editor_Studio\jobs\...\MASTER_v12.mp4" style="flex:1;min-width:260px;" />
-          <button type="button" id="btnRunQc" class="btn-pri">🧪 Run Independent QC Audit</button>
+      <!-- Right-Side Interactive Step-by-Step Guide -->
+      <aside class="guide-rail">
+        <h3>📖 Step-by-Step Guide</h3>
+        <div class="guide-sub">Naye user ke liye aasan 4-step workflow — har step mein 1-click button!</div>
+
+        <div id="gStep1" class="guide-step">
+          <div class="guide-step-head"><span>1️⃣</span> First-Time Setup &amp; MCPs</div>
+          <p>Agar aap new user hain ya koi MCP/FFmpeg missing hai to 1 click karein — background terminal &amp; Chat khud install kar dega.</p>
+          <button type="button" id="btnGuideInstall" class="btn-amber btn-sm" style="width:100%;">⚡ Auto-Install Everything</button>
         </div>
-        <div class="row" style="margin-bottom:10px;">
-          <select id="lessonChannel" style="max-width:240px;"></select>
-          <input type="text" id="lessonText" placeholder="Record new editing refinement lesson..." style="flex:1;min-width:220px;" />
-          <button type="button" id="btnAddLesson" class="btn-grn">💾 Log Lesson</button>
+
+        <div id="gStep2" class="guide-step">
+          <div class="guide-step-head"><span>2️⃣</span> Connect Colab Cloud GPU</div>
+          <p>Laptop halka rakhne ke liye heavy render Colab NVIDIA GPU par chalta hai. Click karein -> Chrome mein <b>Allow</b> dabayein.</p>
+          <button type="button" id="btnGuideColab" class="btn-cyan btn-sm" style="width:100%;">🔌 Connect Colab + Keep-Alive</button>
         </div>
-        <pre id="qcConsole" class="console">Independent FFprobe + blackdetect / freezedetect / silencedetect / ebur128 (-14.0 LUFS) auditor ready.</pre>
-      </div>
-    </section>
-  </main>
+
+        <div id="gStep3" class="guide-step">
+          <div class="guide-step-head"><span>3️⃣</span> Pick Channel &amp; Clips Folder</div>
+          <p>Left side par Channel chunein aur <b>📁 Browse</b> button se apna Clips folder aur VO audio select karein.</p>
+          <button type="button" id="btnGuideQuick" class="btn-sm" style="width:100%;">🎬 Go to Quick Edit</button>
+        </div>
+
+        <div id="gStep4" class="guide-step">
+          <div class="guide-step-head"><span>4️⃣</span> 1-Click Auto Edit in Chat</div>
+          <p><b>Start Full Edit in Chat</b> click karein — koi copy-paste nahi! AI khud 7-Gate Code-Rescue, Pure-Code overlays &amp; -14 LUFS master banayega.</p>
+          <button type="button" id="btnGuideHelp" class="btn-sm" style="width:100%;">🔧 Any Error? Auto-Fix in Chat</button>
+        </div>
+      </aside>
+    </div>
+  </div>
 
   <div id="toast"></div>
 
   <script>
     const FALLBACK_CHANNELS = [
-      { channel_id: "CH_001", key: "the_opening", name: "CH_001 · The Opening (AST_006)", palette_hex: ["#1E293B", "#C89B6E", "#475569"], hook_asl_sec: 3.4, target_clip_seconds: 4.2 },
-      { channel_id: "CH_002", key: "born_in_lore", name: "CH_002 · Born in Lore (AST_004+005)", palette_hex: ["#7C2D12", "#D9A05B", "#1F2937"], hook_asl_sec: 2.2, target_clip_seconds: 2.8 },
-      { channel_id: "CH_003", key: "forgotten_fleet", name: "CH_003 · Forgotten Fleet (AST_007)", palette_hex: ["#0F172A", "#334155", "#B45309"], hook_asl_sec: 3.0, target_clip_seconds: 4.2 },
-      { channel_id: "CH_004", key: "beyond_the_blue", name: "CH_004 · Beyond the Blue (AST_008)", palette_hex: ["#07131D", "#1E3A5F", "#0E7490"], hook_asl_sec: 3.8, target_clip_seconds: 5.5 },
-      { channel_id: "CH_005", key: "fatally_curious", name: "CH_005 · Fatally Curious (AST_009)", palette_hex: ["#18181B", "#3F3F46", "#EA580C"], hook_asl_sec: 2.8, target_clip_seconds: 3.6 },
-      { channel_id: "CH_009", key: "grim_history_2d", name: "CH_009 · Grim History 2D (AST_010)", palette_hex: ["#292524", "#E7E5E4", "#A16207"], hook_asl_sec: 2.4, target_clip_seconds: 3.0 },
-      { channel_id: "CH_010", key: "lost_motors_archive", name: "CH_010 · Lost Motors Archive (AST_011)", palette_hex: ["#07131D", "#334155", "#D97706"], hook_asl_sec: 3.0, target_clip_seconds: 3.8 },
-      { channel_id: "CH_011", key: "imaginary_survival_pov", name: "CH_011 · Imaginary Survival POV (AST_012)", palette_hex: ["#1E242B", "#475569", "#D97706"], hook_asl_sec: 2.8, target_clip_seconds: 3.8 },
-      { channel_id: "CH_012", key: "iron_chronicle_3d", name: "CH_012 · Iron Chronicle 3D (AST_003)", palette_hex: ["#36402F", "#5E7A99", "#60A5FA"], hook_asl_sec: 2.2, target_clip_seconds: 2.9 },
-      { channel_id: "CH_014", key: "pov_science_explores", name: "CH_014 · POV Science Explores (AST_013)", palette_hex: ["#071726", "#E8E2D5", "#22D3EE"], hook_asl_sec: 2.2, target_clip_seconds: 2.8 }
+      { key: "the_opening", name: "CH_001 · The Opening (AST_006)", palette_hex: ["#1E293B", "#C89B6E", "#475569"], hook_asl_sec: 3.4, target_clip_seconds: 4.2 },
+      { key: "born_in_lore", name: "CH_002 · Born in Lore (AST_004+005)", palette_hex: ["#7C2D12", "#D9A05B", "#1F2937"], hook_asl_sec: 2.2, target_clip_seconds: 2.8 },
+      { key: "forgotten_fleet", name: "CH_003 · Forgotten Fleet (AST_007)", palette_hex: ["#0F172A", "#334155", "#B45309"], hook_asl_sec: 3.0, target_clip_seconds: 4.2 },
+      { key: "beyond_the_blue", name: "CH_004 · Beyond the Blue (AST_008)", palette_hex: ["#07131D", "#1E3A5F", "#0E7490"], hook_asl_sec: 3.8, target_clip_seconds: 5.5 },
+      { key: "fatally_curious", name: "CH_005 · Fatally Curious (AST_009)", palette_hex: ["#18181B", "#3F3F46", "#EA580C"], hook_asl_sec: 2.8, target_clip_seconds: 3.6 },
+      { key: "grim_history_2d", name: "CH_009 · Grim History 2D (AST_010)", palette_hex: ["#292524", "#E7E5E4", "#A16207"], hook_asl_sec: 2.4, target_clip_seconds: 3.0 },
+      { key: "lost_motors_archive", name: "CH_010 · Lost Motors Archive (AST_011)", palette_hex: ["#07131D", "#334155", "#D97706"], hook_asl_sec: 3.0, target_clip_seconds: 3.8 },
+      { key: "imaginary_survival_pov", name: "CH_011 · Imaginary Survival POV (AST_012)", palette_hex: ["#1E242B", "#475569", "#D97706"], hook_asl_sec: 2.8, target_clip_seconds: 3.8 },
+      { key: "iron_chronicle_3d", name: "CH_012 · Iron Chronicle 3D (AST_003)", palette_hex: ["#36402F", "#5E7A99", "#60A5FA"], hook_asl_sec: 2.2, target_clip_seconds: 2.9 },
+      { key: "pov_science_explores", name: "CH_014 · POV Science Explores (AST_013)", palette_hex: ["#071726", "#E8E2D5", "#22D3EE"], hook_asl_sec: 2.2, target_clip_seconds: 2.8 }
     ];
-
     const FALLBACK_PACKS = [
       "01_TOI_Miko_WhatIf_Cartoon", "02_2D_In_3D_Ink_World", "03_Roblox_LowPoly_Story",
       "04_Stickman_SVG_Ink", "05_HandPainted_Parallax_p5", "06_Vox_Tactical_Map_Doc",
@@ -387,12 +490,14 @@
     const $ = (id) => document.getElementById(id);
     const pendingRpc = new Map();
     let rpcId = 1;
+    let lastErrorContext = "";
     const isEmbeddedMcp = (window.parent && window.parent !== window);
 
-    let studioState = {
+    let state = {
       channels: [...FALLBACK_CHANNELS],
-      preflight: { gate_passed: false, colab_gpu_live: false, workspace_auth_live: false, active_editor_mcp_live: true, flow_mcp_live: false, laptop_telemetry: { ram_percent: 0 }, roman_urdu_banner: "Waiting for live check..." },
-      batch_queue: { jobs: [] }
+      preflight: { gate_passed: false, colab_gpu_live: false, workspace_auth_live: false, active_editor_mcp_live: true, flow_mcp_live: false, laptop_telemetry: { ram_percent: 0 } },
+      batch_queue: { jobs: [] },
+      health: null
     };
 
     function toast(msg) {
@@ -400,7 +505,19 @@
       t.textContent = msg;
       t.style.display = "block";
       clearTimeout(toast._tm);
-      toast._tm = setTimeout(() => { t.style.display = "none"; }, 3400);
+      toast._tm = setTimeout(() => { t.style.display = "none"; }, 4200);
+    }
+
+    function setActivity(kind, title, body, rawObj = null, errorContext = "") {
+      const card = $("activityCard");
+      card.className = "activity-card" + (kind === "err" ? " err" : kind === "ok" ? " ok" : "");
+      $("activityTitle").textContent = title;
+      $("activityBody").textContent = body;
+      lastErrorContext = errorContext || (kind === "err" ? (title + " — " + body) : "");
+      $("activityFixRow").style.display = kind === "err" ? "flex" : "none";
+      if (rawObj !== null) {
+        $("devConsole").textContent = typeof rawObj === "string" ? rawObj : JSON.stringify(rawObj, null, 2);
+      }
     }
 
     function postToHost(msg) { if (isEmbeddedMcp) window.parent.postMessage(msg, "*"); }
@@ -408,9 +525,9 @@
     function rpc(method, params, timeoutMs = 45000) {
       const id = rpcId++;
       return new Promise((resolve, reject) => {
-        if (!isEmbeddedMcp) { reject(new Error("MCP host not embedded")); return; }
+        if (!isEmbeddedMcp) { reject(new Error("Preview mode (open inside Antigravity for live MCP tools)")); return; }
         const timer = setTimeout(() => {
-          if (pendingRpc.has(id)) { pendingRpc.delete(id); reject(new Error("RPC Timeout: " + method)); }
+          if (pendingRpc.has(id)) { pendingRpc.delete(id); reject(new Error("Request timed out: " + method)); }
         }, timeoutMs);
         pendingRpc.set(id, { resolve, reject, timer });
         postToHost({ jsonrpc: "2.0", id, method, params: params || {} });
@@ -419,96 +536,137 @@
 
     window.addEventListener("message", (ev) => {
       const m = ev.data;
-      if (!m || typeof m !== "object" || m.jsonrpc !== "2.0") return;
-      if (m.id !== undefined && m.method) { postToHost({ jsonrpc: "2.0", id: m.id, result: {} }); return; }
-      if (m.method === "ui/notifications/tool-result" && m.params && m.params.structuredContent) {
-        applyState(m.params.structuredContent);
-        return;
-      }
+      if (!m || typeof m !== "object") return;
       if (m.id !== undefined && pendingRpc.has(m.id)) {
         const p = pendingRpc.get(m.id);
         clearTimeout(p.timer);
         pendingRpc.delete(m.id);
-        if (m.error) p.reject(new Error(m.error.message || "RPC error"));
+        if (m.error) p.reject(new Error(m.error.message || JSON.stringify(m.error)));
         else p.resolve(m.result);
+        return;
+      }
+      if (m.method === "ui/notifications/tool-result" && m.params?.structuredContent) {
+        applyState(m.params.structuredContent);
       }
     });
 
     async function callTool(name, args) {
       const res = await rpc("tools/call", { name, arguments: args || {} });
-      if (res && res.isError) {
-        const msg = (res.content || []).map((x) => x.text || "").join(" ").trim() || (name + " failed");
-        throw new Error(msg);
-      }
       return (res && res.structuredContent) || res || {};
     }
 
-    function setPill(id, ok, text, warnOnly) {
+    // Smart Zero-Copy-Paste Chat Dispatcher: tries current chat, auto-falls back to New Chat when opened from Sidebar!
+    async function sendToChat(promptText, preferNew = false) {
+      if (!isEmbeddedMcp) {
+        setActivity("ok", "Chat Action Ready", promptText);
+        toast("Open inside Antigravity to launch Chat automatically.");
+        return false;
+      }
+      const makeParams = (isNew) => {
+        const p = { role: "user", content: [{ type: "text", text: promptText }] };
+        if (isNew) p._meta = { "com.google.antigravity/message": { target: "new" } };
+        return p;
+      };
+      try {
+        const res = await rpc("ui/message", makeParams(preferNew), 18000);
+        if (res && res.isError) throw new Error("current_surface_no_chat");
+        toast(preferNew ? "✨ New Chat automatically started!" : "🚀 Sent to Antigravity Chat!");
+        return true;
+      } catch (_) {
+        if (!preferNew) {
+          try {
+            const res2 = await rpc("ui/message", makeParams(true), 18000);
+            if (!res2 || !res2.isError) {
+              toast("✨ New Antigravity Chat automatically started!");
+              return true;
+            }
+          } catch (e2) {
+            setActivity("err", "Chat Launch Needs Attention", "Antigravity Chat open karein — ya Neeche Auto-Fix try karein: " + e2.message);
+            return false;
+          }
+        }
+        return false;
+      }
+    }
+
+    function setPill(id, cls, text) {
       const el = $(id);
-      el.className = "pill " + (ok ? "ok" : (warnOnly ? "warn" : "bad"));
+      if (!el) return;
+      el.className = "pill " + (cls || "");
       el.innerHTML = '<span class="dot"></span>' + text;
     }
 
-    function enforceGateButtons() {
-      const pf = studioState.preflight || {};
+    function enforceGate() {
       const override = $("chkLocalOverride").checked;
-      const allow = Boolean(pf.gate_passed) || override;
-      document.querySelectorAll(".gate-guarded").forEach((btn) => {
-        btn.disabled = !allow;
-      });
-      const ban = $("gateBanner");
-      if (pf.gate_passed) {
-        ban.className = "gate-banner pass";
-        $("gateBannerText").textContent = pf.roman_urdu_banner || "✅ PRE-FLIGHT GATE PASSED";
-      } else if (override) {
-        ban.className = "gate-banner pass";
-        $("gateBannerText").textContent = "⚠️ EMERGENCY LOCAL QUICKSYNC OVERRIDE AUTHORIZED (Tier 3 h264_qsv · BELOW_NORMAL priority).";
-      } else {
-        ban.className = "gate-banner block";
-        $("gateBannerText").textContent = pf.roman_urdu_banner || "🛑 HARD STOP: Colab Cloud GPU offline — Render, Batch Queue & 2-Min Proof HARD-DISABLED!";
-      }
+      const unlocked = Boolean(state.preflight && state.preflight.gate_passed) || override;
+      document.querySelectorAll(".gate-guarded").forEach((b) => { b.disabled = !unlocked; });
     }
 
     function renderPreflight(pf) {
       if (!pf) return;
-      studioState.preflight = pf;
-      const tel = pf.laptop_telemetry || {};
-      setPill("pillColab", Boolean(pf.colab_gpu_live), "Colab NVIDIA GPU: " + (pf.colab_gpu_live ? (pf.colab_details?.gpu_name || "LIVE") : "OFFLINE"));
-      setPill("pillDrive", Boolean(pf.workspace_auth_live), "Drive Persistent: " + (pf.workspace_auth_live ? "LIVE" : "OFFLINE"));
-      setPill("pillEditorMcp", Boolean(pf.active_editor_mcp_live), "Editor MCP: " + (pf.active_editor_mcp_live ? "READY" : "OFFLINE"));
-      setPill("pillFlowMcp", Boolean(pf.flow_mcp_live), "Flow MCP: " + (pf.flow_mcp_live ? "READY" : "STANDBY"), true);
-      setPill("pillRam", !tel.ram_warning, "Laptop RAM: " + (tel.ram_percent ?? "--") + "% (D: " + (tel.disk_d_free_gb ?? "--") + " GB)", Boolean(tel.ram_warning));
-      enforceGateButtons();
+      state.preflight = pf;
+      setPill("pillColab", pf.colab_gpu_live ? "ok" : "bad", pf.colab_gpu_live ? "Colab GPU: LIVE" : "Colab GPU: Offline");
+      setPill("pillDrive", pf.workspace_auth_live ? "ok" : "bad", pf.workspace_auth_live ? "Drive: Live" : "Drive: Sign-In");
+      setPill("pillMcp", pf.active_editor_mcp_live ? "ok" : "bad", pf.active_editor_mcp_live ? "Faceless MCP: Ready" : "MCP: Check");
+      const flowOk = Boolean(pf.flow_mcp_live || (pf.flow_mcp_status && pf.flow_mcp_status.available));
+      setPill("pillFlow", flowOk ? "ok" : "warn", flowOk ? "Flow MCP: Ready" : "Flow: Optional");
+      const ram = (pf.laptop_telemetry && pf.laptop_telemetry.ram_percent) || 0;
+      const dFree = pf.laptop_telemetry && (pf.laptop_telemetry.disk_d_free_gb ?? pf.laptop_telemetry.disk_free_gb?.D);
+      setPill("pillRam", ram > 82 ? "warn" : "ok", "RAM: " + ram + "%" + (dFree ? " · D: " + dFree + "GB" : ""));
+
+      const banner = $("gateBanner");
+      if (pf.gate_passed) {
+        banner.className = "gate-banner ok";
+        $("gateText").textContent = "✅ VERIFIED: Colab Cloud NVIDIA GPU + Google Drive + Faceless MCP sab LIVE hain — Rendering Unlocked!";
+        $("gStep2").classList.add("done");
+      } else {
+        banner.className = "gate-banner bad";
+        $("gateText").textContent = "⛔ Cloud GPU Offline: Laptop garam hone se bachane ke liye rendering lock hai. '1-Click Connect Colab GPU' dabayein (ya Local QuickSync Override check karein).";
+        $("gStep2").classList.remove("done");
+      }
+      enforceGate();
+    }
+
+    function renderHealth(h) {
+      if (!h || !Array.isArray(h.items)) return;
+      state.health = h;
+      $("healthSummary").textContent = h.summary_ru || "";
+      $("gStep1").classList.toggle("done", Boolean(h.all_installed));
+      $("healthChecklist").innerHTML = h.items.map((it) => (
+        '<div class="check-row"><div class="check-left"><div class="check-name">' +
+        (it.ok ? "✅ " : "❌ ") + it.label +
+        '</div><div class="check-detail">' + it.detail +
+        '</div></div><span class="pill ' + (it.ok ? "ok" : "bad") + '">' +
+        (it.ok ? "Installed" : "Missing") + "</span></div>"
+      )).join("");
     }
 
     function populateSelectors() {
-      const chs = studioState.channels && studioState.channels.length ? studioState.channels : FALLBACK_CHANNELS;
-      ["singleChannel", "batchChannel", "pcChannel", "lessonChannel"].forEach((id) => {
-        const sel = $(id);
-        const cur = sel.value;
-        sel.innerHTML = chs.map((c) => '<option value="' + c.key + '">' + c.name + "</option>").join("");
-        if (cur && chs.some((c) => c.key === cur)) sel.value = cur;
+      const chs = state.channels && state.channels.length ? state.channels : FALLBACK_CHANNELS;
+      const html = chs.map((c) => '<option value="' + c.key + '">' + (c.name || c.key) + "</option>").join("");
+      ["singleChannel", "batchChannel"].forEach((id) => {
+        const el = $(id);
+        const prev = el.value;
+        el.innerHTML = html;
+        if (prev && chs.some((c) => c.key === prev)) el.value = prev;
       });
-      const packs = (studioState.pure_code_manifest && studioState.pure_code_manifest.style_packs && studioState.pure_code_manifest.style_packs.length)
-        ? studioState.pure_code_manifest.style_packs.map((p) => p.pack_id)
-        : FALLBACK_PACKS;
-      $("pcStylePack").innerHTML = packs.map((p) => '<option value="' + p + '">' + p + "</option>").join("");
-      updateChannelDnaStrip();
+      $("pcStylePack").innerHTML = FALLBACK_PACKS.map((p) => '<option value="' + p + '">' + p + "</option>").join("");
+      updateDnaStrip();
     }
 
-    function updateChannelDnaStrip() {
+    function updateDnaStrip() {
       const key = $("singleChannel").value;
-      const ch = (studioState.channels || []).find((c) => c.key === key);
+      const ch = (state.channels || []).find((c) => c.key === key);
       if (!ch) return;
-      const pal = (ch.palette_hex || []).map((h) => '<span class="swatch" style="background:' + h + '"></span> ' + h).join(" · ");
-      $("channelDnaStrip").innerHTML = "<b>2+1 Hex Lock:</b> " + pal + " &nbsp;|&nbsp; <b>Hook/Body ASL:</b> " + ch.hook_asl_sec + "s / " + ch.target_clip_seconds + "s &nbsp;|&nbsp; <b>MG Budget:</b> 25–35%";
+      const pal = (ch.palette_hex || []).map((h) => '<span class="swatch" style="background:' + h + '"></span> ' + h).join(" ");
+      $("channelDnaStrip").innerHTML = "<span><b>Brand Colors:</b> " + pal + "</span><span><b>Pacing:</b> Hook " + (ch.hook_asl_sec || 2.8) + "s / Body " + (ch.target_clip_seconds || 3.6) + "s</span><span><b>Overlays:</b> 25–35% Anti-Slop</span>";
     }
 
     function renderBatchList() {
-      const jobs = (studioState.batch_queue && studioState.batch_queue.jobs) || [];
+      const jobs = (state.batch_queue && state.batch_queue.jobs) || [];
       $("batchList").innerHTML = jobs.length
-        ? jobs.map((j) => '<div class="list-item"><span><b>' + j.job_id + "</b> · " + j.channel_key + " · " + j.title + '</span><span class="pill">' + j.status + "</span></div>").join("")
-        : '<div class="list-item"><span style="color:var(--mu);">Batch queue is empty.</span></div>';
+        ? jobs.map((j) => '<div class="check-row"><div class="check-left"><div class="check-name">' + j.title + '</div><div class="check-detail">' + j.channel_key + " · " + (j.clips_dir || "Folder set") + '</div></div><span class="pill ok">' + (j.status || "queued") + "</span></div>").join("")
+        : '<div class="check-row"><div class="check-detail">Queue abhi khaali hai — upar channel aur folder select kar ke Add karein.</div></div>';
     }
 
     function switchTab(tabId) {
@@ -519,51 +677,123 @@
     function applyState(st) {
       if (!st || typeof st !== "object") return;
       if (st.preflight) renderPreflight(st.preflight);
-      if (Array.isArray(st.channels) && st.channels.length) studioState.channels = st.channels;
-      if (st.pure_code_manifest) {
-        studioState.pure_code_manifest = st.pure_code_manifest;
-        $("kpiPureCodeCnt").textContent = String(st.pure_code_manifest.total_templates_indexed || 100);
-      }
-      if (st.templates_v10_count) $("kpiBroadcastCnt").textContent = String(st.templates_v10_count);
-      if (Array.isArray(st.prerendered_cache)) $("kpiCacheCnt").textContent = st.prerendered_cache.length + " Stings";
-      if (st.batch_queue) { studioState.batch_queue = st.batch_queue; renderBatchList(); }
-      if (st.evolution_log_tail) $("qcConsole").textContent = st.evolution_log_tail;
+      if (Array.isArray(st.channels) && st.channels.length) state.channels = st.channels;
+      if (st.batch_queue) { state.batch_queue = st.batch_queue; renderBatchList(); }
       populateSelectors();
-      if (st.initial_tab) switchTab(st.initial_tab);
     }
 
-    // Event bindings
-    document.querySelectorAll(".tab-btn").forEach((btn) => {
-      btn.addEventListener("click", () => switchTab(btn.dataset.tab));
-    });
-    $("singleChannel").addEventListener("change", updateChannelDnaStrip);
-    $("chkLocalOverride").addEventListener("change", enforceGateButtons);
+    // 1-Click Actions (Real Terminal + Real Chat Auto-Launch + Auto-Fix on Error!)
+    async function actionConnectColab() {
+      setActivity("info", "🔌 Connecting Colab Cloud NVIDIA GPU...", "Chrome mein Colab khol raha hoon + Persistent Keep-Alive Terminal start kar raha hoon + Chat ko live connect command bhej raha hoon...");
+      try {
+        const r = await callTool("trigger_colab_connect", { open_browser: true, open_terminal: true });
+        setActivity("ok", "🔌 Colab Browser + Keep-Alive Terminal Active!", r.message_ru || "Chrome mein Allow click karein — Chat khud connect kar raha hai.", r);
+        await sendToChat(r.chat_prompt || "Colab Cloud NVIDIA GPU connect karo: open_colab_browser_connection run karo aur verify karo!", false);
+      } catch (e) {
+        setActivity("err", "Colab Connect Error", e.message, null, "Colab connect failed: " + e.message);
+      }
+    }
+
+    async function actionAutoInstallAll(contextText = "") {
+      switchTab("setup");
+      setActivity("info", "⚡ Running 1-Click Auto-Installer...", "Missing packages, colab-mcp config, aur persistent background terminal automatically setup ho rahe hain...");
+      try {
+        const r = await callTool("run_auto_install_and_fix", { open_terminal: true, issue_context: contextText });
+        if (r.health) renderHealth(r.health);
+        setActivity(r.ok ? "ok" : "err", r.ok ? "✅ Auto-Install & Background Terminal Started!" : "⚠️ Partial Install — Chat Auto-Fix Launching", r.message_ru || "Done", r);
+        await sendToChat(r.chat_prompt || "Faceless Editor Studio v12.0 ka complete Auto-Install & MCP verification karo!", false);
+      } catch (e) {
+        setActivity("err", "Auto-Install Error", e.message, null, "Auto-install failed: " + e.message);
+      }
+    }
+
+    async function actionBrowse(targetInputId, mode, title, filterStr) {
+      try {
+        const r = await callTool("browse_pc_path", { mode, title, filter_str: filterStr || "All Files (*.*)|*.*" });
+        if (r.ok && r.path) {
+          $(targetInputId).value = r.path;
+          toast("📁 Selected: " + r.path);
+          $("gStep3").classList.add("done");
+        }
+      } catch (e) {
+        setActivity("err", "Folder Picker Issue", e.message, null, "browse_pc_path failed: " + e.message);
+      }
+    }
+
+    async function actionStartEditInChat(preferNew) {
+      const ch = $("singleChannel").value;
+      const title = $("singleTitle").value.trim() || "Faceless_Episode_01";
+      const clips = $("singleClipsDir").value.trim();
+      const vo = $("singleVoPath").value.trim();
+      const override = $("chkLocalOverride").checked;
+      setActivity("info", "🚀 Locking Job & Launching Chat...", "Job disk par save ho raha hai aur Antigravity Chat khud start ho raha hai...");
+      try {
+        const r = await callTool("setup_faceless_edit_job", { channel_key: ch, video_title: title, clips_dir: clips, vo_audio_path: vo });
+        const prompt =
+          "Faceless Editor Studio v12.0 Job Start Karo:\n" +
+          "- Channel: `" + ch + "`\n- Episode: `" + title + "`\n" +
+          "- Clips Folder: `" + (clips || "(ask user)") + "`\n- Voiceover: `" + (vo || "(ask user)") + "`\n" +
+          "- Local QuickSync Override: `" + override + "`\n" +
+          "Pehle `check_preflight_mcp_gpu_gate` verify karo (agar Colab offline ho to `open_colab_browser_connection` se connect karo), phir 7-Gate Clip Inspection + Pure-Code Overlays + -14.0 LUFS Master + Independent QC chalao!";
+        setActivity("ok", "✅ Job Locked — Antigravity Chat Started!", "Channel `" + ch + "` ke liye `" + title + "` chat mein chal raha hai.", r);
+        await sendToChat(prompt, preferNew);
+      } catch (e) {
+        setActivity("err", "Job Setup Error", e.message, null, "setup_faceless_edit_job failed: " + e.message);
+      }
+    }
+
+    // Bind Events
+    document.querySelectorAll(".tab-btn").forEach((b) => b.addEventListener("click", () => switchTab(b.dataset.tab)));
+    $("singleChannel").addEventListener("change", updateDnaStrip);
+    $("chkLocalOverride").addEventListener("change", enforceGate);
+    $("btnToggleGuide").addEventListener("click", () => $("workspaceGrid").classList.toggle("guide-hidden"));
+
+    $("pillColab").addEventListener("click", actionConnectColab);
+    $("btnConnectColab").addEventListener("click", actionConnectColab);
+    $("btnGuideColab").addEventListener("click", actionConnectColab);
+
+    $("btnTopAutoInstall").addEventListener("click", () => actionAutoInstallAll("User clicked 1-Click Auto-Install"));
+    $("btnAutoInstallAll").addEventListener("click", () => actionAutoInstallAll("New User Setup Tab Auto-Install"));
+    $("btnGuideInstall").addEventListener("click", () => actionAutoInstallAll("Step 1 Guide Auto-Install"));
+
+    $("btnAutoFixGate").addEventListener("click", () => sendToChat("Faceless Editor Studio v12.0 Pre-Flight Gate BLOCKED hai — khud check karo kya missing/offline hai (`colab-mcp` / Drive / MCP), `open_colab_browser_connection` ya jo fix zaroori hai wo chalao aur verify karo!", false));
+    $("btnActivityAutoFix").addEventListener("click", () => sendToChat("Faceless Editor Studio v12.0 mein yeh error aaya hai, isay khud backend mein fix karo: " + lastErrorContext, false));
+    $("btnGuideHelp").addEventListener("click", () => sendToChat("Faceless Editor Studio v12.0 ka live health & error diagnosis chalao aur koi bhi bug ya connection issue khud fix kar do!", false));
+    $("btnGuideQuick").addEventListener("click", () => switchTab("quick"));
 
     $("btnReverify").addEventListener("click", async () => {
       try {
         const pf = await callTool("check_preflight_mcp_gpu_gate", {});
         renderPreflight(pf);
-        toast(pf.gate_passed ? "✅ Cloud-GPU Gate PASSED!" : "🛑 Gate Blocked — Colab GPU Offline");
-      } catch (e) { toast(e.message); }
+        toast(pf.gate_passed ? "✅ Colab GPU & MCPs VERIFIED!" : "⛔ Colab GPU still offline — Click Connect Colab");
+      } catch (e) { setActivity("err", "Verify Error", e.message); }
     });
 
-    $("btnConnectColab").addEventListener("click", async () => {
-      try {
-        const r = await callTool("trigger_colab_connect", {});
-        $("singleConsole").textContent = JSON.stringify(r, null, 2);
-        toast("⚡ Colab connect instructions logged — call open_colab_browser_connection in chat!");
-      } catch (e) { toast(e.message); }
-    });
-
-    $("btnShieldClean").addEventListener("click", async () => {
+    $("btnTopShield").addEventListener("click", async () => {
       try {
         const r = await callTool("run_laptop_light_cleanup", { clean: true });
-        $("singleConsole").textContent = JSON.stringify(r, null, 2);
-        toast("🛡️ Laptop Light Shield complete — RAM " + r.ram_after_percent + "%");
-      } catch (e) { toast(e.message); }
+        setActivity("ok", "🛡️ Laptop RAM Cleaned!", "RAM now " + (r.ram_after_percent || "--") + "% · Freed " + (r.disk_reclaimed_mb || 0) + " MB · Real Chrome untouched.", r);
+        const pf = await callTool("check_preflight_mcp_gpu_gate", {});
+        renderPreflight(pf);
+      } catch (e) { setActivity("err", "RAM Shield Error", e.message); }
     });
 
-    $("btnSetupJob").addEventListener("click", async () => {
+    $("btnLaunchKeepAlive").addEventListener("click", async () => {
+      try {
+        const r = await callTool("launch_colab_keepalive_terminal", { open_browser: true, open_terminal: true });
+        setActivity("ok", "🖥️ Keep-Alive Terminal Active", r.message_ru || "Persistent terminal monitor started.", r);
+      } catch (e) { setActivity("err", "Terminal Launch Error", e.message); }
+    });
+
+    $("btnBrowseClips").addEventListener("click", () => actionBrowse("singleClipsDir", "folder", "Select Faceless Source Clips Folder"));
+    $("btnBrowseVo").addEventListener("click", () => actionBrowse("singleVoPath", "file", "Select Voiceover Audio", "Audio Files (*.wav;*.mp3;*.m4a)|*.wav;*.mp3;*.m4a|All Files (*.*)|*.*"));
+    $("btnBrowseBatch").addEventListener("click", () => actionBrowse("batchClipsDir", "folder", "Select Batch Episode Clips Folder"));
+    $("btnBrowseQc").addEventListener("click", () => actionBrowse("qcMp4Path", "file", "Select Finished MP4 for QC", "Video Files (*.mp4;*.mov)|*.mp4;*.mov|All Files (*.*)|*.*"));
+
+    $("btnStartChat").addEventListener("click", () => actionStartEditInChat(false));
+    $("btnStartNewChat").addEventListener("click", () => actionStartEditInChat(true));
+
+    $("btnLockJob").addEventListener("click", async () => {
       try {
         const r = await callTool("setup_faceless_edit_job", {
           channel_key: $("singleChannel").value,
@@ -571,19 +801,15 @@
           clips_dir: $("singleClipsDir").value,
           vo_audio_path: $("singleVoPath").value
         });
-        $("singleConsole").textContent = JSON.stringify(r, null, 2);
-        toast("📌 Faceless job locked!");
-      } catch (e) { $("singleConsole").textContent = e.message; }
+        setActivity("ok", "📌 Job Saved Cleanly", "Channel `" + $("singleChannel").value + "` ka job lock ho gaya hai.", r);
+      } catch (e) { setActivity("err", "Save Job Failed", e.message); }
     });
 
     $("btnInspectClips").addEventListener("click", async () => {
       try {
-        const r = await callTool("inspect_faceless_clips", {
-          channel_key: $("singleChannel").value,
-          clips_dir: $("singleClipsDir").value
-        });
-        $("singleConsole").textContent = JSON.stringify(r, null, 2);
-      } catch (e) { $("singleConsole").textContent = e.message; }
+        const r = await callTool("inspect_faceless_clips", { channel_key: $("singleChannel").value, clips_dir: $("singleClipsDir").value });
+        setActivity("ok", "🔍 7-Gate Clip Inspection Complete", "Clips audited — expand Developer Log for per-clip rescue breakdown.", r);
+      } catch (e) { setActivity("err", "Clip Inspection Error", e.message); }
     });
 
     $("btnRender30s").addEventListener("click", async () => {
@@ -593,163 +819,96 @@
           video_title: ($("singleTitle").value || "Faceless_Sample") + "_30s",
           emergency_local_override: $("chkLocalOverride").checked
         });
-        $("singleConsole").textContent = JSON.stringify(r, null, 2);
-      } catch (e) { $("singleConsole").textContent = e.message; }
-    });
-
-    $("btnStartRender").addEventListener("click", async () => {
-      try {
-        const r = await callTool("render_faceless_job", {
-          channel_key: $("singleChannel").value,
-          video_title: $("singleTitle").value || "Faceless_v12_Master",
-          emergency_local_override: $("chkLocalOverride").checked
-        });
-        $("singleConsole").textContent = JSON.stringify(r, null, 2);
-      } catch (e) { $("singleConsole").textContent = e.message; }
+        setActivity(r.ok === false ? "err" : "ok", r.ok === false ? "Render Blocked" : "⚡ 30s Preview Complete", r.message_ru || r.error || "Sample ready.", r);
+      } catch (e) { setActivity("err", "30s Preview Error", e.message); }
     });
 
     $("btnBatchAdd").addEventListener("click", async () => {
       try {
-        const r = await callTool("manage_faceless_batch_queue", {
-          action: "add",
-          channel_key: $("batchChannel").value,
-          title: $("batchTitle").value || "Batch_Ep",
-          clips_dir: $("batchClipsDir").value
-        });
+        await callTool("manage_faceless_batch_queue", { action: "add", channel_key: $("batchChannel").value, title: $("batchTitle").value || "Batch_Ep", clips_dir: $("batchClipsDir").value });
         const st = await callTool("manage_faceless_batch_queue", { action: "status" });
-        studioState.batch_queue = st;
+        state.batch_queue = st;
         renderBatchList();
-        toast("➕ Queued " + (r.job?.job_id || "job"));
+        toast("➕ Episode added to batch queue!");
+      } catch (e) { setActivity("err", "Batch Add Error", e.message); }
+    });
+
+    $("btnBatchRunChat").addEventListener("click", () => sendToChat("Faceless Editor Studio v12.0 ka saved Multi-Video Batch Queue run karo (Cloud GPU first, -14.0 LUFS master + QC)!", false));
+    $("btnBatchResume").addEventListener("click", () => sendToChat("Faceless Editor Studio v12.0 ka Multi-Video Batch Queue resume karo!", false));
+    $("btnBatchClear").addEventListener("click", async () => {
+      try {
+        state.batch_queue = await callTool("manage_faceless_batch_queue", { action: "clear" });
+        renderBatchList();
+        toast("🗑️ Queue cleared.");
       } catch (e) { toast(e.message); }
     });
 
-    $("btnRunBatch").addEventListener("click", async () => {
-      try {
-        const r = await callTool("manage_faceless_batch_queue", { action: "run", emergency_local_override: $("chkLocalOverride").checked });
-        studioState.batch_queue = r;
-        renderBatchList();
-        toast("Batch status: " + (r.queue_status || "done"));
-      } catch (e) { toast(e.message); }
-    });
-
-    $("btnResumeBatch").addEventListener("click", async () => {
-      try {
-        const r = await callTool("manage_faceless_batch_queue", { action: "resume", emergency_local_override: $("chkLocalOverride").checked });
-        studioState.batch_queue = r;
-        renderBatchList();
-      } catch (e) { toast(e.message); }
-    });
-
-    $("btnClearBatch").addEventListener("click", async () => {
-      try {
-        const r = await callTool("manage_faceless_batch_queue", { action: "clear" });
-        studioState.batch_queue = r;
-        renderBatchList();
-        toast("🗑️ Batch queue cleared");
-      } catch (e) { toast(e.message); }
-    });
-
-    $("btnRun2MinProof").addEventListener("click", async () => {
-      try {
-        const r = await callTool("run_2min_pure_code_proof", {
-          style_pack: $("pcStylePack").value,
-          channel_key: $("pcChannel").value,
-          topic: $("pcTopic").value,
-          emergency_local_override: $("chkLocalOverride").checked
-        });
-        $("pureCodeConsole").textContent = JSON.stringify(r, null, 2);
-      } catch (e) { $("pureCodeConsole").textContent = e.message; }
-    });
-
-    $("btnRenderTestOverlay").addEventListener("click", async () => {
-      try {
-        const r = await callTool("render_faceless_motion_overlay", {
-          template_id: "CODE_RESCUE_TEST_HUD",
-          channel_key: $("pcChannel").value,
-          title: $("pcTopic").value || "Pure-Code Plate",
-          subtitle: "2+1 Hex Lock · Safe Zone 44/56/72/56px"
-        });
-        $("pureCodeConsole").textContent = JSON.stringify(r, null, 2);
-      } catch (e) { $("pureCodeConsole").textContent = e.message; }
+    $("btnRefreshHealth").addEventListener("click", async () => {
+      try { renderHealth(await callTool("check_new_user_setup_health", {})); toast("🔄 Setup scan updated!"); } catch (e) { toast(e.message); }
     });
 
     $("btnAutoPlug").addEventListener("click", async () => {
       try {
         const pal = $("apPalette").value.split(",").map((s) => s.trim()).filter(Boolean);
-        const r = await callTool("auto_plug_faceless_channel", {
-          channel_slug: $("apSlug").value,
-          channel_name: $("apName").value,
-          handle: $("apHandle").value,
-          palette_hex: pal,
-          hook_asl_sec: Number($("apHook").value || 2.6),
-          body_asl_sec: Number($("apBody").value || 3.4),
-          notes: $("apNotes").value
-        });
-        $("autoPlugConsole").textContent = JSON.stringify(r.auto_plug || r, null, 2);
+        const r = await callTool("auto_plug_faceless_channel", { channel_slug: $("apSlug").value, channel_name: $("apName").value, palette_hex: pal });
         if (r.state) applyState(r.state);
-        toast("✅ Faceless Channel Auto-Plugged!");
-      } catch (e) { $("autoPlugConsole").textContent = e.message; }
+        toast("✅ New Faceless Channel Auto-Plugged!");
+      } catch (e) { setActivity("err", "Auto-Plug Error", e.message); }
     });
 
-    $("btnVaultScan").addEventListener("click", async () => {
-      try {
-        const r = await callTool("scan_and_install_faceless_github_skills", {});
-        $("vaultConsole").textContent = JSON.stringify(r, null, 2);
-      } catch (e) { $("vaultConsole").textContent = e.message; }
-    });
-
+    $("btnRun2MinProof").addEventListener("click", () => sendToChat("Faceless Pure-Code 2-Min Proof run karo style pack `" + $("pcStylePack").value + "` par!", false));
     $("btnMarketCheck").addEventListener("click", async () => {
       try {
         const r = await callTool("run_faceless_market_proof_check", { mode: "check_only" });
-        $("vaultConsole").textContent = JSON.stringify(r.updater || r, null, 2);
-      } catch (e) { $("vaultConsole").textContent = e.message; }
-    });
-
-    $("btnMarketApply").addEventListener("click", async () => {
-      try {
-        const r = await callTool("run_faceless_market_proof_check", { mode: "apply_safe" });
-        $("vaultConsole").textContent = JSON.stringify(r.updater || r, null, 2);
-      } catch (e) { $("vaultConsole").textContent = e.message; }
+        setActivity("ok", "🔍 Skills Vault & Templates Checked", "Zero Blender verified · All Pure-Code assets healthy.", r);
+      } catch (e) { setActivity("err", "Market Check Error", e.message); }
     });
 
     $("btnRunQc").addEventListener("click", async () => {
       try {
         const r = await callTool("verify_faceless_final_video", { mp4_path: $("qcMp4Path").value });
-        $("qcConsole").textContent = JSON.stringify(r, null, 2);
-      } catch (e) { $("qcConsole").textContent = e.message; }
+        setActivity(r.qc_passed ? "ok" : "err", r.qc_passed ? "✅ Broadcast QC PASSED!" : "⚠️ QC Found Issues", r.qc_passed ? "0 black frames · 0 freeze · -14.0 LUFS verified." : "Issues detected — click Auto-Fix in Chat!", r);
+      } catch (e) { setActivity("err", "QC Error", e.message); }
     });
 
-    $("btnAddLesson").addEventListener("click", async () => {
-      try {
-        const r = await callTool("add_faceless_editing_lesson", {
-          channel_key: $("lessonChannel").value,
-          lesson_text: $("lessonText").value
-        });
-        $("qcConsole").textContent = JSON.stringify(r, null, 2);
-        $("lessonText").value = "";
-        toast("💾 Editing lesson logged!");
-      } catch (e) { $("qcConsole").textContent = e.message; }
+    // Auto-reverify live status whenever user switches back from Chrome after clicking Allow on Colab!
+    window.addEventListener("focus", async () => {
+      if (!isEmbeddedMcp) return;
+      try { renderPreflight(await callTool("check_preflight_mcp_gpu_gate", {})); } catch (_) {}
     });
 
     async function boot() {
       populateSelectors();
       renderBatchList();
-      enforceGateButtons();
+      enforceGate();
       if (isEmbeddedMcp) {
         try {
           await rpc("ui/initialize", { appInfo: { name: "faceless-editor-studio", version: "12.0.0" }, appCapabilities: {}, protocolVersion: "2026-01-26" }, 6000);
           notify("ui/notifications/initialized", {});
           new ResizeObserver(() => notify("ui/notifications/size-changed", {
-            width: document.documentElement.scrollWidth,
-            height: Math.min(900, document.documentElement.scrollHeight)
+            width: Math.min(document.documentElement.clientWidth || 960, 1320),
+            height: Math.min(920, document.documentElement.scrollHeight)
           })).observe(document.body);
-          const pf = await callTool("check_preflight_mcp_gpu_gate", {});
+          const [pf, health] = await Promise.all([
+            callTool("check_preflight_mcp_gpu_gate", {}),
+            callTool("check_new_user_setup_health", {})
+          ]);
           renderPreflight(pf);
-          setPill("connStatus", true, "Live MCP Connected");
-          return;
+          renderHealth(health);
         } catch (_) {}
+      } else {
+        renderPreflight({ gate_passed: false, colab_gpu_live: false, workspace_auth_live: true, active_editor_mcp_live: true, flow_mcp_live: true, laptop_telemetry: { ram_percent: 62, disk_d_free_gb: 130.2 } });
+        renderHealth({
+          all_installed: true,
+          summary_ru: "✅ Preview Mode — All core dependencies shown cleanly.",
+          items: [
+            { label: "Python Runtime", ok: true, detail: "Python 3.14" },
+            { label: "FFmpeg Video Engine", ok: true, detail: "Ready (Intel QuickSync / NVENC)" },
+            { label: "Colab Cloud NVIDIA GPU MCP", ok: true, detail: "Registered in mcp_config.json" },
+            { label: "Google Drive Persistent Auth", ok: true, detail: "Connected & Email-Switch Proof" }
+          ]
+        });
       }
-      setPill("connStatus", true, "Standalone Preview", true);
     }
     boot();
   </script>

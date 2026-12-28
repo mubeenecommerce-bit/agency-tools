@@ -1,13 +1,12 @@
-"""Permanent Visual DNA Forge <-> Niche Factory OS <-> 3-Studio Bridge (v9.0 — All 13 Forged Styles).
+"""Permanent Visual DNA Forge <-> Niche Factory OS <-> Faceless Studios Bridge (v12.0 — All 13 Forged Styles).
 
 Scans D:\\Visual_DNA_Forge\\channels\\CH_V* and builds a single canonical registry:
   D:\\Niche_Factory_Studio\\config\\VISUAL_DNA_MASTER_INDEX.json
-and mirrors linked JSON + Markdown guides into ALL connected plugins:
+and mirrors linked JSON + Markdown guides into connected Faceless plugins ONLY:
   - new-niche-system-maker
   - faceless-agency-studio (Scene Breakdown Maker)
   - faceless-prompt-studio (Prompting System)
-  - prompting-maker-system
-  - video-editor-studio (Video Editor Studio)
+  - faceless-editor-studio (Isolated Faceless Editor Studio v12.0 + D:\\Faceless_Editor_Studio\\database\\ — NEVER Slow English!)
   - visual-dna-forge
   - D:\\Skills md design\\01_SYSTEM_SKILLS\\
 """
@@ -29,6 +28,7 @@ NF_ROOT = Path(r"D:\Niche_Factory_Studio")
 OUT_JSON = NF_ROOT / "config" / "VISUAL_DNA_MASTER_INDEX.json"
 OUT_MD = NF_ROOT / "config" / "VISUAL_DNA_LINKED_GUIDES.md"
 PLUGINS_ROOT = Path.home() / ".gemini" / "config" / "plugins"
+FE_STUDIO_DIR = Path(r"D:\Faceless_Editor_Studio")
 MIRROR_ROOT = Path(r"D:\Skills md design") if Path("D:\\").exists() else None
 
 # Complete canonical v9.0 mapping of all 13 forged styles (AST_001..AST_013 across CH_V01..CH_V14)
@@ -49,12 +49,12 @@ CHANNEL_LINKS = {
     "AST_013": {"channel_id": "CH_014", "slug": "pov_science_explores", "status": "LINKED_PRIMARY_ACTIVE"},
 }
 
+# Strictly Faceless-track plugins ONLY (NEVER slow-english-video-editor!)
 TARGET_PLUGINS = [
     "new-niche-system-maker",
     "faceless-agency-studio",
     "faceless-prompt-studio",
-    "prompting-maker-system",
-    "video-editor-studio",
+    "faceless-editor-studio",
     "visual-dna-forge",
 ]
 
@@ -155,7 +155,7 @@ def render_md(index: dict[str, Any]) -> str:
         "# VISUAL DNA FORGE — AUTO-LINKED MASTER VISUAL GUIDES (v9.0 · 13 FORGED STYLES)",
         "",
         f"> **Auto-Generated:** `{index['synced_at']}` | **Source:** `{index['source_dir']}` | **Locked Styles:** `{index['locked_styles_count']}`",
-        "> Anytime ANY visual style is created or updated in `Visual DNA Forge`, re-run `python D:\\Niche_Factory_Studio\\scripts\\visual_dna_bridge.py` (automatically invoked by `sync_all_agency_plugins.py`!) so **Prompting System**, **Scene Breakdown Maker**, **Video Editor Studio**, and **Niche System Maker** stay 100% connected!",
+        "> Anytime ANY visual style is created or updated in `Visual DNA Forge`, re-run `python D:\\Niche_Factory_Studio\\scripts\\visual_dna_bridge.py` (automatically invoked by `sync_all_agency_plugins.py`!) so **Prompting System**, **Scene Breakdown Maker**, **Faceless Editor Studio (`faceless-editor-studio`)**, and **Niche System Maker** stay 100% connected!",
         "",
         "| Style ID | Folder | Linked Channel | Medium / Complexity | Engines | PDF Proof | Status |",
         "| :--- | :--- | :--- | :--- | :---: | :---: | :--- |",
@@ -179,18 +179,18 @@ def render_md(index: dict[str, Any]) -> str:
     return "\n".join(lines) + "\n"
 
 
-def _trigger_ve_v10_style_autoplug(
+def _trigger_fe_v12_style_autoplug(
     index: dict[str, Any],
     notify_slug: str = "",
     dry_run: bool = False,
 ) -> list[dict[str, Any]]:
-    """Lightweight non-breaking v10.1 hook into Video Editor Studio `on_new_channel_added.py`.
+    """Lightweight non-breaking v12.0 hook into Isolated Faceless Editor Studio `auto_plug_faceless_channel.py`.
 
-    Runs AFTER all 6 plugins receive the byte-identical `visual_dna_index.json` so 6-plugin
-    SHA-256 parity is 100% preserved!
+    Syncs AST styles strictly to `faceless-editor-studio` ONLY (NEVER Slow English!).
     """
-    ve_root = PLUGINS_ROOT / "video-editor-studio"
-    hook_script = ve_root / "scripts" / "on_new_channel_added.py"
+    fe_root = PLUGINS_ROOT / "faceless-editor-studio"
+    fe_scripts = fe_root / "scripts"
+    hook_script = fe_scripts / "auto_plug_faceless_channel.py"
     if not hook_script.is_file():
         return []
 
@@ -203,39 +203,46 @@ def _trigger_ve_v10_style_autoplug(
             candidates.append(p)
         elif p.get("locked_json") and sid.startswith("AST_") and sid not in known_style_ids:
             # Brand-new forged AST_014+ style detected!
-            skill_dir = ve_root / "channel_edit_skills"
+            skill_dir = fe_root / "channel_edit_skills"
             already = skill_dir.is_dir() and any(sid in f.name for f in skill_dir.glob("*_EDIT_SKILL.md"))
             if not already:
                 candidates.append(p)
 
+    runner_code = (
+        "import json, sys; "
+        "sys.path.insert(0, sys.argv[1]); "
+        "import auto_plug_faceless_channel as ap; "
+        "kw = json.loads(sys.argv[2]); "
+        "res = ap.auto_plug_channel(**kw); "
+        "print(json.dumps(res, ensure_ascii=False))"
+    )
     reports: list[dict[str, Any]] = []
     for p in candidates:
         sid = str(p.get("style_id") or "AST_NEW")
         slug = str(p.get("linked_slug") or p.get("folder") or sid.lower()).removeprefix("CH_V")
         slug = re.sub(r"^\d+_", "", slug)
-        pal = ",".join(str(h) for h in (p.get("palette_hex") or [])[:3])
-        cmd = [
-            sys.executable,
-            str(hook_script),
-            "--channel",
-            slug,
-            "--name",
-            slug.replace("_", " ").title(),
-            "--workflow",
-            "faceless",
-            "--ast-style",
-            sid,
-            "--skip-cloud",
-        ]
-        if pal:
-            cmd.extend(["--palette", pal])
-        if dry_run:
-            cmd.append("--dry-run")
+        pal = [str(h) for h in (p.get("palette_hex") or [])[:3]]
+        payload = {
+            "channel_slug": slug,
+            "channel_name": slug.replace("_", " ").title(),
+            "handle": f"@{slug}",
+            "palette_hex": pal if len(pal) >= 3 else None,
+            "ast_styles": [sid],
+            "notes": f"Visual DNA Forge auto-plug ({sid}) into isolated faceless-editor-studio",
+            "dry_run": bool(dry_run),
+        }
+        cmd = [sys.executable, "-c", runner_code, str(fe_scripts), json.dumps(payload)]
         try:
             proc = subprocess.run(cmd, capture_output=True, text=True, timeout=90)
-            reports.append({"style_id": sid, "slug": slug, "ok": proc.returncode == 0, "returncode": proc.returncode})
+            reports.append({
+                "style_id": sid,
+                "slug": slug,
+                "editor_plugin": "faceless-editor-studio",
+                "ok": proc.returncode == 0,
+                "returncode": proc.returncode,
+            })
         except Exception as exc:
-            reports.append({"style_id": sid, "slug": slug, "ok": False, "error": str(exc)})
+            reports.append({"style_id": sid, "slug": slug, "editor_plugin": "faceless-editor-studio", "ok": False, "error": str(exc)})
     return reports
 
 
@@ -257,13 +264,20 @@ def sync_bridge(notify_editor_slug: str = "", autoplug_dry_run: bool = False) ->
         (ws / "VISUAL_DNA_LINKED_GUIDES.md").write_text(md, encoding="utf-8")
         synced_plugins.append(pname)
 
+    # Mirror AST_001..AST_013 directly into D:\Faceless_Editor_Studio\database\ ONLY (never Slow English!)
+    if FE_STUDIO_DIR.exists():
+        fe_db = FE_STUDIO_DIR / "database"
+        fe_db.mkdir(parents=True, exist_ok=True)
+        (fe_db / "visual_dna_index.json").write_text(json.dumps(index, indent=2, ensure_ascii=False), encoding="utf-8")
+        (fe_db / "VISUAL_DNA_LINKED_GUIDES.md").write_text(md, encoding="utf-8")
+
     if MIRROR_ROOT and MIRROR_ROOT.exists():
         dst = MIRROR_ROOT / "01_SYSTEM_SKILLS"
         dst.mkdir(parents=True, exist_ok=True)
         shutil.copy2(OUT_JSON, dst / "VISUAL_DNA_MASTER_INDEX.json")
         shutil.copy2(OUT_MD, dst / "VISUAL_DNA_LINKED_GUIDES.md")
 
-    autoplug_reports = _trigger_ve_v10_style_autoplug(
+    autoplug_reports = _trigger_fe_v12_style_autoplug(
         index,
         notify_slug=notify_editor_slug,
         dry_run=autoplug_dry_run,
@@ -276,13 +290,14 @@ def sync_bridge(notify_editor_slug: str = "", autoplug_dry_run: bool = False) ->
         "total_folders": index["total_folders"],
         "channel_to_styles": index["channel_to_styles"],
         "synced_plugins": synced_plugins,
-        "ve_v10_autoplug_hook": autoplug_reports,
+        "fe_studio_synced": FE_STUDIO_DIR.exists(),
+        "fe_v12_autoplug_hook": autoplug_reports,
     }
 
 
 if __name__ == "__main__":
-    ap = argparse.ArgumentParser(description="Visual DNA Forge <-> 6-Plugin Bridge (v10.1 Auto-Plug Ready)")
-    ap.add_argument("--notify-editor", default="", help="Optional slug/AST_ID to trigger VE v10.1 on_new_channel_added.py")
-    ap.add_argument("--autoplug-dry-run", action="store_true", help="Run VE v10.1 hook in dry-run mode")
+    ap = argparse.ArgumentParser(description="Visual DNA Forge <-> Faceless Studios Bridge (v12.0 Isolated Auto-Plug)")
+    ap.add_argument("--notify-editor", default="", help="Optional slug/AST_ID to trigger faceless-editor-studio auto_plug_faceless_channel.py")
+    ap.add_argument("--autoplug-dry-run", action="store_true", help="Run Faceless Editor v12.0 hook in dry-run mode")
     cli_args = ap.parse_args()
     print(json.dumps(sync_bridge(notify_editor_slug=cli_args.notify_editor, autoplug_dry_run=cli_args.autoplug_dry_run), indent=2, ensure_ascii=False))

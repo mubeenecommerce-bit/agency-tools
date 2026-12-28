@@ -31,6 +31,7 @@ for p in (str(SCRIPTS_DIR), str(PLUGIN_ROOT / "database")):
         sys.path.insert(0, p)
 
 import auto_plug_faceless_channel as autoplug  # noqa: E402
+import auto_setup_and_heal as setup_heal  # noqa: E402
 import clip_flaw_inspector as cfi  # noqa: E402
 import cloud_first_render_router as router  # noqa: E402
 import faceless_batch_queue as bqueue  # noqa: E402
@@ -680,20 +681,45 @@ def check_preflight_mcp_gpu_gate(simulate_colab_down: bool = False) -> CallToolR
     return _tool_result(res["roman_urdu_banner"], res)
 
 
-@mcp.tool(name="trigger_colab_connect", description="Provide direct trigger instructions/state for `open_colab_browser_connection` or record a newly verified Colab GPU session heartbeat.", meta=BOTH_META)
-def trigger_colab_connect(mark_connected: bool = False, gpu_name: str = "NVIDIA T4 (Colab)", notebook_url: str = "") -> CallToolResult:
+@mcp.tool(name="trigger_colab_connect", description="1-Click Colab Connect: opens Google Colab in Chrome, launches persistent Keep-Alive Terminal, and returns instant Chat auto-connect prompt (or records live verified Colab GPU session).", meta=BOTH_META)
+def trigger_colab_connect(mark_connected: bool = False, gpu_name: str = "NVIDIA T4 (Colab)", notebook_url: str = "", open_browser: bool = True, open_terminal: bool = True) -> CallToolResult:
     if mark_connected:
         sess = preflight.record_colab_session_state(connected=True, gpu_name=gpu_name, notebook_url=notebook_url)
         pf = preflight.run_preflight_gate()
         return _tool_result(f"Colab GPU session recorded ({gpu_name}). {pf['roman_urdu_banner']}", {"session": sess, "preflight": pf})
+    launch = setup_heal.launch_colab_keepalive_terminal(open_browser=open_browser, open_terminal=open_terminal)
     return _tool_result(
-        "Colab GPU connect karne ke liye Antigravity chat mein `open_colab_browser_connection` call karein aur GPU runtime select kar ke `Re-Verify Live` dabayein.",
+        launch["message_ru"],
         {
+            **launch,
             "action_required": "call_mcp_tool:colab-mcp:open_colab_browser_connection",
-            "colab_url": "https://colab.research.google.com/",
             "preflight": preflight.run_preflight_gate(),
         },
     )
+
+
+@mcp.tool(name="check_new_user_setup_health", description="Check all dependencies a new user needs (Python, FFmpeg, uvx/colab-mcp, Google Drive Persistent Auth, Flow MCP, Whisper/Playwright/Kaggle) and return a clear human-friendly checklist.", meta=BOTH_META)
+def check_new_user_setup_health() -> CallToolResult:
+    res = setup_heal.check_new_user_setup_health(plugin_id="faceless-editor-studio")
+    return _tool_result(res["summary_ru"], res)
+
+
+@mcp.tool(name="run_auto_install_and_fix", description="1-Click New-User Auto-Installer & Self-Healer: installs missing Python packages, registers colab-mcp in mcp_config.json, launches persistent Keep-Alive Terminal, and returns auto-fix Chat prompt.", meta=BOTH_META)
+def run_auto_install_and_fix(open_terminal: bool = True, issue_context: str = "") -> CallToolResult:
+    res = setup_heal.run_auto_install_and_fix(plugin_id="faceless-editor-studio", open_terminal=open_terminal, issue_context=issue_context)
+    return _tool_result(res["message_ru"], res)
+
+
+@mcp.tool(name="browse_pc_path", description="Open native Windows Folder or File picker dialog so operators never have to type paths manually.", meta=BOTH_META)
+def browse_pc_path(mode: str = "folder", title: str = "Select Folder", filter_str: str = "All Files (*.*)|*.*") -> CallToolResult:
+    res = setup_heal.browse_pc_path(mode=mode, title=title, filter_str=filter_str)
+    return _tool_result(f"Selected: {res['path']}" if res.get("ok") else "Picker cancelled.", res)
+
+
+@mcp.tool(name="launch_colab_keepalive_terminal", description="Open Google Colab in Chrome and launch the persistent background PowerShell Keep-Alive & Health Monitor Terminal.", meta=BOTH_META)
+def launch_colab_keepalive_terminal(open_browser: bool = True, open_terminal: bool = True) -> CallToolResult:
+    res = setup_heal.launch_colab_keepalive_terminal(open_browser=open_browser, open_terminal=open_terminal)
+    return _tool_result(res["message_ru"], res)
 
 
 @mcp.tool(name="run_laptop_light_cleanup", description="Run 16 GB Laptop RAM & Zombie Shield (`laptop_light_shield.py`): inspect (`clean=False`) or clean orphaned studio headless browsers & stale temp PNGs (`clean=True`). NEVER touches user's real Chrome.", meta=BOTH_META)
