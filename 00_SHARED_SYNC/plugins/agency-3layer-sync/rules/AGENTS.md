@@ -4,7 +4,7 @@
 
 1. **MANDATORY First-Run Sign-In Gate (`--onboarding`):**
    - On ANY new laptop or downloaded copy, run **`python D:\Agency_Tools\scripts\agency_sync.py --onboarding`** FIRST.
-   - **MUST require Google Drive (`gdrive`) + Google Sheets (`gsheets`) sign-in** (and tell the user clearly in Roman Urdu to sign in via Antigravity Plugins Manager if missing!).
+   - **Prefer global `google-workspace-persistent` MCP FIRST** (`workspace_auth_status`, `drive_*`, `sheets_*`, `docs_*` backed by `C:\Users\user\.gemini\google_workspace_persistent\token.json` — email-switch proof!). **ONLY** ask the user to sign in via Antigravity Plugins Manager (`gdrive`/`gsheets`) if BOTH `google-workspace-persistent` AND the plugins are not connected!
    - Once signed in, automatically fetch `agency_sync_config.json` from Google Drive (`00_BOOTSTRAP_CONFIG/`) — **zero manual Drive/Sheet ID pasting**!
    - GitHub Collaborator sign-in (`gh`) is optional: if missing, **Drive-First Inbox Fallback (`05_TEAM_INBOX_UPDATES/`)** auto-saves updates so zero work is lost!
 2. **Layer 1 — Clean & Verify:** Importance Gate confirmation + zero media/secret/runtime leak audit (`jobs/`, `workspace/`, `data/`, `exports/`, `reports/`, `vault/`, `memory/`, `.env`, `.mp4`, `.wav`) + `git pull --rebase` + SHA-256 manifest.

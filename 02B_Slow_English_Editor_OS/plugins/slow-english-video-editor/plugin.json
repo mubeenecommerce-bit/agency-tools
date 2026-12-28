@@ -1,0 +1,13 @@
+{
+  "name": "slow-english-video-editor",
+  "displayName": "Slow English Video Editor",
+  "version": "12.0.0",
+  "logo": "assets/logo.svg",
+  "description": "Slow English Video Editor v12.0 — 100% Isolated Family & Kids Storytelling Video Editor OS for 10 Slow English Channels (Robert, Jack, Carter, Andrew, Tony Baby, Miller Baby, Miller Good vs Bad, Passion Watson, Anna Chen / Naughty Daisy, Husky Police + Custom Family Channels). Features Unbypassable Pre-Flight Cloud-GPU & MCP Gate (Colab NVIDIA GPU -> Kaggle Backup -> Optional Emergency Local QuickSync), Sacred Lip-Sync & 0.15s Dialogue Buffer Protection (code_rescue_enabled=False ALWAYS), Toggleable A1-A2 Word-by-Word Karaoke Subtitles, 12 Bright Kid-Safe YPP Teaching Overlays (<=4 cap, face-safe), Warm Bright 3D Family Grade, Day 1-7 Crash-Safe Multi-Episode Batch Queue, -14.0 LUFS Master, and Namespaced Shared DB Firewall.",
+  "suggestedPrompts": [
+    "/slow-english-editor — Open Slow English Video Editor v12.0 Studio GUI & verify live Cloud GPU + MCP Pre-Flight Gate.",
+    "Run Pre-Flight Cloud-GPU & MCP Gate check for Slow English Video Editor v12.0 and show live Colab GPU, Drive, and Laptop RAM telemetry.",
+    "Edit a Slow English episode (Day 1) with sacred 0.15s dialogue buffer, A1-A2 Karaoke Subtitles, <=4 YPP vocab props, bright warm family grade, and -14.0 LUFS master.",
+    "Set up and run a crash-safe Day 1-7 Slow English Multi-Episode Batch Queue with lip-sync QC (<80ms drift) and auto-disconnect Colab unit protection."
+  ]
+}

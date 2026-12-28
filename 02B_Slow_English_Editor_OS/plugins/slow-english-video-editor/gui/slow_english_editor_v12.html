@@ -1,0 +1,1006 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Slow English Video Editor v12.0 — Warm Bright Family Studio</title>
+<style>
+  :root {
+    --bg-cream: #FFFBF5;
+    --card-bg: #FFFFFF;
+    --ink: #0F172A;
+    --ink-soft: #475569;
+    --sky: #0284C7;
+    --sky-soft: #E0F2FE;
+    --gold: #F59E0B;
+    --gold-soft: #FEF3C7;
+    --emerald: #10B981;
+    --emerald-soft: #D1FAE5;
+    --coral: #EF4444;
+    --coral-soft: #FEE2E2;
+    --border: #E2E8F0;
+    --radius: 16px;
+    --shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 16px;
+    background: var(--bg-cream);
+    color: var(--ink);
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    line-height: 1.45;
+  }
+  .shell { max-width: 1180px; margin: 0 auto; }
+
+  /* Persistent Top Verification Gate Bar */
+  .gate-bar {
+    background: var(--card-bg);
+    border: 2px solid var(--border);
+    border-radius: 18px;
+    padding: 14px 18px;
+    box-shadow: var(--shadow);
+    margin-bottom: 16px;
+  }
+  .gate-top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .brand-badge {
+    background: linear-gradient(135deg, #0284C7, #38BDF8);
+    color: #FFFFFF;
+    font-weight: 900;
+    font-size: 13px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    letter-spacing: 0.4px;
+  }
+  .brand-title {
+    font-size: 18px;
+    font-weight: 900;
+    color: var(--ink);
+  }
+  .lock-chip {
+    background: var(--emerald-soft);
+    color: #065F46;
+    border: 1px solid #6EE7B7;
+    font-size: 12px;
+    font-weight: 800;
+    padding: 4px 10px;
+    border-radius: 999px;
+  }
+  .pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    font-weight: 800;
+    padding: 6px 11px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: #F8FAFC;
+    color: var(--ink);
+  }
+  .pill.ok { background: var(--emerald-soft); border-color: #6EE7B7; color: #065F46; }
+  .pill.bad { background: var(--coral-soft); border-color: #FCA5A5; color: #991B1B; }
+  .pill.warn { background: var(--gold-soft); border-color: #FCD34D; color: #92400E; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+
+  .gate-banner {
+    border-radius: 12px;
+    padding: 10px 14px;
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 10px;
+    border: 2px solid transparent;
+  }
+  .gate-banner.pass { background: #ECFDF5; border-color: #10B981; color: #065F46; }
+  .gate-banner.amber { background: #FFFBEB; border-color: #F59E0B; color: #92400E; }
+  .gate-banner.fail { background: #FEF2F2; border-color: #EF4444; color: #991B1B; }
+
+  .gate-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+  }
+  .override-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    font-weight: 800;
+    color: #92400E;
+    background: var(--gold-soft);
+    border: 1px solid #FCD34D;
+    padding: 6px 12px;
+    border-radius: 10px;
+    cursor: pointer;
+    user-select: none;
+  }
+
+  /* Buttons */
+  button {
+    font-family: inherit;
+    cursor: pointer;
+    border: none;
+    border-radius: 10px;
+    font-weight: 800;
+    font-size: 13px;
+    padding: 8px 14px;
+    transition: transform 0.08s ease, opacity 0.15s ease;
+  }
+  button:active:not(:disabled) { transform: scale(0.98); }
+  button:disabled {
+    opacity: 0.42;
+    cursor: not-allowed;
+    filter: grayscale(0.45);
+  }
+  .btn-sky { background: var(--sky); color: #FFFFFF; }
+  .btn-gold { background: var(--gold); color: #FFFFFF; }
+  .btn-emerald { background: var(--emerald); color: #FFFFFF; }
+  .btn-coral { background: var(--coral); color: #FFFFFF; }
+  .btn-soft { background: #F1F5F9; color: var(--ink); border: 1px solid var(--border); }
+
+  /* Tabs */
+  .tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .tab-btn {
+    background: var(--card-bg);
+    color: var(--ink-soft);
+    border: 2px solid var(--border);
+    padding: 9px 15px;
+    border-radius: 12px;
+    font-weight: 800;
+    font-size: 13px;
+  }
+  .tab-btn.active {
+    background: var(--sky);
+    color: #FFFFFF;
+    border-color: var(--sky);
+  }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+
+  /* Cards & Forms */
+  .card {
+    background: var(--card-bg);
+    border: 2px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px;
+    box-shadow: var(--shadow);
+    margin-bottom: 14px;
+  }
+  .card h2 {
+    margin: 0 0 10px;
+    font-size: 16px;
+    color: var(--sky);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+  label.fld { display: flex; flex-direction: column; gap: 4px; font-size: 12px; font-weight: 800; color: var(--ink-soft); }
+  input[type="text"], input[type="number"], select, textarea {
+    width: 100%;
+    padding: 9px 11px;
+    border-radius: 10px;
+    border: 1.5px solid #CBD5E1;
+    background: #FFFDF9;
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .row-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+
+  /* Channel Cards */
+  .ch-card {
+    background: #FFFDF9;
+    border: 2px solid var(--border);
+    border-radius: 14px;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .ch-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .ch-name { font-weight: 900; font-size: 14px; color: var(--ink); }
+  .ch-code { font-size: 11px; font-weight: 900; padding: 3px 8px; border-radius: 999px; background: var(--sky-soft); color: var(--sky); }
+  .swatches { display: flex; gap: 6px; align-items: center; }
+  .sw { width: 16px; height: 16px; border-radius: 50%; border: 1px solid #CBD5E1; }
+  .meta-line { font-size: 12px; color: var(--ink-soft); }
+
+  /* Table */
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border); }
+  th { color: var(--ink-soft); font-size: 12px; text-transform: uppercase; }
+
+  .log-box {
+    background: #0F172A;
+    color: #F8FAFC;
+    border-radius: 12px;
+    padding: 12px;
+    font-family: Consolas, monospace;
+    font-size: 12px;
+    max-height: 220px;
+    overflow: auto;
+    white-space: pre-wrap;
+  }
+  .toast {
+    position: fixed;
+    right: 18px;
+    bottom: 18px;
+    background: #0F172A;
+    color: #FFFFFF;
+    padding: 10px 16px;
+    border-radius: 12px;
+    font-size: 13px;
+    font-weight: 700;
+    box-shadow: 0 10px 26px rgba(15, 23, 42, 0.25);
+    display: none;
+    z-index: 99;
+  }
+</style>
+</head>
+<body>
+<div class="shell">
+  <!-- Persistent Top Live MCP & Cloud GPU Verification Bar -->
+  <section class="gate-bar">
+    <div class="gate-top">
+      <div class="brand">
+        <span class="brand-badge">SLOW ENGLISH v12.0</span>
+        <span class="brand-title">Warm Bright Family Video Editor</span>
+      </div>
+      <span class="lock-chip">Lip-Sync Sacred · code_rescue=FALSE · 0.15s Buffer</span>
+    </div>
+
+    <div class="pills" id="statusPills">
+      <span class="pill bad" id="pillColab"><span class="dot"></span>Colab NVIDIA GPU: Checking...</span>
+      <span class="pill warn" id="pillDrive"><span class="dot"></span>Drive Persistent: Checking...</span>
+      <span class="pill ok" id="pillMcp"><span class="dot"></span>Editor MCP: Live</span>
+      <span class="pill warn" id="pillFlow"><span class="dot"></span>Flow MCP: Optional</span>
+      <span class="pill ok" id="pillRam"><span class="dot"></span>Laptop RAM: --%</span>
+    </div>
+
+    <div class="gate-banner fail" id="gateBanner">
+      RULE #0 Pre-Flight Cloud-GPU &amp; MCP Gate verifying...
+    </div>
+
+    <div class="gate-actions">
+      <button class="btn-gold" id="btnConnectColab" type="button">Connect Colab GPU Now</button>
+      <button class="btn-sky" id="btnReverify" type="button">Re-Verify Live</button>
+      <label class="override-label">
+        <input type="checkbox" id="chkEmergencyOverride" />
+        Emergency Local QuickSync Override (h264_qsv ONLY)
+      </label>
+      <button class="btn-soft" id="btnRamShield" type="button">Laptop RAM Shield</button>
+    </div>
+  </section>
+
+  <!-- 5 Interactive Tabs -->
+  <nav class="tabs">
+    <button class="tab-btn active" data-tab="tabSingle" type="button">1. Single Episode Edit</button>
+    <button class="tab-btn" data-tab="tabBatch" type="button">2. Day 1–7 Multi-Day Batch</button>
+    <button class="tab-btn" data-tab="tabChannels" type="button">3. 10 Family Channels &amp; Subtitles</button>
+    <button class="tab-btn" data-tab="tabAddChannel" type="button">4. + Add Custom Family Channel</button>
+    <button class="tab-btn" data-tab="tabQcMemory" type="button">5. Kids/Lip-Sync QC &amp; Memory</button>
+  </nav>
+
+  <!-- TAB 1: Single Episode Edit -->
+  <section class="tab-panel active" id="tabSingle">
+    <div class="card">
+      <h2>Single Slow English Episode Setup &amp; Render <span class="lock-chip" id="singleSubHint">Karaoke: ON</span></h2>
+      <div class="grid-2">
+        <label class="fld">Family Channel
+          <select id="singleChannel"></select>
+        </label>
+        <label class="fld">Episode Title
+          <input type="text" id="singleTitle" placeholder="e.g. Robert Shares His Lunchbox — Day 01" />
+        </label>
+        <label class="fld">Clips Folder (Spoken Dialogue Videos)
+          <input type="text" id="singleClipsDir" placeholder="D:\Slow_English_Editor_Studio\inbox_bridge\Day_01_clips" />
+        </label>
+        <label class="fld">Warm Family BGM Track (Optional)
+          <input type="text" id="singleBgmPath" placeholder="D:\Slow_English_Editor_Studio\sfx_and_bgm_bank\warm_bgm.mp3" />
+        </label>
+        <label class="fld">Output Master MP4 Path
+          <input type="text" id="singleOutMp4" placeholder="D:\Slow_English_Editor_Studio\jobs\Day_01_master.mp4" />
+        </label>
+        <label class="fld">Day Label
+          <input type="text" id="singleDayLabel" value="Day_01" />
+        </label>
+      </div>
+      <div class="row-actions" style="align-items:center;">
+        <label class="override-label" style="background:#E0F2FE;border-color:#7DD3FC;color:#0369A1;">
+          <input type="checkbox" id="singleSubToggle" checked />
+          A1–A2 Word-by-Word Karaoke Subtitles (#FACC15 Highlight)
+        </label>
+        <button class="btn-soft" id="btnSetupSingle" type="button">Save / Lock Job</button>
+        <button class="btn-sky" id="btnIntakeCheck" type="button">Check Intake &amp; 0.15s Lip-Sync</button>
+        <button class="btn-emerald" id="btnStartEpisodeRender" type="button" disabled>Start Episode Render</button>
+        <button class="btn-soft" id="btnExportXml" type="button">Export Premiere/CapCut XML</button>
+      </div>
+    </div>
+    <div class="card">
+      <h2>Live Output Console</h2>
+      <div class="log-box" id="singleLog">Ready. Waiting for Pre-Flight Cloud-GPU Gate verification...</div>
+    </div>
+  </section>
+
+  <!-- TAB 2: Day 1-7 Multi-Day Batch Queue -->
+  <section class="tab-panel" id="tabBatch">
+    <div class="card">
+      <h2>Day 1–7 Crash-Safe Multi-Episode Batch Queue</h2>
+      <div class="grid-2" style="margin-bottom:10px;">
+        <label class="fld">Batch Channel
+          <select id="batchChannel"></select>
+        </label>
+        <label class="fld">Batch Root Output Folder
+          <input type="text" id="batchOutRoot" value="D:\Slow_English_Editor_Studio\jobs\batch_week" />
+        </label>
+      </div>
+      <div id="batchDayRows" class="grid-2"></div>
+      <div class="row-actions">
+        <button class="btn-sky" id="btnSaveBatch" type="button">Queue Day 1–7 Batch</button>
+        <button class="btn-emerald" id="btnRunBatch" type="button" disabled>Run Day 1–7 Batch</button>
+        <button class="btn-gold" id="btnResumeBatch" type="button" disabled>Resume Incomplete Days</button>
+        <button class="btn-coral" id="btnClearBatch" type="button">Clear Queue</button>
+      </div>
+    </div>
+    <div class="card">
+      <h2>Active Batch Queue State (se_batch_state.json)</h2>
+      <table>
+        <thead><tr><th>Day</th><th>Channel</th><th>Title</th><th>Status</th><th>Subtitles</th></tr></thead>
+        <tbody id="batchTableBody"><tr><td colspan="5">No days queued yet.</td></tr></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- TAB 3: 10 Family Channels & Subtitles/Vocab Config -->
+  <section class="tab-panel" id="tabChannels">
+    <div class="card">
+      <h2>All Slow English Family Channels (Per-Channel Karaoke Subtitle Toggle)</h2>
+      <div class="grid-3" id="channelCards"></div>
+    </div>
+  </section>
+
+  <!-- TAB 4: + Add Custom Family Channel -->
+  <section class="tab-panel" id="tabAddChannel">
+    <div class="card">
+      <h2>1-Click Add Custom Slow English / Kids Family Channel</h2>
+      <div class="grid-2">
+        <label class="fld">Channel Display Name
+          <input type="text" id="newChName" placeholder="e.g. Mia Sunny Family English" />
+        </label>
+        <label class="fld">Pool Type
+          <select id="newChPool">
+            <option value="Pool B">Pool B — Family &amp; Sibling Stories</option>
+            <option value="Pool A">Pool A — Baby / Toddler Mischief</option>
+            <option value="Pool A/B">Pool A/B — Moral / Rescue Adventure</option>
+          </select>
+        </label>
+        <label class="fld">Clip Duration Range
+          <input type="text" id="newChDur" value="8-10s" />
+        </label>
+        <label class="fld">YPP Teaching Prop Cap (Max 4)
+          <input type="number" id="newChCap" min="1" max="4" value="4" />
+        </label>
+        <label class="fld">Primary Warm Hex
+          <input type="text" id="newChPrimary" value="#0284C7" />
+        </label>
+        <label class="fld">Secondary Sunny Hex
+          <input type="text" id="newChSecondary" value="#F59E0B" />
+        </label>
+        <label class="fld">Warm BGM Mood
+          <input type="text" id="newChBgm" value="Warm Acoustic Family Guitar" />
+        </label>
+        <label class="override-label" style="align-self:end;">
+          <input type="checkbox" id="newChSubs" checked />
+          Default Karaoke Subtitles ON
+        </label>
+      </div>
+      <div class="row-actions">
+        <button class="btn-emerald" id="btnCreateChannel" type="button">+ Create Isolated Family Channel</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 5: Live Kids/Lip-Sync QC & Memory -->
+  <section class="tab-panel" id="tabQcMemory">
+    <div class="card">
+      <h2>Independent Kids &amp; Lip-Sync QC Auditor (&lt;80ms Drift · Luma &gt;=55 · -14 LUFS)</h2>
+      <div class="grid-2">
+        <label class="fld">Rendered MP4 Path
+          <input type="text" id="qcVideoPath" placeholder="D:\Slow_English_Editor_Studio\jobs\Day_01_master.mp4" />
+        </label>
+        <label class="fld">Channel
+          <select id="qcChannel"></select>
+        </label>
+      </div>
+      <div class="row-actions">
+        <button class="btn-sky" id="btnRunQc" type="button">Run Kids &amp; Lip-Sync QC</button>
+        <button class="btn-emerald" id="btnVerifyFinal" type="button">Final Verify + Unit Guard</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Record Slow English Editing Lesson (Self-Evolution)</h2>
+      <div class="grid-2">
+        <label class="fld">Channel
+          <select id="lessonChannel"></select>
+        </label>
+        <label class="fld">Lesson Category
+          <select id="lessonCategory">
+            <option value="lipsync_and_buffer">Lip-Sync &amp; 0.15s Buffer</option>
+            <option value="karaoke_subtitles">Karaoke Subtitles</option>
+            <option value="warm_color_grade">Warm Bright Color Grade</option>
+            <option value="bgm_and_sfx">BGM Ducking &amp; Micro-SFX</option>
+          </select>
+        </label>
+      </div>
+      <label class="fld" style="margin-top:8px;">Lesson Note
+        <textarea id="lessonText" rows="2" placeholder="e.g. Hold sibling smile 0.35s after punchline before cutting."></textarea>
+      </label>
+      <div class="row-actions">
+        <button class="btn-gold" id="btnSaveLesson" type="button">Save Lesson to Memory &amp; _EDIT_SKILL.md</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Today Completed &amp; Evolution Log</h2>
+      <div class="log-box" id="qcMemoryLog">Loading isolated Slow English memory...</div>
+    </div>
+  </section>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+  const FALLBACK_CHANNELS = [
+    { code: "SE_01", key: "robert", name: "Robert Family Stories", pool: "Pool B", clip_duration_range: "8-10s", subtitles_enabled: true, ypp_prop_cap: 4, bgm_mood: "Warm Acoustic Family Guitar", palette: { primary: "#0284C7", secondary: "#F59E0B", canvas: "#FFFBF5" } },
+    { code: "SE_02", key: "jack", name: "Jack Everyday English", pool: "Pool B", clip_duration_range: "8-10s", subtitles_enabled: true, ypp_prop_cap: 4, bgm_mood: "Cheerful Everyday Piano", palette: { primary: "#0EA5E9", secondary: "#F97316", canvas: "#FFFDF7" } },
+    { code: "SE_03", key: "carter", name: "Carter Sibling Adventures", pool: "Pool B", clip_duration_range: "8-10s", subtitles_enabled: true, ypp_prop_cap: 4, bgm_mood: "Upbeat Playful Ukulele", palette: { primary: "#10B981", secondary: "#F59E0B", canvas: "#FFFBF5" } },
+    { code: "SE_04", key: "andrew", name: "Andrew Family Talks", pool: "Pool B", clip_duration_range: "8-10s", subtitles_enabled: true, ypp_prop_cap: 4, bgm_mood: "Cozy Domestic Marimba", palette: { primary: "#2563EB", secondary: "#FBBF24", canvas: "#FFFBEB" } },
+    { code: "SE_05", key: "tony_baby", name: "Tony Baby Mischief", pool: "Pool A", clip_duration_range: "6-8s", subtitles_enabled: false, ypp_prop_cap: 3, bgm_mood: "Bouncy Pizzicato Toddler Comedy", palette: { primary: "#F59E0B", secondary: "#38BDF8", canvas: "#FFF7ED" } },
+    { code: "SE_06", key: "miller_baby", name: "Miller Baby Stories", pool: "Pool A", clip_duration_range: "6-8s", subtitles_enabled: false, ypp_prop_cap: 3, bgm_mood: "Sweet Nursery Music-Box", palette: { primary: "#FB923C", secondary: "#34D399", canvas: "#FFFBF5" } },
+    { code: "SE_07", key: "miller_gvb", name: "Miller Good vs Bad", pool: "Pool A/B", clip_duration_range: "9-10s", subtitles_enabled: true, ypp_prop_cap: 4, bgm_mood: "Moral Contrast Strings", palette: { primary: "#10B981", secondary: "#EF4444", canvas: "#FFFBF5" } },
+    { code: "SE_08", key: "passion_watson", name: "Passion Watson Family", pool: "Pool A/B", clip_duration_range: "8-10s", subtitles_enabled: true, ypp_prop_cap: 4, bgm_mood: "Lively Heartfelt Family Pop", palette: { primary: "#EC4899", secondary: "#0EA5E9", canvas: "#FFFBF5" } },
+    { code: "SE_09", key: "anna_daisy", name: "Anna Chen / Naughty Daisy", pool: "Pool A", clip_duration_range: "6-9s", subtitles_enabled: true, ypp_prop_cap: 3, bgm_mood: "Mischievous Bright Whimsy Plucks", palette: { primary: "#F43F5E", secondary: "#FACC15", canvas: "#FFF1F2" } },
+    { code: "SE_10", key: "husky_police", name: "Husky Police Rescue", pool: "Pool A/B", clip_duration_range: "9-10s", subtitles_enabled: true, ypp_prop_cap: 4, bgm_mood: "Friendly Heroic Kids Brass", palette: { primary: "#0284C7", secondary: "#F59E0B", canvas: "#FFFBF5" } }
+  ];
+
+  // MCP App JSON-RPC postMessage Bridge
+  const pendingRpc = new Map();
+  let rpcSeq = 1;
+  const isEmbeddedMcp = (window.parent && window.parent !== window);
+
+  function postToHost(msg) {
+    if (isEmbeddedMcp) window.parent.postMessage(msg, "*");
+  }
+  function rpc(method, params, timeoutMs = 45000) {
+    const id = rpcSeq++;
+    return new Promise((resolve, reject) => {
+      if (!isEmbeddedMcp) {
+        reject(new Error("Open inside Antigravity MCP host to execute live tools."));
+        return;
+      }
+      const timer = setTimeout(() => {
+        if (pendingRpc.has(id)) {
+          pendingRpc.delete(id);
+          reject(new Error("RPC timeout: " + method));
+        }
+      }, timeoutMs);
+      pendingRpc.set(id, { resolve, reject, timer });
+      postToHost({ jsonrpc: "2.0", id, method, params: params || {} });
+    });
+  }
+
+  window.addEventListener("message", (ev) => {
+    const m = ev.data;
+    if (!m || typeof m !== "object" || m.jsonrpc !== "2.0") return;
+    if (m.id !== undefined && m.method) {
+      postToHost({ jsonrpc: "2.0", id: m.id, result: {} });
+      return;
+    }
+    if (m.method === "ui/notifications/tool-result" && m.params && m.params.structuredContent) {
+      const sc = m.params.structuredContent;
+      if (sc.channels || sc.preflight) applyState(sc);
+      return;
+    }
+    if (m.id !== undefined && pendingRpc.has(m.id)) {
+      const p = pendingRpc.get(m.id);
+      clearTimeout(p.timer);
+      pendingRpc.delete(m.id);
+      if (m.error) p.reject(new Error(m.error.message || "RPC error"));
+      else p.resolve(m.result);
+    }
+  });
+
+  async function callTool(name, args) {
+    const res = await rpc("tools/call", { name, arguments: args || {} });
+    if (res && res.isError) {
+      const txt = (res.content || []).map((x) => x.text || "").join(" ").trim();
+      throw new Error(txt || (name + " failed"));
+    }
+    return (res && res.structuredContent) ? res.structuredContent : (res || {});
+  }
+
+  // UI State
+  let studioState = {
+    channels: FALLBACK_CHANNELS.slice(),
+    preflight: {
+      gate_passed: false,
+      colab_gpu_live: false,
+      workspace_auth_live: false,
+      active_editor_mcp_live: true,
+      flow_mcp_status: { live: false },
+      laptop_telemetry: { ram_percent: 0, h264_qsv_available: false },
+      roman_urdu_banner: "RED GATE BLOCKED: Colab NVIDIA GPU verify karein — heavy render LOCKED hai."
+    },
+    batch_queue: { items: [] },
+    today_completed: [],
+    memory_summary: { evolution_tail: "" }
+  };
+
+  function showToast(msg) {
+    const t = document.getElementById("toast");
+    t.textContent = msg;
+    t.style.display = "block";
+    clearTimeout(t._timer);
+    t._timer = setTimeout(() => { t.style.display = "none"; }, 3600);
+  }
+
+  function logSingle(msg) {
+    const el = document.getElementById("singleLog");
+    el.textContent = "[" + new Date().toLocaleTimeString() + "] " + msg + "\n" + el.textContent;
+  }
+
+  function setPill(id, okClass, text) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.className = "pill " + okClass;
+    el.innerHTML = '<span class="dot"></span>' + text;
+  }
+
+  function updateGateUI(pf) {
+    const overrideChecked = document.getElementById("chkEmergencyOverride").checked;
+    const ram = pf.laptop_telemetry ? pf.laptop_telemetry.ram_percent : "--";
+    setPill("pillColab", pf.colab_gpu_live ? "ok" : "bad", "Colab NVIDIA GPU: " + (pf.colab_gpu_live ? "LIVE" : "DISCONNECTED"));
+    setPill("pillDrive", pf.workspace_auth_live ? "ok" : "bad", "Drive Persistent: " + (pf.workspace_auth_live ? "READY" : "MISSING"));
+    setPill("pillMcp", pf.active_editor_mcp_live ? "ok" : "bad", "Editor MCP: " + (pf.active_editor_mcp_live ? "LIVE" : "DOWN"));
+    const flowLive = pf.flow_mcp_status && pf.flow_mcp_status.live;
+    setPill("pillFlow", flowLive ? "ok" : "warn", "Flow MCP: " + (flowLive ? "LIVE" : "Optional/Idle"));
+    setPill("pillRam", (Number(ram) >= 85 ? "warn" : "ok"), "Laptop RAM: " + ram + "%");
+
+    const banner = document.getElementById("gateBanner");
+    const allowRender = Boolean(pf.gate_passed) || (overrideChecked && Boolean(pf.laptop_telemetry && pf.laptop_telemetry.h264_qsv_available));
+    if (pf.gate_passed && pf.colab_gpu_live) {
+      banner.className = "gate-banner pass";
+    } else if (allowRender) {
+      banner.className = "gate-banner amber";
+    } else {
+      banner.className = "gate-banner fail";
+    }
+    banner.textContent = pf.roman_urdu_banner || (allowRender ? "Gate passed." : "Gate blocked.");
+
+    // HARD-DISABLE render & batch buttons when gate_passed == false and override unchecked
+    document.getElementById("btnStartEpisodeRender").disabled = !allowRender;
+    document.getElementById("btnRunBatch").disabled = !allowRender;
+    document.getElementById("btnResumeBatch").disabled = !allowRender;
+  }
+
+  function populateSelects(channels) {
+    ["singleChannel", "batchChannel", "qcChannel", "lessonChannel"].forEach((selId) => {
+      const sel = document.getElementById(selId);
+      if (!sel) return;
+      const prev = sel.value;
+      sel.innerHTML = "";
+      channels.forEach((c) => {
+        const opt = document.createElement("option");
+        opt.value = c.key;
+        opt.textContent = c.code + " · " + c.name + " (" + c.clip_duration_range + ")";
+        sel.appendChild(opt);
+      });
+      if (prev && channels.some((c) => c.key === prev)) sel.value = prev;
+    });
+    syncSingleChannelDefaults();
+  }
+
+  function syncSingleChannelDefaults() {
+    const key = document.getElementById("singleChannel").value;
+    const ch = (studioState.channels || []).find((c) => c.key === key);
+    if (!ch) return;
+    document.getElementById("singleSubToggle").checked = Boolean(ch.subtitles_enabled);
+    document.getElementById("singleSubHint").textContent =
+      "Karaoke: " + (ch.subtitles_enabled ? "ON (Default)" : "OFF (Baby Default)") + " · YPP Cap: " + (ch.ypp_prop_cap || 4);
+  }
+
+  function renderChannelCards(channels) {
+    const grid = document.getElementById("channelCards");
+    grid.innerHTML = "";
+    channels.forEach((ch) => {
+      const pal = ch.palette || { primary: "#0284C7", secondary: "#F59E0B", canvas: "#FFFBF5" };
+      const card = document.createElement("div");
+      card.className = "ch-card";
+      card.innerHTML =
+        '<div class="ch-head">' +
+          '<span class="ch-name">' + ch.name + '</span>' +
+          '<span class="ch-code">' + ch.code + '</span>' +
+        '</div>' +
+        '<div class="meta-line">Duration: <strong>' + ch.clip_duration_range + '</strong> · YPP Cap: <strong>' + (ch.ypp_prop_cap || 4) + '</strong> · Pool: ' + (ch.pool || "Pool B") + '</div>' +
+        '<div class="meta-line">BGM: ' + (ch.bgm_mood || "Warm Family") + '</div>' +
+        '<div class="swatches">' +
+          '<span class="sw" style="background:' + pal.primary + '"></span>' +
+          '<span class="sw" style="background:' + pal.secondary + '"></span>' +
+          '<span class="sw" style="background:' + pal.canvas + '"></span>' +
+          '<span class="lock-chip" style="margin-left:auto;">code_rescue=FALSE</span>' +
+        '</div>' +
+        '<button type="button" class="' + (ch.subtitles_enabled ? "btn-emerald" : "btn-soft") + '" data-toggle-sub="' + ch.key + '">' +
+          'Karaoke Subtitles: ' + (ch.subtitles_enabled ? "ON (#FACC15)" : "OFF (Click to Enable)") +
+        '</button>';
+      grid.appendChild(card);
+    });
+
+    grid.querySelectorAll("[data-toggle-sub]").forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        const key = btn.getAttribute("data-toggle-sub");
+        const ch = studioState.channels.find((c) => c.key === key);
+        if (!ch) return;
+        const nextVal = !Boolean(ch.subtitles_enabled);
+        ch.subtitles_enabled = nextVal;
+        renderChannelCards(studioState.channels);
+        syncSingleChannelDefaults();
+        try {
+          const res = await callTool("save_se_channel_style", { channel_key: key, subtitles_enabled: nextVal });
+          if (res && res.state) applyState(res.state);
+          showToast(ch.name + " Karaoke Subtitles -> " + (nextVal ? "ON" : "OFF"));
+        } catch (err) {
+          showToast("Toggle saved locally (" + err.message + ")");
+        }
+      });
+    });
+  }
+
+  function renderBatchInputs() {
+    const host = document.getElementById("batchDayRows");
+    host.innerHTML = "";
+    for (let d = 1; d <= 7; d++) {
+      const box = document.createElement("label");
+      box.className = "fld";
+      box.innerHTML =
+        'Day 0' + d + ' Clips Folder' +
+        '<input type="text" data-batch-day="' + d + '" placeholder="D:\\Slow_English_Editor_Studio\\inbox_bridge\\Day_0' + d + '" />';
+      host.appendChild(box);
+    }
+  }
+
+  function renderBatchTable(batch) {
+    const tbody = document.getElementById("batchTableBody");
+    const items = (batch && batch.items) ? batch.items : [];
+    if (!items.length) {
+      tbody.innerHTML = '<tr><td colspan="5">No days queued yet.</td></tr>';
+      return;
+    }
+    tbody.innerHTML = items.map((it) =>
+      "<tr>" +
+        "<td><strong>" + it.day_label + "</strong></td>" +
+        "<td>" + it.channel_key + "</td>" +
+        "<td>" + it.title + "</td>" +
+        "<td><strong>" + it.status + "</strong></td>" +
+        "<td>" + (it.subtitles_enabled ? "ON" : "OFF") + "</td>" +
+      "</tr>"
+    ).join("");
+  }
+
+  function renderMemoryLog(state) {
+    const completed = state.today_completed || [];
+    const tail = (state.memory_summary && state.memory_summary.evolution_tail) || "No evolution entries logged yet.";
+    document.getElementById("qcMemoryLog").textContent =
+      "Today Completed Episodes: " + completed.length + "\n" +
+      "--------------------------------------------------\n" +
+      tail;
+  }
+
+  function applyState(state) {
+    if (!state) return;
+    if (Array.isArray(state.channels) && state.channels.length) studioState.channels = state.channels;
+    if (state.preflight) studioState.preflight = state.preflight;
+    if (state.batch_queue) studioState.batch_queue = state.batch_queue;
+    if (state.today_completed) studioState.today_completed = state.today_completed;
+    if (state.memory_summary) studioState.memory_summary = state.memory_summary;
+    updateGateUI(studioState.preflight);
+    populateSelects(studioState.channels);
+    renderChannelCards(studioState.channels);
+    renderBatchTable(studioState.batch_queue);
+    renderMemoryLog(studioState);
+  }
+
+  // Tab switching
+  document.querySelectorAll(".tab-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+      document.querySelectorAll(".tab-panel").forEach((p) => p.classList.remove("active"));
+      btn.classList.add("active");
+      const target = document.getElementById(btn.getAttribute("data-tab"));
+      if (target) target.classList.add("active");
+    });
+  });
+
+  document.getElementById("singleChannel").addEventListener("change", syncSingleChannelDefaults);
+
+  document.getElementById("chkEmergencyOverride").addEventListener("change", async () => {
+    const ov = document.getElementById("chkEmergencyOverride").checked;
+    try {
+      const pf = await callTool("check_preflight_mcp_gpu_gate", { emergency_local_override: ov });
+      studioState.preflight = pf;
+      updateGateUI(pf);
+    } catch (_e) {
+      updateGateUI(studioState.preflight);
+    }
+  });
+
+  document.getElementById("btnReverify").addEventListener("click", async () => {
+    const ov = document.getElementById("chkEmergencyOverride").checked;
+    try {
+      const pf = await callTool("check_preflight_mcp_gpu_gate", { emergency_local_override: ov });
+      studioState.preflight = pf;
+      updateGateUI(pf);
+      showToast("Pre-Flight Gate re-verified!");
+    } catch (err) {
+      showToast("Re-verify error: " + err.message);
+    }
+  });
+
+  document.getElementById("btnConnectColab").addEventListener("click", async () => {
+    try {
+      const res = await callTool("trigger_colab_connect", {});
+      showToast("Colab connect triggered — connect GPU & click Re-Verify Live.");
+      logSingle(JSON.stringify(res, null, 2));
+    } catch (err) {
+      showToast(err.message);
+    }
+  });
+
+  document.getElementById("btnRamShield").addEventListener("click", async () => {
+    try {
+      const res = await callTool("run_laptop_light_cleanup", { clean: true });
+      showToast("Laptop RAM Shield complete (" + (res.freed_mb || 0) + " MB freed)");
+      logSingle(JSON.stringify(res, null, 2));
+    } catch (err) {
+      showToast(err.message);
+    }
+  });
+
+  document.getElementById("btnSetupSingle").addEventListener("click", async () => {
+    try {
+      const res = await callTool("setup_se_edit_job", {
+        channel_key: document.getElementById("singleChannel").value,
+        title: document.getElementById("singleTitle").value,
+        clips_dir: document.getElementById("singleClipsDir").value,
+        output_mp4: document.getElementById("singleOutMp4").value,
+        bgm_path: document.getElementById("singleBgmPath").value,
+        subtitles_enabled: document.getElementById("singleSubToggle").checked,
+        day_label: document.getElementById("singleDayLabel").value
+      });
+      if (res.state) applyState(res.state);
+      logSingle("Locked Job: " + (res.job ? res.job.job_id : "OK"));
+      showToast("Slow English episode job locked!");
+    } catch (err) {
+      logSingle("Error: " + err.message);
+      showToast(err.message);
+    }
+  });
+
+  document.getElementById("btnIntakeCheck").addEventListener("click", async () => {
+    try {
+      const res = await callTool("check_se_intake_and_lipsync", {
+        clips_dir: document.getElementById("singleClipsDir").value
+      });
+      logSingle("Intake & Lip-Sync: " + JSON.stringify(res, null, 2));
+      showToast(res.ok ? "Intake & 0.15s Lip-Sync PASS" : "Intake issues found — check console");
+    } catch (err) {
+      logSingle("Intake Error: " + err.message);
+    }
+  });
+
+  document.getElementById("btnStartEpisodeRender").addEventListener("click", async () => {
+    try {
+      const ov = document.getElementById("chkEmergencyOverride").checked;
+      const res = await callTool("render_se_episode", {
+        job_id: "se_ui_" + Date.now(),
+        channel_key: document.getElementById("singleChannel").value,
+        clips_dir: document.getElementById("singleClipsDir").value,
+        output_mp4: document.getElementById("singleOutMp4").value || "D:\\Slow_English_Editor_Studio\\jobs\\episode_master.mp4",
+        episode_title: document.getElementById("singleTitle").value || "Slow English Episode",
+        bgm_path: document.getElementById("singleBgmPath").value,
+        emergency_local_override: ov
+      });
+      logSingle("Render Routed: " + JSON.stringify(res, null, 2));
+      showToast("Episode routed via " + res.render_tier);
+    } catch (err) {
+      logSingle("Render Blocked/Failed: " + err.message);
+      showToast(err.message);
+    }
+  });
+
+  document.getElementById("btnExportXml").addEventListener("click", async () => {
+    try {
+      const outMp4 = document.getElementById("singleOutMp4").value || "D:\\Slow_English_Editor_Studio\\jobs\\episode_master.mp4";
+      const res = await callTool("export_se_timeline_xml", {
+        episode_title: document.getElementById("singleTitle").value || "Slow English Episode",
+        clips_dir: document.getElementById("singleClipsDir").value,
+        out_xml: outMp4.replace(/\.mp4$/i, "") + ".xml"
+      });
+      logSingle("XML Exported: " + res.xml_path);
+      showToast("Timeline XML exported!");
+    } catch (err) {
+      logSingle("XML Error: " + err.message);
+    }
+  });
+
+  document.getElementById("btnSaveBatch").addEventListener("click", async () => {
+    const ch = document.getElementById("batchChannel").value;
+    const days = [];
+    document.querySelectorAll("[data-batch-day]").forEach((inp) => {
+      const v = inp.value.trim();
+      if (v) {
+        const d = Number(inp.getAttribute("data-batch-day"));
+        days.push({ day_number: d, clips_dir: v, title: ch + " Day 0" + d });
+      }
+    });
+    if (!days.length) {
+      showToast("Enter at least one Day clips folder.");
+      return;
+    }
+    try {
+      const res = await callTool("setup_se_day1_to_7_batch", {
+        channel_key: ch,
+        days_json: JSON.stringify(days),
+        output_root: document.getElementById("batchOutRoot").value
+      });
+      if (res.state) applyState(res.state);
+      showToast("Queued " + days.length + " day(s) in Day 1-7 Batch!");
+    } catch (err) {
+      showToast(err.message);
+    }
+  });
+
+  document.getElementById("btnRunBatch").addEventListener("click", async () => {
+    try {
+      const res = await callTool("manage_se_batch_queue", {
+        action: "run",
+        emergency_local_override: document.getElementById("chkEmergencyOverride").checked
+      });
+      if (res.state) applyState(res.state);
+      showToast("Day 1-7 Batch finished!");
+    } catch (err) {
+      showToast(err.message);
+    }
+  });
+
+  document.getElementById("btnResumeBatch").addEventListener("click", async () => {
+    try {
+      const res = await callTool("manage_se_batch_queue", {
+        action: "resume",
+        emergency_local_override: document.getElementById("chkEmergencyOverride").checked
+      });
+      if (res.state) applyState(res.state);
+      showToast("Day 1-7 Batch resumed!");
+    } catch (err) {
+      showToast(err.message);
+    }
+  });
+
+  document.getElementById("btnClearBatch").addEventListener("click", async () => {
+    try {
+      const res = await callTool("manage_se_batch_queue", { action: "clear" });
+      if (res.state) applyState(res.state);
+      showToast("Batch queue cleared.");
+    } catch (err) {
+      showToast(err.message);
+    }
+  });
+
+  document.getElementById("btnCreateChannel").addEventListener("click", async () => {
+    const name = document.getElementById("newChName").value.trim();
+    if (!name) { showToast("Channel name is required."); return; }
+    try {
+      const res = await callTool("add_custom_se_channel", {
+        name,
+        pool: document.getElementById("newChPool").value,
+        clip_duration_range: document.getElementById("newChDur").value,
+        ypp_prop_cap: Number(document.getElementById("newChCap").value || 4),
+        primary_hex: document.getElementById("newChPrimary").value,
+        secondary_hex: document.getElementById("newChSecondary").value,
+        bgm_mood: document.getElementById("newChBgm").value,
+        subtitles_enabled: document.getElementById("newChSubs").checked
+      });
+      if (res.state) applyState(res.state);
+      document.getElementById("newChName").value = "";
+      showToast("Custom Slow English channel created!");
+    } catch (err) {
+      showToast(err.message);
+    }
+  });
+
+  document.getElementById("btnRunQc").addEventListener("click", async () => {
+    try {
+      const res = await callTool("run_se_kids_qc", {
+        video_path: document.getElementById("qcVideoPath").value,
+        channel_key: document.getElementById("qcChannel").value
+      });
+      document.getElementById("qcMemoryLog").textContent = JSON.stringify(res, null, 2);
+      showToast(res.passed ? "Kids & Lip-Sync QC PASSED!" : "QC FAILED — inspect report!");
+    } catch (err) {
+      showToast(err.message);
+    }
+  });
+
+  document.getElementById("btnVerifyFinal").addEventListener("click", async () => {
+    try {
+      const res = await callTool("verify_se_final_video", {
+        video_path: document.getElementById("qcVideoPath").value,
+        channel_key: document.getElementById("qcChannel").value
+      });
+      document.getElementById("qcMemoryLog").textContent = JSON.stringify(res, null, 2);
+      showToast(res.passed ? "FINAL VERIFY PASS — Disconnect Colab GPU!" : "FINAL VERIFY FAILED!");
+    } catch (err) {
+      showToast(err.message);
+    }
+  });
+
+  document.getElementById("btnSaveLesson").addEventListener("click", async () => {
+    const txt = document.getElementById("lessonText").value.trim();
+    if (!txt) { showToast("Enter a lesson note first."); return; }
+    try {
+      const res = await callTool("add_se_editing_lesson", {
+        channel_key: document.getElementById("lessonChannel").value,
+        category: document.getElementById("lessonCategory").value,
+        lesson_text: txt
+      });
+      if (res.state) applyState(res.state);
+      document.getElementById("lessonText").value = "";
+      showToast("Lesson saved to isolated memory & _EDIT_SKILL.md!");
+    } catch (err) {
+      showToast(err.message);
+    }
+  });
+
+  // Boot
+  renderBatchInputs();
+  applyState(studioState);
+  if (isEmbeddedMcp) {
+    rpc("ui/initialize", {
+      appInfo: { name: "slow-english-video-editor", version: "12.0.0" },
+      appCapabilities: {},
+      protocolVersion: "2026-01-26"
+    }, 6000).then(() => callTool("check_preflight_mcp_gpu_gate", { emergency_local_override: false }))
+      .then((pf) => {
+        studioState.preflight = pf;
+        updateGateUI(pf);
+      }).catch(() => {});
+  }
+</script>
+</body>
+</html>

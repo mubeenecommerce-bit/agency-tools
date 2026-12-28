@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>SE_11 Baby Mischief Sparkle Pop</title>
+<style>
+  html, body { margin: 0; padding: 0; width: 1920px; height: 1080px; background: transparent; overflow: hidden; font-family: 'Segoe UI', 'Arial Rounded MT Bold', sans-serif; }
+  .pop { position: absolute; top: 48px; left: 56px; background: #FFFBEB; border: 5px solid #F59E0B; border-radius: 30px; padding: 18px 32px; box-shadow: 0 14px 32px rgba(245, 158, 11, 0.32); }
+  .ex { font-size: 46px; font-weight: 900; color: #F59E0B; line-height: 1.05; }
+  .sub { font-size: 24px; font-weight: 800; color: #0F172A; margin-top: 4px; }
+</style>
+</head>
+<body>
+  <div class="pop" id="pop">
+    <div class="ex" id="exclamation">UH-OH!</div>
+    <div class="sub" id="subtext">What did baby do?</div>
+  </div>
+  <script>
+    const q = new URLSearchParams(location.search);
+    const p = Object.assign({
+      exclamation: q.get("exclamation") || "UH-OH!",
+      subtext: q.get("subtext") || "What did baby do?",
+      accent: q.get("accent") || "#F59E0B"
+    }, window.SE_PARAMS || {});
+    document.getElementById("exclamation").textContent = p.exclamation;
+    document.getElementById("subtext").textContent = p.subtext;
+    document.getElementById("exclamation").style.color = p.accent;
+    document.getElementById("pop").style.borderColor = p.accent;
+  </script>
+</body>
+</html>

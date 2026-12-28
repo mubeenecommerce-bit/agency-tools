@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>SE_07 Listen and Repeat Prompt</title>
+<style>
+  html, body { margin: 0; padding: 0; width: 1920px; height: 1080px; background: transparent; overflow: hidden; font-family: 'Segoe UI', 'Arial Rounded MT Bold', sans-serif; }
+  .box { position: absolute; top: 48px; right: 56px; width: 520px; background: rgba(255, 251, 245, 0.97); border: 4px solid #0284C7; border-radius: 26px; padding: 22px 30px; box-shadow: 0 16px 36px rgba(15, 23, 42, 0.22); }
+  .hdr { display: flex; align-items: center; gap: 12px; color: #0284C7; font-size: 24px; font-weight: 900; text-transform: uppercase; letter-spacing: 0.8px; }
+  .dot { width: 16px; height: 16px; border-radius: 50%; background: #10B981; }
+  .phrase { font-size: 38px; font-weight: 900; color: #0F172A; margin-top: 10px; line-height: 1.2; }
+  .hint { font-size: 23px; font-weight: 700; color: #64748B; margin-top: 8px; }
+</style>
+</head>
+<body>
+  <div class="box" id="box">
+    <div class="hdr"><span class="dot"></span><span id="hdrText">LISTEN &amp; REPEAT</span></div>
+    <div class="phrase" id="phrase">"Can I help you?"</div>
+    <div class="hint" id="hint">Say it slowly out loud!</div>
+  </div>
+  <script>
+    const q = new URLSearchParams(location.search);
+    const p = Object.assign({
+      phrase: q.get("phrase") || '"Can I help you?"',
+      hint: q.get("hint") || "Say it slowly out loud!",
+      accent: q.get("accent") || "#0284C7"
+    }, window.SE_PARAMS || {});
+    document.getElementById("phrase").textContent = p.phrase;
+    document.getElementById("hint").textContent = p.hint;
+    document.getElementById("box").style.borderColor = p.accent;
+  </script>
+</body>
+</html>

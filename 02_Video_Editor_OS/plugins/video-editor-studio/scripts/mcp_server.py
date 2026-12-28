@@ -1,4 +1,11 @@
-"""Antigravity Sidebar & In-Chat MCP App Server for Video Editor Studio v1.0."""
+"""Antigravity Sidebar & In-Chat MCP App Server for Video Editor Studio v10.1.
+
+Preserves 100% backward compatibility with all existing MCP tool names while adding
+v10.1 Dual-Mode Strict Isolation (`faceless` vs `slow_english`), Multi-Video Crash-Safe
+Batch Queue (`batch_edit_queue.py`), Auto-Plug Channel Onboarding (`on_new_channel_added.py`),
+5-Gate Missing-Skill Auto-Installer (`auto_skill_resolver.py`), Market-Proof Auto-Updater
+(`market_proof_updater.py`), and `VIDEO_EDITOR_MASTER_DB` + `VIDEO_EDITOR_MASTER_BIBLE` telemetry.
+"""
 
 from __future__ import annotations
 
@@ -18,15 +25,20 @@ GUI_DIR = STUDIO_ROOT / "gui"
 if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 
+import add_editor_channel as adder  # noqa: E402
+import auto_skill_resolver as skill_res  # noqa: E402
+import batch_edit_queue as bqueue  # noqa: E402
 import channel_registry as reg  # noqa: E402
 import channel_style_store as cstore  # noqa: E402
 import clip_inspector as ci  # noqa: E402
 import completed_tracker as tracker  # noqa: E402
 import edit_recipe as er  # noqa: E402
-import motion_overlay_renderer as mor  # noqa: E402
 import error_hub  # noqa: E402
 import ffmpeg_renderer as renderer  # noqa: E402
+import market_proof_updater as mpu  # noqa: E402
 import media_tools as mt  # noqa: E402
+import motion_overlay_renderer as mor  # noqa: E402
+import on_new_channel_added as autoplug  # noqa: E402
 import pc_browser  # noqa: E402
 import qc_auditor as qc  # noqa: E402
 import setup_job  # noqa: E402
@@ -41,8 +53,8 @@ PANE_META = {
     "ui": {"resourceUri": APP_URI},
     "com.google.antigravity/ui": {
         "entrypoints": [
-            {"type": "aux_pane", "title": "Video Editor Studio"},
-            {"type": "global", "title": "Video Editor Studio"},
+            {"type": "aux_pane", "title": "Video Editor Studio v10.1"},
+            {"type": "global", "title": "Video Editor Studio v10.1"},
         ]
     },
 }
@@ -59,38 +71,93 @@ def _tool_result(summary_text: str, data: dict[str, Any]) -> CallToolResult:
     )
 
 
+def _load_json_safe(path: Path, default: Any = None) -> Any:
+    if path.is_file():
+        try:
+            return json.loads(path.read_text(encoding="utf-8"))
+        except Exception:
+            pass
+    return default
+
+
 def _get_active_job() -> dict[str, Any] | None:
     jp = STUDIO_ROOT / "workspace" / "active_job.json"
-    if not jp.exists():
-        return None
-    try:
-        return json.loads(jp.read_text(encoding="utf-8"))
-    except Exception:
-        return None
+    return _load_json_safe(jp, None)
+
+
+def _collect_v10_vault_and_evolution() -> dict[str, Any]:
+    edit_skills_dir = STUDIO_ROOT / "channel_edit_skills"
+    edit_skills = []
+    if edit_skills_dir.is_dir():
+        for f in sorted(edit_skills_dir.glob("*_EDIT_SKILL.md")):
+            edit_skills.append({
+                "file": f.name,
+                "path": str(f),
+                "size_kb": round(f.stat().st_size / 1024, 1),
+            })
+
+    vault_raw = _load_json_safe(STUDIO_ROOT / "skills_vault" / "VAULT_INDEX.json", {}) or {}
+    raw_sk = vault_raw.get("skills", [])
+    vault_skills = (
+        raw_sk if isinstance(raw_sk, list)
+        else ([dict(v, skill_id=k) for k, v in raw_sk.items()] if isinstance(raw_sk, dict) else [])
+    )
+
+    cat_v10 = _load_json_safe(STUDIO_ROOT / "motion_templates_v10" / "CATALOG_40_TEMPLATES.json", {}) or {}
+    raw_tp = cat_v10.get("templates", [])
+    templates_v10 = (
+        raw_tp if isinstance(raw_tp, list)
+        else ([dict(v, template_id=k) for k, v in raw_tp.items()] if isinstance(raw_tp, dict) else [])
+    )
+
+    evo_p = STUDIO_ROOT / "memory" / "daily_editor_evolution_log.md"
+    evo_tail = ""
+    if evo_p.is_file():
+        lines = evo_p.read_text(encoding="utf-8", errors="ignore").splitlines()
+        evo_tail = "\n".join(lines[-28:])
+
+    db_cfg = _load_json_safe(STUDIO_ROOT / "database" / "editor_db_config.json", {}) or {}
+    return {
+        "edit_skills": edit_skills,
+        "vault_skills": vault_skills,
+        "templates_v10": templates_v10,
+        "templates_v10_count": len(templates_v10),
+        "evolution_log_tail": evo_tail,
+        "editor_db_config": db_cfg,
+    }
 
 
 def _get_studio_state() -> dict[str, Any]:
     job = _get_active_job()
     q_items = (job or {}).get("batch_items", [])
+    all_channels = list(reg.load_all_channels().values())
+    fl_channels = [c for c in all_channels if c.get("workflow_type") == "faceless"]
+    se_channels = [c for c in all_channels if c.get("workflow_type") == "slow_english"]
+    v10_meta = _collect_v10_vault_and_evolution()
     return {
+        "version": "10.1.0",
         "studio_root": str(STUDIO_ROOT),
         "ffmpeg_path": mt.find_ffmpeg(),
         "ffprobe_path": mt.find_ffprobe(),
         "config": reg.load_editor_config(),
-        "channels": list(reg.load_all_channels().values()),
+        "channels": all_channels,
+        "faceless_channels": fl_channels,
+        "slow_english_channels": se_channels,
         "competitor_pools": reg.COMPETITOR_POOLS,
         "active_job": job,
+        "batch_queue": bqueue.get_queue_status(),
         "issues": error_hub.diagnose_studio_health(STUDIO_ROOT, q_items),
         "completed_summary": tracker.get_today_summary(STUDIO_ROOT),
         "job_progress": tracker.get_job_progress(STUDIO_ROOT),
+        **v10_meta,
     }
 
 
 @mcp.resource(
     APP_URI,
-    name="Video Editor Studio",
-    title="Video Editor Studio",
-    description="Antigravity In-Chat & Sidebar Video Editor Studio (10 Slow English + 7 Faceless)",
+    name="Video Editor Studio v10.1",
+    title="Video Editor Studio v10.1",
+    description="Antigravity In-Chat & Sidebar Video Editor Studio v10.1 (Strict Dual-Mode: Faceless Autonomous Motion Studio vs Slow English Family Studio)",
     mime_type="text/html;profile=mcp-app",
     meta={"ui": {"prefersBorder": False}},
 )
@@ -100,21 +167,21 @@ def app_html() -> str:
 
 @mcp.tool(
     name="open_editor_studio",
-    title="Open Video Editor Studio (In-Chat)",
-    description="Open the Video Editor Studio GUI inline inside Antigravity chat.",
+    title="Open Video Editor Studio v10.1 (In-Chat)",
+    description="Open the Video Editor Studio v10.1 GUI inline inside Antigravity chat (Strict Faceless vs Slow English Mode Switcher).",
     meta=INLINE_META,
 )
 def open_editor_studio() -> CallToolResult:
     return _tool_result(
-        "Video Editor Studio v2.0 open ho gaya hai (Zero-Drift Whisper Sync · Per-Channel style.md · XML · Independent VERIFY VIDEO).",
+        "Video Editor Studio v10.1 open ho gaya hai (Strict Mode Switcher: Faceless Autonomous Motion Studio v10.1 vs Slow English Family Studio · Batch Queue · Auto-Plug · Vault & Market-Proof Updater).",
         _get_studio_state(),
     )
 
 
 @mcp.tool(
     name="open_editor_pane",
-    title="Open Video Editor Studio",
-    description="Open Video Editor Studio inside Antigravity sidebar/aux pane.",
+    title="Open Video Editor Studio v10.1",
+    description="Open Video Editor Studio v10.1 inside Antigravity sidebar/aux pane.",
     meta=PANE_META,
 )
 def open_editor_pane() -> CallToolResult:
@@ -123,7 +190,14 @@ def open_editor_pane() -> CallToolResult:
 
 @mcp.tool(name="get_studio_state", meta=APP_ONLY_META)
 def get_studio_state() -> CallToolResult:
-    return _tool_result("Loaded editor state.", _get_studio_state())
+    return _tool_result("Loaded Video Editor Studio v10.1 state.", _get_studio_state())
+
+
+@mcp.tool(name="set_workspace_mode", meta=APP_ONLY_META)
+def set_workspace_mode(workflow_type: str = "faceless") -> CallToolResult:
+    wf = reg.normalize_workflow_type(workflow_type, strict=True)
+    cfg = reg.save_editor_config({"active_workspace_mode": wf})
+    return _tool_result(f"Switched isolated workspace to {wf}.", {"active_workspace_mode": wf, "config": cfg, "state": _get_studio_state()})
 
 
 @mcp.tool(name="save_editor_settings", meta=BOTH_META)
@@ -222,7 +296,8 @@ def analyze_competitor(
     meta=BOTH_META,
 )
 def inspect_clips(clips_dir: str, vo_audio_path: str = "", niche: str = "slow_english") -> CallToolResult:
-    res = ci.inspect_clips_folder(clips_dir=clips_dir, vo_audio_path=vo_audio_path, niche=niche, make_sheet=True)
+    wf = reg.normalize_workflow_type(niche, strict=False)
+    res = ci.inspect_clips_folder(clips_dir=clips_dir, vo_audio_path=vo_audio_path, niche=wf, make_sheet=True)
     return _tool_result(
         f"Inspected {res.get('clips_count', 0)} clips ({res.get('total_clips_duration_sec', 0)}s). Issues: {len(res.get('issues', []))}"
         if res.get("ok") else res.get("error", "Error"),
@@ -236,10 +311,11 @@ def inspect_clips(clips_dir: str, vo_audio_path: str = "", niche: str = "slow_en
     meta=BOTH_META,
 )
 def scan_music_library(music_dir: str = "", niche: str = "slow_english", sfx_dir: str = "") -> CallToolResult:
+    wf = reg.normalize_workflow_type(niche, strict=False)
     cfg = reg.load_editor_config()
-    target_music = music_dir.strip() or (cfg["faceless_music_dir"] if niche == "faceless" else cfg["slow_english_music_dir"])
+    target_music = music_dir.strip() or (cfg["faceless_music_dir"] if wf == "faceless" else cfg["slow_english_music_dir"])
     target_sfx = sfx_dir.strip() or cfg["sfx_dir"]
-    res = ci.scan_music_folder(target_music, niche=niche, sfx_dir=target_sfx)
+    res = ci.scan_music_folder(target_music, niche=wf, sfx_dir=target_sfx)
     return _tool_result(
         f"Scanned {res['tracks_count']} BGM tracks + {res['sfx_count']} built-in SFX. Pending moods: {', '.join(res['pending_moods_to_download']) or 'None'}",
         res,
@@ -248,7 +324,7 @@ def scan_music_library(music_dir: str = "", niche: str = "slow_english", sfx_dir
 
 @mcp.tool(
     name="add_custom_channel",
-    description="Add custom Slow English or Faceless editing channel preset.",
+    description="Add custom Slow English or Faceless editing channel preset with strict workflow_type isolation.",
     meta=BOTH_META,
 )
 def add_custom_channel(
@@ -261,9 +337,11 @@ def add_custom_channel(
     competitor_urls: list[str] | None = None,
     notes: str = "",
 ) -> CallToolResult:
+    wf = reg.normalize_workflow_type(niche, strict=True)
     entry = reg.save_custom_channel(
         name=name,
-        niche=niche,
+        niche=wf,
+        workflow_type=wf,
         handle=handle,
         target_clip_seconds=target_clip_seconds,
         xfade=xfade,
@@ -271,12 +349,12 @@ def add_custom_channel(
         competitor_urls=competitor_urls,
         notes=notes,
     )
-    return _tool_result(f"Custom channel '{name}' added.", {"channel": entry, "state": _get_studio_state()})
+    return _tool_result(f"Isolated {wf} channel '{name}' added.", {"channel": entry, "state": _get_studio_state()})
 
 
 @mcp.tool(
     name="setup_editor_job",
-    description="Lock 1 or more Slow English / Faceless videos into workspace/active_job.json (Hydrogen Medium Sequential default).",
+    description="Lock 1 or more Slow English / Faceless videos into workspace/active_job.json (enforcing strict workflow_type per item).",
     meta=BOTH_META,
 )
 def setup_editor_job(
@@ -285,6 +363,11 @@ def setup_editor_job(
     month_name: str = "",
     local_root: str = "",
 ) -> CallToolResult:
+    for it in items:
+        ch_key = str(it.get("channel_key") or "robert")
+        wf_hint = str(it.get("workflow_type") or it.get("niche") or "")
+        if wf_hint:
+            reg.assert_workflow_isolation(ch_key, wf_hint)
     job = setup_job.create_editor_job(items_input=items, use_swarm=use_swarm, month_name=month_name, local_root=local_root)
     tracker.init_job_progress(STUDIO_ROOT, job, status="running")
     return _tool_result(
@@ -466,9 +549,6 @@ def get_job_progress() -> CallToolResult:
     return _tool_result(f"{prog['status']} ({prog['percent']}%)", {"job_progress": prog})
 
 
-# -----------------------------------------------------------------------------
-# v2.0 ZERO-DRIFT SYNC, PER-CHANNEL STYLE, XML & INDEPENDENT VERIFIER TOOLS
-# -----------------------------------------------------------------------------
 @mcp.tool(
     name="get_channel_style",
     description="Read isolated per-channel channels/<key>/style.md & lessons.md (never mixes channels!).",
@@ -512,12 +592,13 @@ def build_sync_shot_list(
     niche: str = "faceless",
     whisper_model: str = "base",
 ) -> CallToolResult:
-    clips_info = ci.inspect_clips_folder(clips_dir=clips_dir, vo_audio_path=vo_audio_path, niche=niche, make_sheet=False)
+    wf = reg.normalize_workflow_type(niche, strict=False)
+    clips_info = ci.inspect_clips_folder(clips_dir=clips_dir, vo_audio_path=vo_audio_path, niche=wf, make_sheet=False)
     if not clips_info.get("ok"):
         return _tool_result(clips_info.get("error", "Clips error"), clips_info)
     sl = se.build_shot_list(
         channel_key=channel_key,
-        niche=niche,
+        niche=wf,
         clips_info=clips_info,
         output_dir=output_dir,
         whisper_model=whisper_model,
@@ -593,12 +674,15 @@ def scan_multi_video_root_tool(root_dir: str, default_channel_key: str = "robert
 
 @mcp.tool(
     name="list_motion_templates",
-    description="List all 10 reusable Faceless motion graphic templates + Slow English vocab_popup_card and supported themes.",
+    description="List v10.1 40+ Broadcast Motion Templates (motion_templates_v10/CATALOG_40_TEMPLATES.json) + legacy v9 manifest.",
     meta=BOTH_META,
 )
 def list_motion_templates_tool() -> CallToolResult:
     mf = mor.load_manifest()
-    return _tool_result(f"Loaded {len(mf.get('templates', {}))} motion templates.", mf)
+    v10 = _load_json_safe(STUDIO_ROOT / "motion_templates_v10" / "CATALOG_40_TEMPLATES.json", {}) or {}
+    combined = {**mf, "v10_catalog": v10}
+    v10_cnt = len(v10.get("templates", []))
+    return _tool_result(f"Loaded {v10_cnt} v10.1 templates + {len(mf.get('templates', {}))} legacy templates.", combined)
 
 
 @mcp.tool(
@@ -635,7 +719,7 @@ def render_30s_motion_sample_tool(
 
 @mcp.tool(
     name="check_channel_mastery",
-    description="Inspect v2.2 skill_memory.json, Mastery Level (0-3), proof_streak, analyzed_refs count, and 14-day/10-video Freshness Clock reminder for a channel.",
+    description="Inspect skill_memory.json, Mastery Level (0-3), proof_streak, analyzed_refs count, and 14-day/10-video Freshness Clock reminder for a channel.",
     meta=BOTH_META,
 )
 def check_channel_mastery_tool(channel_key: str) -> CallToolResult:
@@ -650,7 +734,7 @@ def check_channel_mastery_tool(channel_key: str) -> CallToolResult:
 
 @mcp.tool(
     name="check_intake_gates",
-    description="Run v2.2 Compulsory Asset Intake Gate check (real BGM tracks, Faceless VO, first-time reference video) before starting an edit job.",
+    description="Run Compulsory Asset Intake Gate check (real BGM tracks, Faceless VO, first-time reference video) before starting an edit job.",
     meta=BOTH_META,
 )
 def check_intake_gates_tool(
@@ -660,13 +744,14 @@ def check_intake_gates_tool(
     reference_video_path: str = "",
     allow_fallback_override: bool = False,
 ) -> CallToolResult:
-    ch = reg.load_all_channels().get(channel_key, {"key": channel_key, "niche": "slow_english"})
+    ch = reg.load_all_channels().get(channel_key, {"key": channel_key, "niche": "slow_english", "workflow_type": "slow_english"})
     cfg = reg.load_editor_config()
-    music_dir = cfg.get("faceless_music_dir") if ch.get("niche") == "faceless" else cfg.get("slow_english_music_dir")
+    wf = ch.get("workflow_type") or ch.get("niche", "slow_english")
+    music_dir = cfg.get("faceless_music_dir") if wf == "faceless" else cfg.get("slow_english_music_dir")
     res = setup_job.check_compulsory_intake_gates(
         {
             "channel_key": channel_key,
-            "niche": ch.get("niche", "slow_english"),
+            "niche": wf,
             "clips_dir": clips_dir,
             "vo_audio_path": vo_audio_path,
             "reference_video_path": reference_video_path,
@@ -678,6 +763,126 @@ def check_intake_gates_tool(
     return _tool_result(msg, res)
 
 
+# =============================================================================
+# v10.1 NEW AUTONOMOUS MODULES: AUTO-PLUG, 5-GATE SKILL RESOLVER, MARKET-PROOF & BATCH QUEUE
+# =============================================================================
+@mcp.tool(
+    name="auto_plug_channel",
+    description="v10.1 Module 1 Auto-Plug Hook: Run reference motion forensics, 5-Gate missing-skill check, generate _EDIT_SKILL.md, and sync to VIDEO_EDITOR_MASTER_DB & VIDEO_EDITOR_MASTER_BIBLE.",
+    meta=BOTH_META,
+)
+def auto_plug_channel_tool(
+    channel_slug: str,
+    channel_name: str = "",
+    workflow: str = "faceless",
+    ref: str = "",
+    channel_id: str = "",
+    ast_style: str = "",
+    palette: str = "",
+    extra_needs: str = "",
+    dry_run: bool = False,
+) -> CallToolResult:
+    extra = [x.strip() for x in extra_needs.split(",") if x.strip()]
+    res = autoplug.run_auto_plug(
+        channel_slug=channel_slug,
+        channel_name=channel_name,
+        workflow=workflow,
+        ref=ref,
+        channel_id=channel_id,
+        ast_style=ast_style,
+        palette=palette,
+        extra_needs=extra,
+        skip_cloud=dry_run,
+        dry_run=dry_run,
+    )
+    return _tool_result(
+        f"Auto-Plug {'(DRY-RUN) ' if dry_run else ''}complete for {res['channel_id']} ({res['workflow_type']}): Gaps={res['gap_summary']['missing_gap_count']}",
+        {"auto_plug": res, "state": _get_studio_state()},
+    )
+
+
+@mcp.tool(
+    name="resolve_missing_skill",
+    description="v10.1 Module 2 5-Gate Missing-Skill Auto-Installer: Grade registry skills across Gates 1-5 and install or scaffold brand HTML/SVG template.",
+    meta=BOTH_META,
+)
+def resolve_missing_skill_tool(
+    need_query: str,
+    channel_id: str = "CH_CUSTOM",
+    workflow: str = "faceless",
+    palette: str = "#0F172A,#334155,#D97706",
+    dry_run: bool = False,
+) -> CallToolResult:
+    pal = [x.strip() for x in palette.split(",") if x.strip()]
+    res = skill_res.resolve_missing_need(
+        need_query=need_query,
+        channel_id=channel_id,
+        workflow_type=workflow,
+        palette_hex=pal,
+        dry_run=dry_run,
+    )
+    return _tool_result(f"Skill Resolver: {res.get('resolution')}", {"resolver": res, "state": _get_studio_state()})
+
+
+@mcp.tool(
+    name="run_market_proof_check",
+    description="v10.1 Module 3 Market-Proof Auto-Updater: Run --check-only, --apply-safe (with pre-update backup snapshot & instant auto-rollback), or --weekly-market-scan.",
+    meta=BOTH_META,
+)
+def run_market_proof_check_tool(
+    mode: str = "check_only",
+    skip_cloud: bool = False,
+) -> CallToolResult:
+    clean_mode = mode if mode in ("check_only", "apply_safe", "weekly_market_scan") else "check_only"
+    res = mpu.run_updater(mode=clean_mode, skip_cloud=skip_cloud)
+    return _tool_result(
+        f"Market-Proof Updater ({clean_mode}): {res.get('status')}",
+        {"updater": res, "state": _get_studio_state()},
+    )
+
+
+@mcp.tool(
+    name="manage_batch_queue",
+    description="v10.1 Crash-Safe Multi-Video Batch Queue (`batch_edit_queue.py`): action in [status, add, run, resume, clear] with strict workflow_type isolation per job.",
+    meta=BOTH_META,
+)
+def manage_batch_queue_tool(
+    action: str = "status",
+    channel: str = "",
+    workflow: str = "",
+    title: str = "",
+    clips_dir: str = "",
+    vo_audio: str = "",
+    ref_video: str = "",
+    fps: int = 30,
+    resolution: str = "1080p",
+    dry_run: bool = False,
+) -> CallToolResult:
+    act = action.strip().lower()
+    if act == "add":
+        res = bqueue.add_job(
+            channel=channel,
+            workflow_type=workflow,
+            title=title,
+            clips_dir=clips_dir,
+            vo_audio=vo_audio,
+            ref_video=ref_video,
+            fps=fps,
+            resolution=resolution,
+        )
+        msg = f"Queued {res['job']['job_id']} [{res['job']['workflow_badge']}]"
+    elif act in ("run", "resume"):
+        res = bqueue.run_queue(resume=(act == "resume"), dry_run=dry_run)
+        msg = f"Batch Queue {res.get('queue_status')}: {res.get('completed_count')}/{res.get('total_count')} complete"
+    elif act == "clear":
+        res = bqueue.clear_queue()
+        msg = "Cleared batch queue."
+    else:
+        res = bqueue.get_queue_status()
+        msg = f"Batch Queue: {res.get('total_count', 0)} job(s) ({res.get('queue_status')})"
+    return _tool_result(msg, {"batch": res, "state": _get_studio_state()})
+
+
 def main() -> None:
     cfg = reg.load_editor_config()
     sfx_dir = cfg.get("sfx_dir")
@@ -687,6 +892,7 @@ def main() -> None:
             sfx_gen.ensure_builtin_bgm_fallbacks(sfx_dir)
         except Exception:
             pass
+    adder.register_extra_ast_channels(dry_run=False)
     parser = argparse.ArgumentParser()
     parser.add_argument("--data_dir", default="")
     parser.parse_args()

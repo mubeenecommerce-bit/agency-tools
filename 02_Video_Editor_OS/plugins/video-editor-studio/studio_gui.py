@@ -1,850 +1,660 @@
-"""Flagship Native Windows Desktop GUI for Video Editor Studio v1.0 (Zero HTML)."""
+"""Flagship Standalone Desktop & Web Broadcast GUI for Video Editor Studio OS v10.1.
+
+Enforces USER RULE #1 — TOP-LEVEL STRICT MODE SWITCHER with TWO COMPLETELY ISOLATED WORKSPACES:
+  1. `🎬 FACELESS AUTONOMOUS MOTION STUDIO (v10.1)` — lists ONLY Faceless channels
+     (CH_001..CH_016 + AST_001..003 + custom Faceless; NEVER lists Tony Baby, Anna, Robert, etc.)
+  2. `🗣️ SLOW ENGLISH FAMILY STUDIO (Isolated)` — lists ONLY the 10 Slow English channels
+     (Tony Baby, Anna/Naughty Daisy, Robert, Miller Baby, Watson, Jack, Carter, Andrew, Miller GvB, Husky;
+      NEVER lists Born in Lore, Lost Motors, or Faceless X-Ray Code-Rescue rules!)
+
+Also hosts an embedded local HTTP REST server serving `gui/video_editor_v10_gui.html`
+so the user can work in EITHER the Native Windows Dark Broadcast App OR the Web Broadcast Studio!
+"""
 
 from __future__ import annotations
 
+import argparse
 import json
 import os
 import sys
 import threading
 import tkinter as tk
+import webbrowser
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from tkinter import filedialog, messagebox, scrolledtext, ttk
 from typing import Any
 
 STUDIO_ROOT = Path(__file__).resolve().parent
 SCRIPTS_DIR = STUDIO_ROOT / "scripts"
+GUI_HTML_PATH = STUDIO_ROOT / "gui" / "video_editor_v10_gui.html"
+
 if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 
+import add_editor_channel as adder  # noqa: E402
+import batch_edit_queue as bqueue  # noqa: E402
 import channel_registry as reg  # noqa: E402
-import clip_inspector as ci  # noqa: E402
 import completed_tracker as tracker  # noqa: E402
-import edit_recipe as er  # noqa: E402
-import error_hub  # noqa: E402
-import ffmpeg_renderer as renderer  # noqa: E402
+import market_proof_updater as mpu  # noqa: E402
 import media_tools as mt  # noqa: E402
+import on_new_channel_added as autoplug  # noqa: E402
 import pc_browser  # noqa: E402
-import qc_auditor as qc  # noqa: E402
 import setup_job  # noqa: E402
-import sfx_generator as sfx_gen  # noqa: E402
-import style_profiler as sp  # noqa: E402
-
-HELP_GUIDES = {
-    1: "Phase 1 (Clips & Queue):\n1. Slow English ya Faceless chunein aur apna Channel select karein.\n2. Worker Clips Folder chunein (Faceless ho to Voiceover audio bhi select karein).\n3. Ek sath 5-7 folders add karne ke liye 'Bulk Add Subfolders' dabayein.\n4. Koi bhi folder ya file par click karke Explorer/Windows mein edit kar sakte hain.",
-    2: "Phase 2 (Competitors & Reference):\n• Green box aap ke channel ke Top 2 Best Competitors dikhata hai.\n• Aap jitne chahein YouTube links ya Desktop Reference videos add kar sakte hain.\n• Agar aap ke paas koi reference video na bhi ho, system bina error chalta hai!",
-    3: "Phase 3 (Music, SFX & Output):\n• Slow English aur Faceless music folders alag set karein.\n• Built-in 6 clean WAV SFX pehle se ready hain; music aate hi Scan dabayein.\n• Koi bhi editing ghalti dobara na ho is liye neeche Rule Lesson save karein.",
-    4: "Phase 4 (Lock & Chat / Render):\n• 'Lock & Copy Command for Chat' dabayein aur Antigravity Chat mein paste karke Enter dabayein — Chat mein 4 Agents kaam complete karke Today Dashboard mein save kar denge!\n• Ya yahin se Local FFmpeg Render chala kar check karein.",
-    5: "Phase 5 (Today Done & Auto-Fix Issues):\n• Aaj kitni videos complete huin aur kis channel ki, sab yahan dikhta hai.\n• Har video ke aage 'Open Export Folder' aur 'Watch Video' button hai.\n• Koi issue ho to Auto-Fix button 1-click mein usay theek karta hai.",
-}
 
 
-class VideoEditorDesktopApp:
-    def __init__(self, root: tk.Tk) -> None:
+def build_studio_state() -> dict[str, Any]:
+    adder.register_extra_ast_channels(dry_run=False)
+    all_ch = list(reg.load_all_channels().values())
+    fl_ch = [c for c in all_ch if c.get("workflow_type") == "faceless"]
+    se_ch = [c for c in all_ch if c.get("workflow_type") == "slow_english"]
+
+    skills_dir = STUDIO_ROOT / "channel_edit_skills"
+    edit_skills = [
+        {"file": f.name, "path": str(f), "size_kb": round(f.stat().st_size / 1024, 1)}
+        for f in (sorted(skills_dir.glob("*_EDIT_SKILL.md")) if skills_dir.is_dir() else [])
+    ]
+
+    def _j(p: Path) -> Any:
+        if p.is_file():
+            try:
+                return json.loads(p.read_text(encoding="utf-8"))
+            except Exception:
+                pass
+        return {}
+
+    vault_raw = _j(STUDIO_ROOT / "skills_vault" / "VAULT_INDEX.json")
+    raw_sk = vault_raw.get("skills", []) if isinstance(vault_raw, dict) else []
+    vault_skills = raw_sk if isinstance(raw_sk, list) else [dict(v, skill_id=k) for k, v in raw_sk.items()]
+
+    cat_raw = _j(STUDIO_ROOT / "motion_templates_v10" / "CATALOG_40_TEMPLATES.json")
+    raw_tp = cat_raw.get("templates", []) if isinstance(cat_raw, dict) else []
+    templates_v10 = raw_tp if isinstance(raw_tp, list) else [dict(v, template_id=k) for k, v in raw_tp.items()]
+
+    evo_p = STUDIO_ROOT / "memory" / "daily_editor_evolution_log.md"
+    evo_tail = "\n".join(evo_p.read_text(encoding="utf-8", errors="ignore").splitlines()[-25:]) if evo_p.is_file() else ""
+    db_cfg = _j(STUDIO_ROOT / "database" / "editor_db_config.json")
+
+    return {
+        "version": "10.1.0",
+        "studio_root": str(STUDIO_ROOT),
+        "ffmpeg_path": mt.find_ffmpeg(),
+        "config": reg.load_editor_config(),
+        "channels": all_ch,
+        "faceless_channels": fl_ch,
+        "slow_english_channels": se_ch,
+        "batch_queue": bqueue.get_queue_status(),
+        "edit_skills": edit_skills,
+        "vault_skills": vault_skills,
+        "templates_v10": templates_v10,
+        "evolution_log_tail": evo_tail,
+        "editor_db_config": db_cfg,
+        "completed_summary": tracker.get_today_summary(STUDIO_ROOT),
+    }
+
+
+class _BroadcastRestHandler(BaseHTTPRequestHandler):
+    def log_message(self, fmt: str, *args: Any) -> None:
+        return
+
+    def _send_json(self, data: dict[str, Any], status: int = 200) -> None:
+        raw = json.dumps(data, ensure_ascii=False).encode("utf-8")
+        self.send_response(status)
+        self.send_header("Content-Type", "application/json; charset=utf-8")
+        self.send_header("Content-Length", str(len(raw)))
+        self.end_headers()
+        self.wfile.write(raw)
+
+    def do_GET(self) -> None:
+        if self.path in ("/", "/index.html", "/video_editor_v10_gui.html"):
+            html = GUI_HTML_PATH.read_bytes()
+            self.send_response(200)
+            self.send_header("Content-Type", "text/html; charset=utf-8")
+            self.send_header("Content-Length", str(len(html)))
+            self.end_headers()
+            self.wfile.write(html)
+            return
+        if self.path == "/api/state":
+            self._send_json(build_studio_state())
+            return
+        self._send_json({"error": "Not found"}, 404)
+
+    def do_POST(self) -> None:
+        length = int(self.headers.get("Content-Length") or 0)
+        body = json.loads(self.rfile.read(length).decode("utf-8") or "{}") if length else {}
+        try:
+            if self.path == "/api/pick-folder":
+                chosen = pc_browser.pick_folder_dialog(initial_dir=body.get("initial_dir", ""))
+                self._send_json({"path": chosen})
+                return
+            if self.path == "/api/pick-file":
+                paths = pc_browser.pick_files_dialog()
+                self._send_json({"path": paths[0] if paths else ""})
+                return
+            if self.path == "/api/mcp-tool":
+                tname = str(body.get("name") or "")
+                targs = body.get("arguments") or {}
+                if tname == "get_studio_state":
+                    self._send_json(build_studio_state())
+                elif tname == "set_workspace_mode":
+                    wf = reg.normalize_workflow_type(targs.get("workflow_type", "faceless"), strict=True)
+                    cfg = reg.save_editor_config({"active_workspace_mode": wf})
+                    self._send_json({"active_workspace_mode": wf, "config": cfg, "state": build_studio_state()})
+                elif tname == "pick_windows_folder":
+                    chosen = pc_browser.pick_folder_dialog(title=targs.get("title", "Select Folder"), initial_dir=targs.get("initial_dir", ""))
+                    self._send_json({"path": chosen})
+                elif tname == "pick_windows_files":
+                    paths = pc_browser.pick_files_dialog(title=targs.get("title", "Select File"))
+                    self._send_json({"paths": paths})
+                elif tname == "open_pc_folder":
+                    self._send_json(pc_browser.open_in_explorer(targs.get("path", "")))
+                elif tname == "open_pc_file":
+                    self._send_json(pc_browser.open_file_in_windows(targs.get("path", "")))
+                elif tname == "scan_multi_video_root":
+                    self._send_json(setup_job.scan_multi_video_root(targs.get("root_dir", ""), default_channel_key=targs.get("default_channel_key", "born_in_lore")))
+                elif tname == "save_editor_settings":
+                    updates = {k: v for k, v in targs.items() if v}
+                    cfg = reg.save_editor_config(updates)
+                    self._send_json({"config": cfg, "state": build_studio_state()})
+                elif tname == "setup_editor_job":
+                    items = targs.get("items") or []
+                    for it in items:
+                        reg.assert_workflow_isolation(it.get("channel_key", "robert"), it.get("workflow_type") or it.get("niche", "faceless"))
+                    job = setup_job.create_editor_job(items, use_swarm=bool(targs.get("use_swarm", False)), local_root=targs.get("local_root", ""))
+                    self._send_json({"job": job, "state": build_studio_state()})
+                elif tname == "manage_batch_queue":
+                    act = str(targs.get("action") or "status").lower()
+                    if act == "add":
+                        res = bqueue.add_job(
+                            channel=targs.get("channel", ""),
+                            workflow_type=targs.get("workflow", ""),
+                            title=targs.get("title", ""),
+                            clips_dir=targs.get("clips_dir", ""),
+                            vo_audio=targs.get("vo_audio", ""),
+                            ref_video=targs.get("ref_video", ""),
+                            fps=int(targs.get("fps") or 30),
+                            resolution=targs.get("resolution", "1080p"),
+                        )
+                    elif act in ("run", "resume"):
+                        res = bqueue.run_queue(resume=(act == "resume"), dry_run=bool(targs.get("dry_run", False)))
+                    elif act == "clear":
+                        res = bqueue.clear_queue()
+                    else:
+                        res = bqueue.get_queue_status()
+                    self._send_json({"batch": res, "state": build_studio_state()})
+                elif tname == "auto_plug_channel":
+                    extra = [x.strip() for x in str(targs.get("extra_needs") or "").split(",") if x.strip()]
+                    dry = bool(targs.get("dry_run", False))
+                    res = autoplug.run_auto_plug(
+                        channel_slug=targs.get("channel_slug", ""),
+                        channel_name=targs.get("channel_name", ""),
+                        workflow=targs.get("workflow", "faceless"),
+                        ref=targs.get("ref", ""),
+                        extra_needs=extra,
+                        skip_cloud=dry,
+                        dry_run=dry,
+                    )
+                    self._send_json({"auto_plug": res, "state": build_studio_state()})
+                elif tname == "run_market_proof_check":
+                    res = mpu.run_updater(mode=targs.get("mode", "check_only"))
+                    self._send_json({"updater": res, "state": build_studio_state()})
+                else:
+                    self._send_json({"error": f"Unsupported tool {tname}"}, 400)
+                return
+            if self.path == "/api/setup-job":
+                items = body.get("items") or ([body["item"]] if body.get("item") else [])
+                for it in items:
+                    reg.assert_workflow_isolation(it.get("channel_key", "robert"), it.get("workflow_type") or it.get("niche", "faceless"))
+                job = setup_job.create_editor_job(items, use_swarm=False)
+                self._send_json({"ok": True, "job": job, "state": build_studio_state()})
+                return
+            if self.path == "/api/batch":
+                act = str(body.get("action") or "status").lower()
+                if act == "add":
+                    res = bqueue.add_job(
+                        channel=body.get("channel", ""),
+                        workflow_type=body.get("workflow", ""),
+                        title=body.get("title", ""),
+                        clips_dir=body.get("clips_dir", ""),
+                        vo_audio=body.get("vo_audio", ""),
+                        ref_video=body.get("ref_video", ""),
+                        fps=int(body.get("fps") or 30),
+                        resolution=body.get("resolution", "1080p"),
+                    )
+                elif act in ("run", "resume"):
+                    res = bqueue.run_queue(resume=(act == "resume"), dry_run=bool(body.get("dry_run", False)))
+                elif act == "clear":
+                    res = bqueue.clear_queue()
+                else:
+                    res = bqueue.get_queue_status()
+                self._send_json({"ok": True, "batch": res, "state": build_studio_state()})
+                return
+            if self.path == "/api/autoplug":
+                extra = [x.strip() for x in str(body.get("extra_needs") or "").split(",") if x.strip()]
+                dry = bool(body.get("dry_run", False))
+                res = autoplug.run_auto_plug(
+                    channel_slug=body.get("channel_slug", ""),
+                    channel_name=body.get("channel_name", ""),
+                    workflow=body.get("workflow", "faceless"),
+                    ref=body.get("ref", ""),
+                    ast_style=body.get("ast_style", ""),
+                    palette=body.get("palette", ""),
+                    extra_needs=extra,
+                    skip_cloud=dry,
+                    dry_run=dry,
+                )
+                self._send_json({"ok": True, "auto_plug": res, "state": build_studio_state()})
+                return
+            if self.path == "/api/market-proof":
+                mode = str(body.get("mode") or "check_only")
+                res = mpu.run_updater(mode=mode)
+                self._send_json({"ok": True, "updater": res, "state": build_studio_state()})
+                return
+            self._send_json({"error": f"Unknown endpoint {self.path}"}, 404)
+        except Exception as exc:
+            self._send_json({"ok": False, "error": str(exc)}, 400)
+
+
+def start_local_web_bridge(port: int = 0) -> tuple[ThreadingHTTPServer, str]:
+    srv = ThreadingHTTPServer(("127.0.0.1", port), _BroadcastRestHandler)
+    actual_port = srv.server_address[1]
+    t = threading.Thread(target=srv.serve_forever, daemon=True)
+    t.start()
+    return srv, f"http://127.0.0.1:{actual_port}/"
+
+
+class VideoEditorV10DesktopApp:
+    def __init__(self, root: tk.Tk, web_url: str) -> None:
         self.root = root
-        self.root.title("Video Editor Studio v1.0 — Slow English & Faceless OS")
-        self.root.geometry("1300x870")
-        self.root.minsize(1060, 720)
-        self.root.configure(bg="#f1f5f9")
+        self.web_url = web_url
+        self.root.title("Video Editor Studio OS v10.1 — Strict Dual-Mode Autonomous Broadcast Studio")
+        self.root.geometry("1320x860")
+        self.root.minsize(1080, 720)
+        self.root.configure(bg="#070b14")
 
         style = ttk.Style()
         try:
             style.theme_use("clam")
         except Exception:
             pass
-        style.configure("TFrame", background="#f1f5f9")
-        style.configure("Card.TFrame", background="#ffffff", relief="solid", borderwidth=1)
-        style.configure("TLabel", background="#ffffff", foreground="#0f172a", font=("Segoe UI", 10))
-        style.configure("Header.TLabel", background="#0f172a", foreground="#f8fafc", font=("Segoe UI", 15, "bold"))
-        style.configure("Sub.TLabel", background="#0f172a", foreground="#94a3b8", font=("Segoe UI", 9))
-        style.configure("Section.TLabel", background="#ffffff", foreground="#1d4ed8", font=("Segoe UI", 10, "bold"))
-        style.configure("Primary.TButton", font=("Segoe UI", 10, "bold"), padding=7)
-        style.configure("TButton", font=("Segoe UI", 9, "bold"), padding=5)
+        style.configure("TFrame", background="#0f172a")
+        style.configure("Card.TFrame", background="#131c31", relief="solid", borderwidth=1)
+        style.configure("TLabel", background="#131c31", foreground="#f8fafc", font=("Segoe UI", 10))
+        style.configure("Section.TLabel", background="#131c31", foreground="#34d399", font=("Segoe UI", 10, "bold"))
+        style.configure("TButton", font=("Segoe UI", 9, "bold"), padding=6)
+        style.configure("TNotebook", background="#070b14", borderwidth=0)
+        style.configure("TNotebook.Tab", background="#1e293b", foreground="#cbd5e1", padding=(14, 7), font=("Segoe UI", 10, "bold"))
+        style.map("TNotebook.Tab", background=[("selected", "#10b981")], foreground=[("selected", "#04130e")])
 
-        self.cfg = reg.load_editor_config()
-        self.channels = reg.load_all_channels()
-        self.queue_items: list[dict[str, Any]] = []
-        self._filtered_channels: list[dict[str, Any]] = []
-        self._locked_once = False
-
-        self.var_niche = tk.StringVar(value="slow_english")
-        self.var_channel_name = tk.StringVar()
-        self.var_title = tk.StringVar(value="Video_01")
-        self.var_clips_dir = tk.StringVar()
-        self.var_vo_audio = tk.StringVar()
-        self.var_ref_video = tk.StringVar()
-        self.var_new_comp = tk.StringVar()
-        self.var_fps = tk.StringVar(value="60 FPS (Smooth)")
+        self.state_data = build_studio_state()
+        self.active_mode = tk.StringVar(value="faceless")
+        self.var_channel = tk.StringVar()
+        self.var_title = tk.StringVar(value="Episode_01")
+        self.var_clips = tk.StringVar()
+        self.var_vo = tk.StringVar()
+        self.var_ref = tk.StringVar()
         self.var_res = tk.StringVar(value="1080p")
-        self.var_captions = tk.BooleanVar(value=False)
-        self.var_exec_mode = tk.StringVar(value="Hydrogen Medium Sequential (Low-Token — NO /swarm)")
-        self.var_export_root = tk.StringVar(value=self.cfg["local_output_dir"])
-        self.var_se_music = tk.StringVar(value=self.cfg["slow_english_music_dir"])
-        self.var_fl_music = tk.StringVar(value=self.cfg["faceless_music_dir"])
-        self.var_sfx_dir = tk.StringVar(value=self.cfg["sfx_dir"])
-        self.var_lesson = tk.StringVar()
-        self.var_status = tk.StringVar(value=f"Ready | FFmpeg: {Path(mt.find_ffmpeg()).name} | Audio Protection Lock ON")
+        self.var_fps = tk.StringVar(value="30")
+        self.var_ap_wf = tk.StringVar(value="faceless")
+        self.var_ap_name = tk.StringVar()
+        self.var_ap_slug = tk.StringVar()
+        self.var_ap_ref = tk.StringVar()
+        self.var_ap_palette = tk.StringVar(value="#0F172A,#334155,#D97706")
+        self.var_ap_needs = tk.StringVar()
+        self.var_status = tk.StringVar(value=f"v10.1 Ready | Live Web Studio: {self.web_url}")
+        self._filtered_channels: list[dict[str, Any]] = []
 
-        self._build_ui()
-        self._refresh_channel_combo()
-        self._refresh_dashboard_and_issues()
-        self._update_flow_chain()
-        self.root.update_idletasks()
-        self.root.deiconify()
-        self.root.lift()
+        self._build_layout()
+        self._switch_mode("faceless")
 
-    def _build_ui(self) -> None:
-        hdr = tk.Frame(self.root, bg="#0f172a", padx=16, pady=9)
+    def _build_layout(self) -> None:
+        hdr = tk.Frame(self.root, bg="#0f172a", padx=16, pady=10)
         hdr.pack(fill="x")
-        ttk.Label(hdr, text="🎬 Video Editor Studio v1.0 (Native Windows Desktop OS)", style="Header.TLabel").pack(anchor="w")
-        ttk.Label(
-            hdr,
-            text="Setup Instructions Yahan Banayein → Chat Mein Edit/Swarm Chalayein → Today Dashboard Mein Finished Videos Dekhein",
-            style="Sub.TLabel",
-        ).pack(anchor="w")
+        tk.Label(hdr, text="🎬 Video Editor Studio OS v10.1 — Autonomous Motion & Self-Evolving Broadcast Studio", bg="#0f172a", fg="#f8fafc", font=("Segoe UI", 14, "bold")).pack(side="left")
+        tk.Button(hdr, text="🌐 Open Full Broadcast HTML GUI", bg="#10b981", fg="#04130e", font=("Segoe UI", 9, "bold"), relief="flat", padx=12, pady=5, command=lambda: webbrowser.open(self.web_url)).pack(side="right")
 
-        # Connected Green 5-Step Flow Bar
-        flow_frame = tk.Frame(self.root, bg="#ffffff", padx=14, pady=8, highlightbackground="#cbd5e1", highlightthickness=1)
-        flow_frame.pack(fill="x", padx=12, pady=(8, 2))
-        self._flow_nodes: list[tuple[tk.Label, tk.Frame | None]] = []
-        steps = ["1. Queue & Clips", "2. Competitors & Ref", "3. Music & Output", "4. Lock & Start Chat", "5. Today Done"]
-        for i, title in enumerate(steps):
-            lbl = tk.Label(flow_frame, text=title, bg="#e2e8f0", fg="#334155", font=("Segoe UI", 9, "bold"), padx=10, pady=4, cursor="hand2")
-            lbl.pack(side="left")
-            lbl.bind("<Button-1>", lambda _e, tab_idx=(i if i < 3 else (3 if i == 3 else 4)): self.nb.select(tab_idx))
-            line = None
-            if i < len(steps) - 1:
-                line = tk.Frame(flow_frame, bg="#cbd5e1", height=3, width=36)
-                line.pack(side="left", fill="x", expand=True, padx=4)
-            self._flow_nodes.append((lbl, line))
+        # TOP-LEVEL STRICT MODE SWITCHER
+        sw = tk.Frame(self.root, bg="#131c31", padx=14, pady=10, highlightbackground="#10b981", highlightthickness=1)
+        sw.pack(fill="x", padx=12, pady=(8, 4))
+        tk.Label(sw, text="🛡️ TOP-LEVEL STRICT WORKSPACE SWITCHER (ZERO CROSS-CHANNEL MIXING):", bg="#131c31", fg="#94a3b8", font=("Segoe UI", 9, "bold")).pack(anchor="w", pady=(0, 6))
+        btn_row = tk.Frame(sw, bg="#131c31")
+        btn_row.pack(fill="x")
+        self.btn_fl = tk.Button(
+            btn_row,
+            text="🎬 FACELESS AUTONOMOUS MOTION STUDIO (v10.1) — CH_001..014 + AST_001..003 ONLY",
+            font=("Segoe UI", 10, "bold"),
+            padx=14,
+            pady=7,
+            relief="flat",
+            command=lambda: self._switch_mode("faceless"),
+        )
+        self.btn_fl.pack(side="left", expand=True, fill="x", padx=(0, 6))
+        self.btn_se = tk.Button(
+            btn_row,
+            text="🗣️ SLOW ENGLISH FAMILY STUDIO (Isolated) — 10 Family/Baby Channels ONLY (0.15s Buffer)",
+            font=("Segoe UI", 10, "bold"),
+            padx=14,
+            pady=7,
+            relief="flat",
+            command=lambda: self._switch_mode("slow_english"),
+        )
+        self.btn_se.pack(side="left", expand=True, fill="x")
+        self.lbl_law = tk.Label(sw, text="", bg="#131c31", fg="#34d399", font=("Segoe UI", 9, "bold"), anchor="w")
+        self.lbl_law.pack(fill="x", pady=(6, 0))
 
         self.nb = ttk.Notebook(self.root)
         self.nb.pack(fill="both", expand=True, padx=12, pady=6)
-        self.nb.bind("<<NotebookTabChanged>>", lambda _e: self._update_flow_chain())
+        self.t1 = ttk.Frame(self.nb, padding=12)
+        self.t2 = ttk.Frame(self.nb, padding=12)
+        self.t3 = ttk.Frame(self.nb, padding=12)
+        self.t4 = ttk.Frame(self.nb, padding=12)
+        self.nb.add(self.t1, text="[1. Single Video Edit]")
+        self.nb.add(self.t2, text="[2. Multi-Video Batch Queue]")
+        self.nb.add(self.t3, text="[3. ⚡ Auto-Plug / + Add New Channel]")
+        self.nb.add(self.t4, text="[4. Channels, Vault & Daily Evolution]")
 
-        self.tab_queue = ttk.Frame(self.nb, padding=10)
-        self.tab_comp = ttk.Frame(self.nb, padding=10)
-        self.tab_music = ttk.Frame(self.nb, padding=10)
-        self.tab_render = ttk.Frame(self.nb, padding=10)
-        self.tab_done = ttk.Frame(self.nb, padding=10)
-        self.tab_guide = ttk.Frame(self.nb, padding=10)
-        self.nb.add(self.tab_queue, text="1. Clips & Queue")
-        self.nb.add(self.tab_comp, text="2. Competitors & Ref")
-        self.nb.add(self.tab_music, text="3. Music, SFX & Lessons")
-        self.nb.add(self.tab_render, text="4. Lock Chat & Render")
-        self.nb.add(self.tab_done, text="5. Today Done & Issues")
-        self.nb.add(self.tab_guide, text="❓ Quick Guide")
+        self._build_t1()
+        self._build_t2()
+        self._build_t3()
+        self._build_t4()
 
-        self._build_tab_queue()
-        self._build_tab_comp()
-        self._build_tab_music()
-        self._build_tab_render()
-        self._build_tab_done()
-        self._build_tab_guide()
+        sbar = tk.Frame(self.root, bg="#0f172a", padx=14, pady=5)
+        sbar.pack(fill="x", side="bottom")
+        tk.Label(sbar, textvariable=self.var_status, bg="#0f172a", fg="#cbd5e1", font=("Segoe UI", 9)).pack(side="left")
 
-        bar = tk.Frame(self.root, bg="#e2e8f0", padx=12, pady=5)
-        bar.pack(fill="x", side="bottom")
-        tk.Label(bar, textvariable=self.var_status, bg="#e2e8f0", fg="#0f172a", font=("Segoe UI", 9, "bold")).pack(side="left")
+    def _build_t1(self) -> None:
+        card = ttk.Frame(self.t1, style="Card.TFrame", padding=14)
+        card.pack(fill="both", expand=True)
+        self.lbl_t1_hdr = ttk.Label(card, text="SINGLE VIDEO EDIT", style="Section.TLabel")
+        self.lbl_t1_hdr.pack(anchor="w", pady=(0, 8))
 
-    def _help_btn(self, parent: ttk.Frame, phase_no: int) -> None:
-        ttk.Button(parent, text="[?] Madad", command=lambda: messagebox.showinfo(f"Phase {phase_no} Guide (Roman Urdu)", HELP_GUIDES.get(phase_no, ""))).pack(side="right")
+        ttk.Label(card, text="Isolated Workspace Channel:").pack(anchor="w")
+        self.cb_ch = ttk.Combobox(card, textvariable=self.var_channel, state="readonly", font=("Segoe UI", 10))
+        self.cb_ch.pack(fill="x", pady=4)
 
-    def _path_row(self, parent: ttk.Frame, label: str, var: tk.StringVar, is_file: bool = False) -> None:
-        ttk.Label(parent, text=label).pack(anchor="w", pady=(6, 2))
-        row = ttk.Frame(parent, style="Card.TFrame")
-        row.pack(fill="x", pady=2)
-        e = ttk.Entry(row, textvariable=var, font=("Consolas", 9))
-        e.pack(side="left", fill="x", expand=True, padx=(0, 6))
-        e.bind("<KeyRelease>", lambda _e: self._update_flow_chain())
-        if is_file:
-            ttk.Button(row, text="Browse Any File", command=lambda: self._pick_any_file(var)).pack(side="left", padx=2)
-            ttk.Button(row, text="▶ Open / Edit", command=lambda: self._open_win(var.get())).pack(side="left", padx=2)
-        else:
-            ttk.Button(row, text="Browse Folder", command=lambda: self._pick_dir(var)).pack(side="left", padx=2)
-            ttk.Button(row, text="📂 Explorer", command=lambda: self._open_win(var.get(), explorer=True)).pack(side="left", padx=2)
+        ttk.Label(card, text="Episode / Video Title:").pack(anchor="w")
+        ttk.Entry(card, textvariable=self.var_title).pack(fill="x", pady=4)
 
-    def _build_tab_queue(self) -> None:
-        paned = ttk.Frame(self.tab_queue)
-        paned.pack(fill="both", expand=True)
-        paned.columnconfigure(0, weight=1)
-        paned.columnconfigure(1, weight=1)
-        paned.rowconfigure(0, weight=1)
+        ttk.Label(card, text="Worker Clips Folder * (SC_001..SC_N):").pack(anchor="w")
+        r_cl = ttk.Frame(card, style="Card.TFrame")
+        r_cl.pack(fill="x", pady=3)
+        ttk.Entry(r_cl, textvariable=self.var_clips).pack(side="left", fill="x", expand=True, padx=(0, 6))
+        ttk.Button(r_cl, text="Browse Folder", command=lambda: self._pick_dir(self.var_clips)).pack(side="left")
 
-        left = ttk.Frame(paned, style="Card.TFrame", padding=12)
-        left.grid(row=0, column=0, sticky="nsew", padx=(0, 8))
-        top_hdr = ttk.Frame(left, style="Card.TFrame")
-        top_hdr.pack(fill="x")
-        ttk.Label(top_hdr, text="PHASE 1: ADD VIDEO CLIPS TO QUEUE", style="Section.TLabel").pack(side="left")
-        self._help_btn(top_hdr, 1)
+        self.vo_frame = ttk.Frame(card, style="Card.TFrame")
+        self.vo_frame.pack(fill="x", pady=4)
+        ttk.Label(self.vo_frame, text="External Voiceover Audio (Faceless >0.45s Silence Trim):").pack(anchor="w")
+        r_vo = ttk.Frame(self.vo_frame, style="Card.TFrame")
+        r_vo.pack(fill="x")
+        ttk.Entry(r_vo, textvariable=self.var_vo).pack(side="left", fill="x", expand=True, padx=(0, 6))
+        ttk.Button(r_vo, text="Browse VO", command=lambda: self._pick_file(self.var_vo)).pack(side="left")
 
-        niche_row = ttk.Frame(left, style="Card.TFrame")
-        niche_row.pack(fill="x", pady=6)
-        ttk.Radiobutton(niche_row, text="Slow English (10 Channels)", variable=self.var_niche, value="slow_english", command=self._refresh_channel_combo).pack(side="left", padx=(0, 10))
-        ttk.Radiobutton(niche_row, text="Faceless (7 Channels + VO)", variable=self.var_niche, value="faceless", command=self._refresh_channel_combo).pack(side="left")
+        btns = ttk.Frame(card, style="Card.TFrame")
+        btns.pack(fill="x", pady=10)
+        ttk.Button(btns, text="⚡ Lock active_job.json & Copy Chat Prompt", command=self._lock_single).pack(side="left", padx=(0, 8))
+        ttk.Button(btns, text="➕ Send to Multi-Video Batch Queue", command=self._send_to_batch).pack(side="left")
 
-        ttk.Label(left, text="Select Channel:").pack(anchor="w")
-        self.cb_channel = ttk.Combobox(left, textvariable=self.var_channel_name, state="readonly", font=("Segoe UI", 10))
-        self.cb_channel.pack(fill="x", pady=3)
-        self.cb_channel.bind("<<ComboboxSelected>>", lambda _e: self._on_channel_picked())
+        self.txt_t1 = scrolledtext.ScrolledText(card, height=11, bg="#050811", fg="#cbd5e1", font=("Consolas", 9))
+        self.txt_t1.pack(fill="both", expand=True)
 
-        ttk.Label(left, text="Video Title / Episode Name (Auto-suggests from folder/clips):").pack(anchor="w", pady=(5, 2))
-        trow = ttk.Frame(left, style="Card.TFrame")
-        trow.pack(fill="x", pady=2)
-        ttk.Entry(trow, textvariable=self.var_title).pack(side="left", fill="x", expand=True, padx=(0, 6))
-        ttk.Button(trow, text="✨ Auto-Name", command=lambda: self._auto_suggest_name(force=True)).pack(side="left")
-
-        self._path_row(left, "Worker Clips Folder * (Required):", self.var_clips_dir, is_file=False)
-        self._path_row(left, "Voiceover / Narration File (Any file — Faceless VO):", self.var_vo_audio, is_file=True)
-
-        spec_row = ttk.Frame(left, style="Card.TFrame")
-        spec_row.pack(fill="x", pady=6)
-        ttk.Label(spec_row, text="FPS:").pack(side="left", padx=(0, 4))
-        ttk.Combobox(spec_row, textvariable=self.var_fps, values=["60 FPS (Smooth)", "30 FPS (Fast)"], state="readonly", width=15).pack(side="left", padx=(0, 8))
-        ttk.Label(spec_row, text="Res:").pack(side="left", padx=(0, 4))
-        ttk.Combobox(spec_row, textvariable=self.var_res, values=["1080p", "4K"], state="readonly", width=7).pack(side="left", padx=(0, 8))
-        ttk.Checkbutton(spec_row, text="Captions (.srt)", variable=self.var_captions).pack(side="left")
-
-        mode_row = ttk.Frame(left, style="Card.TFrame")
-        mode_row.pack(fill="x", pady=4)
-        ttk.Label(mode_row, text="Mode:").pack(side="left", padx=(0, 6))
-        ttk.Combobox(mode_row, textvariable=self.var_exec_mode, values=["Hydrogen Medium Sequential (Low-Token — NO /swarm)", "Force /swarm Parallel"], state="readonly").pack(side="left", fill="x", expand=True)
-
-        btns = ttk.Frame(left, style="Card.TFrame")
+    def _build_t2(self) -> None:
+        card = ttk.Frame(self.t2, style="Card.TFrame", padding=14)
+        card.pack(fill="both", expand=True)
+        ttk.Label(card, text="MULTI-VIDEO CRASH-SAFE BATCH QUEUE (batch_edit_queue.py)", style="Section.TLabel").pack(anchor="w")
+        btns = ttk.Frame(card, style="Card.TFrame")
         btns.pack(fill="x", pady=8)
-        ttk.Button(btns, text="➕ Add Video", style="Primary.TButton", command=self._add_to_queue).pack(side="left", padx=(0, 5))
-        ttk.Button(btns, text="📁+ Bulk Add Subfolders", command=self._bulk_add_subfolders).pack(side="left", padx=(0, 5))
-        ttk.Button(btns, text="➕ Custom Channel", command=self._open_custom_channel_dialog).pack(side="left")
+        ttk.Button(btns, text="▶ Run Queue", command=lambda: self._batch_op("run", False)).pack(side="left", padx=(0, 6))
+        ttk.Button(btns, text="🔄 Crash-Safe Resume", command=lambda: self._batch_op("resume", False)).pack(side="left", padx=(0, 6))
+        ttk.Button(btns, text="🧪 Dry-Run Verify", command=lambda: self._batch_op("run", True)).pack(side="left", padx=(0, 6))
+        ttk.Button(btns, text="🗑 Clear Queue", command=lambda: self._batch_op("clear", False)).pack(side="left")
 
-        right = ttk.Frame(paned, style="Card.TFrame", padding=12)
-        right.grid(row=0, column=1, sticky="nsew")
-        ttk.Label(right, text="ACTIVE EDIT QUEUE", style="Section.TLabel").pack(anchor="w")
+        self.tree_batch = ttk.Treeview(card, columns=("id", "channel", "badge", "title", "status"), show="headings", height=9)
+        for col, w in (("id", 130), ("channel", 250), ("badge", 170), ("title", 200), ("status", 120)):
+            self.tree_batch.heading(col, text=col.upper())
+            self.tree_batch.column(col, width=w)
+        self.tree_batch.pack(fill="x", pady=6)
+        self.txt_t2 = scrolledtext.ScrolledText(card, height=9, bg="#050811", fg="#cbd5e1", font=("Consolas", 9))
+        self.txt_t2.pack(fill="both", expand=True)
 
-        cols = ("id", "channel", "spec", "title", "clips")
-        self.tree_queue = ttk.Treeview(right, columns=cols, show="headings", height=14)
-        for c, w in (("id", 40), ("channel", 160), ("spec", 95), ("title", 130), ("clips", 170)):
-            self.tree_queue.heading(c, text=c.upper())
-            self.tree_queue.column(c, width=w)
-        self.tree_queue.pack(fill="both", expand=True, pady=6)
-        self.tree_queue.bind("<Double-1>", lambda _e: self._open_selected_queue_folder())
-
-        qbtns = ttk.Frame(right, style="Card.TFrame")
-        qbtns.pack(fill="x")
-        ttk.Button(qbtns, text="📂 Open Clips Folder", command=self._open_selected_queue_folder).pack(side="left", padx=(0, 6))
-        ttk.Button(qbtns, text="🗑 Remove", command=self._remove_selected_queue).pack(side="left", padx=(0, 6))
-        ttk.Button(qbtns, text="Next: Competitors & Ref →", style="Primary.TButton", command=lambda: self.nb.select(1)).pack(side="right")
-
-    def _build_tab_comp(self) -> None:
-        card = ttk.Frame(self.tab_comp, style="Card.TFrame", padding=14)
+    def _build_t3(self) -> None:
+        card = ttk.Frame(self.t3, style="Card.TFrame", padding=14)
         card.pack(fill="both", expand=True)
-        top_hdr = ttk.Frame(card, style="Card.TFrame")
-        top_hdr.pack(fill="x")
-        ttk.Label(top_hdr, text="PHASE 2: TOP 2 RECOMMENDED COMPETITORS + CUSTOM LINKS (ALL OPTIONAL)", style="Section.TLabel").pack(side="left")
-        self._help_btn(top_hdr, 2)
+        ttk.Label(card, text="⚡ AUTO-PLUG NEW CHANNEL (on_new_channel_added.py + 5-Gate auto_skill_resolver.py)", style="Section.TLabel").pack(anchor="w")
+        ttk.Label(card, text="Target Isolated Workflow (faceless / slow_english):").pack(anchor="w", pady=(6, 2))
+        ttk.Combobox(card, textvariable=self.var_ap_wf, values=["faceless", "slow_english"], state="readonly").pack(fill="x")
+        ttk.Label(card, text="New Channel Name:").pack(anchor="w", pady=(6, 2))
+        ttk.Entry(card, textvariable=self.var_ap_name).pack(fill="x")
+        ttk.Label(card, text="Channel Slug (--channel):").pack(anchor="w", pady=(6, 2))
+        ttk.Entry(card, textvariable=self.var_ap_slug).pack(fill="x")
+        ttk.Label(card, text="Reference MP4 or YouTube URL (--ref):").pack(anchor="w", pady=(6, 2))
+        r_ref = ttk.Frame(card, style="Card.TFrame")
+        r_ref.pack(fill="x")
+        ttk.Entry(r_ref, textvariable=self.var_ap_ref).pack(side="left", fill="x", expand=True, padx=(0, 6))
+        ttk.Button(r_ref, text="Pick MP4", command=lambda: self._pick_file(self.var_ap_ref)).pack(side="left")
+        ttk.Label(card, text="2+1 Brand Hex Palette (#primary,#secondary,#accent):").pack(anchor="w", pady=(6, 2))
+        ttk.Entry(card, textvariable=self.var_ap_palette).pack(fill="x")
+        ttk.Label(card, text="Optional Extra Graphic/Editing Capabilities (--extra-needs):").pack(anchor="w", pady=(6, 2))
+        ttk.Entry(card, textvariable=self.var_ap_needs).pack(fill="x")
 
-        self.lbl_top2 = tk.Label(card, text="", bg="#ecfdf5", fg="#065f46", justify="left", anchor="w", padx=10, pady=8, font=("Segoe UI", 9, "bold"), relief="solid", borderwidth=1)
-        self.lbl_top2.pack(fill="x", pady=6)
+        btns = ttk.Frame(card, style="Card.TFrame")
+        btns.pack(fill="x", pady=10)
+        ttk.Button(btns, text="🧪 Dry-Run 5-Gate Preview (--dry-run)", command=lambda: self._run_autoplug(True)).pack(side="left", padx=(0, 8))
+        ttk.Button(btns, text="⚡ Auto-Plug & Sync to VIDEO_EDITOR_MASTER_DB", command=lambda: self._run_autoplug(False)).pack(side="left")
 
-        add_row = ttk.Frame(card, style="Card.TFrame")
-        add_row.pack(fill="x", pady=3)
-        ttk.Label(add_row, text="Add Competitor URL:").pack(side="left", padx=(0, 6))
-        ttk.Entry(add_row, textvariable=self.var_new_comp).pack(side="left", fill="x", expand=True, padx=(0, 6))
-        ttk.Button(add_row, text="➕ Add Link", command=self._add_comp_link).pack(side="left")
+        self.txt_t3 = scrolledtext.ScrolledText(card, height=10, bg="#050811", fg="#cbd5e1", font=("Consolas", 9))
+        self.txt_t3.pack(fill="both", expand=True)
 
-        self.txt_comp_urls = scrolledtext.ScrolledText(card, height=4, font=("Consolas", 9))
-        self.txt_comp_urls.pack(fill="x", pady=4)
-
-        self._path_row(card, "Local Reference Video (Optional — any file, cached ONCE):", self.var_ref_video, is_file=True)
-
-        row = ttk.Frame(card, style="Card.TFrame")
-        row.pack(fill="x", pady=6)
-        ttk.Button(row, text="📊 Test Style Profile (YT / Ref / Default)", style="Primary.TButton", command=self._run_style_profile).pack(side="left", padx=(0, 6))
-        ttk.Button(row, text="💾 Save Links", command=self._save_channel_refs).pack(side="left", padx=(0, 6))
-        ttk.Button(row, text="Next: Music & Output →", command=lambda: self.nb.select(2)).pack(side="right")
-
-        self.txt_comp_out = scrolledtext.ScrolledText(card, height=11, font=("Consolas", 9))
-        self.txt_comp_out.pack(fill="both", expand=True, pady=4)
-
-    def _build_tab_music(self) -> None:
-        card = ttk.Frame(self.tab_music, style="Card.TFrame", padding=14)
+    def _build_t4(self) -> None:
+        card = ttk.Frame(self.t4, style="Card.TFrame", padding=14)
         card.pack(fill="both", expand=True)
-        top_hdr = ttk.Frame(card, style="Card.TFrame")
-        top_hdr.pack(fill="x")
-        ttk.Label(top_hdr, text="PHASE 3: MUSIC FOLDERS, BUILT-IN SFX & LESSON MEMORY", style="Section.TLabel").pack(side="left")
-        self._help_btn(top_hdr, 3)
+        ttk.Label(card, text="CHANNELS, 5-GATE VAULT, 40+ TEMPLATES & MARKET-PROOF AUTO-UPDATER", style="Section.TLabel").pack(anchor="w")
+        btns = ttk.Frame(card, style="Card.TFrame")
+        btns.pack(fill="x", pady=8)
+        ttk.Button(btns, text="🌐 Market-Proof Update Check (--check-only)", command=lambda: self._run_updater("check_only")).pack(side="left", padx=(0, 6))
+        ttk.Button(btns, text="🛡️ Apply Safe Update (Snapshot + Rollback)", command=lambda: self._run_updater("apply_safe")).pack(side="left", padx=(0, 6))
+        ttk.Button(btns, text="📊 Open VIDEO_EDITOR_MASTER_DB Sheet", command=self._open_cloud_sheet).pack(side="left", padx=(0, 6))
+        ttk.Button(btns, text="📘 Open VIDEO_EDITOR_MASTER_BIBLE Doc", command=self._open_cloud_doc).pack(side="left")
 
-        self._path_row(card, "Slow English Music Folder:", self.var_se_music, is_file=False)
-        self._path_row(card, "Faceless Channels Music Folder:", self.var_fl_music, is_file=False)
-        self._path_row(card, "SFX Folder (6 clean WAV SFX built-in):", self.var_sfx_dir, is_file=False)
-        self._path_row(card, "Final Export Output Folder:", self.var_export_root, is_file=False)
+        self.txt_t4 = scrolledtext.ScrolledText(card, height=22, bg="#050811", fg="#cbd5e1", font=("Consolas", 9))
+        self.txt_t4.pack(fill="both", expand=True)
+        self._refresh_t4_summary()
 
-        row = ttk.Frame(card, style="Card.TFrame")
-        row.pack(fill="x", pady=6)
-        ttk.Button(row, text="💾 Save Folders", command=self._save_folders).pack(side="left", padx=(0, 6))
-        ttk.Button(row, text="🔊 Scan Music + Pending Moods", style="Primary.TButton", command=self._scan_music_now).pack(side="left", padx=(0, 6))
-        ttk.Button(row, text="Next: Lock & Chat →", command=lambda: self.nb.select(3)).pack(side="right")
-
-        lrow = ttk.Frame(card, style="Card.TFrame")
-        lrow.pack(fill="x", pady=5)
-        ttk.Label(lrow, text="Add Lesson:").pack(side="left", padx=(0, 6))
-        ttk.Entry(lrow, textvariable=self.var_lesson).pack(side="left", fill="x", expand=True, padx=(0, 6))
-        ttk.Button(lrow, text="📝 Save Rule", command=self._save_lesson_now).pack(side="left")
-
-        self.txt_music_out = scrolledtext.ScrolledText(card, height=8, font=("Consolas", 9))
-        self.txt_music_out.pack(fill="both", expand=True, pady=4)
-
-    def _build_tab_render(self) -> None:
-        top_split = ttk.Frame(self.tab_render)
-        top_split.pack(fill="both", expand=True)
-        top_split.columnconfigure(0, weight=2)
-        top_split.columnconfigure(1, weight=1)
-        top_split.rowconfigure(0, weight=1)
-
-        left = ttk.Frame(top_split, style="Card.TFrame", padding=12)
-        left.grid(row=0, column=0, sticky="nsew", padx=(0, 8))
-        top_hdr = ttk.Frame(left, style="Card.TFrame")
-        top_hdr.pack(fill="x")
-        ttk.Label(top_hdr, text="PHASE 4: LOCK INSTRUCTIONS FOR CHAT (OR RENDER LOCALLY)", style="Section.TLabel").pack(side="left")
-        self._help_btn(top_hdr, 4)
-
-        row = ttk.Frame(left, style="Card.TFrame")
-        row.pack(fill="x", pady=6)
-        ttk.Button(row, text="⚡ Lock & Copy Command for Chat", style="Primary.TButton", command=self._copy_swarm_prompt).pack(side="left", padx=(0, 6))
-        ttk.Button(row, text="🔍 Inspect Clips", command=self._inspect_current_clips).pack(side="left", padx=(0, 5))
-        ttk.Button(row, text="🎬 Local Render", command=self._render_all_threaded).pack(side="left", padx=(0, 5))
-        ttk.Button(row, text="📂 Exports", command=lambda: self._open_win(self.var_export_root.get(), explorer=True)).pack(side="left")
-
-        self.timeline_canvas = tk.Canvas(left, height=120, bg="#f8fafc", highlightthickness=1, highlightbackground="#cbd5e1")
-        self.timeline_canvas.pack(fill="x", pady=6)
-        self._draw_timeline_preview([])
-
-        prog_frm = ttk.Frame(left, style="Card.TFrame")
-        prog_frm.pack(fill="x", pady=(0, 6))
-        self.lbl_prog = ttk.Label(prog_frm, text="Progress: 0% (Ready)", font=("Segoe UI", 9, "bold"), foreground="#1d4ed8")
-        self.lbl_prog.pack(anchor="w")
-        self.prog_bar = ttk.Progressbar(prog_frm, orient="horizontal", mode="determinate", maximum=100)
-        self.prog_bar.pack(fill="x", pady=(2, 0))
-
-        ttk.Label(left, text="Double-click ANY file below to open & edit directly on Windows:").pack(anchor="w")
-        self.list_files = tk.Listbox(left, height=6, font=("Consolas", 9))
-        self.list_files.pack(fill="x", pady=4)
-        self.list_files.bind("<Double-1>", lambda _e: self._open_selected_listbox_file())
-
-        self.txt_render_log = scrolledtext.ScrolledText(left, height=10, font=("Consolas", 9))
-        self.txt_render_log.pack(fill="both", expand=True, pady=4)
-
-        right = ttk.Frame(top_split, style="Card.TFrame", padding=12)
-        right.grid(row=0, column=1, sticky="nsew")
-        ttk.Label(right, text="4 AGENTS & QC CHECK", style="Section.TLabel").pack(anchor="w", pady=(0, 6))
-        self.agent_labels: list[ttk.Label] = []
-        for title, sub in [
-            ("1. Competitor Analyst", "2 YT Videos + Ref -> 12-Frame Sheets + Gemini Guide"),
-            ("2. Clips QC & Editor", "Contact sheet + 60fps recipe"),
-            ("3. Music & SFX", "Auto-duck BGM, voice untouched"),
-            ("4. Render & QC", "Chunked FFmpeg + QC verify"),
-        ]:
-            f = ttk.Frame(right, style="Card.TFrame", padding=7)
-            f.pack(fill="x", pady=3)
-            ttk.Label(f, text=title, font=("Segoe UI", 9, "bold")).pack(anchor="w")
-            ttk.Label(f, text=sub, font=("Segoe UI", 8)).pack(anchor="w")
-            st = ttk.Label(f, text="READY", foreground="#475569", font=("Segoe UI", 8, "bold"))
-            st.pack(anchor="e")
-            self.agent_labels.append(st)
-
-        self.txt_qc_panel = scrolledtext.ScrolledText(right, height=10, font=("Consolas", 9))
-        self.txt_qc_panel.pack(fill="both", expand=True, pady=(8, 0))
-        self._set_qc_summary(None)
-
-    def _build_tab_done(self) -> None:
-        paned = ttk.Frame(self.tab_done)
-        paned.pack(fill="both", expand=True)
-        paned.columnconfigure(0, weight=1)
-        paned.columnconfigure(1, weight=1)
-        paned.rowconfigure(0, weight=1)
-
-        left = ttk.Frame(paned, style="Card.TFrame", padding=12)
-        left.grid(row=0, column=0, sticky="nsew", padx=(0, 8))
-        hdr = ttk.Frame(left, style="Card.TFrame")
-        hdr.pack(fill="x")
-        ttk.Label(hdr, text="TODAY'S COMPLETED VIDEOS DASHBOARD", style="Section.TLabel").pack(side="left")
-        ttk.Button(hdr, text="🔄 Refresh", command=self._refresh_dashboard_and_issues).pack(side="right")
-
-        self.lbl_today_summary = tk.Label(left, text="Today: 0 Videos Completed", bg="#ecfdf5", fg="#065f46", font=("Segoe UI", 10, "bold"), anchor="w", padx=10, pady=6)
-        self.lbl_today_summary.pack(fill="x", pady=6)
-
-        self.tree_done = ttk.Treeview(left, columns=("channel", "title", "spec", "qc"), show="headings", height=13)
-        for c, w in (("channel", 160), ("title", 140), ("spec", 110), ("qc", 80)):
-            self.tree_done.heading(c, text=c.upper())
-            self.tree_done.column(c, width=w)
-        self.tree_done.pack(fill="both", expand=True, pady=4)
-
-        dbtn = ttk.Frame(left, style="Card.TFrame")
-        dbtn.pack(fill="x", pady=4)
-        ttk.Button(dbtn, text="📂 Open Export Folder", command=lambda: self._open_done_item(folder=True)).pack(side="left", padx=(0, 6))
-        ttk.Button(dbtn, text="▶ Watch Final Video", style="Primary.TButton", command=lambda: self._open_done_item(folder=False)).pack(side="left")
-
-        right = ttk.Frame(paned, style="Card.TFrame", padding=12)
-        right.grid(row=0, column=1, sticky="nsew")
-        ihdr = ttk.Frame(right, style="Card.TFrame")
-        ihdr.pack(fill="x")
-        ttk.Label(ihdr, text="ISSUE GUIDER & AUTO-RESOLVER", style="Section.TLabel").pack(side="left")
-        self._help_btn(ihdr, 5)
-        self.txt_issues = scrolledtext.ScrolledText(right, height=16, font=("Segoe UI", 9))
-        self.txt_issues.pack(fill="both", expand=True, pady=6)
-        ibtn = ttk.Frame(right, style="Card.TFrame")
-        ibtn.pack(fill="x")
-        ttk.Button(ibtn, text="🔎 Re-Scan Issues", command=self._refresh_dashboard_and_issues).pack(side="left", padx=(0, 6))
-        ttk.Button(ibtn, text="✨ Auto-Fix SFX & Open Music", style="Primary.TButton", command=self._auto_fix_all_safe).pack(side="left")
-
-    def _build_tab_guide(self) -> None:
-        card = ttk.Frame(self.tab_guide, style="Card.TFrame", padding=14)
-        card.pack(fill="both", expand=True)
-        ttk.Label(card, text="COMPLETE ROMAN URDU QUICK GUIDE (NEW USER & CHAT WORKFLOW)", style="Section.TLabel").pack(anchor="w")
-        gtxt = scrolledtext.ScrolledText(card, font=("Segoe UI", 10), wrap="word")
-        gtxt.pack(fill="both", expand=True, pady=6)
-        gtxt.insert(
-            "1.0",
-            "1. PHASE 1 (Clips & Queue): Slow English ya Faceless channel chunein, Clips Folder select karein (Faceless mein VO audio bhi). Multiple folders ek sath lane ke liye 'Bulk Add Subfolders' dabayein.\n\n"
-            "2. PHASE 2 (Competitors & Reference): Har channel ke Top 2 Recommended references green box mein dikhte hain. Chahein to aur links ya desktop reference video add karein — aur bina reference ke bhi system chalta hai!\n\n"
-            "3. PHASE 3 (Music & Output): Music aane par Slow English / Faceless folder mein rakh kar Scan karein. Built-in 6 clean SFX ready hain. Dialogue par koi distortion nahi lagta.\n\n"
-            "4. PHASE 4 (Lock & Start in Chat → Chat Mein Kya Hota Hai?):\n"
-            "   • Jab aap 'Lock & Copy Command for Chat' dabate hain aur Antigravity Chat mein paste karte hain, to Chat ke 4 Agents active_job.json parh kar Contact Sheet, 60fps Edit Recipe, Auto-Ducked BGM, FFmpeg Render aur QC poora karte hain.\n"
-            "   • Har render finish hote hi Phase 5 'Today Done Dashboard' khud update ho jata hai jahan se har video ka folder ya MP4 ek click mein khul jata hai.\n\n"
-            "5. KISI BHI NAYE LAPTOP PAR INSTALL: Poora folder copy karke INSTALL_SYSTEM.bat double-click karein — Python deps, FFmpeg, SFX aur Antigravity plugin khud install ho jayenge!",
+    def _switch_mode(self, mode: str) -> None:
+        wf = "slow_english" if mode == "slow_english" else "faceless"
+        self.active_mode.set(wf)
+        self.var_ap_wf.set(wf)
+        is_fl = wf == "faceless"
+        self.btn_fl.configure(bg="#10b981" if is_fl else "#1e293b", fg="#04130e" if is_fl else "#cbd5e1")
+        self.btn_se.configure(bg="#0ea5e9" if not is_fl else "#1e293b", fg="#031525" if not is_fl else "#cbd5e1")
+        self.lbl_law.configure(
+            text=(
+                "🔒 Faceless v10.1 Active: Lists ONLY Faceless channels. >0.45s VO trim, AST_* LUTs, 25-35% 40+ Templates & 7-Gate Code-Rescue ON."
+                if is_fl
+                else "🛡️ Slow English Isolated Active: Lists ONLY 10 Slow English channels. 0.15s Dialogue Buffer & Family Lip-Sync Protected. 0% Faceless X-Ray."
+            ),
+            fg="#34d399" if is_fl else "#38bdf8",
         )
-        gtxt.configure(state="disabled")
-
-    def _draw_timeline_preview(self, clips: list[dict[str, Any]]) -> None:
-        c = self.timeline_canvas
-        c.delete("all")
-        for lbl, y in [("🎬 Video", 14), ("🎙 Audio", 40), ("🎵 Music", 66), ("✨ SFX", 92)]:
-            c.create_text(8, y + 9, text=lbl, anchor="w", font=("Segoe UI", 8, "bold"), fill="#334155")
-            c.create_rectangle(84, y, 740, y + 18, fill="#e2e8f0", outline="")
-        if not clips:
-            c.create_text(400, 23, text="Click 'Inspect Clips' to preview timeline", fill="#64748b", font=("Segoe UI", 8))
-            return
-        total = sum(max(0.2, float(x.get("duration", 1.0))) for x in clips) or 1.0
-        x_cur = 84.0
-        for i, cl in enumerate(clips[:36]):
-            w = max(8.0, (float(cl.get("duration", 1.0)) / total) * 654.0)
-            c.create_rectangle(x_cur, 16, min(738.0, x_cur + w - 2), 30, fill="#4f46e5" if i % 2 == 0 else "#2563eb", outline="")
-            x_cur += w
-        c.create_rectangle(84, 42, 738, 56, fill="#0284c7", outline="")
-        c.create_rectangle(84, 68, 738, 82, fill="#059669", outline="")
-
-    def _set_qc_summary(self, qc_res: dict[str, Any] | None) -> None:
-        self.txt_qc_panel.delete("1.0", "end")
-        if not qc_res:
-            self.txt_qc_panel.insert("1.0", "Black/Freeze Frames: --\nAudio Clipping: --\nLoudness: --\nNarration Protected: YES\nResolution/FPS: --")
-            return
-        self.txt_qc_panel.insert(
-            "1.0",
-            f"Status: {'PASS ✓' if qc_res.get('passed') else 'ISSUES FOUND'}\n"
-            f"Res/FPS: {qc_res.get('resolution')} @ {qc_res.get('fps')}fps\n"
-            f"Duration: {qc_res.get('duration')}s\nBlack/Freeze: {qc_res.get('black_segments')}/{qc_res.get('freeze_segments')}\n"
-            f"Loudness: {qc_res.get('mean_volume_db')} dB\nNarration Protected: YES",
+        self.lbl_t1_hdr.configure(
+            text="🎬 SINGLE VIDEO EDIT — FACELESS AUTONOMOUS MOTION STUDIO (v10.1)" if is_fl else "🗣️ SINGLE VIDEO EDIT — SLOW ENGLISH FAMILY STUDIO (ISOLATED)"
         )
+        if is_fl:
+            self.vo_frame.pack(fill="x", pady=4)
+        else:
+            self.vo_frame.pack_forget()
 
-    def _update_flow_chain(self) -> None:
-        if not hasattr(self, "_flow_nodes"):
-            return
-        cur_tab = self.nb.index(self.nb.select()) if hasattr(self, "nb") else 0
-        s1 = bool(self.queue_items or self.var_clips_dir.get().strip())
-        s2 = cur_tab >= 1 or bool(self.var_ref_video.get().strip())
-        s3 = cur_tab >= 2
-        s4 = self._locked_once
-        s5 = tracker.get_today_summary(STUDIO_ROOT).get("today_count", 0) > 0
-        for ok, (lbl, line) in zip([s1, s2, s3, s4, s5], self._flow_nodes):
-            lbl.configure(bg="#059669" if ok else "#e2e8f0", fg="#ffffff" if ok else "#334155")
-            if line:
-                line.configure(bg="#059669" if ok else "#cbd5e1")
+        self.state_data = build_studio_state()
+        self._filtered_channels = self.state_data["faceless_channels"] if is_fl else self.state_data["slow_english_channels"]
+        self.cb_ch["values"] = [c["name"] for c in self._filtered_channels]
+        if self._filtered_channels:
+            self.cb_ch.current(0)
+        self._refresh_batch_tree()
 
-    def _auto_suggest_name(self, force: bool = False) -> None:
-        c = self.var_clips_dir.get().strip()
-        v = self.var_vo_audio.get().strip()
-        rf = self.var_ref_video.get().strip()
-        if not (c or v or rf):
-            return
-        res = ci.suggest_job_metadata(c, v, rf)
-        cur = self.var_title.get().strip().lower()
-        if force or not cur or cur in ("video_01", "video_edit", "untitled"):
-            if res.get("suggested_title"):
-                self.var_title.set(res["suggested_title"])
-        if res.get("detected_channel_key"):
-            if res.get("detected_niche") and self.var_niche.get() != res["detected_niche"]:
-                self.var_niche.set(res["detected_niche"])
-                self._refresh_channel_combo()
-            for idx, ch in enumerate(self._filtered_channels):
-                if ch["key"] == res["detected_channel_key"]:
-                    self.cb_channel.current(idx)
-                    self._on_channel_picked()
-                    break
-        self.var_status.set(f"Auto-Suggested Title: {res.get('suggested_title')} ({res.get('detected_channel_name') or 'Same Channel'})")
+    def _current_ch(self) -> dict[str, Any]:
+        idx = self.cb_ch.current()
+        return self._filtered_channels[idx] if 0 <= idx < len(self._filtered_channels) else self._filtered_channels[0]
 
     def _pick_dir(self, var: tk.StringVar) -> None:
         p = filedialog.askdirectory(initialdir=var.get() or None)
         if p:
             var.set(p)
-            self._update_flow_chain()
-            if var is self.var_clips_dir:
-                self._auto_suggest_name(force=False)
 
-    def _pick_any_file(self, var: tk.StringVar) -> None:
-        p = filedialog.askopenfilename(filetypes=[("All Files (*.*)", "*.*"), ("Media", "*.mp4;*.mov;*.mkv;*.mp3;*.wav;*.m4a")])
+    def _pick_file(self, var: tk.StringVar) -> None:
+        p = filedialog.askopenfilename()
         if p:
             var.set(p)
-            self._update_flow_chain()
-            if var in (self.var_vo_audio, self.var_ref_video):
-                self._auto_suggest_name(force=False)
 
-    def _open_win(self, path: str, explorer: bool = False) -> None:
-        if not path:
-            messagebox.showinfo("Path Empty", "Pehle folder ya file select karein.")
+    def _lock_single(self) -> None:
+        ch = self._current_ch()
+        clips = self.var_clips.get().strip()
+        if not clips:
+            messagebox.showerror("Clips Folder Required", "Select a valid Worker Clips folder first.")
             return
-        res = pc_browser.open_in_explorer(path) if explorer else pc_browser.open_file_in_windows(path)
-        if not res.get("ok"):
-            messagebox.showerror("Open Error", res.get("error", "Cannot open path."))
-
-    def _refresh_channel_combo(self) -> None:
-        self.channels = reg.load_all_channels()
-        niche = self.var_niche.get()
-        matched = [c for c in self.channels.values() if c.get("niche") == niche]
-        self._filtered_channels = matched
-        self.cb_channel["values"] = [c["name"] for c in matched]
-        if matched:
-            self.cb_channel.current(0)
-            self._on_channel_picked()
-
-    def _current_channel(self) -> dict[str, Any]:
-        idx = self.cb_channel.current()
-        if 0 <= idx < len(self._filtered_channels):
-            return self._filtered_channels[idx]
-        return next(iter(self.channels.values()))
-
-    def _on_channel_picked(self) -> None:
-        ch = self._current_channel()
-        top2 = ch.get("top_2_recommended") or ch.get("competitors", [])[:2]
-        top_txt = f"⭐ Best 2 Recommended Reference Channels for {ch['name']}:\n" + "\n".join(
-            f"  {i+1}. {c['name']} — {c['style']} ({c['url']})" for i, c in enumerate(top2)
-        )
-        self.lbl_top2.configure(text=top_txt)
-        urls = ch.get("saved_custom_urls") or [c["url"] for c in top2]
-        self.txt_comp_urls.delete("1.0", "end")
-        self.txt_comp_urls.insert("1.0", "\n".join(urls))
-
-    def _add_comp_link(self) -> None:
-        u = self.var_new_comp.get().strip()
-        if not u:
-            return
-        cur = self.txt_comp_urls.get("1.0", "end").strip()
-        self.txt_comp_urls.delete("1.0", "end")
-        self.txt_comp_urls.insert("1.0", (cur + "\n" + u).strip() if cur else u)
-        self.var_new_comp.set("")
-
-    def _save_channel_refs(self) -> None:
-        ch = self._current_channel()
-        urls = [u.strip() for u in self.txt_comp_urls.get("1.0", "end").splitlines() if u.strip()]
-        refs = [self.var_ref_video.get().strip()] if self.var_ref_video.get().strip() else []
-        reg.save_channel_references(ch["key"], urls, refs)
-        messagebox.showinfo("Saved", "Channel competitor links save ho gayi!")
-
-    def _add_to_queue(self) -> None:
-        clips = self.var_clips_dir.get().strip()
-        if not clips or (not os.path.isdir(clips) and not os.path.isfile(clips)):
-            messagebox.showerror("Clips Folder/File Zaroori Hai", "Valid Worker Clips folder ya .mp4 file select karein.")
-            return
-        ch = self._current_channel()
-        self.queue_items.append({
+        wf = self.active_mode.get()
+        reg.assert_workflow_isolation(ch["key"], wf)
+        job = setup_job.create_editor_job([{
             "channel_key": ch["key"],
-            "channel_name": ch["name"],
-            "niche": ch["niche"],
-            "video_title": self.var_title.get().strip() or Path(clips).name,
+            "workflow_type": wf,
+            "niche": wf,
+            "video_title": self.var_title.get().strip() or "Episode_01",
             "clips_dir": clips,
-            "vo_audio_path": self.var_vo_audio.get().strip(),
-            "reference_video_path": self.var_ref_video.get().strip(),
-            "competitor_urls": self.txt_comp_urls.get("1.0", "end").strip(),
-            "enable_captions": self.var_captions.get(),
-            "fps": 60 if "60" in self.var_fps.get() else 30,
+            "vo_audio_path": self.var_vo.get().strip() if wf == "faceless" else "",
+            "reference_video_path": self.var_ref.get().strip(),
+            "fps": int(self.var_fps.get() or 30),
             "resolution": self.var_res.get(),
-        })
-        self._redraw_queue()
-        self._update_flow_chain()
-
-    def _bulk_add_subfolders(self) -> None:
-        parent = filedialog.askdirectory(title="Select Parent Folder Containing Video Clips Subfolders")
-        if not parent:
-            return
-        subs = sorted([p for p in Path(parent).iterdir() if p.is_dir()])
-        if not subs:
-            self.var_clips_dir.set(parent)
-            self._update_flow_chain()
-            return
-        ch = self._current_channel()
-        for sf in subs:
-            self.queue_items.append({
-                "channel_key": ch["key"],
-                "channel_name": ch["name"],
-                "niche": ch["niche"],
-                "video_title": sf.name,
-                "clips_dir": str(sf),
-                "vo_audio_path": "",
-                "reference_video_path": self.var_ref_video.get().strip(),
-                "competitor_urls": self.txt_comp_urls.get("1.0", "end").strip(),
-                "enable_captions": self.var_captions.get(),
-                "fps": 60 if "60" in self.var_fps.get() else 30,
-                "resolution": self.var_res.get(),
-            })
-        self._redraw_queue()
-        self._update_flow_chain()
-        messagebox.showinfo("Bulk Added", f"{len(subs)} subfolders Queue mein add ho gaye!")
-
-    def _redraw_queue(self) -> None:
-        for row in self.tree_queue.get_children():
-            self.tree_queue.delete(row)
-        for idx, it in enumerate(self.queue_items, start=1):
-            spec = f"{it.get('resolution','1080p')} {it.get('fps',60)}fps"
-            self.tree_queue.insert("", "end", iid=str(idx - 1), values=(f"V{idx:02d}", it["channel_name"], spec, it["video_title"], it["clips_dir"]))
-
-    def _remove_selected_queue(self) -> None:
-        sel = self.tree_queue.selection()
-        if sel:
-            self.queue_items.pop(int(sel[0]))
-            self._redraw_queue()
-            self._update_flow_chain()
-
-    def _open_selected_queue_folder(self) -> None:
-        sel = self.tree_queue.selection()
-        if sel:
-            self._open_win(self.queue_items[int(sel[0])]["clips_dir"], explorer=True)
-
-    def _save_folders(self) -> None:
-        self.cfg = reg.save_editor_config({
-            "local_output_dir": self.var_export_root.get().strip(),
-            "slow_english_music_dir": self.var_se_music.get().strip(),
-            "faceless_music_dir": self.var_fl_music.get().strip(),
-            "sfx_dir": self.var_sfx_dir.get().strip(),
-        })
-        self.var_status.set("Folder settings saved!")
-
-    def _save_lesson_now(self) -> None:
-        txt = self.var_lesson.get().strip()
-        if txt:
-            res = qc.append_editing_lesson(txt, section="global")
-            self.var_lesson.set("")
-            self.txt_music_out.insert("end", f"\n[Lesson Saved] {res.get('added')}\n")
-
-    def _lock_queue(self) -> dict[str, Any] | None:
-        self._save_folders()
-        items = list(self.queue_items)
-        if not items and self.var_clips_dir.get().strip():
-            self._add_to_queue()
-            items = list(self.queue_items)
-        if not items:
-            messagebox.showerror("Clips Folder Missing", "Phase 1 mein kam az kam 1 valid Clips Folder select karein!")
-            self.nb.select(0)
-            return None
-        m = self.var_exec_mode.get()
-        use_swarm = ("Force /swarm" in m)
-        job = setup_job.create_editor_job(items, use_swarm=use_swarm, local_root=self.var_export_root.get().strip())
-        tracker.init_job_progress(STUDIO_ROOT, job, status="running")
-        self._locked_once = True
-        self._update_flow_chain()
-        self.var_status.set(f"Locked {job['total_videos']} video(s) -> {job['batch_id']}")
-        return job
-
-    def _copy_swarm_prompt(self) -> None:
-        job = self._lock_queue()
-        if not job:
-            return
+        }])
         self.root.clipboard_clear()
         self.root.clipboard_append(job["master_chat_prompt"])
-        self.root.update()
-        self.txt_render_log.delete("1.0", "end")
-        self.txt_render_log.insert("1.0", job["master_chat_prompt"])
-        messagebox.showinfo("Ready for Chat!", "Job lock ho gayi aur command clipboard par copy ho gaya! Ab Antigravity Chat mein paste (Ctrl+V) karke Enter dabayein.")
+        self.txt_t1.delete("1.0", "end")
+        self.txt_t1.insert("1.0", job["master_chat_prompt"])
+        messagebox.showinfo("Job Locked", "active_job.json locked & chat command copied to clipboard!")
 
-    def _run_style_profile(self) -> None:
-        ch = self._current_channel()
-        urls = [u.strip() for u in self.txt_comp_urls.get("1.0", "end").splitlines() if u.strip()]
-        ref_p = self.var_ref_video.get().strip()
-        self.txt_comp_out.delete("1.0", "end")
-        self.txt_comp_out.insert("1.0", "Analyzing 2 YT competitor videos + Local Ref (12-frame contact sheets + Gemini 30s guide)...\n")
-        self.var_status.set("Running Method 1 (yt-dlp + FFmpeg) & Method 2 (Gemini)...")
+    def _send_to_batch(self) -> None:
+        ch = self._current_ch()
+        wf = self.active_mode.get()
+        res = bqueue.add_job(
+            channel=ch["key"],
+            workflow_type=wf,
+            title=self.var_title.get().strip() or "Episode_01",
+            clips_dir=self.var_clips.get().strip(),
+            vo_audio=self.var_vo.get().strip() if wf == "faceless" else "",
+            fps=int(self.var_fps.get() or 30),
+            resolution=self.var_res.get(),
+        )
+        self._refresh_batch_tree()
+        self.nb.select(1)
+        self.txt_t2.delete("1.0", "end")
+        self.txt_t2.insert("1.0", json.dumps(res, indent=2))
 
-        def worker() -> None:
-            try:
-                res = sp.resolve_style_profile(ch["key"], ref_p, urls)
-                txt = json.dumps(res, indent=2, ensure_ascii=False)
-                self.root.after(0, lambda: (
-                    self.txt_comp_out.delete("1.0", "end"),
-                    self.txt_comp_out.insert("1.0", txt),
-                    self.var_status.set(f"Style Profile Ready ({res.get('source')})"),
-                ))
-            except Exception as exc:
-                self.root.after(0, lambda e=str(exc): (
-                    self.txt_comp_out.insert("end", f"\n[ERROR] {e}\n"),
-                    self.var_status.set("Style Profile error"),
-                ))
+    def _refresh_batch_tree(self) -> None:
+        bq = bqueue.get_queue_status()
+        for row in self.tree_batch.get_children():
+            self.tree_batch.delete(row)
+        for j in bq.get("jobs", []):
+            cp = (bq.get("checkpoints") or {}).get(j["job_id"], {})
+            self.tree_batch.insert("", "end", values=(j["job_id"], j["channel_name"], j["workflow_badge"], j["video_title"], cp.get("status", j["status"])))
 
-        threading.Thread(target=worker, daemon=True).start()
-
-    def _scan_music_now(self) -> None:
-        self._save_folders()
-        se = ci.scan_music_folder(self.var_se_music.get().strip(), "slow_english", self.var_sfx_dir.get().strip())
-        fl = ci.scan_music_folder(self.var_fl_music.get().strip(), "faceless", self.var_sfx_dir.get().strip())
-        self.txt_music_out.delete("1.0", "end")
-        self.txt_music_out.insert("1.0", "=== SLOW ENGLISH MUSIC ===\n" + json.dumps(se, indent=2) + "\n\n=== FACELESS MUSIC ===\n" + json.dumps(fl, indent=2))
-        self._refresh_dashboard_and_issues()
-
-    def _inspect_current_clips(self) -> None:
-        res = ci.inspect_clips_folder(self.var_clips_dir.get().strip(), self.var_vo_audio.get().strip(), self.var_niche.get(), make_sheet=True)
-        self.list_files.delete(0, "end")
-        if res.get("contact_sheet"):
-            self.list_files.insert("end", res["contact_sheet"])
-        for c in res.get("clips", []):
-            self.list_files.insert("end", c["path"])
-        self._draw_timeline_preview(res.get("clips", []))
-        self.txt_render_log.delete("1.0", "end")
-        self.txt_render_log.insert("1.0", json.dumps({k: v for k, v in res.items() if k != "clips"}, indent=2, ensure_ascii=False))
-
-    def _open_selected_listbox_file(self) -> None:
-        sel = self.list_files.curselection()
-        if sel:
-            self._open_win(self.list_files.get(sel[0]))
-
-    def _set_agent_state(self, idx: int, text: str, color: str) -> None:
-        self.root.after(0, lambda: self.agent_labels[idx].configure(text=text, foreground=color))
-
-    def _update_prog_ui(self, pct: int, msg: str) -> None:
-        self.root.after(0, lambda: (
-            self.prog_bar.configure(value=pct),
-            self.lbl_prog.configure(text=f"Progress: {pct}% — {msg}"),
-            self.var_status.set(msg),
-        ))
-
-    def _render_all_threaded(self) -> None:
-        job = self._lock_queue()
-        if not job:
-            return
-        self._update_prog_ui(2, "Starting Hydrogen Sequential Pipeline...")
-
-        def worker() -> None:
-            items = job["batch_items"]
-            total_n = max(1, len(items))
-            for v_idx, it in enumerate(items):
-                iid = it["item_id"]
-                base_p = int((v_idx / total_n) * 100)
-                span = 100 / total_n
-                try:
-                    self._set_agent_state(0, "RUNNING", "#2563eb")
-                    self._update_prog_ui(int(base_p + span * 0.15), f"{iid}: Agent 01 Competitor Visual Style...")
-                    tracker.update_job_progress(STUDIO_ROOT, iid, "Agent 01: Competitor Style", "running", 15, it["video_title"])
-                    style_prof = sp.resolve_style_profile(it["channel_key"], it.get("reference_video_path", ""), it.get("competitor_urls", []))
-                    self._set_agent_state(0, "DONE ✓", "#059669")
-
-                    self._set_agent_state(1, "RUNNING", "#2563eb")
-                    self._update_prog_ui(int(base_p + span * 0.35), f"{iid}: Agent 02 Clips QC & Clipping Fix...")
-                    tracker.update_job_progress(STUDIO_ROOT, iid, "Agent 02: Clips QC & Recipe", "running", 35, it["video_title"])
-                    clips_info = ci.inspect_clips_folder(it["clips_dir"], it.get("vo_audio_path", ""), it["niche"], make_sheet=True)
-                    self._set_agent_state(1, "DONE ✓", "#059669")
-
-                    self._set_agent_state(2, "RUNNING", "#2563eb")
-                    self._update_prog_ui(int(base_p + span * 0.55), f"{iid}: Agent 03 Story-Flow BGM & SFX...")
-                    tracker.update_job_progress(STUDIO_ROOT, iid, "Agent 03: Story BGM & SFX", "running", 55, it["video_title"])
-                    m_scan = ci.scan_music_folder(it["music_dir"], it["niche"], it["sfx_dir"])
-                    recipe = er.build_edit_recipe(it["channel_key"], clips_info, Path(it["output_dir"]), m_scan, style_prof, it["enable_captions"], fps=int(it.get("fps", 60)), resolution=str(it.get("resolution", "1080p")))
-                    self._set_agent_state(2, "DONE ✓", "#059669")
-
-                    self._set_agent_state(3, "RUNNING", "#2563eb")
-                    self._update_prog_ui(int(base_p + span * 0.78), f"{iid}: Agent 04 FFmpeg Render & QC...")
-                    tracker.update_job_progress(STUDIO_ROOT, iid, "Agent 04: Render & QC", "running", 78, it["video_title"])
-                    rend = renderer.render_from_recipe(recipe, it["output_mp4"])
-                    qc_res = qc.run_post_render_qc(it["output_mp4"])
-                    tracker.record_completed_video(STUDIO_ROOT, it, rend, qc_res)
-                    tracker.update_job_progress(STUDIO_ROOT, iid, "Completed ✓", "done", 100, f"Done {it['video_title']}")
-                    self._set_agent_state(3, "DONE ✓", "#059669")
-                    self.root.after(0, lambda r=rend, q=qc_res, cl=clips_info.get("clips", []): self._on_render_done(r, q, cl))
-                except Exception as exc:
-                    error_hub.log_error(STUDIO_ROOT, str(exc), source="desktop_render")
-                    tracker.update_job_progress(STUDIO_ROOT, iid, "Error", "error", 100, str(exc))
-                    self.root.after(0, lambda e=str(exc): self.txt_render_log.insert("end", f"\n[ERROR] {e}\n"))
-
-            self._update_prog_ui(100, f"All {total_n} video(s) completed!")
-            self.root.after(0, lambda: (
-                self._refresh_dashboard_and_issues(),
-                self.nb.select(4),
-                messagebox.showinfo("Completed!", f"All {total_n} video(s) complete! Today Done Dashboard khul gaya hai — ▶ Watch Final Video dabayein."),
-            ))
-
-        threading.Thread(target=worker, daemon=True).start()
-
-    def _on_render_done(self, rend: dict[str, Any], qc_res: dict[str, Any], clips: list[dict[str, Any]]) -> None:
-        self._draw_timeline_preview(clips)
-        self._set_qc_summary(qc_res)
-        if rend.get("output_mp4"):
-            self.list_files.insert(0, rend["output_mp4"])
-        self.txt_render_log.insert("end", "\n=== RENDER & QC DONE ===\n" + json.dumps({"render": rend, "qc": qc_res}, indent=2) + "\n")
-
-    def _refresh_dashboard_and_issues(self) -> None:
-        sum_data = tracker.get_today_summary(STUDIO_ROOT)
-        ch_str = " | ".join(f"{x['channel']}: {x['count']}" for x in sum_data.get("by_channel_today", []))
-        self.lbl_today_summary.configure(text=f"📅 Today ({sum_data['today_date']}): {sum_data['today_count']} Video(s) Completed  {ch_str}")
-        self._done_rows = sum_data.get("recent_items", [])
-        for r in self.tree_done.get_children():
-            self.tree_done.delete(r)
-        for idx, it in enumerate(self._done_rows):
-            self.tree_done.insert("", "end", iid=str(idx), values=(it.get("channel_name"), it.get("video_title"), f"{it.get('resolution')}@{it.get('fps')}", "PASS" if it.get("qc_passed") else "CHECK"))
-
-        issues = error_hub.diagnose_studio_health(STUDIO_ROOT, self.queue_items)
-        self.txt_issues.delete("1.0", "end")
-        if not issues:
-            self.txt_issues.insert("1.0", "✅ Sab clear hai — koi error ya missing setting nahi mili!")
+    def _batch_op(self, action: str, dry: bool) -> None:
+        if action == "clear":
+            res = bqueue.clear_queue()
         else:
-            for e in issues:
-                self.txt_issues.insert("end", f"⚠️ {e['title']} [{e['code']}]\n   Wajah: {e['why']}\n   Hal: {e['fix']}\n\n")
-        self._update_flow_chain()
+            res = bqueue.run_queue(resume=(action == "resume"), dry_run=dry)
+        self._refresh_batch_tree()
+        self.txt_t2.delete("1.0", "end")
+        self.txt_t2.insert("1.0", json.dumps(res, indent=2))
 
-    def _open_done_item(self, folder: bool = True) -> None:
-        sel = self.tree_done.selection()
-        if not sel:
+    def _run_autoplug(self, dry: bool) -> None:
+        name = self.var_ap_name.get().strip()
+        slug = self.var_ap_slug.get().strip() or name
+        if not slug:
+            messagebox.showerror("Channel Name Required", "Enter a channel name or slug.")
             return
-        it = self._done_rows[int(sel[0])]
-        self._open_win(it.get("output_dir") if folder else it.get("output_mp4"), explorer=folder)
+        extra = [x.strip() for x in self.var_ap_needs.get().split(",") if x.strip()]
+        res = autoplug.run_auto_plug(
+            channel_slug=slug,
+            channel_name=name or slug,
+            workflow=self.var_ap_wf.get(),
+            ref=self.var_ap_ref.get().strip(),
+            palette=self.var_ap_palette.get().strip(),
+            extra_needs=extra,
+            skip_cloud=dry,
+            dry_run=dry,
+        )
+        self.txt_t3.delete("1.0", "end")
+        self.txt_t3.insert("1.0", json.dumps(res, indent=2))
+        if not dry:
+            self._switch_mode(self.active_mode.get())
+            self._refresh_t4_summary()
 
-    def _auto_fix_all_safe(self) -> None:
-        error_hub.run_auto_fix(STUDIO_ROOT, "SFX_MISSING")
-        error_hub.run_auto_fix(STUDIO_ROOT, "FFMPEG_MISSING")
-        error_hub.clear_errors(STUDIO_ROOT)
-        self._refresh_dashboard_and_issues()
-        messagebox.showinfo("Auto-Fixed", "Built-in SFX aur FFmpeg checks refresh kar diye gaye!")
+    def _run_updater(self, mode: str) -> None:
+        res = mpu.run_updater(mode=mode)
+        self.txt_t4.delete("1.0", "end")
+        self.txt_t4.insert("1.0", json.dumps(res, indent=2))
 
-    def _open_custom_channel_dialog(self) -> None:
-        win = tk.Toplevel(self.root)
-        win.title("Add Custom Video Channel")
-        win.geometry("420x320")
-        v_name = tk.StringVar()
-        v_niche = tk.StringVar(value=self.var_niche.get())
-        v_sec = tk.StringVar(value="6.0")
-        ttk.Label(win, text="Channel Name:").pack(anchor="w", padx=12, pady=(10, 2))
-        ttk.Entry(win, textvariable=v_name).pack(fill="x", padx=12)
-        ttk.Label(win, text="Niche (slow_english / faceless):").pack(anchor="w", padx=12, pady=(8, 2))
-        ttk.Combobox(win, textvariable=v_niche, values=["slow_english", "faceless"], state="readonly").pack(fill="x", padx=12)
-        ttk.Label(win, text="Target Clip Seconds:").pack(anchor="w", padx=12, pady=(8, 2))
-        ttk.Entry(win, textvariable=v_sec).pack(fill="x", padx=12)
+    def _refresh_t4_summary(self) -> None:
+        s = build_studio_state()
+        summary = {
+            "version": s["version"],
+            "faceless_channels_count": len(s["faceless_channels"]),
+            "slow_english_channels_count": len(s["slow_english_channels"]),
+            "edit_skills_md_count": len(s["edit_skills"]),
+            "vault_skills_count": len(s["vault_skills"]),
+            "templates_v10_count": len(s["templates_v10"]),
+            "video_editor_master_sheet": (s["editor_db_config"].get("video_editor_master_sheet") or {}).get("url"),
+            "video_editor_master_bible_doc": (s["editor_db_config"].get("video_editor_master_bible_doc") or {}).get("url"),
+        }
+        self.txt_t4.delete("1.0", "end")
+        self.txt_t4.insert("1.0", json.dumps(summary, indent=2) + "\n\n=== DAILY EVOLUTION LOG ===\n" + (s["evolution_log_tail"] or "(Ready)"))
 
-        def save() -> None:
-            if not v_name.get().strip():
-                return
-            reg.save_custom_channel(v_name.get().strip(), v_niche.get(), target_clip_seconds=float(v_sec.get() or 6.0))
-            self._refresh_channel_combo()
-            win.destroy()
+    def _open_cloud_sheet(self) -> None:
+        url = ((self.state_data.get("editor_db_config") or {}).get("video_editor_master_sheet") or {}).get(
+            "url", "<PRIVATE_GOOGLE_DOC_OR_SHEET_URL>"
+        )
+        webbrowser.open(url)
 
-        ttk.Button(win, text="Save Channel", command=save).pack(pady=14)
+    def _open_cloud_doc(self) -> None:
+        url = ((self.state_data.get("editor_db_config") or {}).get("video_editor_master_bible_doc") or {}).get(
+            "url", "<PRIVATE_GOOGLE_DOC_OR_SHEET_URL>"
+        )
+        webbrowser.open(url)
 
 
-def main() -> None:
+def main() -> int:
+    ap = argparse.ArgumentParser(description="Video Editor Studio OS v10.1 Desktop & Broadcast Web GUI")
+    ap.add_argument("--dump-state", action="store_true", help="Print isolated v10.1 JSON state and exit")
+    ap.add_argument("--web-only", action="store_true", help="Serve gui/video_editor_v10_gui.html on localhost and open browser")
+    ap.add_argument("--port", type=int, default=0, help="Optional port for local broadcast web bridge")
+    args = ap.parse_args()
+
+    if args.dump_state:
+        st = build_studio_state()
+        print(json.dumps({
+            "version": st["version"],
+            "faceless_keys": [c["key"] for c in st["faceless_channels"]],
+            "slow_english_keys": [c["key"] for c in st["slow_english_channels"]],
+            "overlap": sorted({c["key"] for c in st["faceless_channels"]} & {c["key"] for c in st["slow_english_channels"]}),
+            "edit_skills_count": len(st["edit_skills"]),
+            "vault_skills_count": len(st["vault_skills"]),
+            "templates_v10_count": len(st["templates_v10"]),
+            "sheet_url": (st["editor_db_config"].get("video_editor_master_sheet") or {}).get("url"),
+            "bible_doc_url": (st["editor_db_config"].get("video_editor_master_bible_doc") or {}).get("url"),
+        }, indent=2))
+        return 0
+
+    srv, url = start_local_web_bridge(port=args.port)
+    if args.web_only:
+        print(f"Serving Video Editor Studio v10.1 Web GUI at {url} (Ctrl+C to stop)")
+        webbrowser.open(url)
+        try:
+            threading.Event().wait()
+        except KeyboardInterrupt:
+            srv.shutdown()
+        return 0
+
     root = tk.Tk()
-    VideoEditorDesktopApp(root)
+    VideoEditorV10DesktopApp(root, web_url=url)
     root.mainloop()
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())

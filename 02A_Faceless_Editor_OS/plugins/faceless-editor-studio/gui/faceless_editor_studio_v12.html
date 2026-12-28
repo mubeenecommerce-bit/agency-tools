@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Faceless Editor Studio v12.0 · Pure Code · Cloud-GPU First</title>
+  <style>
+    :root {
+      --bg: #0B0F17;
+      --panel: #111827;
+      --soft: #0F172A;
+      --line: #1F2937;
+      --line2: #334155;
+      --tx: #F1F5F9;
+      --mu: #94A3B8;
+      --cyan: #22D3EE;
+      --cyanD: #0891B2;
+      --amber: #F59E0B;
+      --amberD: #B45309;
+      --green: #4ADE80;
+      --greenD: #166534;
+      --red: #F87171;
+      --redD: #7F1D1D;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: radial-gradient(920px 340px at 82% -8%, rgba(34, 211, 238, 0.14), transparent), var(--bg);
+      color: var(--tx);
+      font: 13px/1.45 "Segoe UI", system-ui, -apple-system, sans-serif;
+    }
+    /* Header */
+    header {
+      display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+      padding: 11px 16px; border-bottom: 1px solid var(--line);
+      background: rgba(11, 15, 23, 0.96);
+    }
+    .brand { display: flex; align-items: center; gap: 9px; }
+    .brand-icon {
+      width: 32px; height: 32px; border-radius: 9px;
+      background: linear-gradient(135deg, #0891B2, #0F172A);
+      border: 1px solid var(--cyan);
+      display: grid; place-items: center; font-weight: 800; color: var(--cyan);
+    }
+    h1 { margin: 0; font-size: 15.5px; font-weight: 750; letter-spacing: .2px; }
+    h1 span { color: var(--cyan); }
+    .tag {
+      font-size: 10.5px; font-weight: 700; padding: 2px 8px; border-radius: 99px;
+      border: 1px solid var(--line2); color: var(--amber); background: rgba(180, 83, 9, 0.18);
+    }
+    .sp { flex: 1; }
+
+    /* Persistent Live Pre-Flight Cloud-GPU & MCP Gate Bar */
+    .gate-bar {
+      padding: 10px 16px;
+      border-bottom: 1px solid var(--line);
+      background: #0D1422;
+      display: grid; gap: 8px;
+    }
+    .gate-pills { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; }
+    .pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 4px 10px; border-radius: 99px; font-size: 11.5px; font-weight: 650;
+      border: 1px solid var(--line2); background: var(--soft); color: var(--mu);
+    }
+    .pill.ok { border-color: var(--greenD); background: rgba(22, 101, 52, 0.25); color: var(--green); }
+    .pill.bad { border-color: var(--redD); background: rgba(127, 29, 29, 0.30); color: var(--red); }
+    .pill.warn { border-color: var(--amberD); background: rgba(180, 83, 9, 0.24); color: var(--amber); }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+
+    .gate-banner {
+      padding: 9px 12px; border-radius: 9px; font-size: 12px; font-weight: 650;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    }
+    .gate-banner.pass { background: rgba(22, 101, 52, 0.28); border: 1px solid var(--greenD); color: #BBF7D0; }
+    .gate-banner.block { background: rgba(127, 29, 29, 0.36); border: 1px solid var(--red); color: #FECACA; }
+    .gate-actions { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; }
+    .override-lbl {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 11.5px; color: var(--amber); font-weight: 650;
+      background: rgba(180, 83, 9, 0.16); border: 1px solid var(--amberD);
+      padding: 4px 9px; border-radius: 8px; cursor: pointer;
+    }
+
+    /* Tabs */
+    .tabs {
+      display: flex; flex-wrap: wrap; gap: 6px;
+      padding: 10px 16px 0; border-bottom: 1px solid var(--line);
+      background: rgba(17, 24, 39, 0.65);
+    }
+    .tab-btn {
+      background: transparent; border: 1px solid transparent; border-bottom: none;
+      color: var(--mu); padding: 8px 13px; border-radius: 9px 9px 0 0;
+      font-weight: 650; font-size: 12px; cursor: pointer;
+    }
+    .tab-btn:hover { color: var(--tx); background: rgba(255, 255, 255, 0.03); }
+    .tab-btn.active {
+      background: var(--panel); color: var(--cyan);
+      border-color: var(--line2); border-bottom-color: var(--panel);
+    }
+
+    /* Main Layout */
+    main { max-width: 1060px; margin: 0 auto; padding: 14px 16px 28px; }
+    .tab-pane { display: none; gap: 12px; }
+    .tab-pane.active { display: grid; }
+    .card {
+      background: var(--panel); border: 1px solid var(--line);
+      border-radius: 12px; padding: 14px 16px;
+    }
+    .card h2 { margin: 0 0 10px; font-size: 14px; font-weight: 750; color: var(--tx); display: flex; align-items: center; gap: 8px; }
+    .grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; }
+    .grid3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; }
+    label.fld { display: block; font-size: 10.5px; font-weight: 700; color: var(--mu); margin-bottom: 4px; text-transform: uppercase; letter-spacing: .4px; }
+    input[type="text"], input[type="number"], select, textarea {
+      width: 100%; background: var(--soft); border: 1px solid var(--line2);
+      border-radius: 8px; padding: 7px 10px; color: var(--tx); font: inherit;
+    }
+    input:focus, select:focus, textarea:focus { outline: 2px solid var(--cyan); outline-offset: 1px; }
+    button {
+      font: inherit; font-size: 12px; font-weight: 650; cursor: pointer;
+      border-radius: 8px; padding: 7px 12px; border: 1px solid var(--line2);
+      background: #1E293B; color: var(--tx); transition: border-color .15s, opacity .15s;
+    }
+    button:hover:not(:disabled) { border-color: var(--cyan); }
+    button:disabled { opacity: 0.42; cursor: not-allowed; }
+    .btn-pri { background: linear-gradient(90deg, #0891B2, #0284C7); border-color: var(--cyan); color: #fff; }
+    .btn-amb { background: linear-gradient(90deg, #B45309, #D97706); border-color: var(--amber); color: #fff; }
+    .btn-grn { background: linear-gradient(90deg, #166534, #15803D); border-color: var(--green); color: #fff; }
+    .btn-red { background: #450A0A; border-color: var(--redD); color: #FECACA; }
+    .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .swatch { display: inline-block; width: 14px; height: 14px; border-radius: 4px; border: 1px solid rgba(255,255,255,.25); vertical-align: middle; }
+    pre.console {
+      background: #060910; border: 1px solid var(--line); border-radius: 9px;
+      padding: 10px 12px; font: 11.5px/1.45 Consolas, monospace; color: #A5F3FC;
+      max-height: 220px; overflow: auto; white-space: pre-wrap; margin: 8px 0 0;
+    }
+    .list-item {
+      padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px;
+      background: var(--soft); display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    }
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 9px; }
+    .kpi { background: var(--soft); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; }
+    .kpi small { color: var(--mu); display: block; font-size: 11px; }
+    .kpi b { font-size: 18px; color: var(--cyan); }
+    #toast {
+      position: fixed; right: 16px; bottom: 16px; padding: 9px 14px; border-radius: 9px;
+      background: #0F172A; border: 1px solid var(--cyan); color: #fff; font-weight: 650;
+      display: none; z-index: 999; box-shadow: 0 10px 28px rgba(0,0,0,.5);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="brand-icon">FE</div>
+      <div>
+        <h1>Faceless Editor Studio <span>v12.0</span></h1>
+      </div>
+    </div>
+    <span class="tag">ZERO BLENDER · 100% PURE CODE</span>
+    <span class="tag" style="color:var(--cyan);border-color:var(--cyanD);background:rgba(8,145,178,0.16);">ISOLATED FACELESS TRACK</span>
+    <div class="sp"></div>
+    <button type="button" id="btnShieldClean">🛡️ Laptop RAM Shield</button>
+    <span id="connStatus" class="pill"><span class="dot"></span>Connecting...</span>
+  </header>
+
+  <!-- PERSISTENT LIVE MCP & CLOUD-GPU VERIFICATION BAR (RULE #0) -->
+  <section class="gate-bar">
+    <div class="gate-pills">
+      <span id="pillColab" class="pill bad"><span class="dot"></span>Colab NVIDIA GPU: Checking...</span>
+      <span id="pillDrive" class="pill bad"><span class="dot"></span>Drive Persistent: Checking...</span>
+      <span id="pillEditorMcp" class="pill ok"><span class="dot"></span>Editor MCP: Ready</span>
+      <span id="pillFlowMcp" class="pill"><span class="dot"></span>Flow MCP: Checking...</span>
+      <span id="pillRam" class="pill"><span class="dot"></span>Laptop RAM: --%</span>
+    </div>
+    <div id="gateBanner" class="gate-banner block">
+      <span id="gateBannerText">🛑 Checking Live Pre-Flight Cloud-GPU &amp; MCP Gate...</span>
+      <div class="gate-actions">
+        <button type="button" id="btnConnectColab" class="btn-amb">⚡ Connect Colab GPU Now</button>
+        <button type="button" id="btnReverify" class="btn-pri">🔄 Re-Verify Live</button>
+        <label class="override-lbl" title="Explicitly authorize Tier 3 Local Intel QuickSync h264_qsv (BELOW_NORMAL priority)">
+          <input type="checkbox" id="chkLocalOverride" />
+          Emergency Local QuickSync Override
+        </label>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6 INTERACTIVE STUDIO TABS -->
+  <nav class="tabs">
+    <button type="button" class="tab-btn active" data-tab="single">1. Single Edit</button>
+    <button type="button" class="tab-btn" data-tab="batch">2. Multi-Video Batch Queue</button>
+    <button type="button" class="tab-btn" data-tab="purecode">3. Pure-Code 10-Style Director &amp; 100 Templates</button>
+    <button type="button" class="tab-btn" data-tab="autoplug">4. + Auto-Plug New Channel</button>
+    <button type="button" class="tab-btn" data-tab="vault">5. Skills Vault &amp; Market Updater</button>
+    <button type="button" class="tab-btn" data-tab="qc">6. Live QC &amp; Memory</button>
+  </nav>
+
+  <main>
+    <!-- TAB 1: SINGLE EDIT -->
+    <section id="tab-single" class="tab-pane active">
+      <div class="card">
+        <h2>🎬 Single Faceless Episode Editor (7-Gate Code-Rescue · 25-35% MG · -14.0 LUFS)</h2>
+        <div class="grid2">
+          <div>
+            <label class="fld">Faceless Channel (CH_001..CH_017 &amp; AST_001..013)</label>
+            <select id="singleChannel"></select>
+          </div>
+          <div>
+            <label class="fld">Episode Title</label>
+            <input type="text" id="singleTitle" placeholder="e.g. CH_002_Forgotten_Empire_Ep01" />
+          </div>
+          <div>
+            <label class="fld">Source Clips Folder</label>
+            <input type="text" id="singleClipsDir" placeholder="D:\Clips\Born_In_Lore_Ep01" />
+          </div>
+          <div>
+            <label class="fld">Voiceover Audio (.wav / .mp3)</label>
+            <input type="text" id="singleVoPath" placeholder="D:\Audio\Ep01_VO.wav" />
+          </div>
+        </div>
+        <div id="channelDnaStrip" style="margin-top:10px;font-size:12px;color:var(--mu);"></div>
+        <div class="row" style="margin-top:12px;">
+          <button type="button" id="btnSetupJob">📌 Lock Job</button>
+          <button type="button" id="btnInspectClips">🔍 7-Gate Inspect Clips</button>
+          <button type="button" id="btnRender30s" class="btn-pri gate-guarded">🎞️ Render 30s Sample</button>
+          <button type="button" id="btnStartRender" class="btn-grn gate-guarded">🚀 Start Render (Cloud GPU First)</button>
+        </div>
+        <pre id="singleConsole" class="console">Ready. Verify Cloud-GPU Gate above before rendering.</pre>
+      </div>
+    </section>
+
+    <!-- TAB 2: MULTI-VIDEO BATCH QUEUE -->
+    <section id="tab-batch" class="tab-pane">
+      <div class="card">
+        <h2>📦 Crash-Safe Multi-Video Faceless Batch Queue</h2>
+        <div class="grid3">
+          <div>
+            <label class="fld">Channel</label>
+            <select id="batchChannel"></select>
+          </div>
+          <div>
+            <label class="fld">Episode Title</label>
+            <input type="text" id="batchTitle" placeholder="Episode_01" />
+          </div>
+          <div>
+            <label class="fld">Clips Folder</label>
+            <input type="text" id="batchClipsDir" placeholder="D:\Clips\Ep_01" />
+          </div>
+        </div>
+        <div class="row" style="margin-top:10px;">
+          <button type="button" id="btnBatchAdd">➕ Add to Queue</button>
+          <button type="button" id="btnRunBatch" class="btn-grn gate-guarded">▶ Run Batch Queue</button>
+          <button type="button" id="btnResumeBatch" class="btn-pri gate-guarded">⏯️ Resume Batch</button>
+          <button type="button" id="btnClearBatch" class="btn-red">🗑️ Clear Queue</button>
+        </div>
+        <div id="batchList" style="display:grid;gap:7px;margin-top:12px;"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: PURE-CODE 10-STYLE DIRECTOR & 100 TEMPLATES -->
+    <section id="tab-purecode" class="tab-pane">
+      <div class="card">
+        <h2>💻 Pure-Code 10-Style Director &amp; 100 Templates (STRICTLY ZERO BLENDER)</h2>
+        <div class="kpi-grid" style="margin-bottom:12px;">
+          <div class="kpi"><small>Pure-Code Engines</small><b>7 (0% Blender)</b></div>
+          <div class="kpi"><small>Templates Indexed</small><b id="kpiPureCodeCnt">100+</b></div>
+          <div class="kpi"><small>Broadcast v10/v12</small><b id="kpiBroadcastCnt">44+</b></div>
+          <div class="kpi"><small>Pre-Rendered Cache</small><b id="kpiCacheCnt">3 Stings</b></div>
+        </div>
+        <div class="grid3">
+          <div>
+            <label class="fld">Style Pack (D:\Code_Video_Studio_OS\style_packs)</label>
+            <select id="pcStylePack"></select>
+          </div>
+          <div>
+            <label class="fld">Target Faceless Channel</label>
+            <select id="pcChannel"></select>
+          </div>
+          <div>
+            <label class="fld">2-Minute Pro Proof Topic</label>
+            <input type="text" id="pcTopic" value="Documentary Pure-Code Calibration Proof" />
+          </div>
+        </div>
+        <div class="row" style="margin-top:10px;">
+          <button type="button" id="btnRun2MinProof" class="btn-amb gate-guarded">⚡ Run 2-Min Proof</button>
+          <button type="button" id="btnRenderTestOverlay" class="btn-pri">🎨 Test 1080p Overlay Plate</button>
+        </div>
+        <pre id="pureCodeConsole" class="console">7 Engines: HyperFrames · Remotion · Three.js WebGL Toon/Ink · SVG/GSAP · p5.js · Manim · Hardware FFmpeg.</pre>
+      </div>
+    </section>
+
+    <!-- TAB 4: + AUTO-PLUG NEW CHANNEL -->
+    <section id="tab-autoplug" class="tab-pane">
+      <div class="card">
+        <h2>➕ Auto-Plug New Faceless Channel (Isolated Namespace)</h2>
+        <div class="grid2">
+          <div>
+            <label class="fld">Channel Slug (lowercase_underscores)</label>
+            <input type="text" id="apSlug" placeholder="e.g. cold_war_archives" />
+          </div>
+          <div>
+            <label class="fld">Display Name</label>
+            <input type="text" id="apName" placeholder="e.g. Cold War Archives" />
+          </div>
+          <div>
+            <label class="fld">Handle / Competitor</label>
+            <input type="text" id="apHandle" placeholder="@coldwararchives" />
+          </div>
+          <div>
+            <label class="fld">2+1 Brand Hex Lock (comma separated)</label>
+            <input type="text" id="apPalette" value="#0F172A, #334155, #22D3EE" />
+          </div>
+          <div>
+            <label class="fld">Hook / Body ASL (seconds)</label>
+            <div class="row">
+              <input type="number" step="0.1" id="apHook" value="2.6" style="width:95px;" />
+              <input type="number" step="0.1" id="apBody" value="3.4" style="width:95px;" />
+            </div>
+          </div>
+          <div>
+            <label class="fld">Notes / Editorial Mandate</label>
+            <input type="text" id="apNotes" placeholder="Archival spy tech with restrained HUD maps" />
+          </div>
+        </div>
+        <div class="row" style="margin-top:12px;">
+          <button type="button" id="btnAutoPlug" class="btn-grn">⚡ Auto-Plug Faceless Channel</button>
+        </div>
+        <pre id="autoPlugConsole" class="console">Creates `_EDIT_SKILL.md` + registers in `faceless-editor-studio` SQLite WAL cache (zero Slow English mixing).</pre>
+      </div>
+    </section>
+
+    <!-- TAB 5: SKILLS VAULT & MARKET UPDATER -->
+    <section id="tab-vault" class="tab-pane">
+      <div class="card">
+        <h2>🧠 Faceless Skills Vault &amp; Market-Proof Auto-Updater</h2>
+        <div class="row" style="margin-bottom:10px;">
+          <button type="button" id="btnVaultScan">📚 Refresh Skills Vault</button>
+          <button type="button" id="btnMarketCheck" class="btn-pri">🔍 Market-Proof Check (--check-only)</button>
+          <button type="button" id="btnMarketApply" class="btn-amb">🛡️ Apply Safe Update (Snapshot + Rollback)</button>
+        </div>
+        <pre id="vaultConsole" class="console">Click Market-Proof Check to verify all 30 Edit Skills, 44+ Broadcast Templates, 100 Pure-Code Templates, and Skills Vault.</pre>
+      </div>
+    </section>
+
+    <!-- TAB 6: LIVE QC & MEMORY -->
+    <section id="tab-qc" class="tab-pane">
+      <div class="card">
+        <h2>✅ Independent Broadcast QC &amp; Self-Evolution Memory</h2>
+        <div class="row" style="margin-bottom:10px;">
+          <input type="text" id="qcMp4Path" placeholder="D:\Faceless_Editor_Studio\jobs\...\MASTER_v12.mp4" style="flex:1;min-width:260px;" />
+          <button type="button" id="btnRunQc" class="btn-pri">🧪 Run Independent QC Audit</button>
+        </div>
+        <div class="row" style="margin-bottom:10px;">
+          <select id="lessonChannel" style="max-width:240px;"></select>
+          <input type="text" id="lessonText" placeholder="Record new editing refinement lesson..." style="flex:1;min-width:220px;" />
+          <button type="button" id="btnAddLesson" class="btn-grn">💾 Log Lesson</button>
+        </div>
+        <pre id="qcConsole" class="console">Independent FFprobe + blackdetect / freezedetect / silencedetect / ebur128 (-14.0 LUFS) auditor ready.</pre>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast"></div>
+
+  <script>
+    const FALLBACK_CHANNELS = [
+      { channel_id: "CH_001", key: "the_opening", name: "CH_001 · The Opening (AST_006)", palette_hex: ["#1E293B", "#C89B6E", "#475569"], hook_asl_sec: 3.4, target_clip_seconds: 4.2 },
+      { channel_id: "CH_002", key: "born_in_lore", name: "CH_002 · Born in Lore (AST_004+005)", palette_hex: ["#7C2D12", "#D9A05B", "#1F2937"], hook_asl_sec: 2.2, target_clip_seconds: 2.8 },
+      { channel_id: "CH_003", key: "forgotten_fleet", name: "CH_003 · Forgotten Fleet (AST_007)", palette_hex: ["#0F172A", "#334155", "#B45309"], hook_asl_sec: 3.0, target_clip_seconds: 4.2 },
+      { channel_id: "CH_004", key: "beyond_the_blue", name: "CH_004 · Beyond the Blue (AST_008)", palette_hex: ["#07131D", "#1E3A5F", "#0E7490"], hook_asl_sec: 3.8, target_clip_seconds: 5.5 },
+      { channel_id: "CH_005", key: "fatally_curious", name: "CH_005 · Fatally Curious (AST_009)", palette_hex: ["#18181B", "#3F3F46", "#EA580C"], hook_asl_sec: 2.8, target_clip_seconds: 3.6 },
+      { channel_id: "CH_009", key: "grim_history_2d", name: "CH_009 · Grim History 2D (AST_010)", palette_hex: ["#292524", "#E7E5E4", "#A16207"], hook_asl_sec: 2.4, target_clip_seconds: 3.0 },
+      { channel_id: "CH_010", key: "lost_motors_archive", name: "CH_010 · Lost Motors Archive (AST_011)", palette_hex: ["#07131D", "#334155", "#D97706"], hook_asl_sec: 3.0, target_clip_seconds: 3.8 },
+      { channel_id: "CH_011", key: "imaginary_survival_pov", name: "CH_011 · Imaginary Survival POV (AST_012)", palette_hex: ["#1E242B", "#475569", "#D97706"], hook_asl_sec: 2.8, target_clip_seconds: 3.8 },
+      { channel_id: "CH_012", key: "iron_chronicle_3d", name: "CH_012 · Iron Chronicle 3D (AST_003)", palette_hex: ["#36402F", "#5E7A99", "#60A5FA"], hook_asl_sec: 2.2, target_clip_seconds: 2.9 },
+      { channel_id: "CH_014", key: "pov_science_explores", name: "CH_014 · POV Science Explores (AST_013)", palette_hex: ["#071726", "#E8E2D5", "#22D3EE"], hook_asl_sec: 2.2, target_clip_seconds: 2.8 }
+    ];
+
+    const FALLBACK_PACKS = [
+      "01_TOI_Miko_WhatIf_Cartoon", "02_2D_In_3D_Ink_World", "03_Roblox_LowPoly_Story",
+      "04_Stickman_SVG_Ink", "05_HandPainted_Parallax_p5", "06_Vox_Tactical_Map_Doc",
+      "07_ZackD_3D_Mechanical_Anatomy", "08_Manim_Tech_Finance", "09_PS2_Retro_VHS_Cinema",
+      "10_Clone_Any_Reference_Auto"
+    ];
+
+    const $ = (id) => document.getElementById(id);
+    const pendingRpc = new Map();
+    let rpcId = 1;
+    const isEmbeddedMcp = (window.parent && window.parent !== window);
+
+    let studioState = {
+      channels: [...FALLBACK_CHANNELS],
+      preflight: { gate_passed: false, colab_gpu_live: false, workspace_auth_live: false, active_editor_mcp_live: true, flow_mcp_live: false, laptop_telemetry: { ram_percent: 0 }, roman_urdu_banner: "Waiting for live check..." },
+      batch_queue: { jobs: [] }
+    };
+
+    function toast(msg) {
+      const t = $("toast");
+      t.textContent = msg;
+      t.style.display = "block";
+      clearTimeout(toast._tm);
+      toast._tm = setTimeout(() => { t.style.display = "none"; }, 3400);
+    }
+
+    function postToHost(msg) { if (isEmbeddedMcp) window.parent.postMessage(msg, "*"); }
+    function notify(method, params) { postToHost({ jsonrpc: "2.0", method, params: params || {} }); }
+    function rpc(method, params, timeoutMs = 45000) {
+      const id = rpcId++;
+      return new Promise((resolve, reject) => {
+        if (!isEmbeddedMcp) { reject(new Error("MCP host not embedded")); return; }
+        const timer = setTimeout(() => {
+          if (pendingRpc.has(id)) { pendingRpc.delete(id); reject(new Error("RPC Timeout: " + method)); }
+        }, timeoutMs);
+        pendingRpc.set(id, { resolve, reject, timer });
+        postToHost({ jsonrpc: "2.0", id, method, params: params || {} });
+      });
+    }
+
+    window.addEventListener("message", (ev) => {
+      const m = ev.data;
+      if (!m || typeof m !== "object" || m.jsonrpc !== "2.0") return;
+      if (m.id !== undefined && m.method) { postToHost({ jsonrpc: "2.0", id: m.id, result: {} }); return; }
+      if (m.method === "ui/notifications/tool-result" && m.params && m.params.structuredContent) {
+        applyState(m.params.structuredContent);
+        return;
+      }
+      if (m.id !== undefined && pendingRpc.has(m.id)) {
+        const p = pendingRpc.get(m.id);
+        clearTimeout(p.timer);
+        pendingRpc.delete(m.id);
+        if (m.error) p.reject(new Error(m.error.message || "RPC error"));
+        else p.resolve(m.result);
+      }
+    });
+
+    async function callTool(name, args) {
+      const res = await rpc("tools/call", { name, arguments: args || {} });
+      if (res && res.isError) {
+        const msg = (res.content || []).map((x) => x.text || "").join(" ").trim() || (name + " failed");
+        throw new Error(msg);
+      }
+      return (res && res.structuredContent) || res || {};
+    }
+
+    function setPill(id, ok, text, warnOnly) {
+      const el = $(id);
+      el.className = "pill " + (ok ? "ok" : (warnOnly ? "warn" : "bad"));
+      el.innerHTML = '<span class="dot"></span>' + text;
+    }
+
+    function enforceGateButtons() {
+      const pf = studioState.preflight || {};
+      const override = $("chkLocalOverride").checked;
+      const allow = Boolean(pf.gate_passed) || override;
+      document.querySelectorAll(".gate-guarded").forEach((btn) => {
+        btn.disabled = !allow;
+      });
+      const ban = $("gateBanner");
+      if (pf.gate_passed) {
+        ban.className = "gate-banner pass";
+        $("gateBannerText").textContent = pf.roman_urdu_banner || "✅ PRE-FLIGHT GATE PASSED";
+      } else if (override) {
+        ban.className = "gate-banner pass";
+        $("gateBannerText").textContent = "⚠️ EMERGENCY LOCAL QUICKSYNC OVERRIDE AUTHORIZED (Tier 3 h264_qsv · BELOW_NORMAL priority).";
+      } else {
+        ban.className = "gate-banner block";
+        $("gateBannerText").textContent = pf.roman_urdu_banner || "🛑 HARD STOP: Colab Cloud GPU offline — Render, Batch Queue & 2-Min Proof HARD-DISABLED!";
+      }
+    }
+
+    function renderPreflight(pf) {
+      if (!pf) return;
+      studioState.preflight = pf;
+      const tel = pf.laptop_telemetry || {};
+      setPill("pillColab", Boolean(pf.colab_gpu_live), "Colab NVIDIA GPU: " + (pf.colab_gpu_live ? (pf.colab_details?.gpu_name || "LIVE") : "OFFLINE"));
+      setPill("pillDrive", Boolean(pf.workspace_auth_live), "Drive Persistent: " + (pf.workspace_auth_live ? "LIVE" : "OFFLINE"));
+      setPill("pillEditorMcp", Boolean(pf.active_editor_mcp_live), "Editor MCP: " + (pf.active_editor_mcp_live ? "READY" : "OFFLINE"));
+      setPill("pillFlowMcp", Boolean(pf.flow_mcp_live), "Flow MCP: " + (pf.flow_mcp_live ? "READY" : "STANDBY"), true);
+      setPill("pillRam", !tel.ram_warning, "Laptop RAM: " + (tel.ram_percent ?? "--") + "% (D: " + (tel.disk_d_free_gb ?? "--") + " GB)", Boolean(tel.ram_warning));
+      enforceGateButtons();
+    }
+
+    function populateSelectors() {
+      const chs = studioState.channels && studioState.channels.length ? studioState.channels : FALLBACK_CHANNELS;
+      ["singleChannel", "batchChannel", "pcChannel", "lessonChannel"].forEach((id) => {
+        const sel = $(id);
+        const cur = sel.value;
+        sel.innerHTML = chs.map((c) => '<option value="' + c.key + '">' + c.name + "</option>").join("");
+        if (cur && chs.some((c) => c.key === cur)) sel.value = cur;
+      });
+      const packs = (studioState.pure_code_manifest && studioState.pure_code_manifest.style_packs && studioState.pure_code_manifest.style_packs.length)
+        ? studioState.pure_code_manifest.style_packs.map((p) => p.pack_id)
+        : FALLBACK_PACKS;
+      $("pcStylePack").innerHTML = packs.map((p) => '<option value="' + p + '">' + p + "</option>").join("");
+      updateChannelDnaStrip();
+    }
+
+    function updateChannelDnaStrip() {
+      const key = $("singleChannel").value;
+      const ch = (studioState.channels || []).find((c) => c.key === key);
+      if (!ch) return;
+      const pal = (ch.palette_hex || []).map((h) => '<span class="swatch" style="background:' + h + '"></span> ' + h).join(" · ");
+      $("channelDnaStrip").innerHTML = "<b>2+1 Hex Lock:</b> " + pal + " &nbsp;|&nbsp; <b>Hook/Body ASL:</b> " + ch.hook_asl_sec + "s / " + ch.target_clip_seconds + "s &nbsp;|&nbsp; <b>MG Budget:</b> 25–35%";
+    }
+
+    function renderBatchList() {
+      const jobs = (studioState.batch_queue && studioState.batch_queue.jobs) || [];
+      $("batchList").innerHTML = jobs.length
+        ? jobs.map((j) => '<div class="list-item"><span><b>' + j.job_id + "</b> · " + j.channel_key + " · " + j.title + '</span><span class="pill">' + j.status + "</span></div>").join("")
+        : '<div class="list-item"><span style="color:var(--mu);">Batch queue is empty.</span></div>';
+    }
+
+    function switchTab(tabId) {
+      document.querySelectorAll(".tab-btn").forEach((b) => b.classList.toggle("active", b.dataset.tab === tabId));
+      document.querySelectorAll(".tab-pane").forEach((p) => p.classList.toggle("active", p.id === "tab-" + tabId));
+    }
+
+    function applyState(st) {
+      if (!st || typeof st !== "object") return;
+      if (st.preflight) renderPreflight(st.preflight);
+      if (Array.isArray(st.channels) && st.channels.length) studioState.channels = st.channels;
+      if (st.pure_code_manifest) {
+        studioState.pure_code_manifest = st.pure_code_manifest;
+        $("kpiPureCodeCnt").textContent = String(st.pure_code_manifest.total_templates_indexed || 100);
+      }
+      if (st.templates_v10_count) $("kpiBroadcastCnt").textContent = String(st.templates_v10_count);
+      if (Array.isArray(st.prerendered_cache)) $("kpiCacheCnt").textContent = st.prerendered_cache.length + " Stings";
+      if (st.batch_queue) { studioState.batch_queue = st.batch_queue; renderBatchList(); }
+      if (st.evolution_log_tail) $("qcConsole").textContent = st.evolution_log_tail;
+      populateSelectors();
+      if (st.initial_tab) switchTab(st.initial_tab);
+    }
+
+    // Event bindings
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+    });
+    $("singleChannel").addEventListener("change", updateChannelDnaStrip);
+    $("chkLocalOverride").addEventListener("change", enforceGateButtons);
+
+    $("btnReverify").addEventListener("click", async () => {
+      try {
+        const pf = await callTool("check_preflight_mcp_gpu_gate", {});
+        renderPreflight(pf);
+        toast(pf.gate_passed ? "✅ Cloud-GPU Gate PASSED!" : "🛑 Gate Blocked — Colab GPU Offline");
+      } catch (e) { toast(e.message); }
+    });
+
+    $("btnConnectColab").addEventListener("click", async () => {
+      try {
+        const r = await callTool("trigger_colab_connect", {});
+        $("singleConsole").textContent = JSON.stringify(r, null, 2);
+        toast("⚡ Colab connect instructions logged — call open_colab_browser_connection in chat!");
+      } catch (e) { toast(e.message); }
+    });
+
+    $("btnShieldClean").addEventListener("click", async () => {
+      try {
+        const r = await callTool("run_laptop_light_cleanup", { clean: true });
+        $("singleConsole").textContent = JSON.stringify(r, null, 2);
+        toast("🛡️ Laptop Light Shield complete — RAM " + r.ram_after_percent + "%");
+      } catch (e) { toast(e.message); }
+    });
+
+    $("btnSetupJob").addEventListener("click", async () => {
+      try {
+        const r = await callTool("setup_faceless_edit_job", {
+          channel_key: $("singleChannel").value,
+          video_title: $("singleTitle").value || "Faceless_Episode",
+          clips_dir: $("singleClipsDir").value,
+          vo_audio_path: $("singleVoPath").value
+        });
+        $("singleConsole").textContent = JSON.stringify(r, null, 2);
+        toast("📌 Faceless job locked!");
+      } catch (e) { $("singleConsole").textContent = e.message; }
+    });
+
+    $("btnInspectClips").addEventListener("click", async () => {
+      try {
+        const r = await callTool("inspect_faceless_clips", {
+          channel_key: $("singleChannel").value,
+          clips_dir: $("singleClipsDir").value
+        });
+        $("singleConsole").textContent = JSON.stringify(r, null, 2);
+      } catch (e) { $("singleConsole").textContent = e.message; }
+    });
+
+    $("btnRender30s").addEventListener("click", async () => {
+      try {
+        const r = await callTool("render_faceless_30s_sample", {
+          channel_key: $("singleChannel").value,
+          video_title: ($("singleTitle").value || "Faceless_Sample") + "_30s",
+          emergency_local_override: $("chkLocalOverride").checked
+        });
+        $("singleConsole").textContent = JSON.stringify(r, null, 2);
+      } catch (e) { $("singleConsole").textContent = e.message; }
+    });
+
+    $("btnStartRender").addEventListener("click", async () => {
+      try {
+        const r = await callTool("render_faceless_job", {
+          channel_key: $("singleChannel").value,
+          video_title: $("singleTitle").value || "Faceless_v12_Master",
+          emergency_local_override: $("chkLocalOverride").checked
+        });
+        $("singleConsole").textContent = JSON.stringify(r, null, 2);
+      } catch (e) { $("singleConsole").textContent = e.message; }
+    });
+
+    $("btnBatchAdd").addEventListener("click", async () => {
+      try {
+        const r = await callTool("manage_faceless_batch_queue", {
+          action: "add",
+          channel_key: $("batchChannel").value,
+          title: $("batchTitle").value || "Batch_Ep",
+          clips_dir: $("batchClipsDir").value
+        });
+        const st = await callTool("manage_faceless_batch_queue", { action: "status" });
+        studioState.batch_queue = st;
+        renderBatchList();
+        toast("➕ Queued " + (r.job?.job_id || "job"));
+      } catch (e) { toast(e.message); }
+    });
+
+    $("btnRunBatch").addEventListener("click", async () => {
+      try {
+        const r = await callTool("manage_faceless_batch_queue", { action: "run", emergency_local_override: $("chkLocalOverride").checked });
+        studioState.batch_queue = r;
+        renderBatchList();
+        toast("Batch status: " + (r.queue_status || "done"));
+      } catch (e) { toast(e.message); }
+    });
+
+    $("btnResumeBatch").addEventListener("click", async () => {
+      try {
+        const r = await callTool("manage_faceless_batch_queue", { action: "resume", emergency_local_override: $("chkLocalOverride").checked });
+        studioState.batch_queue = r;
+        renderBatchList();
+      } catch (e) { toast(e.message); }
+    });
+
+    $("btnClearBatch").addEventListener("click", async () => {
+      try {
+        const r = await callTool("manage_faceless_batch_queue", { action: "clear" });
+        studioState.batch_queue = r;
+        renderBatchList();
+        toast("🗑️ Batch queue cleared");
+      } catch (e) { toast(e.message); }
+    });
+
+    $("btnRun2MinProof").addEventListener("click", async () => {
+      try {
+        const r = await callTool("run_2min_pure_code_proof", {
+          style_pack: $("pcStylePack").value,
+          channel_key: $("pcChannel").value,
+          topic: $("pcTopic").value,
+          emergency_local_override: $("chkLocalOverride").checked
+        });
+        $("pureCodeConsole").textContent = JSON.stringify(r, null, 2);
+      } catch (e) { $("pureCodeConsole").textContent = e.message; }
+    });
+
+    $("btnRenderTestOverlay").addEventListener("click", async () => {
+      try {
+        const r = await callTool("render_faceless_motion_overlay", {
+          template_id: "CODE_RESCUE_TEST_HUD",
+          channel_key: $("pcChannel").value,
+          title: $("pcTopic").value || "Pure-Code Plate",
+          subtitle: "2+1 Hex Lock · Safe Zone 44/56/72/56px"
+        });
+        $("pureCodeConsole").textContent = JSON.stringify(r, null, 2);
+      } catch (e) { $("pureCodeConsole").textContent = e.message; }
+    });
+
+    $("btnAutoPlug").addEventListener("click", async () => {
+      try {
+        const pal = $("apPalette").value.split(",").map((s) => s.trim()).filter(Boolean);
+        const r = await callTool("auto_plug_faceless_channel", {
+          channel_slug: $("apSlug").value,
+          channel_name: $("apName").value,
+          handle: $("apHandle").value,
+          palette_hex: pal,
+          hook_asl_sec: Number($("apHook").value || 2.6),
+          body_asl_sec: Number($("apBody").value || 3.4),
+          notes: $("apNotes").value
+        });
+        $("autoPlugConsole").textContent = JSON.stringify(r.auto_plug || r, null, 2);
+        if (r.state) applyState(r.state);
+        toast("✅ Faceless Channel Auto-Plugged!");
+      } catch (e) { $("autoPlugConsole").textContent = e.message; }
+    });
+
+    $("btnVaultScan").addEventListener("click", async () => {
+      try {
+        const r = await callTool("scan_and_install_faceless_github_skills", {});
+        $("vaultConsole").textContent = JSON.stringify(r, null, 2);
+      } catch (e) { $("vaultConsole").textContent = e.message; }
+    });
+
+    $("btnMarketCheck").addEventListener("click", async () => {
+      try {
+        const r = await callTool("run_faceless_market_proof_check", { mode: "check_only" });
+        $("vaultConsole").textContent = JSON.stringify(r.updater || r, null, 2);
+      } catch (e) { $("vaultConsole").textContent = e.message; }
+    });
+
+    $("btnMarketApply").addEventListener("click", async () => {
+      try {
+        const r = await callTool("run_faceless_market_proof_check", { mode: "apply_safe" });
+        $("vaultConsole").textContent = JSON.stringify(r.updater || r, null, 2);
+      } catch (e) { $("vaultConsole").textContent = e.message; }
+    });
+
+    $("btnRunQc").addEventListener("click", async () => {
+      try {
+        const r = await callTool("verify_faceless_final_video", { mp4_path: $("qcMp4Path").value });
+        $("qcConsole").textContent = JSON.stringify(r, null, 2);
+      } catch (e) { $("qcConsole").textContent = e.message; }
+    });
+
+    $("btnAddLesson").addEventListener("click", async () => {
+      try {
+        const r = await callTool("add_faceless_editing_lesson", {
+          channel_key: $("lessonChannel").value,
+          lesson_text: $("lessonText").value
+        });
+        $("qcConsole").textContent = JSON.stringify(r, null, 2);
+        $("lessonText").value = "";
+        toast("💾 Editing lesson logged!");
+      } catch (e) { $("qcConsole").textContent = e.message; }
+    });
+
+    async function boot() {
+      populateSelectors();
+      renderBatchList();
+      enforceGateButtons();
+      if (isEmbeddedMcp) {
+        try {
+          await rpc("ui/initialize", { appInfo: { name: "faceless-editor-studio", version: "12.0.0" }, appCapabilities: {}, protocolVersion: "2026-01-26" }, 6000);
+          notify("ui/notifications/initialized", {});
+          new ResizeObserver(() => notify("ui/notifications/size-changed", {
+            width: document.documentElement.scrollWidth,
+            height: Math.min(900, document.documentElement.scrollHeight)
+          })).observe(document.body);
+          const pf = await callTool("check_preflight_mcp_gpu_gate", {});
+          renderPreflight(pf);
+          setPill("connStatus", true, "Live MCP Connected");
+          return;
+        } catch (_) {}
+      }
+      setPill("connStatus", true, "Standalone Preview", true);
+    }
+    boot();
+  </script>
+</body>
+</html>

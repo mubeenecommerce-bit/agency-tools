@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>SE_01 Cold Open Cliffhanger Sting</title>
+<style>
+  html, body { margin: 0; padding: 0; width: 1920px; height: 1080px; background: transparent; overflow: hidden; font-family: 'Segoe UI', 'Arial Rounded MT Bold', sans-serif; }
+  .wrap { position: absolute; top: 44px; left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 18px; background: rgba(255, 251, 245, 0.96); border: 4px solid #F59E0B; border-radius: 999px; padding: 14px 34px; box-shadow: 0 14px 34px rgba(15, 23, 42, 0.22); }
+  .pill { background: #F59E0B; color: #FFFFFF; font-size: 26px; font-weight: 900; padding: 8px 20px; border-radius: 999px; letter-spacing: 0.8px; text-transform: uppercase; white-space: nowrap; }
+  .title { color: #0F172A; font-size: 36px; font-weight: 800; white-space: nowrap; }
+</style>
+</head>
+<body>
+  <div class="wrap" id="card">
+    <span class="pill" id="badge">COMING UP</span>
+    <span class="title" id="title">What happens next?</span>
+  </div>
+  <script>
+    const q = new URLSearchParams(location.search);
+    const p = Object.assign({ badge: q.get("badge") || "COMING UP", title: q.get("title") || "What happens next?", accent: q.get("accent") || "#F59E0B" }, window.SE_PARAMS || {});
+    document.getElementById("badge").textContent = p.badge;
+    document.getElementById("title").textContent = p.title;
+    document.getElementById("badge").style.background = p.accent;
+    document.getElementById("card").style.borderColor = p.accent;
+  </script>
+</body>
+</html>

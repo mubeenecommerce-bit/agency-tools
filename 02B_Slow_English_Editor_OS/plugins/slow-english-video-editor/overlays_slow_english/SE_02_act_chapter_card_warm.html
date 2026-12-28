@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>SE_02 Warm Act Chapter Card</title>
+<style>
+  html, body { margin: 0; padding: 0; width: 1920px; height: 1080px; background: transparent; overflow: hidden; font-family: 'Segoe UI', 'Arial Rounded MT Bold', sans-serif; }
+  .card { position: absolute; top: 48px; left: 56px; background: rgba(255, 251, 245, 0.96); border-left: 12px solid #0284C7; border-radius: 22px; padding: 20px 34px; box-shadow: 0 14px 34px rgba(15, 23, 42, 0.2); min-width: 360px; max-width: 680px; }
+  .chap { font-size: 24px; font-weight: 900; color: #0284C7; text-transform: uppercase; letter-spacing: 1.2px; margin-bottom: 4px; }
+  .title { font-size: 38px; font-weight: 800; color: #0F172A; line-height: 1.15; }
+</style>
+</head>
+<body>
+  <div class="card" id="card">
+    <div class="chap" id="chapter">PART 1</div>
+    <div class="title" id="title">Morning at Home</div>
+  </div>
+  <script>
+    const q = new URLSearchParams(location.search);
+    const p = Object.assign({ chapter: q.get("chapter") || "PART 1", title: q.get("title") || "Morning at Home", accent: q.get("accent") || "#0284C7" }, window.SE_PARAMS || {});
+    document.getElementById("chapter").textContent = p.chapter;
+    document.getElementById("title").textContent = p.title;
+    document.getElementById("chapter").style.color = p.accent;
+    document.getElementById("card").style.borderLeftColor = p.accent;
+  </script>
+</body>
+</html>

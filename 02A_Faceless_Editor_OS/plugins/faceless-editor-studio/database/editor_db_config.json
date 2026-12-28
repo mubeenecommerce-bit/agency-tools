@@ -1,0 +1,56 @@
+{
+  "schema_version": "12.0",
+  "updated_at": "2026-12-28 07:35:00 UTC",
+  "allowed_plugin_namespace": "faceless-editor-studio",
+  "track": "Faceless",
+  "zero_blender_policy": true,
+  "parent_pillar_sheet": {
+    "name": "AGENCY_MASTER_PILLAR_SHEET",
+    "spreadsheet_id": "<PRIVATE_DRIVE_ID>",
+    "url": "<PRIVATE_GOOGLE_DOC_OR_SHEET_URL>"
+  },
+  "video_editor_master_sheet": {
+    "name": "VIDEO_EDITOR_MASTER_DB",
+    "spreadsheet_id": "1IHxjdex4POFsbPDDnEEXLmyQdcJ9k_8zd0PmAUnEgVk",
+    "url": "<PRIVATE_GOOGLE_DOC_OR_SHEET_URL>",
+    "tabs": {
+      "editor_hub": "01_Editor_Hub",
+      "channels_edit_specs": "02_Channels_Edit_Specs",
+      "skills_and_templates_vault": "03_Skills_&_Templates_Vault",
+      "jobs_rescues_and_evolution": "04_Jobs_Rescues_&_Evolution"
+    },
+    "sheet_ids": {
+      "01_Editor_Hub": 1413415055,
+      "02_Channels_Edit_Specs": 1182468634,
+      "03_Skills_&_Templates_Vault": 585701039,
+      "04_Jobs_Rescues_&_Evolution": 1371279012
+    }
+  },
+  "video_editor_master_bible_doc": {
+    "name": "VIDEO_EDITOR_MASTER_BIBLE",
+    "document_id": "1XX0VcsdPSSGYRQWB0Z6PA0mOEe0pLpjb_AP7TX2rC7w",
+    "url": "<PRIVATE_GOOGLE_DOC_OR_SHEET_URL>",
+    "tabs_by_title": {
+      "00_Master_Rules_&_Anti_Slop": "t.0",
+      "CH_001_the_opening": "t.m1d66b6kwoex",
+      "CH_002_born_in_lore": "t.54h4vumyq1oq",
+      "CH_003_forgotten_fleet": "t.ngowpgcmbvvn",
+      "CH_004_beyond_the_blue": "t.rgiszmk4oy6q",
+      "CH_005_fatally_curious": "t.b0ftj2xibweo",
+      "CH_009_grim_history_2d": "t.dgaikflgbaty",
+      "CH_010_lost_motors_archive": "t.33op52dpmmb",
+      "CH_011_imaginary_survival_pov": "t.w9xoa879pt9o",
+      "CH_012_iron_chronicle_3d": "t.u10xgotvek3",
+      "CH_014_pov_science_explores": "t.1z0tlllpewxy",
+      "AST_001_Three_Brothers": "t.lqiukfehlx8w",
+      "AST_002_Salman_Farsi": "t.dbdy55k4f16n",
+      "AST_003_Unreal_Aviation": "t.6opfx18e88mc",
+      "Daily_Evolution_Log": "t.d3907cureyj6"
+    }
+  },
+  "local_mirrors": {
+    "sqlite_cache_path": "D:\\Faceless_Editor_Studio\\database\\faceless_local_cache.db",
+    "memory_json_path": "D:\\Faceless_Editor_Studio\\memory\\FACELESS_EDIT_MEMORY.json"
+  },
+  "drive_root_folder_id": "<PRIVATE_DRIVE_ID>"
+}

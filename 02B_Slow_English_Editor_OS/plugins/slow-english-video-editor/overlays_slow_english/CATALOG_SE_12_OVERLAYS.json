@@ -1,0 +1,131 @@
+{
+  "catalog_version": "12.0.0",
+  "plugin": "slow-english-video-editor",
+  "track": "Slow English",
+  "episode_cap_default": 4,
+  "episode_cap_baby": 3,
+  "face_safe_zones": ["top_left", "top_right", "top_banner", "bottom_ribbon", "transition_card"],
+  "overlays": [
+    {
+      "id": "SE_01",
+      "file": "SE_01_cold_open_cliffhanger_sting.html",
+      "name": "Cold Open Cliffhanger Sting",
+      "type": "html_overlay",
+      "zone": "top_banner",
+      "face_safe": true,
+      "duration_sec": 3.0,
+      "params": ["badge", "title", "accent"]
+    },
+    {
+      "id": "SE_02",
+      "file": "SE_02_act_chapter_card_warm.html",
+      "name": "Warm Act Chapter Card",
+      "type": "html_overlay",
+      "zone": "top_left",
+      "face_safe": true,
+      "duration_sec": 3.5,
+      "params": ["chapter", "title", "accent"]
+    },
+    {
+      "id": "SE_03",
+      "file": "SE_03_vocab_flashcard_pop.html",
+      "name": "Vocab Flashcard Pop",
+      "type": "html_overlay",
+      "zone": "top_right",
+      "face_safe": true,
+      "duration_sec": 4.0,
+      "params": ["word", "meaning", "phonetic", "accent"]
+    },
+    {
+      "id": "SE_04",
+      "file": "SE_04_phrase_meaning_ribbon.html",
+      "name": "Phrase Meaning Ribbon",
+      "type": "html_overlay",
+      "zone": "top_banner",
+      "face_safe": true,
+      "duration_sec": 4.2,
+      "params": ["phrase", "meaning", "accent"]
+    },
+    {
+      "id": "SE_05",
+      "file": "SE_05_character_intro_badge.html",
+      "name": "Character Intro Badge",
+      "type": "html_overlay",
+      "zone": "top_left",
+      "face_safe": true,
+      "duration_sec": 3.2,
+      "params": ["name", "role", "accent"]
+    },
+    {
+      "id": "SE_06",
+      "file": "SE_06_moral_lesson_outro_card.html",
+      "name": "Moral Lesson Outro Card",
+      "type": "html_overlay",
+      "zone": "transition_card",
+      "face_safe": true,
+      "duration_sec": 5.0,
+      "params": ["headline", "lesson", "accent"]
+    },
+    {
+      "id": "SE_07",
+      "file": "SE_07_listen_and_repeat_prompt.html",
+      "name": "Listen & Repeat Prompt",
+      "type": "html_overlay",
+      "zone": "top_right",
+      "face_safe": true,
+      "duration_sec": 3.8,
+      "params": ["phrase", "hint", "accent"]
+    },
+    {
+      "id": "SE_08",
+      "file": "SE_08_quiz_question_countdown.html",
+      "name": "Quiz Question Countdown",
+      "type": "html_overlay",
+      "zone": "top_right",
+      "face_safe": true,
+      "duration_sec": 5.0,
+      "params": ["question", "option_a", "option_b", "seconds", "accent"]
+    },
+    {
+      "id": "SE_09",
+      "file": "SE_09_karaoke_subtitle_engine.py",
+      "name": "A1-A2 Word-by-Word Karaoke Subtitle Engine",
+      "type": "python_subtitle_engine",
+      "zone": "bottom_safe_72px",
+      "face_safe": true,
+      "highlight_hex": "#FACC15",
+      "max_lines": 2,
+      "max_chars_per_line": 42
+    },
+    {
+      "id": "SE_10",
+      "file": "SE_10_split_good_vs_bad_banner.html",
+      "name": "Split Good vs Bad Banner",
+      "type": "html_overlay",
+      "zone": "top_banner",
+      "face_safe": true,
+      "duration_sec": 4.0,
+      "params": ["left_label", "right_label"]
+    },
+    {
+      "id": "SE_11",
+      "file": "SE_11_baby_mischief_sparkle_pop.html",
+      "name": "Baby Mischief Sparkle Pop",
+      "type": "html_overlay",
+      "zone": "top_left",
+      "face_safe": true,
+      "duration_sec": 2.6,
+      "params": ["exclamation", "subtext", "accent"]
+    },
+    {
+      "id": "SE_12",
+      "file": "SE_12_subscribe_family_endcard.html",
+      "name": "Subscribe Family Endcard",
+      "type": "html_overlay",
+      "zone": "transition_card",
+      "face_safe": true,
+      "duration_sec": 6.0,
+      "params": ["channel_name", "cta", "accent"]
+    }
+  ]
+}

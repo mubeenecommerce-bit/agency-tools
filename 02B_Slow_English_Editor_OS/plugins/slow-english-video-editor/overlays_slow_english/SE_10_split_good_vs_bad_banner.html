@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>SE_10 Split Good vs Bad Banner</title>
+<style>
+  html, body { margin: 0; padding: 0; width: 1920px; height: 1080px; background: transparent; overflow: hidden; font-family: 'Segoe UI', 'Arial Rounded MT Bold', sans-serif; }
+  .bar { position: absolute; top: 44px; left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 22px; }
+  .side { padding: 14px 36px; border-radius: 999px; font-size: 34px; font-weight: 900; color: #FFFFFF; box-shadow: 0 12px 28px rgba(15, 23, 42, 0.24); white-space: nowrap; }
+  .good { background: #10B981; border: 4px solid #FFFBF5; }
+  .bad { background: #EF4444; border: 4px solid #FFFBF5; }
+  .vs { background: #F59E0B; color: #FFFFFF; width: 64px; height: 64px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 26px; font-weight: 900; border: 4px solid #FFFBF5; box-shadow: 0 10px 24px rgba(15, 23, 42, 0.24); }
+</style>
+</head>
+<body>
+  <div class="bar">
+    <div class="side good" id="leftLabel">GOOD CHOICE</div>
+    <div class="vs">VS</div>
+    <div class="side bad" id="rightLabel">BAD CHOICE</div>
+  </div>
+  <script>
+    const q = new URLSearchParams(location.search);
+    const p = Object.assign({
+      left_label: q.get("left_label") || "GOOD CHOICE",
+      right_label: q.get("right_label") || "BAD CHOICE"
+    }, window.SE_PARAMS || {});
+    document.getElementById("leftLabel").textContent = p.left_label;
+    document.getElementById("rightLabel").textContent = p.right_label;
+  </script>
+</body>
+</html>

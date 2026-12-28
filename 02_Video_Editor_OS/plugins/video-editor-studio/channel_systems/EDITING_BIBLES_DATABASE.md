@@ -1,4 +1,4 @@
-# VIDEO EDITOR STUDIO — MASTER 17-CHANNEL EDITING DATABASE
+# VIDEO EDITOR STUDIO — MASTER 20-CHANNEL EDITING DATABASE (`v9.0`)
 
 ## Niche A: Slow English Channels (10 Presets — Audio-In-Clips Trim + Polish + BGM)
 Worker supplies **raw Google Flow video clips** (dialogue + visuals already baked into clips). Editor cleans AI glitches, tightens pacing to competitor benchmarks, adds subtle motion/transitions/captions, ducks `Music_Slow_English` underneath dialogue, and adds gentle comic/emotional SFX.
@@ -16,15 +16,18 @@ Worker supplies **raw Google Flow video clips** (dialogue + visuals already bake
 | `anna` | **Anna (Chen)** | Baby/Toddler | `10s` | Clean porcelain-bright A1 rhythm (`0.25s`), gentle chime | calm_warm |
 | `husky` | **Husky Police** | Baby/Toddler | `10s` | Upbeat rescue rhythm (`0.25s`), cheerful synth/chime cues | upbeat_adventure |
 
-## Niche B: Faceless Channels (7 Presets — Separate VO Audio + Visual Clips Sync)
-Worker supplies **Visual Clips Folder + Voiceover Audio File**. Editor probes VO / Whisper timestamps, maps every clip seamlessly to the narration timeline (trim/loop/kenburns/speed fit cleanly), rotates motion/transitions per channel bible, and mixes `Music_Faceless` ducked `-19dB` under narration.
+## Niche B: 10 Active `v9.0` Faceless Channels (`AST_003..AST_013` + `SKILL_07` Niche Bending + `34` Zero-Credit MG Templates)
+Worker supplies **Visual Clips Folder + Voiceover Audio File**. Editor runs 15-clip contact-sheet QC, ID-Locks `SC_XXX`↔`NAR_XXX`, enforces `SKILL_07` `METHOD_1..4` `0:00–0:30` hook rhythm, applies `v9.0` FFmpeg white-dot polish + `motion_templates/` overlays (`right:56px nowrap`), consults `workspace/visual_dna_index.json` (`13` styles `AST_001..AST_013`), and masters `Music_Faceless` (`-20.0 dB` duck) to **`-14.0 LUFS / -1.0 dBTP`**.
 
-| Key | Channel | Handle | Cut Target | Edit Style & Motion Profile | Default BGM Mood |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| `born_in_lore` | **Born in Lore** | `@Borninlore` | `2.6s–4.5s` | Deadpan comic punch, quick whip/slide cuts, bass pop on punchlines | dark_quirky_synth |
-| `the_opening` | **The Opening** | `@theopeningproject` | `5.5s–6.5s` | Slow atmospheric cinema, `0.6s` crossfades, slow zoom-in push, warm low color | ambient_minimal_piano |
-| `beyond_the_blue` | **Beyond the Blue** | `@OfficialBeyondTheBlue` | `3.0s` | Crisp docu rotation, cold teal contrast, deep sub-riser transitions | deep_ambient_tension |
-| `forgotten_fleet` | **Forgotten Fleet** | `@ForgottenFleet1` | `3.5s` | Historical archival grain/vignette option, deliberate dissolve cuts | solemn_orchestral |
-| `fatally_curious` | **Fatally Curious** | `@FatallyCurious` | `3.0s` | High-stakes geography docu, tense zoom + tick/riser SFX | suspense_pulse |
-| `depth_theory` | **Depth Theory** | `@depththeoryofficial` | `3.0s` | Second-person immersion, danger-hold pauses + sharp cut transitions | dark_ambient_drone |
-| `deep_dive_2d` | **Deep Dive 2D Director** | `@DeepDive2D` | `3.0s` | Word-synced 3s vector cut cadence, crisp clean contrast + pop SFX | rhythmic_docu_bed |
+| ID | Key | Channel | Visual DNA | Hook / Body ASL | Motion Graphics Suite | Default BGM Mood |
+| :--- | :--- | :--- | :---: | :---: | :--- | :--- |
+| `CH_001` | `the_opening` | **The Opening** (`@theopeningproject`) | **`AST_006`** | `3.4s / 4.2s` | Universal (`FLOATING_SCRIM_TEXT`, `HIGHLIGHTED_RESEARCH_PDF`, `TIME_STAMP_BADGE`, `MAP_ROUTE`) | `minimal_solo_piano_ambient` |
+| `CH_002` | `born_in_lore` | **Born in Lore** (`@Borninlore`) | **`AST_004+005`** | `2.2s / 2.8s` | **6 Custom `BIL_*`** (`motion_templates/born_in_lore/`) | `quirky_plucked_chamber_groove` |
+| `CH_003` | `forgotten_fleet` | **Forgotten Fleet** (`@ForgottenFleet1`) | **`AST_007`** | `3.0s / 4.2s` | Universal (`ARCHIVAL_POLAROID`, `MAP_ROUTE`, `TIME_STAMP_BADGE`, `SHOCK_STAMP`, `DARK_SLATE_DIAGRAM`) | `deep_naval_brass_drone` |
+| `CH_004` | `beyond_the_blue` | **Beyond the Blue** (`@OfficialBeyondTheBlue`) | **`AST_008`** | `3.8s / 5.5s` | Universal (`DEPTH_BADGE_SAFE right:56 nowrap`, `DARK_SLATE_DIAGRAM`, `MAP_ROUTE`, `FLOATING_SCRIM_TEXT`) | `sub_bass_ocean_pulse` |
+| `CH_005` | `fatally_curious` | **Fatally Curious** (`@FatallyCurious`) | **`AST_009`** | `2.8s / 3.6s` | Universal (`MAP_ROUTE`, `SHOCK_STAMP`, `TIME_STAMP_BADGE`, `HIGHLIGHTED_RESEARCH_PDF`) | `tense_percussive_pulse` |
+| `CH_009` | `grim_history_2d` | **Grim History 2D** (`@grim_history_2d`) | **`AST_010`** | `2.4s / 3.0s` | Universal (`COMIC_BUBBLE`, `TIME_STAMP_BADGE`, `FLOATING_SCRIM_TEXT`, `ARCHIVAL_POLAROID`, `SHOCK_STAMP`) | `dry_pizzicato_harpsichord` |
+| `CH_010` | `lost_motors_archive` | **Lost Motors Archive** (`@lost_motors_archive`) | **`AST_011`** | `3.0s / 3.8s` | **12 Custom `LMA_*`** (`motion_templates/lost_motors/`) | `nostalgic_uk_strings_guitar` |
+| `CH_011` | `imaginary_survival_pov` | **Imaginary Survival POV** (`@imaginary_survival_pov`) | **`AST_012`** | `2.8s / 3.8s` | Universal (`MAP_ROUTE`, `TIME_STAMP_BADGE`, `DARK_SLATE_DIAGRAM`, `FLOATING_SCRIM_TEXT`, `SHOCK_STAMP`) | `sparse_acoustic_wind_cello` |
+| `CH_012` | `iron_chronicle_3d` | **Iron Chronicle Military Doc** (`@iron_chronicle_3d`) | **`AST_003`** | `2.2s / 2.9s` | **6 Custom `IC_*`** (`motion_templates/iron_chronicle/`) | `modern_tactical_string_tension` |
+| `CH_014` | `pov_science_explores` | **POV Science Explores** (`@pov_science_explores`) | **`AST_013`** | `2.2s / 2.8s` | Universal (`DARK_SLATE_DIAGRAM`, `FLOATING_SCRIM_TEXT`, `TIME_STAMP_BADGE`, `COMIC_BUBBLE`, `SHOCK_STAMP`) | `crisp_scientific_synth_beat` |

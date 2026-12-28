@@ -395,6 +395,167 @@
         box.style.transform = `translateX(${((1 - e.enter) * 36 + e.exit * 28).toFixed(2)}px) translateY(${e.ambientY.toFixed(2)}px)`;
       };
     },
+
+    ARCHIVAL_POLAROID(root, data) {
+      const cap = esc(data.caption || "ARCHIVAL RECORD");
+      const dt = esc(data.date_stamp || "1941");
+      root.innerHTML = `
+        <div class="tpl-polaroid" id="mgBox">
+          <div class="pol-photo">${esc(data.photo_label || "ARCHIVAL PLATE")}</div>
+          <div class="pol-cap"><span>${cap}</span><span class="pol-date">${dt}</span></div>
+        </div>`;
+      return (t, dur) => {
+        const e = env(t, dur, 0.4, 0.3);
+        const box = root.querySelector("#mgBox");
+        const sc = 1.0 + (t / Math.max(0.5, dur)) * 0.05;
+        box.style.opacity = e.vis.toFixed(4);
+        box.style.transform = `translate(-50%, -50%) rotate(-2deg) scale(${sc.toFixed(3)})`;
+      };
+    },
+
+    MAP_ROUTE(root, data) {
+      const origin = esc(data.origin || "ORIGIN");
+      const target = esc(data.target || "TARGET");
+      const coords = esc(data.coords || "11.3493 N, 142.1996 E");
+      root.innerHTML = `
+        <div class="tpl-map-route" id="mgBox">
+          <div class="map-head"><span>${origin} -> ${target}</span><span>${coords}</span></div>
+          <svg viewBox="0 0 1280 640" width="1280" height="640">
+            <path d="M 180 460 Q 560 120 1060 280" fill="none" stroke="#22d3ee" stroke-width="6" stroke-dasharray="18 14" id="mgRoute"/>
+            <circle cx="180" cy="460" r="14" fill="#f59e0b"/>
+            <circle cx="1060" cy="280" r="16" fill="#ef4444"/>
+            <circle cx="1060" cy="280" r="32" fill="none" stroke="#ef4444" stroke-width="3" opacity="0.65"/>
+            <text x="180" y="510" fill="#e2e8f0" font-size="24" font-family="monospace" text-anchor="middle">${origin}</text>
+            <text x="1060" y="340" fill="#fecaca" font-size="24" font-family="monospace" text-anchor="middle">${target}</text>
+          </svg>
+        </div>`;
+      const route = root.querySelector("#mgRoute");
+      return (t, dur) => {
+        const e = env(t, dur, 0.35, 0.3);
+        const box = root.querySelector("#mgBox");
+        box.style.opacity = e.vis.toFixed(4);
+        route.style.strokeDashoffset = String(Math.round((1 - easeOut(clamp(t / 1.4, 0, 1))) * 900));
+      };
+    },
+
+    TIME_STAMP_BADGE(root, data) {
+      root.innerHTML = `
+        <div class="tpl-timestamp-safe" id="mgBox">
+          <div class="ts-time">${esc(data.time || "07:48")}</div>
+          <div class="ts-label">${esc(data.label || "LOCAL TIME")}</div>
+        </div>`;
+      return (t, dur) => {
+        const e = env(t, dur, 0.28, 0.25);
+        root.querySelector("#mgBox").style.opacity = e.vis.toFixed(4);
+      };
+    },
+
+    SHOCK_STAMP(root, data) {
+      root.innerHTML = `
+        <div class="tpl-shock-stamp" id="mgBox">
+          <div class="shock-box" id="mgCard">
+            <div class="shock-word">${esc(data.word || "CRITICAL")}</div>
+            <div class="shock-sub">${esc(data.sub || "VERIFIED RECORD")}</div>
+          </div>
+        </div>`;
+      return (t, dur) => {
+        const e = env(t, dur, 0.16, 0.22);
+        const sc = 1.45 - 0.45 * easeOut(clamp(t / 0.22, 0, 1));
+        root.querySelector("#mgBox").style.opacity = e.vis.toFixed(4);
+        root.querySelector("#mgCard").style.transform = `rotate(-6deg) scale(${sc.toFixed(3)})`;
+      };
+    },
+
+    DEPTH_BADGE_SAFE(root, data) {
+      root.innerHTML = `
+        <div id="mgBox">
+          <div class="tpl-depth-safe">
+            <span class="dp-val">${esc(data.depth_text || "1,100M DEPTH")}</span>
+            <span class="dp-zone">${esc(data.zone_text || "BATHYAL ZONE")}</span>
+          </div>
+          <div class="tpl-depth-rail">
+            <span>0m</span><span>1,000m</span><span>4,000m</span><span>11,000m</span>
+          </div>
+        </div>`;
+      return (t, dur) => {
+        const e = env(t, dur, 0.3, 0.25);
+        root.querySelector("#mgBox").style.opacity = e.vis.toFixed(4);
+      };
+    },
+
+    DARK_SLATE_DIAGRAM(root, data) {
+      root.innerHTML = `
+        <div class="tpl-dark-slate-diag" id="mgBox">
+          <div class="ds-title">${esc(data.title || "STRUCTURAL ANALYSIS")}</div>
+          <div class="ds-metric">${esc(data.metric || "60 FT SCALE")}</div>
+          <svg viewBox="0 0 1100 320" width="1100" height="320" style="margin-top:24px;">
+            <line x1="60" y1="260" x2="1040" y2="260" stroke="#22d3ee" stroke-width="4"/>
+            <line x1="60" y1="240" x2="60" y2="280" stroke="#22d3ee" stroke-width="4"/>
+            <line x1="1040" y1="240" x2="1040" y2="280" stroke="#22d3ee" stroke-width="4"/>
+            <rect x="140" y="90" width="820" height="110" rx="18" fill="rgba(34,211,238,0.10)" stroke="#22d3ee" stroke-width="3" stroke-dasharray="12 8"/>
+          </svg>
+        </div>`;
+      return (t, dur) => {
+        const e = env(t, dur, 0.35, 0.25);
+        root.querySelector("#mgBox").style.opacity = e.vis.toFixed(4);
+      };
+    },
+
+    VHS_REWIND_STING(root, data) {
+      root.innerHTML = `
+        <div class="tpl-vhs-rewind" id="mgBox">
+          <div class="vhs-pill">&lt;&lt; REW  ${esc(data.label || "ORIGIN")}</div>
+        </div>`;
+      return (t, dur) => {
+        const e = env(t, dur, 0.08, 0.12);
+        root.querySelector("#mgBox").style.opacity = e.vis.toFixed(4);
+      };
+    },
+
+    COMIC_BUBBLE(root, data) {
+      root.innerHTML = `
+        <div id="mgBox">
+          <svg viewBox="0 0 1920 1080" width="1920" height="1080" style="position:absolute;inset:0;">
+            <path d="M 780 420 Q 860 360 925 270" fill="none" stroke="#ef4444" stroke-width="10" stroke-linecap="round"/>
+            <polygon points="780,420 822,404 802,374" fill="#ef4444"/>
+          </svg>
+          <div class="tpl-comic-bubble" id="mgBub">${esc(data.text || "WAIT... WHAT?")}</div>
+        </div>`;
+      return (t, dur) => {
+        const e = env(t, dur, 0.18, 0.18);
+        const sc = t < 0.12 ? 0.6 + (t / 0.12) * 0.45 : t < 0.2 ? 1.05 - ((t - 0.12) / 0.08) * 0.05 : 1.0;
+        root.querySelector("#mgBox").style.opacity = e.vis.toFixed(4);
+        root.querySelector("#mgBub").style.transform = `scale(${sc.toFixed(3)})`;
+      };
+    },
+
+    HIGHLIGHTED_RESEARCH_PDF(root, data) {
+      const quote = esc(data.quote || "Measured pressure exceeds structural limits at depth.");
+      const hi = esc(data.highlight || "exceeds structural limits");
+      const htmlQuote = quote.replace(hi, `<mark>${hi}</mark>`);
+      root.innerHTML = `
+        <div class="tpl-research-pdf" id="mgBox">
+          <div class="pdf-src">${esc(data.source || "PRIMARY RESEARCH RECORD")}</div>
+          <div class="pdf-quote">${htmlQuote}</div>
+        </div>`;
+      return (t, dur) => {
+        const e = env(t, dur, 0.4, 0.3);
+        const box = root.querySelector("#mgBox");
+        box.style.opacity = e.vis.toFixed(4);
+        box.style.transform = `translate(-50%, -50%) rotate(-1deg) scale(${(0.98 + (t / Math.max(0.5, dur)) * 0.04).toFixed(3)})`;
+      };
+    },
+
+    FLOATING_SCRIM_TEXT(root, data) {
+      root.innerHTML = `
+        <div class="tpl-floating-scrim" id="mgBox">
+          <div class="fst-text">${esc(data.text || "That moment never arrives.")}</div>
+        </div>`;
+      return (t, dur) => {
+        const e = env(t, dur, 0.35, 0.3);
+        root.querySelector("#mgBox").style.opacity = e.vis.toFixed(4);
+      };
+    },
   };
 
   let activeUpdater = null;

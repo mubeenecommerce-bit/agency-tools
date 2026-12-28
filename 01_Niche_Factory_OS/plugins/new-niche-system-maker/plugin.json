@@ -1,11 +1,12 @@
 {
   "name": "new-niche-system-maker",
-  "displayName": "New Niche System Maker",
-  "version": "4.0.0",
-  "description": "Autonomous Niche Factory for Google Flow 3.1 (Lower-Priority) & G-Labs / Veo Studio. 3 Specialist Agents, 2-min Flow checkpoint/resume gate, SHA-256 Triple-Check auto-sync, Cloud Sheet + 4-Tab Google Docs pillar.",
+  "displayName": "Niche System Maker",
+  "version": "9.0.0",
+  "icon": "assets/niche_system_maker_icon.png",
+  "description": "Master Hub Plugin v9.0 — Permanent HARD Master Floors (Act 6-8+p >=2,800w / Breakdown 40+p >=14,000w PURE HOW-TO / Prompting 15+p >=5,250w), SKILL_07 Niche-Bending 100x Viral Outlier Engine, 4 Non-Repeating Daily Viral Methods, 2-3 Competitor Outlier Teardowns, Strictly 5 Worked Examples MAX, Smart Character-Sheet vs B-Roll Lock-Sheet Law (60+ Assets, >=90w DNA), All 13 Visual DNA Styles (AST_001..AST_013) Auto-Linked, Sanitized Negatives, Cloud-First 4-Tab Docs + Master Sheet, Triple-Flow TOP, and Unified 5-Plugin Auto-Sync.",
   "suggestedPrompts": [
-    "Follow WORKFLOW_ARCHITECT.md to reverse-engineer this YouTube channel link and run the 2-minute Flow 3.1 verification test",
-    "Main Excel database check karo aur khud ko update kar lo",
-    "Validate my 2-minute assets and Dual-Purpose JSON prompts against Flow 3.1 Low-Priority and Anti-IP rules"
+    "Build or upgrade a channel to v9.0 FINAL MASTER FLOORS (6-8+p Act >=2,800w / 40+p Breakdown >=14,000w / 15+p Prompting >=5,250w, SKILL_07 Niche Bending, max 5 worked examples).",
+    "Run validate_niche_pack.py v9.0.0 with --v90 to audit depth floors, smart character-sheet rules, 60+ assets, and 90w+ DNA.",
+    "Apply SKILL_07 Niche-Bending 100x Engine + sync AST_001..AST_013 across all 6 connected plugins."
   ]
 }

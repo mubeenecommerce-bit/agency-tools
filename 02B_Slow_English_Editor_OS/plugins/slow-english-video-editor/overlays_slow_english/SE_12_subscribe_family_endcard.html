@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>SE_12 Subscribe Family Endcard</title>
+<style>
+  html, body { margin: 0; padding: 0; width: 1920px; height: 1080px; background: transparent; overflow: hidden; font-family: 'Segoe UI', 'Arial Rounded MT Bold', sans-serif; display: flex; align-items: flex-end; justify-content: center; }
+  .banner { margin-bottom: 68px; width: 1320px; background: linear-gradient(135deg, #FFFBF5 0%, #E0F2FE 100%); border: 5px solid #0284C7; border-radius: 32px; padding: 28px 46px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 20px 50px rgba(15, 23, 42, 0.25); }
+  .ch { font-size: 42px; font-weight: 900; color: #0F172A; }
+  .cta { font-size: 28px; font-weight: 700; color: #334155; margin-top: 4px; }
+  .btn { background: #EF4444; color: #FFFFFF; font-size: 32px; font-weight: 900; padding: 16px 36px; border-radius: 999px; white-space: nowrap; box-shadow: 0 10px 24px rgba(239, 68, 68, 0.35); }
+</style>
+</head>
+<body>
+  <div class="banner" id="banner">
+    <div>
+      <div class="ch" id="channelName">Slow English Family Stories</div>
+      <div class="cta" id="cta">Watch one new warm English story every day!</div>
+    </div>
+    <div class="btn">SUBSCRIBE</div>
+  </div>
+  <script>
+    const q = new URLSearchParams(location.search);
+    const p = Object.assign({
+      channel_name: q.get("channel_name") || "Slow English Family Stories",
+      cta: q.get("cta") || "Watch one new warm English story every day!",
+      accent: q.get("accent") || "#0284C7"
+    }, window.SE_PARAMS || {});
+    document.getElementById("channelName").textContent = p.channel_name;
+    document.getElementById("cta").textContent = p.cta;
+    document.getElementById("banner").style.borderColor = p.accent;
+  </script>
+</body>
+</html>

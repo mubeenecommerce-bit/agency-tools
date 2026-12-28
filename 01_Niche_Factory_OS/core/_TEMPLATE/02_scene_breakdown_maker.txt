@@ -1,37 +1,62 @@
 ================================================================================
-FILE 2: 02_scene_breakdown_maker.txt  (PHASE 1 — MASTER STORY, ASSETS & BREAKDOWN)
-Target Depth: 30-40 Pages  |  PURE SCENE BREAKDOWN (ZERO PHASE 2 JSON)
+FILE 2: 02_scene_breakdown_maker.txt  (PHASE 1 — PURE HOW-TO MASTERCLASS BIBLE)
+Hard Master Depth Floor: 40+ Pages MINIMUM (>= 14,000 words, target 14,300+ words)
+PURE HOW-TO CRAFT (ZERO PHASE 2 JSON) | STRICTLY 5 WORKED EXAMPLE SCENES MAX!
+Channel: <CHANNEL_NAME> (<CHANNEL_ID>)  |  Linked Visual DNA: <AST_00X>  |  Version: v9.0
 ================================================================================
 
-PART 1: SYSTEM INSTRUCTIONS & G-LABS / VEO STUDIO RULES
-- Exact 30-Character Head Formula: <tag>: <dots> (dots = 28 - len(tag))
-- @tag Rules: lowercase, fixed zero-padded width (@chr001, @loc001, @prp001), zero prefix collisions.
-- Line Tags: l001..lN matching NAR_001..NAR_N and SC_001..SC_N.
-- Pure Separation: NO JSON blocks in Phase 1.
+PART 1: SYSTEM RULES, 30-CHAR HEADS, ANTI-APPEND & STRICT 5-SCENE EXAMPLE CAP
+- Exact 30-Character Head Formula: <tag>: <dots>  (dots = 28 - len(tag), total head = 30 chars + 1 space).
+- @tag Rules: lowercase fixed zero-padded width (@chr001, @loc001, @prp001, @veh001), zero prefix collisions, 100% Anti-IP.
+- Line Tags: l001..lN matching NAR_001..NAR_N and SC_001..SC_N strictly 1-to-1.
+- Pure Phase 1 Separation: ZERO Phase 2 JSON prompt blocks inside this file.
+- Clean In-Place Refactor Law: NEVER leave outdated rules above and stack override banners at the bottom.
+- STRICT WORKED EXAMPLE CAP: Include AT MOST 5 surgical worked example scenes (SC_001..SC_005) inside this bible! Ban bloated 7-70 row filler tables; invest all 14,000+ words in repeatable scriptwriting, hook, visual, and continuity HOW-TO mastery.
 
-PART 2: COMPETITOR TRANSCRIPT & HOOK FORENSICS
-- [Paste real verified first 2-min transcript excerpts from Step 1 here]
-- Beat-by-beat Hook Formula (0:00-0:30)
-- Retention Loop Mechanics & Open-Question Cadence
-- Anti-AI Humanize Writing Rules
+PART 2: DEEP SCRIPTWRITING & HOOK ENGINEERING FROM 2-3 COMPETITOR OUTLIER TEARDOWNS
+Dissect 2 to 3 verified competitor outlier videos sentence-by-sentence and show how OUR Niche-Bent (SKILL_07) script beats them:
+- Outlier Teardown #1 (<Video / Archetype 1>):
+  * 0:00-0:30 Spoken & Visual Hook Anatomy (exact sentence cadence, anomaly strike, contradiction pivot, open loop)
+  * Curiosity Re-Hooks at 1:30, 4:00, and 8:00 (overlapping loop mechanics — planting Loop B 15s before closing Loop A)
+  * Act Escalation Math, Climax Payoff & Ending Bridge -> How Our 100x Niche-Bent Script Outperforms It
+- Outlier Teardown #2 (<Video / Archetype 2>): [Full sentence-level hook, re-hook, retention valley fix & climax teardown]
+- Outlier Teardown #3 (<Video / Archetype 3>): [Full sentence-level hook, re-hook, retention valley fix & climax teardown]
+- Anti-AI Humanized Voiceover Craft: varied sentence lengths, concrete sensory/mechanical verbs, zero throat-clearing cliches, explicit 1945/Ancient-to-2026 Modern Relevance Bridge.
 
-PART 3: NARRATION-FIRST FAST-CUT ENGINE (3-4s PACING)
-- ALWAYS write FULL standalone Narration Lines FIRST before Assets or Breakdown.
-- Pacing Math: 10 min = ~170-200 lines | 20 min = ~340-400 lines | 30 min = ~510-600 lines.
-- Anti-Padding Rule: Expand with real story beats/facts, never filler.
+PART 3: 4 NON-REPEATING VIRAL STORYTELLING & VISUAL METHODS (NEVER REPEAT STRUCTURE OR WORLD!)
+Complete end-to-end script + camera + pacing + editing blueprints for all 4 rotating methods (tracked in EPISODE_HISTORY_LOG.json):
+- METHOD_1 (MODE_A — Forensic Countdown / Autopsy): hook H1/H4, timestamp rewind spine, macro-to-wide visual grammar, MG cadence.
+- METHOD_2 (MODE_B — Escalating Threshold / Level Ladder): hook H2/H5, 5-7 quantified rungs, per-rung palette reset, HUD/Depth rail rhythm.
+- METHOD_3 (MODE_C — Two-Path Rivalry / Contrast Duel): hook H3/H6, cross-cut trials, warm-vs-cool AST sub-engine alternation.
+- METHOD_4 (MODE_D — Day-in-the-Life Immersion / Reality Flip): hook H5/H2, 06:00 AM sensory immersion, systemic trap turn, 2026 mirror.
 
-PART 4: WORLD, PALETTE & 50-70+ ANTI-IP ASSET INDEX
-- World & Flow 3.1 Safe Palette Bible (matte midtones, 60-75% shadow balance, zero pure white bounce).
-- Silent Anti-IP Naming Protocol: ZERO real celebrity, comic, game, movie, or trademark names.
-- TAG COUNT: characters X (15-20+) | locations Y (20-25+) | props Z (15-25+) | total T (min 50-70+).
-- Format (2x2 Grid for chr/prp on warm muted cream; Empty Plate for loc):
-  chr001: ...................... [pure visual anatomy + outfit DNA, 2x2 grid, zero text]
-  loc001: ...................... [empty plate DNA, matte lighting, 16:9, zero text]
-  prp001: ...................... [object DNA, 2x2 grid, no hands holding it, zero text]
+PART 4: WORLD SELECTION & VISUAL STYLE RULES (MIN 3 MATCHED 110% AST_* ENGINES + 12-WORLD MATRIX)
+- Linked Visual DNA Pack (<AST_00X>): document at least 3 matched 110%-perfection sub-engines (SYS_01..SYS_05) with exact palette hexes, lighting luma/saturation bands, native medium lock (including 2D Buzzword Blocker if sticky / flat_vector / simple_2d), and switching rules every 3-5 scenes.
+- 12-World Anti-Clone Rotation Matrix (W01..W12): define 12 distinct environments so consecutive videos never open in the same world and interiors/exteriors/cutaways rotate continuously.
 
-PART 5: FAST-CUT 7-COLUMN SCENE BREAKDOWN TABLE
-| Scene & 3-4s Time | Exact VO Line | Asset @tags | Visual Action + Style ID | Camera + Render Priority (HERO-VID / STILL) + Handoff | Overlay/Post-Edit (CapCut) | Audio/SFX (Non-Vocal) |
+PART 5: TRIPLE-FLOW & LOW-PRIORITY HARDWARE SHIELD + ZERO-CREDIT MOTION GRAPHICS BRIDGE
+- HERO-VID (20-30%) vs STILL (70-80%) budget + 1-Clip -> 2-Cut Split (1.0x base + 1.28x punch-in) + Tail-Trim (-1.0s..-1.3s / -1.8s rescue).
+- Matte midtones, 60-75% shadow control, atmospheric white-dot particle/paper mask + 1.5-2.5% Video Editor film grain.
+- 0% baked AI text/UI/arrows/bubbles -> 100% routed to >= 20-25% Zero-Credit HTML/SVG Editor Templates (safe zone right: 56px; white-space: nowrap).
+- Clean borderless single-subject sheets only; NEVER attach @prp* to WIDE / AERIAL / ESTABLISHING shots.
+
+PART 6: SMART CHARACTER-SHEET vs B-ROLL LOCK-SHEET ARCHITECTURE (MIN 60 BANK, >= 90w EACH!)
+Select the exact mode matching CHANNEL_MASTER_SPEC.json & ASSET_LIBRARY_SPEC.json:
+- MODE 1 — Meditative Reality Cinema Channels (requires_character_sheets: false, e.g., CH_001 The Opening):
+  * EXPLICITLY NO CHARACTER TURNAROUND SHEETS! Viewers project themselves through anonymous hands, over-shoulder, and back-3/4 human framing.
+  * Enforce LOCK SHEET + 60+ B-Roll Environment (@loc*), Tactile Object (@prp*), and Anonymous Framing Continuity Bank (>= 90w pure visual lock descriptions each; 40% Human Reality / 25% Books-Lab / 20% Golden Daylight / <=15% Abstract Scrim).
+- MODE 2 — Character / Crew / Creature / Vehicle Channels (requires_character_sheets: true, e.g., CH_002..005, CH_009..012, CH_014):
+  * Enforce MIN 60 Consistent-World Asset Bank across @chr* (12-18+), @loc* (22-28+), @prp* (14-20+), and @veh* (6-12+) with >= 90 words of 100% Anti-IP visual DNA per sheet (silhouette, proportions, materials, wear, exact hexes, blank unmarked dials/plates/surfaces).
+- Parity Header: TAG COUNT: characters X | locations Y | props Z | vehicles V | total T (T >= 60).
+
+PART 7: NARRATION CADENCE SCALING ENGINE (1-TO-1 PROPORTIONAL SCENE LAW)
+- Write FULL standalone Narration Lines (NAR_001..NAR_N) BEFORE Continuity Bank or Scene Table during live episode production.
+- Exact scaling math across 5 / 8 / 10 / 12 / 14 / 20 / 30 min (Fast-Cut 2.2-3.0s | Balanced 3.5-4.5s | Meditative 4.5-5.5s). More narration lines ALWAYS produce proportionally more scenes — never cram 2-3 VO beats into 1 shot!
+
+PART 8: SURGICAL WORKED EXAMPLE SCENES (STRICTLY 5 SCENES MAX: SC_001..SC_005!)
+| Scene & Time | Exact VO Line | Asset @tags | Visual Action + AST Sub-Engine ID | Camera + Render Priority (HERO-VID / STILL) + Handoff | Overlay/Post-Edit (HTML/SVG) | Audio/SFX (Non-Vocal) |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+[Include ONLY SC_001..SC_005 demonstrating: (1) Cold-strike hook frame, (2) Narrative escalation cut, (3) Human/hands/POV beat, (4) #07131d / MG cutaway base plate, (5) Climax & 2026 bridge beat.]
 
-PART 6: SILENT PRE-FLIGHT QA AUDIT & PHASE 2 HANDOFF MESSAGE
-- Verify NAR count == SC count, 100% tag parity, >=50-70 assets, zero IP names, zero JSON.
+PART 9: PRE-FLIGHT v9.0 QA CHECKLIST & PHASE 2 HANDOFF CONTRACT
+- Confirm >= 14,000w PURE HOW-TO depth, worked examples <= 5, smart character-sheet flag honoured, total assets >= 60, every DNA/lock >= 90w, 0 IP leaks, 0 meta-tokens, 0 append banners, and clean handoff to Phase 2.

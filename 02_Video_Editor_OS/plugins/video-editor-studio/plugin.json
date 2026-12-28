@@ -1,13 +1,13 @@
 {
   "name": "video-editor-studio",
   "displayName": "Video Editor Studio",
-  "version": "2.2.0",
+  "version": "10.1.0",
   "logo": "assets/logo.svg",
-  "description": "Zero-Drift Visual-First AI Video Editor Studio v2.2 for 10 Slow English + 7 Faceless (+ Custom) Channels: ID-Lock + Semantic Auto-Heal Sync, 15-Clip 3-Frame Batch Contact Sheets, pHash Duplicate & Flow 3.1 Glitch Quarantine, Setpts/Ken Burns Anti-Freeze, -14 LUFS Mastering, Crash-Proof Chunk Resume, Font-Locked Hybrid Motion Graphics, Compulsory Asset Gates, Zero-Token Delta Skill Memory & Proof-Based Mastery Promotion (Level 0->3).",
+  "description": "Autonomous Motion & Self-Evolving Video Editor OS v10.1: Strict Dual-Mode Switcher (Faceless Autonomous Motion Studio v10.1 vs Isolated Slow English Family Studio), 7-Gate AI Flaw Code-Rescue Director, 40+ Broadcast Templates (25-35% Editorial Lock & 2+1 Anti-Slop Hexes), 5-Gate Progressive-Disclosure Skills Vault, Auto-Plug New Channel Hook (on_new_channel_added.py + auto_skill_resolver.py), Market-Proof Auto-Updater with Instant Rollback, Multi-Video Crash-Safe Batch Queue, -14.0 LUFS Master, and 4-Tab VIDEO_EDITOR_MASTER_DB + Single Multi-Tab VIDEO_EDITOR_MASTER_BIBLE.",
   "suggestedPrompts": [
-    "Open Video Editor Studio GUI to edit my Slow English or Faceless videos.",
-    "Run v2.2 Intake Gate & build 15-clip batch contact sheets + Pre-Flight Human Mistake Report before rendering.",
-    "Use video-editor-os skill (v2.2 Sequential, Zero /swarm): Run Agents 01 to 05 on active_job.json with Visual-First Sync, -14 LUFS master, XML export, and Proof-Log Mastery check.",
-    "VERIFY VIDEO: Run independent zero-trust sync audit on my rendered MP4 and update channel Proof Scorecard."
+    "Open Video Editor Studio v10.1 GUI (Strict Mode Switcher: Faceless Autonomous Motion Studio vs Slow English Family Studio).",
+    "Auto-Plug a new channel into Video Editor OS v10.1 (run reference motion forensics, 5-Gate missing-skill resolver, and sync to VIDEO_EDITOR_MASTER_DB).",
+    "Run Video Editor OS v10.1 Faceless Pipeline: 7-Gate AI Flaw Code-Rescue + 25-35% Broadcast Motion Templates + -14 LUFS Master + Independent VERIFY VIDEO.",
+    "Run Market-Proof Update Check (--check-only) on skills_vault, 40+ templates catalog, and daily_editor_evolution_log.md."
   ]
 }

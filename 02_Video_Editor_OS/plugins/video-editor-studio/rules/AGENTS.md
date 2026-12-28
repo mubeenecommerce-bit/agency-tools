@@ -1,25 +1,26 @@
-# Video Editor Studio v2.2.0 — Static Workspace Rules (Keep Concise)
+# Video Editor Studio v10.1.0 — Autonomous Motion & Strict Dual-Mode Workspace Rules
 
-1. Talk to the user in friendly **Roman Urdu**. Write plans, JSON recipes, XML timelines, lesson entries, and technical reports in **pure English** (with **Roman Urdu meanings** inside Visual-vs-Narration audit tables!).
-2. **Low-Token Sequential Mode (NO `/swarm` Default):** Process videos sequentially (`V01 -> V02 -> ...`) via Python/FFmpeg/local Whisper unless the user explicitly asks for `/swarm`.
-3. **Compulsory Asset Gate, Zero-Token Skill Memory & Delta Learning (`skill_memory.json`):**
-   - STOP and ask before editing if the active niche Music Folder has 0 real tracks, Faceless VO is missing, or a channel has `analyzed_refs_count == 0` (unless user explicitly writes `skip` / `allow_fallback_override=True`).
-   - Already studied reference video (`sha256` / YT ID in `skill_memory.json`) => **0 tokens wasted**, reuse `style.md`.
-   - New reference video => Delta Merge ONLY new patterns into `style.md` + `lessons.md` and reset timers (`>=14 days` or `>=10 videos` triggers refresh reminder).
-4. **Visual-First Semantic Sync & Quarantine (Stop Blind Numbering!):**
-   - Extract 15-clip 3-frame contact sheets (`batch_01.jpg`...), run pHash duplicate detection & Flow 3.1 glitch detection (`WHITE_WASH`, `SOLID_BLACK`, `UNEXPECTED_4GRID`), and inspect sequentially in 15-clip batches into `visual_manifest.json`.
-   - Use **Strict ID-Lock (`SC_048`/`l048` ↔ `NAR_048`) + Semantic Auto-Heal Swap** with **Zero Cascade Shift** (missing slot #47 never shifts #48..#150!).
-   - Apply **Eye-Lead Cut (`0.08–0.12s`)**, `initial_prompt` script anchor in Whisper, `word.start` overlay triggers, and output a Roman Urdu **Pre-Flight Human Mistake Report** before rendering!
-5. **Anti-Freeze, Audio Protection, `-14 LUFS` Master & Crash Resume:**
-   - Narration/dialogue stays clean & untouched (`0.15s` safety buffer on Slow English silence trims). Final master uses smooth attack/release ducking + `-14 LUFS / -1.0 dBTP` `loudnorm`.
-   - Never leave dead `tpad` freezes on silent short clips/STILLs: use max `1.12x` `setpts` slowdown or subtle Ken Burns `zoompan`.
-   - Wait for `document.fonts.ready` & reuse 1 Chromium instance per overlay batch. Keep `render_state.json` checkpoints for crash-proof resume. Always export Premiere/DaVinci `timeline.xml`.
-6. **Independent `VERIFY VIDEO` Gate & Proof-Based Mastery Promotion (Agent 05):**
-   - Never trust the editor's own QC blindly! Run `verify_final_video.py` (`gaps>1.5s`, `black>=0.3s`, `freeze>=2.0s`, `A/V drift>0.5s`, `stuck>10s` + `_sync_report.html`). Label uninspected frames **`CHECK NAHI HUA`** — never fake `HAAN`!
-   - Log objective proof into `channels/<key>/proof_log.json` (Level 3 `Mastered` requires >=3 refs + 3 consecutive clean passes; failure resets `proof_streak=0` + logs lesson). Fix ONLY flagged scenes via `patch_recipe_scene`.
-7. **Unified Agency Tools Auto-Sync & Mandatory Master Pillar Startup Check (`D:\Agency_Tools\scripts\agency_sync.py`):**
-   - **ON EVERY START / USE OF VIDEO EDITOR STUDIO (MANDATORY):** Run `python D:\Agency_Tools\scripts\agency_sync.py --check-system video_editor` FIRST — it pulls GitHub `agency-tools` updates, auto-applies any teammate update ZIP from Drive `05_TEAM_INBOX_UPDATES/`, AND reads **`AGENCY_MASTER_PILLAR_SHEET` → `07_Team_Change_Audit_Log`** so you ALWAYS see who changed what (Mubeen / Arsalan / Adeel) and stay 100% updated!
-   - If Google Drive/Sheets sign-in is missing on a new PC, run `--onboarding` and guide the user to sign in via Antigravity Plugins Manager FIRST (zero manual ID pasting!).
-   - Ignore trivial/local-only files (videos, audio, `active_job.json`, logs, configs).
-   - Whenever an **important System Brain fix** is made (`.py`, `SKILL.md`, `AGENTS.md`, `editing_lessons.md`, `style.md`, `motion_templates/`), ask ONE quick confirmation in Roman Urdu: *"🛡️ 3-Layer Sync Shield: Important fix detect hui hai ([files]). Kya main isay Auto-Save (GitHub + Google Drive + Master Sheet `07_Team_Change_Audit_Log`) par sync kar doon?"*
-   - On approval, run `python D:\Agency_Tools\scripts\agency_sync.py --push video_editor "<ver>" "<summary>" --author "<name>"`.
+1. **Language & Honesty Law:** Talk to the user in friendly **Roman Urdu**. Write plans, JSON recipes, XML timelines, `_EDIT_SKILL.md` refinements, and technical reports in **pure English** (with **Roman Urdu meanings** inside Visual-vs-Narration audit tables!). Never fake `HAAN` on uninspected frames (`CHECK NAHI HUA`).
+2. **USER RULE #1 — STRICT FACELESS vs SLOW ENGLISH WORKSPACE SEPARATION (`workflow_type`):**
+   - **`faceless` (`🎬 FACELESS AUTONOMOUS MOTION STUDIO v10.1`):** Lists & edits ONLY Faceless channels (`CH_001..CH_016` + `AST_001..AST_003` + custom Faceless). Enforces `>0.45s` VO silence tightening, `AST_*` LUTs & `2+1` brand hex lock, `25%–35%` 40+ Broadcast Templates (`motion_templates_v10/`), 7-Gate AI Flaw Code-Rescue (`clip_flaw_inspector.py` -> `motion_renderer_v10.py` -> `master_assembler_v10.py`), and `channel_edit_skills/*_EDIT_SKILL.md`.
+   - **`slow_english` (`🗣️ SLOW ENGLISH FAMILY STUDIO — Isolated`):** Lists & edits ONLY the 10 Slow English channels (`Robert`, `Jack`, `Carter`, `Andrew`, `Tony Baby`, `Miller Baby`, `Miller Good vs Bad`, `Passion Watson`, `Anna Chen / Naughty Daisy`, `Husky Police` + custom Slow English). Preserves 100% of `0.15s` spoken dialogue safety buffer, family lip-sync protection, `slow_english_presets.md`, and **`code_rescue_enabled = False`** (ZERO faceless mechanical X-ray or faceless rule interference!).
+3. **Progressive-Disclosure `skills_vault/` & Anti-Slop Aesthetic Constitution (`guides/anti_slop_constitution_v10.md`):**
+   - Load ONLY `skills_vault/VAULT_INDEX.json` (`< 8 KB` 1-line triggers) at startup; read a specific `skills_vault/<skill_id>/SKILL.md` ONLY when triggered!
+   - Enforce **2 Primary + 1 Accent Hex** from channel DNA (ZERO rainbow math calculation slop, ZERO bouncy TikTok spam), `cubic-bezier(0.16, 1, 0.3, 1)` cinema easing, mandatory Python Spell-Check (ban visible meta-words `POST-EDIT`, `TELEMETRY`, `OVERLAY`, `EDIT-ONLY`), and strict Broadcast Safe Zone (`top: 44px; right: 56px; bottom: 72px; left: 56px; white-space: nowrap;`).
+4. **7-Gate AI Flaw Code-Rescue, `-14.0 LUFS` Master & Multi-Video Crash-Safe Batch Queue:**
+   - On Faceless edits, run `clip_flaw_inspector.py --workflow faceless` to classify every scene (`KEEP_CLEAN`, `TAIL_TRIM_2CUT`, `RESCUE_WITH_CODE`, `ENHANCE_WITH_OVERLAY`) within the **`25%–35%` Motion Graphics Editorial Band** (zero cascade shift on missing slots!).
+   - Master audio to **`-14.0 LUFS / -1.0 dBTP`** (`-20 dB` smooth sidechain ducking on Faceless, `-19 dB` on Slow English; narration untouched), export Premiere/DaVinci `timeline.xml`, and run `batch_edit_queue.py` (`workspace/batch_jobs.json` + `workspace/batch_state.json`) for unattended 2..10+ video queues.
+5. **Independent `VERIFY VIDEO` Gate & Day-by-Day Self-Evolution (`post_edit_self_learner.py`):**
+   - Always run `verify_final_video.py` (`gaps>1.5s`, `black>=0.3s`, `freeze>=2.0s`, `A/V drift>0.5s`, `stuck>10s` + `_sync_report.html`) and `post_edit_self_learner.py` to update `memory/daily_editor_evolution_log.md`, `memory/CHANNEL_EDIT_MEMORY.json`, `memory/RESCUE_PATTERNS_DB.json`, and `## LEARNED EPISODE REFINEMENTS` in `_EDIT_SKILL.md`.
+6. **v10.1 Future-Proofing Modules (Auto-Plug, 5-Gate Skill Resolver & Market-Proof Updater):**
+   - New channel onboarding -> run `scripts/on_new_channel_added.py` (calls `ref_motion_forensics.py` -> `EDITING_NEEDS_SPEC.json` -> `auto_skill_resolver.py` 5-Gate Filter -> generates `_EDIT_SKILL.md` & syncs `VIDEO_EDITOR_MASTER_DB` + `VIDEO_EDITOR_MASTER_BIBLE`).
+   - Registry / template updates -> run `scripts/market_proof_updater.py` (`--check-only` or `--apply-safe` with pre-update `backups/pre_update_<timestamp>/` snapshot & instant byte-for-byte auto-rollback on any failure).
+7. **Hub-and-Spoke Cloud Governance & 3-Layer Sync Shield (`D:\Agency_Tools\scripts\agency_sync.py`):**
+   - On startup, run `python D:\Agency_Tools\scripts\agency_sync.py --check-system video_editor` and check `database/editor_db_config.json` (`VIDEO_EDITOR_MASTER_DB` 4-Tab Sheet `1IHxjdex4POFsbPDDnEEXLmyQdcJ9k_8zd0PmAUnEgVk` + `VIDEO_EDITOR_MASTER_BIBLE` Multi-Tab Doc `1XX0VcsdPSSGYRQWB0Z6PA0mOEe0pLpjb_AP7TX2rC7w`, linked cleanly under `AGENCY_MASTER_PILLAR_SHEET` without touching parent `02_Channels_Master`!).
+   - Use global **`google-workspace-persistent` MCP** FIRST. Ask ONE Roman Urdu confirmation before pushing system brain updates via `agency_sync.py --push`.
+8. **Triple-Flow (`SKILL_05`) & 13-Style Visual DNA Auto-Link (`AST_001..AST_013`):** Read `workspace/visual_dna_index.json` + `EDIT_BLUEPRINT.json` (`ypp_score >= 90`) + `SKILL_07` Niche Bending (`METHOD_1..4`) + `SKILL_08_AUTONOMOUS_MOTION_EDITOR_OS_v10.md` on every Faceless edit!
+9. **Optional Cloud GPU Routing Rule (`colab-mcp` — Heavy Turbo Mode Only):**
+   - **KEEP ON LOCAL PC:** Fast 2D HTML/SVG overlays, normal FFmpeg edits where raw clips are already local (`>500 MB` upload wastes time), and Google Flow runs.
+   - **OFFLOAD TO COLAB NVIDIA GPU (`colab-mcp`):** Heavy Blender 3D mechanical/science cutaways, long `faster-whisper` GPU transcription, heavy `h264_nvenc` batch renders, and open-source GPU AI upscaling/audio tools.
+   - **EPHEMERAL DISK SAFETY:** Colab's cloud disk wipes on disconnect — **ALWAYS** download finished outputs back to local PC (or upload to Google Drive via `google-workspace-persistent`) **BEFORE** closing the runtime!
+   - **ZERO UNIT-WASTE RULE:** The moment a cloud GPU render finishes and output is verified on PC/Drive, **IMMEDIATELY** disconnect the Colab runtime (or alert the user loudly in Roman Urdu to disconnect it) so compute units never burn idle!

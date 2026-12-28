@@ -24,7 +24,34 @@ COLOR_FILTERS: dict[str, str] = {
     "archival_warm": "eq=contrast=1.05:saturation=0.88,colorbalance=rs=0.04:gs=0.02",
     "high_contrast": "eq=contrast=1.10:saturation=1.06,unsharp=3:3:0.45",
     "moody_slate": "eq=contrast=1.08:saturation=0.92:brightness=-0.02",
+    # v6.0 Low-Priority Flow White-Dot Killer & Channel-Exact Filmic Grades
+    "forgotten_fleet_v6": "scale=iw*1.04:ih*1.04,crop=1920:1080,eq=saturation=0.84:gamma=1.02,noise=alls=6:allf=t+u",
+    "beyond_the_blue_v6": "eq=saturation=0.78:gamma=1.12,curves=all='0/0.086 0.5/0.52 1/1',noise=alls=5:allf=t+u",
+    "born_in_lore_v6": "eq=contrast=1.08:gamma=0.90,vignette=PI/6,noise=alls=5:allf=t+u",
+    "the_opening_v6": "scale=iw*1.06:ih*1.06,crop=1920:1080,eq=saturation=0.68:gamma=1.18:contrast=0.98,noise=alls=5:allf=t+u",
+    "lost_motors_v6": "scale=iw*1.04:ih*1.04,crop=1920:1080,eq=saturation=0.82:contrast=1.05,noise=alls=6:allf=t+u",
+    "grim_history_v6": "eq=saturation=0.92:contrast=1.04,noise=alls=4:allf=t+u",
 }
+
+CHANNEL_LOW_PRIORITY_POLISH: dict[str, dict[str, Any]] = {
+    "forgotten_fleet": {"filter_key": "forgotten_fleet_v6", "tail_trim_sec": 1.0, "crop_scale": 1.04, "grain_pct": 2.0, "split_two_cuts": True, "target_cut_sec": 4.2},
+    "beyond_the_blue": {"filter_key": "beyond_the_blue_v6", "tail_trim_sec": 1.0, "crop_scale": 1.02, "grain_pct": 2.0, "split_two_cuts": False, "target_cut_sec": 5.5, "min_shadow_luma": 22},
+    "born_in_lore": {"filter_key": "born_in_lore_v6", "tail_trim_sec": 1.8, "crop_scale": 1.03, "grain_pct": 1.8, "split_two_cuts": True, "target_cut_sec": 2.8, "auto_bright_luma_cap": 130},
+    "the_opening": {"filter_key": "the_opening_v6", "tail_trim_sec": 1.0, "crop_scale": 1.06, "grain_pct": 2.0, "split_two_cuts": True, "target_cut_sec": 4.2},
+}
+
+
+def split_clip_two_cuts(scene: dict[str, Any], tail_trim_sec: float = 1.5, target_cut_sec: float = 2.8, punch_scale: float = 1.28) -> list[dict[str, Any]]:
+    """v6.0 Zero-Credit 1-Clip -> 2-Cut Smart Auto-Splitter (Cut A: 1.0x Wide, Cut B: 1.28x Punch-In)."""
+    raw_dur = float(scene.get("clip_raw_duration") or scene.get("duration") or 6.0)
+    clean_dur = max(2.2, raw_dur - max(0.0, tail_trim_sec))
+    if clean_dur < 4.4:
+        return [scene]
+    cut_a_dur = round(min(target_cut_sec, clean_dur * 0.5), 3)
+    cut_b_dur = round(min(target_cut_sec, clean_dur - cut_a_dur), 3)
+    cut_a = {**scene, "duration": cut_a_dur, "trim_start": float(scene.get("trim_start", 0.0)), "cut_role": "A_WIDE_1.0x", "crop_scale": 1.0}
+    cut_b = {**scene, "duration": cut_b_dur, "trim_start": float(scene.get("trim_start", 0.0)) + cut_a_dur, "cut_role": f"B_PUNCH_{punch_scale:.2f}x", "crop_scale": punch_scale, "motion": "punch_zoom"}
+    return [cut_a, cut_b]
 
 
 def _escape_ffmpeg_path(p: str) -> str:

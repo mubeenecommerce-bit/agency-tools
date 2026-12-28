@@ -1,0 +1,23 @@
+{
+  "schema_version": "12.0",
+  "allowed_plugin_namespace": "slow-english-video-editor",
+  "track": "Slow English",
+  "local_studio_root": "D:\\Slow_English_Editor_Studio",
+  "local_sqlite_cache": "D:\\Slow_English_Editor_Studio\\database\\slow_english_local_cache.db",
+  "video_editor_master_db_sheet_id": "1IHxjdex4POFsbPDDnEEXLmyQdcJ9k_8zd0PmAUnEgVk",
+  "video_editor_master_bible_doc_id": "1XX0VcsdPSSGYRQWB0Z6PA0mOEe0pLpjb_AP7TX2rC7w",
+  "agency_master_pillar_sheet_id": "<PRIVATE_DRIVE_ID>",
+  "drive_root_folder_id": "<PRIVATE_DRIVE_ID>",
+  "tabs": {
+    "channels": "01_Channels_Edit_Config",
+    "completed_edits": "02_Completed_Edits_Log",
+    "lessons": "03_Editing_Lessons_DB",
+    "system_health": "04_System_Evolution_Log"
+  },
+  "isolation_policy": {
+    "code_rescue_enabled": false,
+    "dialogue_buffer_sec": 0.15,
+    "max_lipsync_drift_ms": 80,
+    "strict_namespace_guard": true
+  }
+}

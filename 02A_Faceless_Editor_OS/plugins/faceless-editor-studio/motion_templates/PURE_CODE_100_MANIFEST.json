@@ -1,0 +1,778 @@
+{
+  "schema_version": "12.0.0",
+  "source_root": "D:\\Code_Video_Studio_OS\\templates_100",
+  "style_packs_root": "D:\\Code_Video_Studio_OS\\style_packs",
+  "zero_blender": true,
+  "engines": [
+    "HyperFrames (HTML5 + CSS + GSAP)",
+    "Remotion (React + TypeScript)",
+    "Three.js + WebGL Toon/Ink Shaders (100% Blender Replacement)",
+    "SVG Rigging + GSAP + Lottie",
+    "p5.js + p5.brush + Canvas",
+    "Manim Community & Motion Canvas",
+    "Hardware FFmpeg + Whisper/Edge-TTS"
+  ],
+  "total_templates_indexed": 101,
+  "style_packs_count": 10,
+  "style_packs": [
+    {
+      "pack_id": "01_TOI_Miko_WhatIf_Cartoon",
+      "path": "D:\\Code_Video_Studio_OS\\style_packs\\01_TOI_Miko_WhatIf_Cartoon",
+      "files_count": 2
+    },
+    {
+      "pack_id": "02_2D_In_3D_Ink_World",
+      "path": "D:\\Code_Video_Studio_OS\\style_packs\\02_2D_In_3D_Ink_World",
+      "files_count": 2
+    },
+    {
+      "pack_id": "03_Roblox_LowPoly_Story",
+      "path": "D:\\Code_Video_Studio_OS\\style_packs\\03_Roblox_LowPoly_Story",
+      "files_count": 2
+    },
+    {
+      "pack_id": "04_Stickman_SVG_Ink",
+      "path": "D:\\Code_Video_Studio_OS\\style_packs\\04_Stickman_SVG_Ink",
+      "files_count": 2
+    },
+    {
+      "pack_id": "05_HandPainted_Parallax_p5",
+      "path": "D:\\Code_Video_Studio_OS\\style_packs\\05_HandPainted_Parallax_p5",
+      "files_count": 2
+    },
+    {
+      "pack_id": "06_Vox_Tactical_Map_Doc",
+      "path": "D:\\Code_Video_Studio_OS\\style_packs\\06_Vox_Tactical_Map_Doc",
+      "files_count": 2
+    },
+    {
+      "pack_id": "07_ZackD_3D_Mechanical_Anatomy",
+      "path": "D:\\Code_Video_Studio_OS\\style_packs\\07_ZackD_3D_Mechanical_Anatomy",
+      "files_count": 2
+    },
+    {
+      "pack_id": "08_Manim_Tech_Finance",
+      "path": "D:\\Code_Video_Studio_OS\\style_packs\\08_Manim_Tech_Finance",
+      "files_count": 2
+    },
+    {
+      "pack_id": "09_PS2_Retro_VHS_Cinema",
+      "path": "D:\\Code_Video_Studio_OS\\style_packs\\09_PS2_Retro_VHS_Cinema",
+      "files_count": 2
+    },
+    {
+      "pack_id": "10_Clone_Any_Reference_Auto",
+      "path": "D:\\Code_Video_Studio_OS\\style_packs\\10_Clone_Any_Reference_Auto",
+      "files_count": 2
+    }
+  ],
+  "templates": [
+    {
+      "id": "T001_dark_radial_spotlight_ring",
+      "category": "01_archival_spotlight",
+      "relative_path": "01_archival_spotlight/T001_dark_radial_spotlight_ring.html",
+      "absolute_path": "D:\\Code_Video_Studio_OS\\templates_100\\01_archival_spotlight\\T001_dark_radial_spotlight_ring.html",
+      "ext": ".html"
+    },
+    {
+      "id": "T002_archival_blurred_parallax_card",
+      "category": "01_archival_spotlight",
+      "relative_path": "01_archival_spotlight/T002_archival_blurred_parallax_card.html",
+      "absolute_path": "D:\\Code_Video_Studio_OS\\templates_100\\01_archival_spotlight\\T002_archival_blurred_parallax_card.html",
+      "ext": ".html"
+    },
+    {
+      "id": "T003_vintage_35mm_polaroid_slam",
+      "category": "01_archival_spotlight",
+      "relative_path": "01_archival_spotlight/T003_vintage_35mm_polaroid_slam.html",
+      "absolute_path": "D:\\Code_Video_Studio_OS\\templates_100\\01_archival_spotlight\\T003_vintage_35mm_polaroid_slam.html",
+      "ext": ".html"
+    },
+    {
+      "id": "T004_aged_newspaper_highlighter",
+      "category": "01_archival_spotlight",
+      "relative_path": "01_archival_spotlight/T004_aged_newspaper_highlighter.html",
+      "absolute_path": "D:\\Code_Video_Studio_OS\\templates_100\\01_archival_spotlight\\T004_aged_newspaper_highlighter.html",
+      "ext": ".html"
+    },
+    {
+      "id": "T005_evidence_board_red_string",
+      "category": "01_archival_spotlight",
+      "relative_path": "01_archival_spotlight/T005_evidence_board_red_string.html",
+      "absolute_path": "D:\\Code_Video_Studio_OS\\templates_100\\01_archival_spotlight\\T005_evidence_board_red_string.html",
+      "ext": ".html"
+    },
+    {
+      "id": "T006_declassified_redaction_reveal",
+      "category": "01_archival_spotlight",
+      "relative_path": "01_archival_spotlight/T006_declassified_redaction_reveal.html",
+      "absolute_path": "D:\\Code_Video_Studio_OS\\templates_100\\01_archival_spotlight\\T006_declassified_redaction_reveal.html",
+      "ext": ".html"
+    },
+    {
+      "id": "T007_dossier_profile_slide",
+      "category": "01_archival_spotlight",
+      "relative_path": "01_archival_spotlight/T007_dossier_profile_slide.html",
+      "absolute_path": "D:\\Code_Video_Studio_OS\\templates_100\\01_archival_spotlight\\T007_dossier_profile_slide.html",
+      "ext": ".html"
+    },
+    {
+      "id": "T008_torn_paper_collage_reveal",
+      "category": "01_archival_spotlight",
+      "relative_path": "01_archival_spotlight/T008_torn_paper_collage_reveal.html",
+      "absolute_path": "D:\\Code_Video_Studio_OS\\templates_100\\01_archival_spotlight\\T008_torn_paper_collage_reveal.html",
+      "ext": ".html"
+    },
+    {
+      "id": "T009_vintage_crt_security_frame",
+      "category": "01_archival_spotlight",
+      "relative_path": "01_archival_spotlight/T009_vintage_crt_security_frame.html",
+      "absolute_path": "D:\\Code_Video_Studio_OS\\templates_100\\01_archival_spotlight\\T009_vintage_crt_security_frame.html",
+      "ext": ".html"
+    },
+    {
+      "id": "T010_contact_sheet_zoom_in",
+      "category": "01_archival_spotlight",
+      "relative_path": "01_archival_spotlight/T010_contact_sheet_zoom_in.html",
+      "absolute_path": "D:\\Code_Video_Studio_OS\\templates_100\\01_archival_spotlight\\T010_contact_sheet_zoom_in.html",
+      "ext": ".html"
+    },
+    {
+      "id": "T011_toi_round_head_30expr_rig",
+      "category": "02_toi_2d_character_rigs",
+      "relative_path": "02_toi_2d_character_rigs/T011_toi_round_head_30expr_rig.html",
+      "absolute_path": "D:\\Code_Video_Studio_OS\\templates_100\\02_toi_2d_character_rigs\\T011_toi_round_head_30expr_rig.html",
+      "ext": ".html"
+    },
+    {
+      "id": "T012_whisper_phoneme_lipsync_rig",
+      "category": "02_toi_2d_character_rigs",
+      "relative_path": "02_toi_2d_character_rigs/T012_whisper_phoneme_lipsync_rig.html",
+      "absolute_path": "D:\\Code_Video_Studio_OS\\templates_100\\02_toi_2d_character_rigs\\T012_whisper_phoneme_lipsync_rig.html",
+      "ext": ".html"
+    },
+    {
+      "id": "T013_anime_speed_line_closeup",
+      "category": "02_toi_2d_character_rigs",
+      "relative_path": "02_toi_2d_character_rigs/T013_anime_speed_line_closeup.html",
+      "absolute_path": "D:\\Code_Video_Studio_OS\\templates_100\\02_toi_2d_character_rigs\\T013_anime_speed_line_closeup.html",
+      "ext": ".html"
+    },
+    {
+      "id": "T014_comic_forehead_emotes",
+      "category": "02_toi_2d_character_rigs",
+      "relative_path": "02_toi_2d_character_rigs/T014_comic_forehead_emotes.html",
+      "absolute_path": "D:\\Code_Video_Studio_OS\\templates_100\\02_toi_2d_character_rigs\\T014_comic_forehead_emotes.html",
+      "ext": ".html"
+    },
+    {
+      "id": "T015_two_char_shot_reverse_stage",
+      "category": "02_toi_2d_character_rigs",
+      "relative_path": "02_toi_2d_character_rigs/T015_two_char_shot_reverse_stage.html",
+      "absolute_path": "D:\\Code_Video_Studio_OS\\templates_100\\02_toi_2d_character_rigs\\T015_two_char_shot_reverse_stage.html",
+      "ext": ".html"
+    },
+    {
+      "id": "T016_procedural_walk_run_cycle",
+      "category": "02_toi_2d_character_rigs",
+      "relative_path": "02_toi_2d_character_rigs/T016_procedural_walk_run_cycle.html",
+      "absolute_path": "D:\\Code_Video_Studio_OS\\templates_100\\02_toi_2d_character_rigs\\T016_procedural_walk_run_cycle.html",
+      "ext": ".html"
+    },
+    {
+      "id": "T017_day1_vs_20years_split",
+      "category": "02_toi_2d_character_rigs",
+      "relative_path": "02_toi_2d_character_rigs/T017_day1_vs_20years_split.html",
+      "absolute_path": "D:\\Code_Video_Studio_OS\\templates_100\\02_toi_2d_character_rigs\\T017_day1_vs_20years_split.html",
+      "ext": ".html"
+    },
+    {
+      "id": "T018_power_level_prop_rig",
+      "category": "02_toi_2d_character_rigs",
+      "relative_path": "02_toi_2d_character_rigs/T018_power_level_prop_rig.html",
+      "absolute_path": "D:\\Code_Video_Studio_OS\\templates_100\\02_toi_2d_character_rigs\\T018_power_level_prop_rig.html",
+      "ext": ".html"
+    },
+    {
+      "id": "T019_crowd_silhouette_reaction",
+      "category": "02_toi_2d_character_rigs",
+      "relative_path": "02_toi_2d_character_rigs/T019_crowd_silhouette_reaction.html",
+      "absolute_path": "D:\\Code_Video_Studio_OS\\templates_100\\02_toi_2d_character_rigs\\T019_crowd_silhouette_reaction.html",
+      "ext": ".html"
+    },
+    {
+      "id": "T020_widescreen_cinema_bars_reveal",
+      "category": "02_toi_2d_character_rigs",
+      "relative_path": "02_toi_2d_character_rigs/T020_widescreen_cinema_bars_reveal.html",
+      "absolute_path": "D:\\Code_Video_Studio_OS\\templates_100\\02_toi_2d_character_rigs\\T020_widescreen_cinema_bars_reveal.html",
+      "ext": ".html"
+    },
+    {
+      "id": "T021_2d_char_in_3d_ink_world",
+      "category": "03_threejs_pure_3d",
+      "relative_path": "03_threejs_pure_3d/T021_2d_char_in_3d_ink_world.html",
+      "absolute_path": "D:\\Code_Video_Studio_OS\\templates_100\\03_threejs_pure_3d\\T021_2d_char_in_3d_ink_world.html",
+      "ext": ".html"
+    },
+    {
+      "id": "T022_threejs_toon_purple_shadows",
+      "category": "03_threejs_pure_3d",
+      "relative_path": "03_threejs_pure_3d/T022_threejs_toon_purple_shadows.html",
+      "absolute_path": "D:\\Code_Video_Studio_OS\\templates_100\\03_threejs_pure_3d\\T022_threejs_toon_purple_shadows.html",
+      "ext": ".html"
+    },
+    {
+      "id": "T023_procedural_3d_city_dolly",
+      "category": "03_threejs_pure_3d",
+      "relative_path": "03_threejs_pure_3d/T023_procedural_3d_city_dolly.html",
+      "absolute_path": "D:\\Code_Video_Studio_OS\\templates_100\\03_threejs_pure_3d\\T023_procedural_3d_city_dolly.html",
+      "ext": ".html"
+    },
+    {
+      "id": "T024_lowpoly_roblox_classroom",
+      "category": "03_threejs_pure_3d",
+      "relative_path": "03_threejs_pure_3d/T024_lowpoly_roblox_classroom.html",
+      "absolute_path": "D:\\Code_Video_Studio_OS\\templates_100\\03_threejs_pure_3d\\T024_lowpoly_roblox_classroom.html",
+      "ext": ".html"
+    },
+    {
+      "id": "T025_3d_stadium_arena_sweep",
+      "category": "03_threejs_pure_3d",
+      "relative_path": "03_threejs_pure_3d/T025_3d_stadium_arena_sweep.html",
+      "absolute_path": "D:\\Code_Video_Studio_OS\\templates_100\\03_threejs_pure_3d\\T025_3d_stadium_arena_sweep.html",
+      "ext": ".html"
+    },
+    {
+      "id": "T026_wet_rainy_night_reflection",
+      "category": "03_threejs_pure_3d",
+      "relative_path": "03_threejs_pure_3d/T026_wet_rainy_night_reflection.html",
+      "absolute_path": "D:\\Code_Video_Studio_OS\\templates_100\\03_threejs_pure_3d\\T026_wet_rainy_night_reflection.html",
+      "ext": ".html"
+    },
+    {
+      "id": "T027_3d_camera_23frame_glide",
+      "category": "03_threejs_pure_3d",
+      "relative_path": "03_threejs_pure_3d/T027_3d_camera_23frame_glide.html",
+      "absolute_path": "D:\\Code_Video_Studio_OS\\templates_100\\03_threejs_pure_3d\\T027_3d_camera_23frame_glide.html",
+      "ext": ".html"
+    },
+    {
+      "id": "T028_day_to_night_sky_fog",
+      "category": "03_threejs_pure_3d",
+      "relative_path": "03_threejs_pure_3d/T028_day_to_night_sky_fog.html",
+      "absolute_path": "D:\\Code_Video_Studio_OS\\templates_100\\03_threejs_pure_3d\\T028_day_to_night_sky_fog.html",
+      "ext": ".html"
+    },
+    {
+      "id": "T029_3d_papercraft_diorama_island",
+      "category": "03_threejs_pure_3d",
+      "relative_path": "03_threejs_pure_3d/T029_3d_papercraft_diorama_island.html",
+      "absolute_path": "D:\\Code_Video_Studio_OS\\templates_100\\03_threejs_pure_3d\\T029_3d_papercraft_diorama_island.html",
+      "ext": ".html"
+    },
+    {
+      "id": "T030_ps2_retro_vhs_webgl_shader",
+      "category": "03_threejs_pure_3d",
+      "relative_path": "03_threejs_pure_3d/T030_ps2_retro_vhs_webgl_shader.html",
+      "absolute_path": "D:\\Code_Video_Studio_OS\\templates_100\\03_threejs_pure_3d\\T030_ps2_retro_vhs_webgl_shader.html",
+      "ext": ".html"
+    },
+    {
+      "id": "T031_engine_piston_gasket_failure",
+      "category": "04_mechanical_xray",
+      "relative_path": "04_mechanical_xray/T031_engine_piston_gasket_failure.html",
+      "absolute_path": "D:\\Code_Video_Studio_OS\\templates_100\\04_mechanical_xray\\T031_engine_piston_gasket_failure.html",
+      "ext": ".html"
+    },
+    {
+      "id": "T032_dark_slate_xray_scan_beam",
+      "category": "04_mechanical_xray",
+      "relative_path": "04_mechanical_xray/T032_dark_slate_xray_scan_beam.html",
+      "absolute_path": "D:\\Code_Video_Studio_OS\\templates_100\\04_mechanical_xray\\T032_dark_slate_xray_scan_beam.html",
+      "ext": ".html"
+    },
+    {
+      "id": "T033_interlocking_gear_torque_shear",
+      "category": "04_mechanical_xray",
+      "relative_path": "04_mechanical_xray/T033_interlocking_gear_torque_shear.html",
+      "absolute_path": "D:\\Code_Video_Studio_OS\\templates_100\\04_mechanical_xray\\T033_interlocking_gear_torque_shear.html",
+      "ext": ".html"
+    },
+    {
+      "id": "T034_cooling_head_gasket_leak",
+      "category": "04_mechanical_xray",
+      "relative_path": "04_mechanical_xray/T034_cooling_head_gasket_leak.html",
+      "absolute_path": "D:\\Code_Video_Studio_OS\\templates_100\\04_mechanical_xray\\T034_cooling_head_gasket_leak.html",
+      "ext": ".html"
+    },
+    {
+      "id": "T035_hull_implosion_pressure_sim",
+      "category": "04_mechanical_xray",
+      "relative_path": "04_mechanical_xray/T035_hull_implosion_pressure_sim.html",
+      "absolute_path": "D:\\Code_Video_Studio_OS\\templates_100\\04_mechanical_xray\\T035_hull_implosion_pressure_sim.html",
+      "ext": ".html"
+    },
+    {
+      "id": "T036_aircraft_lift_stall_airflow",
+      "category": "04_mechanical_xray",
+      "relative_path": "04_mechanical_xray/T036_aircraft_lift_stall_airflow.html",
+      "absolute_path": "D:\\Code_Video_Studio_OS\\templates_100\\04_mechanical_xray\\T036_aircraft_lift_stall_airflow.html",
+      "ext": ".html"
+    },
+    {
+      "id": "T037_exploded_blueprint_assembly",
+      "category": "04_mechanical_xray",
+      "relative_path": "04_mechanical_xray/T037_exploded_blueprint_assembly.html",
+      "absolute_path": "D:\\Code_Video_Studio_OS\\templates_100\\04_mechanical_xray\\T037_exploded_blueprint_assembly.html",
+      "ext": ".html"
+    },
+    {
+      "id": "T038_metal_fatigue_rust_spread",
+      "category": "04_mechanical_xray",
+      "relative_path": "04_mechanical_xray/T038_metal_fatigue_rust_spread.html",
+      "absolute_path": "D:\\Code_Video_Studio_OS\\templates_100\\04_mechanical_xray\\T038_metal_fatigue_rust_spread.html",
+      "ext": ".html"
+    },
+    {
+      "id": "T039_brake_thermal_glow_diag",
+      "category": "04_mechanical_xray",
+      "relative_path": "04_mechanical_xray/T039_brake_thermal_glow_diag.html",
+      "absolute_path": "D:\\Code_Video_Studio_OS\\templates_100\\04_mechanical_xray\\T039_brake_thermal_glow_diag.html",
+      "ext": ".html"
+    },
+    {
+      "id": "T040_mechanical_leader_line_callout",
+      "category": "04_mechanical_xray",
+      "relative_path": "04_mechanical_xray/T040_mechanical_leader_line_callout.html",
+      "absolute_path": "D:\\Code_Video_Studio_OS\\templates_100\\04_mechanical_xray\\T040_mechanical_leader_line_callout.html",
+      "ext": ".html"
+    },
+    {
+      "id": "T041_cyan_anatomy_xray_pulse",
+      "category": "05_science_bio_physics",
+      "relative_path": "05_science_bio_physics/T041_cyan_anatomy_xray_pulse.html",
+      "absolute_path": "D:\\Code_Video_Studio_OS\\templates_100\\05_science_bio_physics\\T041_cyan_anatomy_xray_pulse.html",
+      "ext": ".html"
+    },
+    {
+      "id": "T042_heartbeat_bloodstream_flow",
+      "category": "05_science_bio_physics",
+      "relative_path": "05_science_bio_physics/T042_heartbeat_bloodstream_flow.html",
+      "absolute_path": "D:\\Code_Video_Studio_OS\\templates_100\\05_science_bio_physics\\T042_heartbeat_bloodstream_flow.html",
+      "ext": ".html"
+    },
+    {
+      "id": "T043_neural_synapse_firing",
+      "category": "05_science_bio_physics",
+      "relative_path": "05_science_bio_physics/T043_neural_synapse_firing.html",
+      "absolute_path": "D:\\Code_Video_Studio_OS\\templates_100\\05_science_bio_physics\\T043_neural_synapse_firing.html",
+      "ext": ".html"
+    },
+    {
+      "id": "T044_cellular_dna_helix_motion",
+      "category": "05_science_bio_physics",
+      "relative_path": "05_science_bio_physics/T044_cellular_dna_helix_motion.html",
+      "absolute_path": "D:\\Code_Video_Studio_OS\\templates_100\\05_science_bio_physics\\T044_cellular_dna_helix_motion.html",
+      "ext": ".html"
+    },
+    {
+      "id": "T045_deep_sea_crush_zone_sim",
+      "category": "05_science_bio_physics",
+      "relative_path": "05_science_bio_physics/T045_deep_sea_crush_zone_sim.html",
+      "absolute_path": "D:\\Code_Video_Studio_OS\\templates_100\\05_science_bio_physics\\T045_deep_sea_crush_zone_sim.html",
+      "ext": ".html"
+    },
+    {
+      "id": "T046_solar_orbit_scale_flythrough",
+      "category": "05_science_bio_physics",
+      "relative_path": "05_science_bio_physics/T046_solar_orbit_scale_flythrough.html",
+      "absolute_path": "D:\\Code_Video_Studio_OS\\templates_100\\05_science_bio_physics\\T046_solar_orbit_scale_flythrough.html",
+      "ext": ".html"
+    },
+    {
+      "id": "T047_atomic_collision_visualizer",
+      "category": "05_science_bio_physics",
+      "relative_path": "05_science_bio_physics/T047_atomic_collision_visualizer.html",
+      "absolute_path": "D:\\Code_Video_Studio_OS\\templates_100\\05_science_bio_physics\\T047_atomic_collision_visualizer.html",
+      "ext": ".html"
+    },
+    {
+      "id": "T048_sound_shockwave_propagation",
+      "category": "05_science_bio_physics",
+      "relative_path": "05_science_bio_physics/T048_sound_shockwave_propagation.html",
+      "absolute_path": "D:\\Code_Video_Studio_OS\\templates_100\\05_science_bio_physics\\T048_sound_shockwave_propagation.html",
+      "ext": ".html"
+    },
+    {
+      "id": "T049_thermal_freeze_to_melt",
+      "category": "05_science_bio_physics",
+      "relative_path": "05_science_bio_physics/T049_thermal_freeze_to_melt.html",
+      "absolute_path": "D:\\Code_Video_Studio_OS\\templates_100\\05_science_bio_physics\\T049_thermal_freeze_to_melt.html",
+      "ext": ".html"
+    },
+    {
+      "id": "T050_manim_physics_force_vectors",
+      "category": "05_science_bio_physics",
+      "relative_path": "05_science_bio_physics/T050_manim_physics_force_vectors.html",
+      "absolute_path": "D:\\Code_Video_Studio_OS\\templates_100\\05_science_bio_physics\\T050_manim_physics_force_vectors.html",
+      "ext": ".html"
+    },
+    {
+      "id": "T051_tactical_topo_dashed_route",
+      "category": "06_vox_maps_geo",
+      "relative_path": "06_vox_maps_geo/T051_tactical_topo_dashed_route.html",
+      "absolute_path": "D:\\Code_Video_Studio_OS\\templates_100\\06_vox_maps_geo\\T051_tactical_topo_dashed_route.html",
+      "ext": ".html"
+    },
+    {
+      "id": "T052_global_curved_flight_arcs",
+      "category": "06_vox_maps_geo",
+      "relative_path": "06_vox_maps_geo/T052_global_curved_flight_arcs.html",
+      "absolute_path": "D:\\Code_Video_Studio_OS\\templates_100\\06_vox_maps_geo\\T052_global_curved_flight_arcs.html",
+      "ext": ".html"
+    },
+    {
+      "id": "T053_territory_border_push_in",
+      "category": "06_vox_maps_geo",
+      "relative_path": "06_vox_maps_geo/T053_territory_border_push_in.html",
+      "absolute_path": "D:\\Code_Video_Studio_OS\\templates_100\\06_vox_maps_geo\\T053_territory_border_push_in.html",
+      "ext": ".html"
+    },
+    {
+      "id": "T054_nautical_sonar_radar_sweep",
+      "category": "06_vox_maps_geo",
+      "relative_path": "06_vox_maps_geo/T054_nautical_sonar_radar_sweep.html",
+      "absolute_path": "D:\\Code_Video_Studio_OS\\templates_100\\06_vox_maps_geo\\T054_nautical_sonar_radar_sweep.html",
+      "ext": ".html"
+    },
+    {
+      "id": "T055_battlefront_fleet_arrows",
+      "category": "06_vox_maps_geo",
+      "relative_path": "06_vox_maps_geo/T055_battlefront_fleet_arrows.html",
+      "absolute_path": "D:\\Code_Video_Studio_OS\\templates_100\\06_vox_maps_geo\\T055_battlefront_fleet_arrows.html",
+      "ext": ".html"
+    },
+    {
+      "id": "T056_tilted_3d_geo_flyover",
+      "category": "06_vox_maps_geo",
+      "relative_path": "06_vox_maps_geo/T056_tilted_3d_geo_flyover.html",
+      "absolute_path": "D:\\Code_Video_Studio_OS\\templates_100\\06_vox_maps_geo\\T056_tilted_3d_geo_flyover.html",
+      "ext": ".html"
+    },
+    {
+      "id": "T057_city_block_glowing_pin",
+      "category": "06_vox_maps_geo",
+      "relative_path": "06_vox_maps_geo/T057_city_block_glowing_pin.html",
+      "absolute_path": "D:\\Code_Video_Studio_OS\\templates_100\\06_vox_maps_geo\\T057_city_block_glowing_pin.html",
+      "ext": ".html"
+    },
+    {
+      "id": "T058_empire_border_timelapse",
+      "category": "06_vox_maps_geo",
+      "relative_path": "06_vox_maps_geo/T058_empire_border_timelapse.html",
+      "absolute_path": "D:\\Code_Video_Studio_OS\\templates_100\\06_vox_maps_geo\\T058_empire_border_timelapse.html",
+      "ext": ".html"
+    },
+    {
+      "id": "T059_vertical_depth_altitude_rail",
+      "category": "06_vox_maps_geo",
+      "relative_path": "06_vox_maps_geo/T059_vertical_depth_altitude_rail.html",
+      "absolute_path": "D:\\Code_Video_Studio_OS\\templates_100\\06_vox_maps_geo\\T059_vertical_depth_altitude_rail.html",
+      "ext": ".html"
+    },
+    {
+      "id": "T060_live_distance_ruler_measure",
+      "category": "06_vox_maps_geo",
+      "relative_path": "06_vox_maps_geo/T060_live_distance_ruler_measure.html",
+      "absolute_path": "D:\\Code_Video_Studio_OS\\templates_100\\06_vox_maps_geo\\T060_live_distance_ruler_measure.html",
+      "ext": ".html"
+    },
+    {
+      "id": "T061_survivor_decay_curve",
+      "category": "07_data_finance_iceberg",
+      "relative_path": "07_data_finance_iceberg/T061_survivor_decay_curve.html",
+      "absolute_path": "D:\\Code_Video_Studio_OS\\templates_100\\07_data_finance_iceberg\\T061_survivor_decay_curve.html",
+      "ext": ".html"
+    },
+    {
+      "id": "T062_mechanical_odometer_ticker",
+      "category": "07_data_finance_iceberg",
+      "relative_path": "07_data_finance_iceberg/T062_mechanical_odometer_ticker.html",
+      "absolute_path": "D:\\Code_Video_Studio_OS\\templates_100\\07_data_finance_iceberg\\T062_mechanical_odometer_ticker.html",
+      "ext": ".html"
+    },
+    {
+      "id": "T063_dual_spec_comparison_bars",
+      "category": "07_data_finance_iceberg",
+      "relative_path": "07_data_finance_iceberg/T063_dual_spec_comparison_bars.html",
+      "absolute_path": "D:\\Code_Video_Studio_OS\\templates_100\\07_data_finance_iceberg\\T063_dual_spec_comparison_bars.html",
+      "ext": ".html"
+    },
+    {
+      "id": "T064_five_tier_iceberg_ladder",
+      "category": "07_data_finance_iceberg",
+      "relative_path": "07_data_finance_iceberg/T064_five_tier_iceberg_ladder.html",
+      "absolute_path": "D:\\Code_Video_Studio_OS\\templates_100\\07_data_finance_iceberg\\T064_five_tier_iceberg_ladder.html",
+      "ext": ".html"
+    },
+    {
+      "id": "T065_probability_arc_gauge",
+      "category": "07_data_finance_iceberg",
+      "relative_path": "07_data_finance_iceberg/T065_probability_arc_gauge.html",
+      "absolute_path": "D:\\Code_Video_Studio_OS\\templates_100\\07_data_finance_iceberg\\T065_probability_arc_gauge.html",
+      "ext": ".html"
+    },
+    {
+      "id": "T066_exponential_crash_spike_chart",
+      "category": "07_data_finance_iceberg",
+      "relative_path": "07_data_finance_iceberg/T066_exponential_crash_spike_chart.html",
+      "absolute_path": "D:\\Code_Video_Studio_OS\\templates_100\\07_data_finance_iceberg\\T066_exponential_crash_spike_chart.html",
+      "ext": ".html"
+    },
+    {
+      "id": "T067_horizontal_era_timeline",
+      "category": "07_data_finance_iceberg",
+      "relative_path": "07_data_finance_iceberg/T067_horizontal_era_timeline.html",
+      "absolute_path": "D:\\Code_Video_Studio_OS\\templates_100\\07_data_finance_iceberg\\T067_horizontal_era_timeline.html",
+      "ext": ".html"
+    },
+    {
+      "id": "T068_animated_ranking_bar_race",
+      "category": "07_data_finance_iceberg",
+      "relative_path": "07_data_finance_iceberg/T068_animated_ranking_bar_race.html",
+      "absolute_path": "D:\\Code_Video_Studio_OS\\templates_100\\07_data_finance_iceberg\\T068_animated_ranking_bar_race.html",
+      "ext": ".html"
+    },
+    {
+      "id": "T069_donut_ring_breakdown",
+      "category": "07_data_finance_iceberg",
+      "relative_path": "07_data_finance_iceberg/T069_donut_ring_breakdown.html",
+      "absolute_path": "D:\\Code_Video_Studio_OS\\templates_100\\07_data_finance_iceberg\\T069_donut_ring_breakdown.html",
+      "ext": ".html"
+    },
+    {
+      "id": "T070_then_vs_2026_dollar_card",
+      "category": "07_data_finance_iceberg",
+      "relative_path": "07_data_finance_iceberg/T070_then_vs_2026_dollar_card.html",
+      "absolute_path": "D:\\Code_Video_Studio_OS\\templates_100\\07_data_finance_iceberg\\T070_then_vs_2026_dollar_card.html",
+      "ext": ".html"
+    },
+    {
+      "id": "T071_floating_scrim_kinetic_quote",
+      "category": "08_editorial_typography",
+      "relative_path": "08_editorial_typography/T071_floating_scrim_kinetic_quote.html",
+      "absolute_path": "D:\\Code_Video_Studio_OS\\templates_100\\08_editorial_typography\\T071_floating_scrim_kinetic_quote.html",
+      "ext": ".html"
+    },
+    {
+      "id": "T072_industrial_rubber_stamp",
+      "category": "08_editorial_typography",
+      "relative_path": "08_editorial_typography/T072_industrial_rubber_stamp.html",
+      "absolute_path": "D:\\Code_Video_Studio_OS\\templates_100\\08_editorial_typography\\T072_industrial_rubber_stamp.html",
+      "ext": ".html"
+    },
+    {
+      "id": "T073_metallic_chapter_badge",
+      "category": "08_editorial_typography",
+      "relative_path": "08_editorial_typography/T073_metallic_chapter_badge.html",
+      "absolute_path": "D:\\Code_Video_Studio_OS\\templates_100\\08_editorial_typography\\T073_metallic_chapter_badge.html",
+      "ext": ".html"
+    },
+    {
+      "id": "T074_overhead_pdf_highlighter",
+      "category": "08_editorial_typography",
+      "relative_path": "08_editorial_typography/T074_overhead_pdf_highlighter.html",
+      "absolute_path": "D:\\Code_Video_Studio_OS\\templates_100\\08_editorial_typography\\T074_overhead_pdf_highlighter.html",
+      "ext": ".html"
+    },
+    {
+      "id": "T075_whisper_selective_phrase_pop",
+      "category": "08_editorial_typography",
+      "relative_path": "08_editorial_typography/T075_whisper_selective_phrase_pop.html",
+      "absolute_path": "D:\\Code_Video_Studio_OS\\templates_100\\08_editorial_typography\\T075_whisper_selective_phrase_pop.html",
+      "ext": ".html"
+    },
+    {
+      "id": "T076_spring_vector_comic_bubble",
+      "category": "08_editorial_typography",
+      "relative_path": "08_editorial_typography/T076_spring_vector_comic_bubble.html",
+      "absolute_path": "D:\\Code_Video_Studio_OS\\templates_100\\08_editorial_typography\\T076_spring_vector_comic_bubble.html",
+      "ext": ".html"
+    },
+    {
+      "id": "T077_hand_inked_curved_arrow",
+      "category": "08_editorial_typography",
+      "relative_path": "08_editorial_typography/T077_hand_inked_curved_arrow.html",
+      "absolute_path": "D:\\Code_Video_Studio_OS\\templates_100\\08_editorial_typography\\T077_hand_inked_curved_arrow.html",
+      "ext": ".html"
+    },
+    {
+      "id": "T078_compact_stat_slide_card",
+      "category": "08_editorial_typography",
+      "relative_path": "08_editorial_typography/T078_compact_stat_slide_card.html",
+      "absolute_path": "D:\\Code_Video_Studio_OS\\templates_100\\08_editorial_typography\\T078_compact_stat_slide_card.html",
+      "ext": ".html"
+    },
+    {
+      "id": "T079_typewriter_classified_header",
+      "category": "08_editorial_typography",
+      "relative_path": "08_editorial_typography/T079_typewriter_classified_header.html",
+      "absolute_path": "D:\\Code_Video_Studio_OS\\templates_100\\08_editorial_typography\\T079_typewriter_classified_header.html",
+      "ext": ".html"
+    },
+    {
+      "id": "T080_multilang_clean_subtitle_bar",
+      "category": "08_editorial_typography",
+      "relative_path": "08_editorial_typography/T080_multilang_clean_subtitle_bar.html",
+      "absolute_path": "D:\\Code_Video_Studio_OS\\templates_100\\08_editorial_typography\\T080_multilang_clean_subtitle_bar.html",
+      "ext": ".html"
+    },
+    {
+      "id": "T081_tail_trim_2cut_punch_in",
+      "category": "09_camera_splits_transitions",
+      "relative_path": "09_camera_splits_transitions/T081_tail_trim_2cut_punch_in.html",
+      "absolute_path": "D:\\Code_Video_Studio_OS\\templates_100\\09_camera_splits_transitions\\T081_tail_trim_2cut_punch_in.html",
+      "ext": ".html"
+    },
+    {
+      "id": "T082_directional_whip_pan_blur",
+      "category": "09_camera_splits_transitions",
+      "relative_path": "09_camera_splits_transitions/T082_directional_whip_pan_blur.html",
+      "absolute_path": "D:\\Code_Video_Studio_OS\\templates_100\\09_camera_splits_transitions\\T082_directional_whip_pan_blur.html",
+      "ext": ".html"
+    },
+    {
+      "id": "T083_razor_diagonal_split_screen",
+      "category": "09_camera_splits_transitions",
+      "relative_path": "09_camera_splits_transitions/T083_razor_diagonal_split_screen.html",
+      "absolute_path": "D:\\Code_Video_Studio_OS\\templates_100\\09_camera_splits_transitions\\T083_razor_diagonal_split_screen.html",
+      "ext": ".html"
+    },
+    {
+      "id": "T084_three_panel_comic_reveal",
+      "category": "09_camera_splits_transitions",
+      "relative_path": "09_camera_splits_transitions/T084_three_panel_comic_reveal.html",
+      "absolute_path": "D:\\Code_Video_Studio_OS\\templates_100\\09_camera_splits_transitions\\T084_three_panel_comic_reveal.html",
+      "ext": ".html"
+    },
+    {
+      "id": "T085_organic_handheld_drift_rig",
+      "category": "09_camera_splits_transitions",
+      "relative_path": "09_camera_splits_transitions/T085_organic_handheld_drift_rig.html",
+      "absolute_path": "D:\\Code_Video_Studio_OS\\templates_100\\09_camera_splits_transitions\\T085_organic_handheld_drift_rig.html",
+      "ext": ".html"
+    },
+    {
+      "id": "T086_film_burn_light_leak_sting",
+      "category": "09_camera_splits_transitions",
+      "relative_path": "09_camera_splits_transitions/T086_film_burn_light_leak_sting.html",
+      "absolute_path": "D:\\Code_Video_Studio_OS\\templates_100\\09_camera_splits_transitions\\T086_film_burn_light_leak_sting.html",
+      "ext": ".html"
+    },
+    {
+      "id": "T087_vhs_rewind_glitch_sting",
+      "category": "09_camera_splits_transitions",
+      "relative_path": "09_camera_splits_transitions/T087_vhs_rewind_glitch_sting.html",
+      "absolute_path": "D:\\Code_Video_Studio_OS\\templates_100\\09_camera_splits_transitions\\T087_vhs_rewind_glitch_sting.html",
+      "ext": ".html"
+    },
+    {
+      "id": "T088_iris_shutter_blink_transition",
+      "category": "09_camera_splits_transitions",
+      "relative_path": "09_camera_splits_transitions/T088_iris_shutter_blink_transition.html",
+      "absolute_path": "D:\\Code_Video_Studio_OS\\templates_100\\09_camera_splits_transitions\\T088_iris_shutter_blink_transition.html",
+      "ext": ".html"
+    },
+    {
+      "id": "T089_parallax_depth_slide",
+      "category": "09_camera_splits_transitions",
+      "relative_path": "09_camera_splits_transitions/T089_parallax_depth_slide.html",
+      "absolute_path": "D:\\Code_Video_Studio_OS\\templates_100\\09_camera_splits_transitions\\T089_parallax_depth_slide.html",
+      "ext": ".html"
+    },
+    {
+      "id": "T090_memory_flashback_sepia_wash",
+      "category": "09_camera_splits_transitions",
+      "relative_path": "09_camera_splits_transitions/T090_memory_flashback_sepia_wash.html",
+      "absolute_path": "D:\\Code_Video_Studio_OS\\templates_100\\09_camera_splits_transitions\\T090_memory_flashback_sepia_wash.html",
+      "ext": ".html"
+    },
+    {
+      "id": "T091_safezone_telemetry_pill",
+      "category": "10_huds_audio_polish",
+      "relative_path": "10_huds_audio_polish/T091_safezone_telemetry_pill.html",
+      "absolute_path": "D:\\Code_Video_Studio_OS\\templates_100\\10_huds_audio_polish\\T091_safezone_telemetry_pill.html",
+      "ext": ".html"
+    },
+    {
+      "id": "T092_survival_resource_meter",
+      "category": "10_huds_audio_polish",
+      "relative_path": "10_huds_audio_polish/T092_survival_resource_meter.html",
+      "absolute_path": "D:\\Code_Video_Studio_OS\\templates_100\\10_huds_audio_polish\\T092_survival_resource_meter.html",
+      "ext": ".html"
+    },
+    {
+      "id": "T093_oscilloscope_voice_waveform",
+      "category": "10_huds_audio_polish",
+      "relative_path": "10_huds_audio_polish/T093_oscilloscope_voice_waveform.html",
+      "absolute_path": "D:\\Code_Video_Studio_OS\\templates_100\\10_huds_audio_polish\\T093_oscilloscope_voice_waveform.html",
+      "ext": ".html"
+    },
+    {
+      "id": "T094_live_ecg_heartbeat_monitor",
+      "category": "10_huds_audio_polish",
+      "relative_path": "10_huds_audio_polish/T094_live_ecg_heartbeat_monitor.html",
+      "absolute_path": "D:\\Code_Video_Studio_OS\\templates_100\\10_huds_audio_polish\\T094_live_ecg_heartbeat_monitor.html",
+      "ext": ".html"
+    },
+    {
+      "id": "T095_stopwatch_countdown_hud",
+      "category": "10_huds_audio_polish",
+      "relative_path": "10_huds_audio_polish/T095_stopwatch_countdown_hud.html",
+      "absolute_path": "D:\\Code_Video_Studio_OS\\templates_100\\10_huds_audio_polish\\T095_stopwatch_countdown_hud.html",
+      "ext": ".html"
+    },
+    {
+      "id": "T096_chapter_progress_footer",
+      "category": "10_huds_audio_polish",
+      "relative_path": "10_huds_audio_polish/T096_chapter_progress_footer.html",
+      "absolute_path": "D:\\Code_Video_Studio_OS\\templates_100\\10_huds_audio_polish\\T096_chapter_progress_footer.html",
+      "ext": ".html"
+    },
+    {
+      "id": "T097_film_dust_light_ray_overlay",
+      "category": "10_huds_audio_polish",
+      "relative_path": "10_huds_audio_polish/T097_film_dust_light_ray_overlay.html",
+      "absolute_path": "D:\\Code_Video_Studio_OS\\templates_100\\10_huds_audio_polish\\T097_film_dust_light_ray_overlay.html",
+      "ext": ".html"
+    },
+    {
+      "id": "T098_dynamic_lut_shadow_shield",
+      "category": "10_huds_audio_polish",
+      "relative_path": "10_huds_audio_polish/T098_dynamic_lut_shadow_shield.html",
+      "absolute_path": "D:\\Code_Video_Studio_OS\\templates_100\\10_huds_audio_polish\\T098_dynamic_lut_shadow_shield.html",
+      "ext": ".html"
+    },
+    {
+      "id": "T099_edge_crop_35mm_grain_pass",
+      "category": "10_huds_audio_polish",
+      "relative_path": "10_huds_audio_polish/T099_edge_crop_35mm_grain_pass.html",
+      "absolute_path": "D:\\Code_Video_Studio_OS\\templates_100\\10_huds_audio_polish\\T099_edge_crop_35mm_grain_pass.html",
+      "ext": ".html"
+    },
+    {
+      "id": "T100_ebu_r128_loudness_master",
+      "category": "10_huds_audio_polish",
+      "relative_path": "10_huds_audio_polish/T100_ebu_r128_loudness_master.html",
+      "absolute_path": "D:\\Code_Video_Studio_OS\\templates_100\\10_huds_audio_polish\\T100_ebu_r128_loudness_master.html",
+      "ext": ".html"
+    },
+    {
+      "id": "CATALOG_100_TEMPLATES",
+      "category": "root",
+      "relative_path": "CATALOG_100_TEMPLATES.json",
+      "absolute_path": "D:\\Code_Video_Studio_OS\\templates_100\\CATALOG_100_TEMPLATES.json",
+      "ext": ".json"
+    }
+  ]
+}

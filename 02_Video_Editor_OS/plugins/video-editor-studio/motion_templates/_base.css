@@ -661,3 +661,118 @@ html, body {
   color: #e2e8f0;
   line-height: 1.3;
 }
+
+/* ============================================================================
+   v6.0 / v6.2 ZERO-CREDIT EDITOR GRAPHICS (10 TEMPLATES — SAFE ZONE LOCKED!)
+   ============================================================================ */
+.tpl-polaroid {
+  position: absolute; left: 50%; top: 48%;
+  transform: translate(-50%, -50%) rotate(-2deg);
+  width: 680px; background: #ede6d6; padding: 28px 28px 86px 28px;
+  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.65); border: 2px solid #cfc4ab;
+}
+.tpl-polaroid .pol-photo {
+  width: 100%; height: 420px; background: linear-gradient(135deg, #27272a, #52525b 60%, #18181b);
+  display: flex; align-items: center; justify-content: center;
+  color: #d4d4d8; font-family: var(--font-mono); font-size: 22px; letter-spacing: 0.14em;
+  border: 2px solid rgba(0,0,0,0.22);
+}
+.tpl-polaroid .pol-cap {
+  margin-top: 22px; display: flex; justify-content: space-between; align-items: baseline;
+  color: #1c1917; font-family: var(--font-mono); font-size: 24px; font-weight: 700;
+}
+.tpl-polaroid .pol-date { color: #991b1b; font-size: 22px; letter-spacing: 0.08em; }
+
+.tpl-map-route {
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+  width: 1280px; height: 640px; background: #07131d; border: 2px solid rgba(34, 211, 238, 0.45);
+  border-radius: 14px; overflow: hidden; box-shadow: 0 24px 70px rgba(0,0,0,0.62);
+}
+.tpl-map-route .map-head {
+  position: absolute; top: 26px; left: 32px; right: 32px; display: flex; justify-content: space-between;
+  font-family: var(--font-mono); font-size: 22px; color: #22d3ee; letter-spacing: 0.12em;
+}
+
+.tpl-timestamp-safe {
+  position: absolute; top: 44px; left: 56px; padding: 14px 24px;
+  background: rgba(11, 25, 44, 0.90); border-left: 5px solid #f4a261;
+  font-family: var(--font-mono); white-space: nowrap;
+}
+.tpl-timestamp-safe .ts-time { font-size: 40px; font-weight: 800; color: #fef3c7; letter-spacing: 0.08em; }
+.tpl-timestamp-safe .ts-label { font-size: 18px; color: #cbd5e1; text-transform: uppercase; letter-spacing: 0.12em; margin-top: 2px; }
+
+.tpl-shock-stamp {
+  position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  background: rgba(127, 29, 29, 0.28);
+}
+.tpl-shock-stamp .shock-box {
+  border: 10px solid #dc2626; color: #fecaca; background: rgba(69, 10, 10, 0.88);
+  padding: 26px 68px; transform: rotate(-6deg); text-align: center;
+  box-shadow: 0 18px 60px rgba(0,0,0,0.65);
+}
+.tpl-shock-stamp .shock-word { font-family: var(--font-display); font-size: 120px; font-weight: 900; letter-spacing: 0.14em; line-height: 1; }
+.tpl-shock-stamp .shock-sub { font-family: var(--font-mono); font-size: 28px; letter-spacing: 0.18em; color: #fca5a5; margin-top: 12px; }
+
+.tpl-depth-safe {
+  position: absolute; top: 44px; right: 56px; padding: 14px 26px;
+  background: rgba(7, 19, 29, 0.92); border: 2px solid #22d3ee; border-radius: 999px;
+  white-space: nowrap; font-family: var(--font-mono); display: flex; align-items: center; gap: 16px;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
+}
+.tpl-depth-safe .dp-val { font-size: 30px; font-weight: 800; color: #e0f2fe; white-space: nowrap; }
+.tpl-depth-safe .dp-zone { font-size: 18px; color: #22d3ee; text-transform: uppercase; letter-spacing: 0.12em; white-space: nowrap; }
+.tpl-depth-rail {
+  position: absolute; top: 130px; right: 56px; width: 42px; height: 680px;
+  border-right: 3px solid rgba(34, 211, 238, 0.55); display: flex; flex-direction: column;
+  justify-content: space-between; align-items: flex-end; padding-right: 10px;
+  font-family: var(--font-mono); font-size: 14px; color: rgba(224, 242, 254, 0.78);
+}
+
+.tpl-dark-slate-diag {
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+  width: 1180px; height: 600px; background: #07131d; border: 2px solid #22d3ee;
+  border-radius: 12px; padding: 40px; box-shadow: 0 24px 64px rgba(0,0,0,0.68);
+}
+.tpl-dark-slate-diag .ds-title { font-family: var(--font-mono); font-size: 28px; color: #22d3ee; letter-spacing: 0.14em; }
+.tpl-dark-slate-diag .ds-metric { font-family: var(--font-display); font-size: 72px; color: #f8fafc; font-weight: 800; margin-top: 10px; }
+
+.tpl-vhs-rewind {
+  position: absolute; inset: 0; background: repeating-linear-gradient(
+    0deg, rgba(15, 23, 42, 0.52) 0px, rgba(15, 23, 42, 0.52) 3px, rgba(255, 255, 255, 0.08) 3px, rgba(255, 255, 255, 0.08) 6px
+  );
+  display: flex; align-items: center; justify-content: center;
+}
+.tpl-vhs-rewind .vhs-pill {
+  padding: 24px 56px; border: 4px solid #f59e0b; background: rgba(10, 10, 14, 0.90);
+  font-family: var(--font-mono); font-size: 64px; font-weight: 900; color: #fef3c7; letter-spacing: 0.16em;
+}
+
+.tpl-comic-bubble {
+  position: absolute; top: 180px; left: 920px; max-width: 480px;
+  background: #fef9c3; color: #111827; border: 6px solid #111827; border-radius: 36px;
+  padding: 24px 36px; font-family: "Bangers", "Impact", var(--font-display);
+  font-size: 46px; font-weight: 800; letter-spacing: 0.04em;
+  box-shadow: 10px 10px 0px #111827; transform-origin: left bottom;
+}
+
+.tpl-research-pdf {
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%) rotate(-1deg);
+  width: 1120px; background: #faf7f0; color: #1c1917; border: 2px solid #d6d3d1;
+  padding: 58px 72px; box-shadow: 0 32px 84px rgba(0, 0, 0, 0.62); border-radius: 6px;
+}
+.tpl-research-pdf .pdf-src {
+  font-family: var(--font-mono); font-size: 18px; letter-spacing: 0.16em; color: #57534e;
+  border-bottom: 2px solid #d6d3d1; padding-bottom: 14px; margin-bottom: 28px; text-transform: uppercase;
+}
+.tpl-research-pdf .pdf-quote { font-family: "Georgia", serif; font-size: 38px; line-height: 1.5; color: #1c1917; }
+.tpl-research-pdf mark { background: #fde047; color: #111827; padding: 2px 8px; border-radius: 4px; }
+
+.tpl-floating-scrim {
+  position: absolute; inset: 0; background: rgba(0, 0, 0, 0.35);
+  display: flex; align-items: center; justify-content: center; padding: 0 180px;
+}
+.tpl-floating-scrim .fst-text {
+  font-family: "Playfair Display", "Georgia", serif; font-size: 68px; line-height: 1.25;
+  color: #ffffff; text-align: center; text-shadow: 0 6px 28px rgba(0, 0, 0, 0.72);
+  font-weight: 700;
+}

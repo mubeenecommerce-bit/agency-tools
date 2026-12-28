@@ -73,3 +73,14 @@ __pycache__/
 .DS_Store
 Thumbs.db
 desktop.ini
+
+# HARD OWNER-ONLY JARVIS HQ EXCLUSION (NEVER PUSH TO TEAM)
+jarvis-hq-os/
+JARVIS_HQ/
+00_OWNER_ONLY_JARVIS_VAULT/
+owner_secret_vault.json
+JARVIS_MASTER_HEADQUARTERS.xlsx
+jarvis_brain.db
+jarvis_registry.json
+jarvis_hashes.json
+jarvis_cloud_config.json

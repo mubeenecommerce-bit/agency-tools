@@ -88,6 +88,8 @@ SE_ROOT = Path(r"D:\scene brekadwon sysetm") if Path("D:\\").exists() else (Path
 
 SYSTEM_SUBDIRS = {
     "niche_factory": "01_Niche_Factory_OS",
+    "faceless_editor": "02A_Faceless_Editor_OS",
+    "slow_english_editor": "02B_Slow_English_Editor_OS",
     "video_editor": "02_Video_Editor_OS",
     "slow_english": "03_Slow_English_Breakdown_OS",
     "yt_growth": "04_YT_Growth_Strategist_OS",
@@ -106,11 +108,14 @@ FORBIDDEN_PARTS = {
     "Music_Faceless", "SFX", "Video_Editor_Studio_Exports", "Video_Editor_Assets",
     "test_2min", "config", "jobs", "gui_data", "memory", "final", "batches",
     "data", "exports", "imports", "reports", "vault", "video_cache", "snapshots",
+    "jarvis-hq-os", "JARVIS_HQ", "00_OWNER_ONLY_JARVIS_VAULT",
 }
 FORBIDDEN_NAMES = {
     ".env", "active_job.json", "completed_history.json", "editor_config.json",
     "error_log.json", "render_state.json", "sync_config.json", "agency_sync_config.json",
     "owner_lock.json", "user_profile.json", "master_pillar_config.json", "cloud_backup_manifest.json",
+    "owner_secret_vault.json", "jarvis_brain.db", "jarvis_registry.json", "jarvis_hashes.json",
+    "jarvis_cloud_config.json", "jarvis_master_headquarters.xlsx",
 }
 
 EMAIL_RE = re.compile(r"[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,}")
@@ -135,6 +140,14 @@ SECRET_RES = (
     re.compile(r"-----BEGIN [A-Z ]*PRIVATE KEY-----"),
     re.compile(r"arslanautomation9293@gmail\.com", re.I),
     re.compile(r"mubeenecommerce@gmail\.com", re.I),
+    # HARD OWNER-ONLY JARVIS LEAK BLOCKER
+    re.compile(r"jarvis-hq-os", re.I),
+    re.compile(r"00_OWNER_ONLY_JARVIS_VAULT", re.I),
+    re.compile(r"owner_secret_vault\.json", re.I),
+    re.compile(r"JARVIS_COMMAND_CENTER_DB", re.I),
+    re.compile(r"JARVIS_MASTER_SYSTEM_BIBLE", re.I),
+    re.compile(r"D:\\\\?JARVIS_HQ", re.I),
+    re.compile(r"1fDi44qz1D_Xa2L2wY8O4cTRP8VMRY2MXYOMonLidtrA"),
 )
 IMPORTANT_TOKENS = (
     ".py", "SKILL.md", "AGENTS.md", "editing_lessons.md", "style.md", "lessons.md",
@@ -346,21 +359,46 @@ def stage_unified_repo() -> dict:
         _copy_sanitized(NF_ROOT / "github_sync_repo" / "TEAM_SETUP.bat", nf_dst / "TEAM_SETUP.bat")
         counts["niche_factory"] += 1
 
-    # 2. Video Editor OS
+    # 2A. Faceless Editor Studio v12.0 (Track A — Pure Code, Zero Blender, 100% Isolated)
+    fe_dst = REPO_DIR / "02A_Faceless_Editor_OS"
+    fe_plugin = PLUGINS_ROOT / "faceless-editor-studio"
+    if fe_plugin.is_dir():
+        for fname in ("plugin.json", "mcp_config.json", "mcp_server.py"):
+            fp = fe_plugin / fname
+            if fp.is_file():
+                _copy_sanitized(fp, fe_dst / "plugins" / "faceless-editor-studio" / fname)
+                counts["faceless_editor"] += 1
+        for sdir in ("gui", "assets", "rules", "skills", "agents", "guides", "channel_systems", "channel_edit_skills", "motion_templates", "motion_templates_v10", "database", "scripts"):
+            counts["faceless_editor"] += _copy_clean_tree(fe_plugin / sdir, fe_dst / "plugins" / "faceless-editor-studio" / sdir)
+
+    # 2B. Slow English Video Editor v12.0 (Track B — Isolated Family & Kids Lip-Sync Studio)
+    see_dst = REPO_DIR / "02B_Slow_English_Editor_OS"
+    see_plugin = PLUGINS_ROOT / "slow-english-video-editor"
+    if see_plugin.is_dir():
+        for fname in ("plugin.json", "mcp_config.json", "mcp_server.py"):
+            fp = see_plugin / fname
+            if fp.is_file():
+                _copy_sanitized(fp, see_dst / "plugins" / "slow-english-video-editor" / fname)
+                counts["slow_english_editor"] += 1
+        for sdir in ("gui", "assets", "rules", "skills", "channel_systems", "overlays_slow_english", "database", "scripts"):
+            counts["slow_english_editor"] += _copy_clean_tree(see_plugin / sdir, see_dst / "plugins" / "slow-english-video-editor" / sdir)
+
+    # 2. Legacy Video Editor OS (retained only if present before archival)
     ve_dst = REPO_DIR / "02_Video_Editor_OS"
     ve_plugin = PLUGINS_ROOT / "video-editor-studio"
-    for fname in ("plugin.json", "mcp_config.json", "requirements.txt", "INSTALL_SYSTEM.bat", "OPEN_VIDEO_EDITOR.bat", "studio_gui.py", "README_ROMAN_URDU_GUIDE.md", "COMMANDS.txt"):
-        fp = ve_plugin / fname
-        if fp.is_file():
-            _copy_sanitized(fp, ve_dst / "plugins" / "video-editor-studio" / fname)
-            counts["video_editor"] += 1
-    for sdir in ("gui", "assets", "rules", "skills", "agents", "guides", "channel_systems", "motion_templates", "scripts"):
-        counts["video_editor"] += _copy_clean_tree(ve_plugin / sdir, ve_dst / "plugins" / "video-editor-studio" / sdir)
-    if (ve_plugin / "channels").is_dir():
-        for src in sorted((ve_plugin / "channels").rglob("*")):
-            if src.is_file() and src.name.lower() in ("style.md", "lessons.md"):
-                _copy_sanitized(src, ve_dst / "plugins" / "video-editor-studio" / src.relative_to(ve_plugin))
+    if ve_plugin.is_dir():
+        for fname in ("plugin.json", "mcp_config.json", "requirements.txt", "INSTALL_SYSTEM.bat", "OPEN_VIDEO_EDITOR.bat", "studio_gui.py", "README_ROMAN_URDU_GUIDE.md", "COMMANDS.txt"):
+            fp = ve_plugin / fname
+            if fp.is_file():
+                _copy_sanitized(fp, ve_dst / "plugins" / "video-editor-studio" / fname)
                 counts["video_editor"] += 1
+        for sdir in ("gui", "assets", "rules", "skills", "agents", "guides", "channel_systems", "motion_templates", "scripts"):
+            counts["video_editor"] += _copy_clean_tree(ve_plugin / sdir, ve_dst / "plugins" / "video-editor-studio" / sdir)
+        if (ve_plugin / "channels").is_dir():
+            for src in sorted((ve_plugin / "channels").rglob("*")):
+                if src.is_file() and src.name.lower() in ("style.md", "lessons.md"):
+                    _copy_sanitized(src, ve_dst / "plugins" / "video-editor-studio" / src.relative_to(ve_plugin))
+                    counts["video_editor"] += 1
     if (VE_ROOT / "github_sync_repo" / "TEAM_SETUP.bat").is_file():
         _copy_sanitized(VE_ROOT / "github_sync_repo" / "TEAM_SETUP.bat", ve_dst / "TEAM_SETUP.bat")
         counts["video_editor"] += 1
@@ -384,11 +422,12 @@ def stage_unified_repo() -> dict:
     for sdir in ("agents", "assets", "gui", "rules", "scripts", "skills"):
         counts["yt_growth"] += _copy_clean_tree(yt_plugin / sdir, yt_dst / "plugins" / "yt-agency-intelligence" / sdir)
 
-    # 5. Shared unified sync script + Agency 3-Layer Sync Shield plugin
-    self_p = AGENCY_ROOT / "scripts" / "agency_sync.py"
-    if self_p.is_file():
-        _copy_sanitized(self_p, REPO_DIR / "00_SHARED_SYNC" / "agency_sync.py")
-        counts["shared"] += 1
+    # 5. Shared unified sync script + Cloud-GPU Pre-Flight Shield + Agency 3-Layer Sync Shield plugin
+    for shared_py in ("agency_sync.py", "preflight_cloud_gpu_gate.py", "cloud_first_render_router.py", "laptop_light_shield.py"):
+        self_p = AGENCY_ROOT / "scripts" / shared_py
+        if self_p.is_file():
+            _copy_sanitized(self_p, REPO_DIR / "00_SHARED_SYNC" / shared_py)
+            counts["shared"] += 1
     shield_plugin = PLUGINS_ROOT / "agency-3layer-sync"
     if shield_plugin.is_dir():
         counts["shared"] += _copy_clean_tree(shield_plugin, REPO_DIR / "00_SHARED_SYNC" / "plugins" / "agency-3layer-sync")
@@ -411,6 +450,17 @@ def build_manifest() -> dict[str, str]:
 def audit_repo() -> dict:
     issues: list[str] = []
     checked = 0
+    dynamic_secret_ids: list[str] = list(PRIVATE_IDS)
+    jarvis_vault = Path(r"D:\JARVIS_HQ\config\owner_secret_vault.json")
+    if jarvis_vault.exists():
+        try:
+            jv = json.loads(jarvis_vault.read_text(encoding="utf-8-sig"))
+            for jk in ("jarvis_vault_folder", "jarvis_sheet", "jarvis_bible_doc"):
+                jid = (jv.get(jk) or {}).get("id")
+                if jid and jid not in dynamic_secret_ids:
+                    dynamic_secret_ids.append(jid)
+        except Exception:
+            pass
     for p in sorted(REPO_DIR.rglob("*")):
         if ".git" in p.parts or not p.is_file():
             continue
@@ -427,7 +477,7 @@ def audit_repo() -> dict:
                 m = pat.search(txt)
                 if m:
                     issues.append(f"SECRET/PII in {rel}: {m.group(0)[:14]}")
-            for pid in PRIVATE_IDS:
+            for pid in dynamic_secret_ids:
                 if pid in txt:
                     issues.append(f"PRIVATE ID in {rel}")
     return {"passed": len(issues) == 0, "files_checked": checked, "issues": issues}
@@ -744,6 +794,10 @@ def _apply_zip_bytes(data: bytes, target_filter: str = "") -> int:
                 dest = (NF_ROOT / "niches" / sub) if sub.startswith("_TEMPLATE/") else (NF_ROOT / sub)
             elif rel.startswith("01_Niche_Factory_OS/scripts/"):
                 dest = NF_ROOT / "scripts" / rel[len("01_Niche_Factory_OS/scripts/"):]
+            elif rel.startswith("02A_Faceless_Editor_OS/plugins/"):
+                dest = PLUGINS_ROOT / rel[len("02A_Faceless_Editor_OS/plugins/"):]
+            elif rel.startswith("02B_Slow_English_Editor_OS/plugins/"):
+                dest = PLUGINS_ROOT / rel[len("02B_Slow_English_Editor_OS/plugins/"):]
             elif rel.startswith("02_Video_Editor_OS/plugins/"):
                 dest = PLUGINS_ROOT / rel[len("02_Video_Editor_OS/plugins/"):]
             elif rel.startswith("02_Video_Editor_OS/scripts/"):
@@ -788,6 +842,10 @@ def _apply_remote_zip(zip_url: str, remote_mf: dict[str, str], local_mf: dict[st
                 dest = (NF_ROOT / "niches" / sub) if sub.startswith("_TEMPLATE/") else (NF_ROOT / sub)
             elif rel.startswith("01_Niche_Factory_OS/scripts/"):
                 dest = NF_ROOT / "scripts" / rel[len("01_Niche_Factory_OS/scripts/"):]
+            elif rel.startswith("02A_Faceless_Editor_OS/plugins/"):
+                dest = PLUGINS_ROOT / rel[len("02A_Faceless_Editor_OS/plugins/"):]
+            elif rel.startswith("02B_Slow_English_Editor_OS/plugins/"):
+                dest = PLUGINS_ROOT / rel[len("02B_Slow_English_Editor_OS/plugins/"):]
             elif rel.startswith("02_Video_Editor_OS/plugins/"):
                 dest = PLUGINS_ROOT / rel[len("02_Video_Editor_OS/plugins/"):]
             elif rel.startswith("02_Video_Editor_OS/scripts/"):

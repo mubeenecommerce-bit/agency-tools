@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="Slow English Video Editor v12.0">
+  <defs>
+    <linearGradient id="skyWarm" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="55%" stop-color="#0284C7"/>
+      <stop offset="100%" stop-color="#0369A1"/>
+    </linearGradient>
+    <linearGradient id="sunGold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FDE047"/>
+      <stop offset="100%" stop-color="#F59E0B"/>
+    </linearGradient>
+    <linearGradient id="emeraldMint" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#34D399"/>
+      <stop offset="100%" stop-color="#10B981"/>
+    </linearGradient>
+  </defs>
+  <rect x="6" y="6" width="116" height="116" rx="28" fill="#FFFBF5" stroke="#F59E0B" stroke-width="5"/>
+  <rect x="16" y="18" width="96" height="66" rx="18" fill="url(#skyWarm)"/>
+  <circle cx="95" cy="34" r="10" fill="url(#sunGold)"/>
+  <polygon points="54,35 54,67 80,51" fill="#FFFBF5" stroke="#FFFBF5" stroke-width="4" stroke-linejoin="round"/>
+  <rect x="18" y="90" width="92" height="22" rx="11" fill="url(#emeraldMint)"/>
+  <text x="64" y="105" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="800" fill="#FFFFFF" letter-spacing="0.8">SLOW EN v12</text>
+  <circle cx="30" cy="33" r="4" fill="#FDE047" opacity="0.95"/>
+  <circle cx="40" cy="27" r="2.5" fill="#FFFBF5" opacity="0.9"/>
+</svg>
