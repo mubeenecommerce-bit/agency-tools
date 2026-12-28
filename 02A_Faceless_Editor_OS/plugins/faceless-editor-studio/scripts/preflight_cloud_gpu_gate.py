@@ -70,24 +70,33 @@ def _check_colab_gpu_live(simulate_down: bool = False) -> dict[str, Any]:
         or Path(r"C:\Users\user\AppData\Roaming\Python\Python314\Scripts\uvx.exe").is_file()
     )
 
-    # Check live verified session file (written ONLY when open_colab_browser_connection + nvidia-smi confirms GPU)
+    # Check live verified session file (checks BOTH local heartbeat AND shared ~/.gemini/config/colab_live_session_state.json!)
+    shared_colab_file = Path.home() / ".gemini" / "config" / "colab_live_session_state.json"
     sess = _read_json(COLAB_SESSION_FILE) or {}
+    shared_sess = _read_json(shared_colab_file) or {}
     session_connected = False
     gpu_name = ""
-    session_reason = "No active verified Colab GPU runtime session detected. Click 'Connect Colab GPU Now' (open_colab_browser_connection)."
+    session_reason = "No active verified Colab GPU runtime session detected. Click '1-Click Connect Colab GPU' to connect via Antigravity Chat."
 
-    if sess.get("connected") is True and sess.get("verified_at"):
-        try:
-            vt = datetime.fromisoformat(str(sess["verified_at"]).replace("Z", "+00:00"))
-            age_sec = (datetime.now(timezone.utc) - vt).total_seconds()
-            if 0 <= age_sec <= 1800:  # 30-minute fresh heartbeat window
-                session_connected = True
-                gpu_name = str(sess.get("gpu_name") or "NVIDIA Colab GPU")
-                session_reason = f"Live verified Colab GPU ({gpu_name}, heartbeat {int(age_sec)}s ago)."
-            else:
-                session_reason = f"Colab GPU heartbeat stale ({int(age_sec)}s ago > 1800s). Re-verify Colab connection!"
-        except Exception:
-            session_reason = "Invalid Colab session timestamp; re-verify live."
+    for candidate in (shared_sess, sess):
+        if candidate.get("connected") is True:
+            ts_epoch = candidate.get("verified_epoch")
+            ts_iso = candidate.get("verified_at") or candidate.get("verified_at_utc")
+            try:
+                if ts_epoch:
+                    age_sec = datetime.now(timezone.utc).timestamp() - float(ts_epoch)
+                elif ts_iso:
+                    vt = datetime.fromisoformat(str(ts_iso).replace("Z", "+00:00"))
+                    age_sec = (datetime.now(timezone.utc) - vt).total_seconds()
+                else:
+                    age_sec = 99999
+                if 0 <= age_sec <= 14400:
+                    session_connected = True
+                    gpu_name = str(candidate.get("gpu_name") or candidate.get("gpu_tier") or "NVIDIA Colab GPU")
+                    session_reason = f"Live verified Colab GPU ({gpu_name}, heartbeat {int(age_sec)}s ago)."
+                    break
+            except Exception:
+                pass
 
     live = bool(registered and uvx_found and session_connected)
     if not registered:

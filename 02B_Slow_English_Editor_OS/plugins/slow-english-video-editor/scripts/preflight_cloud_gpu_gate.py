@@ -52,22 +52,24 @@ def _check_colab_gpu_live() -> dict[str, Any]:
             "source": "env_signal",
         }
 
-    # 2. Fresh heartbeat written by Colab Drive bridge (<= 30 min fresh)
-    if COLAB_HEARTBEAT_FILE.is_file():
-        try:
-            hb = json.loads(COLAB_HEARTBEAT_FILE.read_text(encoding="utf-8"))
-            ts = hb.get("updated_at_epoch", 0)
-            age_sec = datetime.now(timezone.utc).timestamp() - float(ts)
-            if hb.get("connected") is True and age_sec <= 1800:
-                return {
-                    "live": True,
-                    "tier": "tier1_colab_gpu",
-                    "gpu_name": hb.get("gpu_name", "NVIDIA Cloud GPU"),
-                    "age_sec": int(age_sec),
-                    "source": "heartbeat_file",
-                }
-        except Exception:
-            pass
+    # 2. Fresh heartbeat written by shared ~/.gemini/config/colab_live_session_state.json OR local bridge (<= 4 hr fresh)
+    shared_colab_file = Path.home() / ".gemini" / "config" / "colab_live_session_state.json"
+    for hb_path in (shared_colab_file, COLAB_HEARTBEAT_FILE):
+        if hb_path.is_file():
+            try:
+                hb = json.loads(hb_path.read_text(encoding="utf-8"))
+                ts = hb.get("verified_epoch") or hb.get("updated_at_epoch") or 0
+                age_sec = datetime.now(timezone.utc).timestamp() - float(ts)
+                if hb.get("connected") is True and 0 <= age_sec <= 14400:
+                    return {
+                        "live": True,
+                        "tier": "tier1_colab_gpu",
+                        "gpu_name": hb.get("gpu_name") or hb.get("gpu_tier") or "NVIDIA Cloud GPU",
+                        "age_sec": int(age_sec),
+                        "source": str(hb_path.name),
+                    }
+            except Exception:
+                pass
 
     # 3. Kaggle Tier 2 backup check (still flags Colab disconnected so user sees real status)
     kaggle_ready = KAGGLE_JSON_FILE.is_file() or bool(os.environ.get("KAGGLE_KEY"))

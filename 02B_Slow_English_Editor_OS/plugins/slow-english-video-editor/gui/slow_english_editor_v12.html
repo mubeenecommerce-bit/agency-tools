@@ -517,7 +517,10 @@
       return (res && res.structuredContent) || res || {};
     }
 
-    async function sendToChat(promptText, preferNew = false) {
+    // Universal Zero-Copy-Paste Chat Dispatcher:
+    // 1) Tries Antigravity MCP App `ui/message` (Current Chat OR New Chat)
+    // 2) If opened from Global Sidebar View where `ui/message` is absent, automatically calls backend `launch_chat_action` (ConversationService/CreateConversation)!
+    async function sendToChat(promptText, preferNew = false, chatTitle = "Slow English Video Editor Task") {
       if (!isEmbeddedMcp) {
         setActivity("ok", "Chat Action Ready", promptText);
         toast("Open inside Antigravity to launch Chat automatically.");
@@ -529,25 +532,63 @@
         return p;
       };
       try {
-        const res = await rpc("ui/message", makeParams(preferNew), 18000);
-        if (res && res.isError) throw new Error("current_surface_no_chat");
-        toast(preferNew ? "✨ New Chat automatically started!" : "🚀 Sent to Antigravity Chat!");
+        const res = await rpc("ui/message", makeParams(preferNew), 12000);
+        if (res && res.isError) throw new Error("ui_message_rejected");
+        toast(preferNew ? "✨ New Antigravity Chat started!" : "🚀 Sent to Current Antigravity Chat!");
+        setActivity("ok", preferNew ? "✨ New Chat Started Automatically!" : "🚀 Sent to Antigravity Chat!", "Antigravity Chat ab khud kaam kar raha hai — koi copy-paste nahi!");
         return true;
-      } catch (_) {
-        if (!preferNew) {
-          try {
-            const res2 = await rpc("ui/message", makeParams(true), 18000);
-            if (!res2 || !res2.isError) {
-              toast("✨ New Antigravity Chat automatically started!");
-              return true;
-            }
-          } catch (e2) {
-            setActivity("err", "Chat Launch Needs Attention", e2.message);
-            return false;
+      } catch (_) {}
+      if (!preferNew) {
+        try {
+          const res2 = await rpc("ui/message", makeParams(true), 12000);
+          if (!res2 || !res2.isError) {
+            toast("✨ New Antigravity Chat started automatically!");
+            setActivity("ok", "✨ New Antigravity Chat Started!", "Sidebar se click hua tha — is liye naya Antigravity Chat khud start ho gaya hai!");
+            return true;
           }
-        }
-        return false;
+        } catch (_) {}
       }
+      try {
+        const r3 = await callTool("launch_chat_action", { prompt_text: promptText, title: chatTitle });
+        if (r3 && r3.ok) {
+          toast("✨ New Antigravity Chat launched via ConversationService!");
+          setActivity("ok", "✨ Antigravity Chat Live!", r3.message_ru || "Naya Antigravity Chat start ho gaya hai!", r3);
+          return true;
+        }
+        setActivity("err", "Chat Launch Note", (r3 && r3.message_ru) || "Open via `/slow-english-editor` in any Chat to run inside Current Chat.", r3);
+      } catch (e3) {
+        setActivity("err", "Chat Launch Issue", e3.message);
+      }
+      return false;
+    }
+
+    let autoVerifyTimer = null;
+    let autoVerifyTicks = 0;
+    function startAutoReverify(reasonLabel = "Auto-Verifying") {
+      if (autoVerifyTimer) clearInterval(autoVerifyTimer);
+      autoVerifyTicks = 0;
+      const runTick = async () => {
+        autoVerifyTicks++;
+        if (!isEmbeddedMcp || autoVerifyTicks > 45) {
+          clearInterval(autoVerifyTimer); autoVerifyTimer = null; return;
+        }
+        try {
+          const [pf, h] = await Promise.all([
+            callTool("check_preflight_mcp_gpu_gate", {}),
+            callTool("check_new_user_setup_health", {})
+          ]);
+          renderPreflight(pf);
+          renderHealth(h);
+          if (pf && pf.gate_passed) {
+            clearInterval(autoVerifyTimer); autoVerifyTimer = null;
+            toast("✅ AUTO-VERIFIED: Colab Cloud GPU + Drive + MCP sab LIVE hain!");
+            setActivity("ok", "✅ AUTO-VERIFIED & UNLOCKED!", "Colab Cloud NVIDIA GPU aur sab MCPs live verify ho gaye — ab episode edit start kar sakte hain!");
+          } else {
+            $("gateText").textContent = "🔄 " + reasonLabel + " (auto-checking every 4s · " + autoVerifyTicks + ") — Antigravity Chat connect kar raha hai, Chrome mein Allow click karte hi khud GREEN ho jayega!";
+          }
+        } catch (_) {}
+      };
+      autoVerifyTimer = setInterval(runTick, 4000);
     }
 
     function setPill(id, cls, text) {
@@ -596,9 +637,15 @@
         '<div class="check-row"><div class="check-left"><div class="check-name">' +
         (it.ok ? "✅ " : "❌ ") + it.label +
         '</div><div class="check-detail">' + it.detail +
-        '</div></div><span class="pill ' + (it.ok ? "ok" : "bad") + '">' +
-        (it.ok ? "Installed" : "Missing") + "</span></div>"
+        '</div></div>' +
+        (it.ok
+          ? '<span class="pill ok">Ready</span>'
+          : '<button type="button" class="btn-gold btn-sm" data-connect-svc="' + (it.action_service || "all_install") + '">🔌 Connect / Fix in Chat</button>') +
+        "</div>"
       )).join("");
+      document.querySelectorAll("[data-connect-svc]").forEach((btn) => {
+        btn.addEventListener("click", () => actionConnectService(btn.dataset.connectSvc));
+      });
     }
 
     function populateChannels() {
@@ -650,28 +697,23 @@
       populateChannels();
     }
 
-    async function actionConnectColab() {
-      setActivity("info", "🔌 Connecting Colab Cloud NVIDIA GPU...", "Chrome mein Colab khol raha hoon + Persistent Keep-Alive Terminal start kar raha hoon + Chat ko live connect bhej raha hoon...");
+    async function actionConnectService(service) {
+      setActivity("info", "🔌 Connecting " + service.toUpperCase() + " via Antigravity Chat...", "Helper khul raha hai + Antigravity Chat ko direct connect command bhej raha hoon + Auto-Verify ON!");
+      startAutoReverify("Auto-Verifying " + service.toUpperCase());
       try {
-        const r = await callTool("trigger_colab_connect", { open_browser: true, open_terminal: true });
-        setActivity("ok", "🔌 Colab Browser + Keep-Alive Terminal Active!", r.message_ru || "Chrome mein Allow click karein — Chat khud connect kar raha hai.", r);
-        await sendToChat(r.chat_prompt || "Colab Cloud NVIDIA GPU connect karo: open_colab_browser_connection run karo aur verify karo!", false);
+        const r = await callTool("connect_service_action", { service, auto_launch_chat: false });
+        setActivity("ok", "🔌 " + service.toUpperCase() + " Connect Started — Auto-Verifying Every 4s!", r.message_ru || "Antigravity Chat connect kar raha hai...", r);
+        await sendToChat(r.chat_prompt || ("Connect & auto-verify `" + service + "` for slow-english-video-editor"), false, "Connect " + service.toUpperCase() + " (Slow English Studio)");
       } catch (e) {
-        setActivity("err", "Colab Connect Error", e.message, null, "Colab connect failed: " + e.message);
+        await sendToChat("Slow English Video Editor v12.0 mein `" + service + "` connect/install karte waqt issue aaya (" + e.message + ") — khud fix aur auto-verify kar do!", false, "Auto-Fix " + service);
+        setActivity("err", "Sent Auto-Fix to Chat", e.message, null, service + " error: " + e.message);
       }
     }
 
+    async function actionConnectColab() { return actionConnectService("colab"); }
     async function actionAutoInstallAll(contextText = "") {
       switchTab("setup");
-      setActivity("info", "⚡ Running 1-Click Auto-Installer...", "Missing packages, colab-mcp config, aur persistent background terminal setup ho rahe hain...");
-      try {
-        const r = await callTool("run_auto_install_and_fix", { open_terminal: true, issue_context: contextText });
-        if (r.health) renderHealth(r.health);
-        setActivity(r.ok ? "ok" : "err", r.ok ? "✅ Auto-Install & Background Terminal Started!" : "⚠️ Partial Install — Chat Auto-Fix Launching", r.message_ru || "Done", r);
-        await sendToChat(r.chat_prompt || "Slow English Video Editor v12.0 ka complete Auto-Install & MCP verification karo!", false);
-      } catch (e) {
-        setActivity("err", "Auto-Install Error", e.message, null, "Auto-install failed: " + e.message);
-      }
+      return actionConnectService("all_install");
     }
 
     async function actionBrowse(targetInputId, mode, title, filterStr) {
@@ -710,7 +752,9 @@
     $("chkLocalOverride").addEventListener("change", enforceGate);
     $("btnToggleGuide").addEventListener("click", () => $("workspaceGrid").classList.toggle("guide-hidden"));
 
-    $("pillColab").addEventListener("click", actionConnectColab);
+    $("pillColab").addEventListener("click", () => actionConnectService("colab"));
+    $("pillDrive").addEventListener("click", () => actionConnectService("drive"));
+    $("pillFlow").addEventListener("click", () => actionConnectService("flow"));
     $("btnConnectColab").addEventListener("click", actionConnectColab);
     $("btnGuideColab").addEventListener("click", actionConnectColab);
 
@@ -765,12 +809,9 @@
       } catch (e) { setActivity("err", "Save Job Error", e.message); }
     });
 
-    $("btnCheckLipSync").addEventListener("click", async () => {
-      try {
-        const r = await callTool("check_se_intake_and_lipsync", { channel_key: $("singleChannel").value, clips_dir: $("singleClipsDir").value });
-        setActivity("ok", "👄 Lip-Sync & Intake Check Complete", "Dialogue buffer 0.15s & audio streams verified.", r);
-      } catch (e) { setActivity("err", "Lip-Sync Check Error", e.message); }
-    });
+    $("btnCheckLipSync").addEventListener("click", () => sendToChat("Slow English Video Editor v12.0 Lip-Sync & Clips Intake Check chalao: Channel `" + $("singleChannel").value + "`, Folder `" + ($("singleClipsDir").value || "(ask user)") + "`!", false, "Slow English Lip-Sync Check"));
+
+    $("btnRunQc").addEventListener("click", () => sendToChat("Slow English Video Editor v12.0 Kids & Lip-Sync QC (`verify_se_final_video`) chalao is MP4 par: `" + ($("qcMp4Path").value || "(ask user)") + "` (Channel: `" + $("singleChannel").value + "`)!", false, "Slow English Kids QC"));
 
     $("btnSetupBatch").addEventListener("click", async () => {
       try {
@@ -786,13 +827,6 @@
     $("btnRunBatchChat").addEventListener("click", () => sendToChat("Slow English Video Editor v12.0 Day 1–7 Batch Queue run karo for `" + $("batchChannel").value + "` (Folder: `" + $("batchRootDir").value + "`)!", false));
     $("btnRefreshHealth").addEventListener("click", async () => {
       try { renderHealth(await callTool("check_new_user_setup_health", {})); toast("🔄 Setup scan updated!"); } catch (e) { toast(e.message); }
-    });
-
-    $("btnRunQc").addEventListener("click", async () => {
-      try {
-        const r = await callTool("verify_se_final_video", { video_path: $("qcMp4Path").value, channel_key: $("singleChannel").value });
-        setActivity(r.passed ? "ok" : "err", r.passed ? "✅ Kids & Lip-Sync QC PASSED!" : "⚠️ Kids QC Found Issues", r.passed ? "Lip-Sync <80ms · Warm Bright Luma · -14.0 LUFS verified." : "Issues detected — click Auto-Fix in Chat!", r);
-      } catch (e) { setActivity("err", "Kids QC Error", e.message); }
     });
 
     window.addEventListener("focus", async () => {

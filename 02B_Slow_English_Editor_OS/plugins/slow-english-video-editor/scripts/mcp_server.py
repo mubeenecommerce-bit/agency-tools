@@ -849,8 +849,30 @@ def browse_pc_path(mode: str = "folder", title: str = "Select Folder", filter_st
     meta=BOTH_META,
 )
 def launch_colab_keepalive_terminal(open_browser: bool = True, open_terminal: bool = True) -> CallToolResult:
-    res = setup_heal.launch_colab_keepalive_terminal(open_browser=open_browser, open_terminal=open_terminal)
+    res = setup_heal.launch_colab_keepalive_terminal(open_browser=open_browser, open_terminal=open_terminal, plugin_id="slow-english-video-editor")
     return _tool_result(res["message_ru"], res)
+
+
+# 32. launch_chat_action
+@mcp.tool(
+    name="launch_chat_action",
+    description="Universal Sidebar-to-Chat Launcher: creates & starts a live Antigravity Chat with the given prompt via ConversationService so ALL work runs in Antigravity Chat (works from Sidebar Global View!).",
+    meta=BOTH_META,
+)
+def launch_chat_action(prompt_text: str, title: str = "Slow English Video Editor Task", model: str = "flash") -> CallToolResult:
+    res = setup_heal.launch_chat_action(prompt_text=prompt_text, title=title, plugin_tag="slow-english-video-editor", model=model)
+    return _tool_result(res.get("message_ru", "Chat launcher executed."), res)
+
+
+# 33. connect_service_action
+@mcp.tool(
+    name="connect_service_action",
+    description="Universal 1-Click Connector for ANY unsigned-in or disconnected service (`colab` | `drive` | `flow` | `all_install`): launches browser/terminal helper AND starts Antigravity Chat automatically.",
+    meta=BOTH_META,
+)
+def connect_service_action(service: str = "colab", auto_launch_chat: bool = True) -> CallToolResult:
+    res = setup_heal.connect_service_action(service=service, plugin_id="slow-english-video-editor", auto_launch_chat=auto_launch_chat)
+    return _tool_result(res.get("message_ru", "Connector executed."), res)
 
 
 # 27. run_laptop_light_cleanup
