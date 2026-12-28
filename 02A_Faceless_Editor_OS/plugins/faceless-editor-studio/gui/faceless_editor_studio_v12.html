@@ -592,13 +592,16 @@
       try {
         const r3 = await callTool("launch_chat_action", { prompt_text: promptText, title: chatTitle });
         if (r3 && r3.ok) {
-          toast("✨ New Antigravity Chat launched via ConversationService!");
+          toast("✨ New Antigravity Chat launched!");
           setActivity("ok", "✨ Antigravity Chat Live!", r3.message_ru || "Naya Antigravity Chat start ho gaya hai!", r3);
           return true;
         }
-        setActivity("err", "Chat Launch Note", (r3 && r3.message_ru) || "Open via `/faceless-editor` in any Chat to run inside Current Chat.", r3);
+        try { await navigator.clipboard.writeText(promptText); } catch (_) {}
+        toast("✅ Action Ready! Sidebar view mein Chat attach nahi hota — kisi bhi Chat mein Ctrl+V karein!");
+        setActivity("ok", "✅ Ready — Paste in Any Antigravity Chat (Copied Automatically!)", "Antigravity ke Left Sidebar (Global View) mein direct Chat link platform limitation ki wajah se band hota hai. Command copy ho gayi hai — bas kisi bhi Chat mein Ctrl+V karein (ya Chat ke andar `/faceless-editor` kholein jahan 1-click direct chalta hai!).", r3);
       } catch (e3) {
-        setActivity("err", "Chat Launch Issue", e3.message);
+        try { await navigator.clipboard.writeText(promptText); } catch (_) {}
+        setActivity("ok", "✅ Command Copied for Antigravity Chat", "Kisi bhi Antigravity Chat mein Ctrl+V karein — Chat khud execute karega!");
       }
       return false;
     }

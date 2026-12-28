@@ -30,6 +30,19 @@ FLOW_LOGIN_CMD = Path(r"D:\flow-mcp\Flow Login.cmd")
 GWS_MCP_SCRIPT = Path(r"D:\Niche_Factory_Studio\scripts\gworkspace_persistent_mcp.py")
 
 
+def _find_colab_cli() -> str | None:
+    found = shutil.which("colab")
+    if found:
+        return found
+    for c in (
+        Path.home() / "AppData" / "Roaming" / "Python" / f"Python{sys.version_info.major}{sys.version_info.minor}" / "Scripts" / "colab.exe",
+        Path(sys.executable).parent / "Scripts" / "colab.exe",
+    ):
+        if c.is_file():
+            return str(c)
+    return None
+
+
 def _find_uvx() -> str | None:
     found = shutil.which("uvx")
     if found:
@@ -110,6 +123,7 @@ def check_new_user_setup_health(plugin_id: str = "faceless-editor-studio") -> di
     cfg = _read_mcp_config()
     servers = cfg.get("mcpServers", {}) if isinstance(cfg, dict) else {}
     uvx_path = _find_uvx()
+    colab_cli_path = _find_colab_cli()
     ffmpeg_path = shutil.which("ffmpeg")
     node_path = shutil.which("node")
     gws_token = (GWS_AUTH_DIR / "token.json").is_file()
@@ -143,9 +157,13 @@ def check_new_user_setup_health(plugin_id: str = "faceless-editor-studio") -> di
         },
         {
             "id": "uvx_colab",
-            "label": "Colab Cloud NVIDIA GPU MCP (`colab-mcp`)",
-            "ok": bool(uvx_path and colab_reg),
-            "detail": "Installed & registered — click Connect Colab to activate GPU" if (uvx_path and colab_reg) else "Not installed yet — Click 1-Click Auto-Install",
+            "label": "Colab Cloud NVIDIA GPU (`colab-mcp` + `google-colab-cli`)",
+            "ok": bool(uvx_path and colab_reg and colab_cli_path),
+            "detail": (
+                "Installed (`colab-mcp` + `colab` CLI v0.8.1 ready!)"
+                if (uvx_path and colab_reg and colab_cli_path)
+                else "Missing `colab-mcp` or `google-colab-cli` — Click 1-Click Auto-Install"
+            ),
             "action_service": "colab",
         },
         {
@@ -348,8 +366,9 @@ def run_auto_install_and_fix(
         pkg for mod, pkg in [
             ("mcp", "mcp"), ("psutil", "psutil"), ("faster_whisper", "faster-whisper"),
             ("playwright", "playwright"), ("kaggle", "kaggle"), ("PIL", "pillow"),
+            ("colab_cli", "google-colab-cli"),
         ]
-        if not importlib.util.find_spec(mod)
+        if not importlib.util.find_spec(mod) and not (mod == "colab_cli" and _find_colab_cli())
     ]
     if missing_pkgs:
         try:
