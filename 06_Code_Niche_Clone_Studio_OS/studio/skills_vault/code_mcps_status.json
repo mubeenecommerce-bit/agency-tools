@@ -1,0 +1,13 @@
+{
+  "zero_blender_enforced": true,
+  "blender_mcp_installed": false,
+  "active_mcps": [
+    "playwright (@playwright/mcp \u2014 newly registered for pure-code visual inspection)",
+    "sequential-thinking (@modelcontextprotocol/server-sequential-thinking)",
+    "google-workspace-persistent",
+    "colab-mcp",
+    "flow-connector",
+    "flow",
+    "video-editor-studio_ve"
+  ]
+}

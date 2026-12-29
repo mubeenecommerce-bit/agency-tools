@@ -1,171 +1,88 @@
-# 🚀 GOOD vs BAD v12.0 + SECTION 15 — COMPLETE VERBATIM ADD-ON
-**(Elastic 2-Lead Universe · Unlimited New Villains · 16–20 Min Parallel Mirror · Enhanced Tracking Tags · Launch Commands)**
+# Cluster 3 Good vs Bad Unified Elastic 2-Lead Universe, Unlimited New Villains & 4-Act Parallel Mirror Reference
 
-> **SUPREME RULE #0 GUARANTEE:** Pure additive upgrade alongside immutable `cluster3_gvb_adult_v11.md` (`main.md`) and `cluster3_section14_10s.md` (`Section 14`). **ZERO existing rules removed or modified!**
+> **Unified In-Place Reference for `@MillerFamilyEnglishTV` (`channels/miller_gvb/` — Zero Append Clutter)**
+> Integrates the **Elastic 2-Lead Universe (`Zoe` vs `Maya`, Ages `18–26+`)**, **Unlimited Brand-New Villains & Situational Cast**, **4 Story Worlds (`Worlds A/B/C/D`)**, **`16–18 Min` (`96–108` `10s` scenes) 4-Act Parallel Mirror**, **Anti-Starvation True-A2 Pacing (`16–21w`, Max `22w`, `98–112 WPM`)**, **`VG-05` Realistic Social Consequence Law**, and **`VG-06` End-Only `MAX 1` `55%/45%` Golden-Hour Bokeh YPP Finale** (`0%` mid-story teaching, `0` 3D whiteboards/easels!).
 
 ---
 
-```text
-===============================================================================
-🔥 v12.0 ADD-ON: ELASTIC 2-LEAD UNIVERSE & UNLIMITED NEW VILLAINS / CAST ENGINE
-   (PRESERVES ALL EXISTING DNA ABOVE — UNLOCKS FLEXIBLE WORLDS & NEW VILLAINS!)
-===============================================================================
+## 1. Elastic Persona & Unlimited New Villains Architecture
 
-1. ELASTIC PERSONA LAW (FIXES THE "LOCKED FAMILY" CAGE!):
-   • When running Elastic / Parallel-Mirror Mode (K4U · EasyFamilyStory · English with Anna & Zoe standard), Zoe and Maya are NO LONGER locked to Age 10 or an 8-character family!
-   • PERMANENT ANCHORS (Brand Recognition):
-     - ZOE (Core Bad Lead): Recognizable glamorous face, platinum-blonde + hot-pink aesthetic, sharp expressive valley-girl voice, attention-seeking/jealous/entitled flaw.
-     - MAYA (Core Good Lead): Recognizable warm face, chestnut-brown + sky-blue aesthetic, calm kind voice, observant/empathetic healer strength.
-   • ELASTIC PER-EPISODE RESET (Changes Freely Every Video!):
-     - Age & Life Stage: Adapts to the story (18–26+ for High School, University, Wedding Bridesmaid, First Job Waitress, Solo Spa Guest, Volunteering, Daughter at Home, etc.).
-     - Parents & Family Status: 0% OFF-SCREEN in Solo/Wedding/Campus/Job/Spa episodes! Parents (Clara & David or episode-specific Mom/Dad) ONLY appear in World A (Home & Family) episodes or a brief Act 3 remorse call.
-     - Wardrobe & Props: 100% fresh story-matched outfit per episode (bridesmaid gown, red wedding guest dress, cheerleader uniform, waitress apron, spa robe, cozy home pajamas, gym set, winter coat).
+### 1.1 Permanent Recognizable Anchors + Elastic Life-World Reset
+- **ZOE (Core Bad Lead):** Recognizable glamorous Pixar-3D face, platinum-blonde hair with warm golden edge light (`0` `"halo"`!), expressive sharp valley-girl voice, driven by relatable human insecurity (jealousy of an engaged best friend, status anxiety, spotlight craving).
+- **MAYA (Core Good Lead):** Recognizable warm Pixar-3D face, glossy chestnut-brown hair with warm golden edge light, calm empathetic voice, observant problem-solver strength.
+- **Per-Episode Elastic Reset (`18–26+` Adults ONLY — `0%` Kid/Toddler COPPA Mixing!):**
+  - **Role & Venue:** Changes freely every upload (Wedding Bridesmaid, First-Day Barista, University Drama Club, Luxury Hair Salon Client, Hospital Visitor, Daughter at Thanksgiving Dinner, Senior Home Volunteer).
+  - **Parents Status:** **`0% OFF-SCREEN`** in Worlds B, C, and D! Parents appear ONLY in **World A (Home & Family Drama)** or an optional brief Act 3 phone reflection.
+  - **Fresh Story-Matched Wardrobe (`35–42w` Solid Color-Blocking):** 100% brand-new solid jewel/high-contrast garments per episode (`0` beige camouflage, `0` stripes/glitter, `0` printed logos/text).
 
-2. UNLIMITED NEW VILLAINS & DYNAMIC CAST PROTOCOL (NO FIXED CAST LIMIT!):
-   • You are NOT restricted to Zoe/Ruby/Victor/Max or Valet Sam/Trainee Tyler!
-   • Any episode may freely introduce BRAND-NEW CUSTOM VILLAINS (either replacing Zoe as a fresh antagonist or partnering/clashing with her) AND brand-new situational supporting characters/victims tailored to the story world:
-     - Examples of New Villains: Jealous Bridesmaid Rival, Toxic Cheer Captain, Arrogant Cafe Manager, Spoiled Rich Customer, Manipulative College Classmate, Snobby Salon Influencer, Entitled Wedding Guest, Rude Coworker, Controlling Roommate.
-     - Examples of Fresh Situational Victims/Cast: Bride & Groom, Crying Father of the Bride, Shy 5-Year-Old Flower Girl, Elderly Neighbor/Widow, Overworked Waitress/Nurse, Stressed Wedding Coordinator, College Crush, Strict Professor/Coach, Injured Patient on Crutches, Shy New Student.
-   • MANDATORY REGISTRATION RULE: Before Scene 01 (in STEP 0), register every new villain or key recurring supporting character using this compact lock card and keep them 100% visually consistent for the entire episode:
+### 1.2 Unlimited Brand-New Villains & Situational Victims Protocol
+Episodes are never trapped inside a single fixed family or recycled `Valet Sam + Whipped-Cream Cart` loop. Introduce situation-matched antagonists (Jealous Maid of Honor, Toxic Cafe Manager, Snobby Salon Influencer, Manipulative Classmate) and victims (Bride & Groom, Shy Flower Girl, Elderly Widow, Overworked Nurse, Injured Veteran).
 
-   [NEW VILLAIN / CHARACTER LOCK CARD TEMPLATE]
-   • NAME & ROLE: [Full Name — e.g., Chloe Vance / Rival Bridesmaid / Manager Derek]
-   • ARCHETYPE & FLAW: [e.g., Jealous Spotlight-Stealer / Arrogant Boss / Mean Cheerleader]
-   • AGE-STAGE & BUILD: [Plain visual English — e.g., stylish young adult woman, tall lean athletic build]
-   • CANONICAL 3D DNA (65–80w): [Pixar-Disney 3D animated, clay-like smooth matte skin, exact hair color/style, eye color, face shape, signature expression & lighting rim]
-   • EPISODE OUTFIT LOCK (35–42w): [Solid high-contrast clothes, shoes, accessories, handheld prop — NO beige camouflage]
-   • VOICE PROFILE (20w): [Pitch, tone, pace, emotional shift during realization/consequence]
-   • STATUS: LOCKED FOR THIS EPISODE (Reuse verbatim across all appearances!)
+Register every new villain or key recurring character in STEP 0 (`bible.md`) using this exact **7-Line Lock Card**:
+- `NAME & ROLE:` Full name & situational role (e.g., `Chloe Sterling — Maid of Honor`)
+- `ARCHETYPE & HUMAN FLAW:` Specific relatable motive (e.g., `Jealous Spotlight-Stealer resentful of best friend's engagement`)
+- `AGE-STAGE & BUILD:` Plain visual English (`confident young adult woman with toned athletic runway posture` — ZERO numeric `5'7"` or `Age 22`!)
+- `CANONICAL 3D DNA (65–80w):` Pixar-Disney 3D animated, smooth matte skin, exact hair/eye/brow design, and **warm golden edge light** (**NEVER** write `"halo"`!)
+- `EPISODE OUTFIT LOCK (35–42w):` Tailored high-fashion PG-13 solid color-blocked garments + footwear + `[STATE: Clean]`
+- `VOICE PROFILE (20w):` Pitch, cadence, and emotional shift during Act 3 remorse
+- `STATUS:` `LOCKED FOR THIS EPISODE`
 
-   [HIGH-FASHION GLAM / ATHLETIC "BADDIE" STANDARD — ADULTS 18–26+ ONLY, YPP & PG-13 SAFE!]
-   • BUILD & POSTURE: Confident, toned, gym-fit athletic silhouette with poised shoulders and tall upright runway posture (plain visual English — zero numeric heights/ages!).
-   • DESIGNER CLOTHING (35–42w): Tailored high-fashion solid-color designer silhouettes — structured cropped blazers, fitted ribbed athleisure/gym sets, sleek satin midi/bridesmaid gowns, crisp high-waist trousers, polished heeled boots or chunky clean sneakers, minimalist gold hoop/chain jewelry (ZERO logos/text, ZERO beige camouflage, ZERO AI-flicker micro-prints/glitter!).
-   • GLAM STYLING: Voluminous blow-dry waves or sleek high ponytail, sculpted sharp brows, confident expressive smirk/eyes, crisp soft cinema rim light (100% YouTube YPP / PG-13 safe — never apply adult glam styling to Cluster 1 kids or Cluster 2 babies!).
+---
 
-===============================================================================
-🚀 v12.0 ADD-ON: ELASTIC 2-LEAD PARALLEL MIRROR ENGINE (16–20 MIN)
-   + UNLIMITED NEW VILLAINS + 4 STORY WORLDS + YPP FORTRESS
-   (PRESERVES ALL v11.0 MODES ABOVE — ADDS K4U / ANNA&ZOE / EFS WINNING ENGINE!)
-===============================================================================
+## 2. Competitor Skyscraper Matrix (How `@MillerFamilyEnglishTV` Beats Top Rivals 100x)
 
-12.1  UPDATED LIVE COMPETITOR BENCHMARKS (DEC 2026 FORENSIC DATA):
-   • LEADER 1 (@K4UTalk-and-Learn): 18–25 min single-venue Parallel Mirror (School 3.8M · Movie Theatre 1.39M · Mall 464K · Restaurant 425K · Wedding Bridesmaid 196K in 7d). Secret: Elastic 2-Girl Duo, 0% locked family, 7–8 painful micro-sins -> exact 1-to-1 healing mirror -> itemized apology + redemption work.
-   • LEADER 2 (@EnglishwithAnnaZoe): 15–16 min single-venue (At Home 103K in 9d · University 49K in 5d · Hospital 47K in 2d — ONLY 6 videos!). Secret: 20s ultra-tight hook, completely new life/world every video, 0% mid-story lecture, 60–80s End-Only 5-Word ESL Vocabulary Review!
-   • LEADER 3 (@EasyFamilyStory — FAST MONETIZED): 16–22 min high-emotion social taboos (Church 525K · Maldives 491K · Birthday 264K · Luxury Spa 255K · Thanksgiving 251K · Wedding 129K). Secret: Soap-opera twists (livestream leak, hair burned by own straightener, stealing charity scarf) + 5:16 Behind-the-Scenes "Making of 3D Process" YPP proof video!
-   • CAUTION (Lewis Holly — DEMONETIZED): Avoid cross-channel collab spam, avoid zero-ESL-value pure cartoon endings, and avoid repeating one rigid trope (Valet Sam + Whipped-Cream Crash) in every single episode!
+| Benchmark Channel | What Works (Keep & Adapt) | Concrete Flaws Audited in Phase 1 (Beat 100x!) |
+| :--- | :--- | :--- |
+| **`@K4UTalk-and-Learn`** (`1.41M` Tropical, `571K` Christmas, `204K` Wedding) | Unbroken `22–25m` single-venue Parallel Mirror, `0` mid-story lectures, `7` escalating sins -> `7` exact 1-to-1 heals (`93.3 WPM`). | **Beat Flaw 1:** Ban repetitive `"This is Emma. She thinks rules are for other people"` narrator boilerplate — open straight on live dialogue clash at `0:01`!<br>**Beat Flaw 2:** Unlock fresh custom villains so outcomes aren't 100% predictable.<br>**Beat Flaw 3:** Add `VG-06` End-Only `MAX 1` 5-Word Bokeh YPP Finale (`K4U` has `0` vocab review). |
+| **`@EasyFamilyStory`** (`130K` Wedding Red Dress, `81K` Christmas Grandma) | `3-second` adult taboo explosion (`"End the call and let us get married!"`), high-stakes soap-opera receipts, `0` mid-story teaching. | **Beat Flaw 1:** Slow down from native B2 `135–149 WPM` to true A2 **`98–112 WPM` (`16–21w` / `10s`)**!<br>**Beat Flaw 2:** Ban `"Meet Rachel. She's rude..."` `0:12` character-bio interruption.<br>**Beat Flaw 3:** Give villain a nuanced human insecurity instead of cartoon cruelty. |
+| **`@EnglishwithAnnaZoe`** (`48.9K` Hospital ER) | Instant `0:01` public taboo strike (`"Tell your crybaby to be quiet!"`), fresh life-world every upload, End-Only 5-Word Review. | **Beat Flaw 1:** Eliminate `50.5 WPM` dead-air instability with `16–21w` Dual-Beat lock.<br>**Beat Flaw 2:** Add tangible Act 1/Act 3 receipt climax (projector camera roll / livestream audio / CCTV). |
+| **`@lewisholly2031`** (*Demonetized Cautionary*) | Fast deadpan comebacks & warm sunset remorse vulnerability. | **NEVER COPY:** Zero-ESL cartoon endings, cross-channel template cloning, or repeating whipped-cream cart crashes every episode! |
 
-12.2  THE 4 ELASTIC STORY WORLDS MATRIX (INFINITE VIRAL IDEAS — NO LOCKED FAMILY!):
-   Every weekly pitch slate rotates across these 4 Worlds (choose Zoe/Maya OR introduce brand-new Villains & Leads freely!):
-   • WORLD A — HOME & FAMILY DRAMA (Parents Appear as Emotional Victims!):
-     Rebellious Daughter Ashamed of Parents at Home/Mall · Thanksgiving/Holiday Family Dinner · Welcoming Guests · Spoiled Sibling Inheritance/Chores.
-   • WORLD B — SOCIAL MILESTONES & CEREMONIES (0% Parents, Optional Brief Remorse Call):
-     Friend's Wedding Guest / Bridesmaid Drama · Sunday Church / Charity Event · New Year's Eve Party · Best Friend's Birthday Party · Graduation Ceremony · Baby Shower.
-   • WORLD C — CAMPUS, WORK & PUBLIC ETIQUETTE (0% Parents!):
-     University & Cheer/Drama Club · High School First Day · Solo Hospital Visit · First Day Working as a Waitress/Barista · Office New Intern · Volunteering at an Old Age Retirement Home.
-   • WORLD D — LUXURY LIFESTYLE & TRAVEL (0% Parents!):
-     Luxury Spa & Hair Salon · New Year's Gym Rush · Maldives Resort · Christmas/Holiday Shopping · High-Speed Train · First-Class Flight · Ski Resort.
+---
 
-12.3  MANDATORY STEP 0 WORLD-SWITCH & 7-VICTIM MIRROR TABLE (PRE-BLUEPRINT LOCK):
-   Before building ANY v12.0 Elastic Parallel-Mirror Blueprint, declare:
-   1. WORLD MODE: [World A / B / C / D] + Exact Venue
-   2. LEAD & NEW VILLAIN ROSTER: [Zoe vs Maya OR Brand-New Villain + Hero Lead] + [Parents: ACTIVE or 0% OFF-SCREEN]
-   3. REALISTIC SOCIAL CONSEQUENCE (NO REPEATED WHIPPED-CREAM CRASH!): [e.g., CCTV exposes her + burned hair / Livestream stays ON in front of crush / Kicked out of wedding / Hospital blacklist + fine / Kicked off cheer team / Fired on Day 1]
-   4. 7-VICTIM 1-TO-1 HEALING MIRROR TABLE:
-      Map exactly 7 distinct situational victims/stops:
-      [Stop 1..7] | [Victim Name] | [Act 1 Bad Lead / Villain Specific Taboo Sin] | [Act 2 Good Lead Exact 1-to-1 Healing Mirror]
+## 3. The 4 Elastic Story Worlds & STEP 0 7-Victim Mirror Table
 
-12.4  MASTER 4-ACT PARALLEL MIRROR BLUEPRINT (16–20 MIN UNBROKEN BINGE FORMAT):
-   • RUNTIME & CLIP MATH:
-     - MODE 10S DUAL-BEAT (RECOMMENDED — HALF CREDITS, 60% MORE WATCH TIME!): 96–108 Dual-Beat 10s Scenes = 16:00–18:00 Min!
-     - MODE 6S SINGLE-BEAT: 180–210 Scenes = 17:00–20:00 Min!
-     - HARD BAN: ZERO glued 5+5 mini-stories, ZERO mid-video fake outros, ZERO mid-story preachy narrator lectures!
+Rotate weekly pitches across **4 Story Worlds** (respecting the 60-day venue cooldown ledger):
+- **World A — Home & Family Drama (`Parents ACTIVE`):** Daughter ashamed of modest parents at gala/mall, Holiday family dinner sabotage, inheritance/guest favoritism.
+- **World B — Social Milestones & Ceremonies (`0% Parents`):** Friend's Wedding Bridesmaid red-dress/vows sabotage, Charity Auction, Graduation Ceremony, Baby Shower.
+- **World C — Campus, Work & Public Etiquette (`0% Parents`):** First-Day Cafe Barista, Hospital ER Waiting Room, University Cheer/Drama Audition, Senior Retirement Home Volunteering.
+- **World D — Luxury Lifestyle & Travel (`0% Parents`):** Bridal Hair Salon & Spa, Boutique Fitness Studio, Tropical Resort VIP Check-In, High-Speed Train First Class.
 
-   • ACT 0 — 35-SECOND TABOO COLD-OPEN CONTRACT (00:00–00:35 | 3–4 Clips in 10s / 6–7 in 6s):
-     - 0:00–0:12: 2–3 fast blood-boiling shock clips of Bad Lead / New Villain at peak taboo + 1-line intro.
-     - 0:12–0:24: 1 warm heartwarming contrast clip of Good Lead helping a victim + 1-line intro.
-     - 0:24–0:35: High-stakes contrast question ("Same wedding. Same guests. First, let's watch [Bad Lead]'s story!").
+**Mandatory STEP 0 Pre-Blueprint Lock (`bible.md` + `plan.md`):**
+1. `WORLD MODE & VENUE` (plain lowercase `plain_setting_light` — zero `"MICRO-ZONE 5B"` or `"END-ONLY MORAL ZONE"`!)
+2. `LEAD & NEW VILLAIN ROSTER` (`Parents: ACTIVE` or `0% OFF-SCREEN`)
+3. `VG-05 REALISTIC SOCIAL CONSEQUENCE` (e.g., continuous photographer camera roll displayed on reception projector; phone livestream left ON over venue microphone; Day-1 manager dismissal)
+4. `7-VICTIM 1-TO-1 HEALING MIRROR TABLE` (`Stop 1..7` | `Victim Name` | `Act 1 Specific Taboo Sin` | `Act 2 Exact 1-to-1 Healing Action`)
 
-   • ACT 1 — CONTINUOUS BAD LEAD / NEW VILLAIN ESCALATION (00:35–08:30 | ~45–48 Clips in 10s | 100% BAD, 0% GOOD!):
-     - Good Lead stays 100% OFF-SCREEN to maximize viewer outrage and anticipation!
-     - Deliver 7 Escalating Human Taboo Micro-Sins (~55–65s each — NO generic "I am a VIP" repetition!):
-       Sin 1: Arrival / Dressing / Line Taboo (wearing red to wedding, blocking drive-thru, ignoring parents).
-       Sin 2: Humiliating a Vulnerable Person (elderly neighbor, shy flower girl, sick baby, new student).
-       Sin 3: Selfish Space / Resource Theft (front-row family seat, wheelchair racing, snatching last child's toy).
-       Sin 4: Disrespecting Hard Work / Staff (insulting food, stylist, waitress, or Mom's effort).
-       Sin 5: Moral Low Point — Jealousy, Lie, Theft or Sabotage (stealing charity scarf, blaming innocent friend for lost heirloom, pouring coffee on rival's dress, leaving smoothie on practice mat).
-       Sin 6: Peak Public Disruption (video call during wedding vows, pressing hospital emergency alarm, denying own parents in front of friends).
-       Sin 7: REALISTIC SOCIAL CONSEQUENCE CLIMAX (publicly exposed, kicked out, blacklisted, kicked off team, abandoned by everyone she hurt!).
+---
 
-   • ACT 2 — CONTINUOUS GOOD LEAD 1-TO-1 PARALLEL HEALING MIRROR (08:30–14:30 | ~35–38 Clips in 10s | 100% GOOD!):
-     - Clean 2-second rewind transition: "Now let's rewind the same day and watch [Good Lead]'s story!"
-     - Good Lead visits the EXACT SAME 7 stops and heals the EXACT SAME 7 victims from Act 1 (carrying the heavy bag, comforting the scared flower girl, defending the shy student, praising overworked staff, proudly introducing parents, saving the ruined dress/event).
+## 4. Master 4-Act Parallel Mirror Blueprint (`96–108` `10s` Dual-Beat Scenes = `16–18 Min`)
 
-   • ACT 3 — TRIGGERED REALIZATION + SPECIFIC ITEMIZED APOLOGY TOUR (14:30–17:00 | ~12–14 Clips in 10s):
-     - Earned Reflection Trigger (watching her own leaked livestream, seeing photos of everyone happy with Good Lead, a gentle reality check from Mom/Grandma, or realizing her family is worriedly searching for her).
-     - ITEMIZED APOLOGY LAW: Generic "Sorry everyone" is BANNED! Bad Lead / Villain visits 4–5 individual victims and names the EXACT harm done to each person + takes 1 concrete helping/restitution action.
-     - REALISTIC BOUNDARY RULE: At least 1 victim (Coach, Doctor, Friend, or Manager) responds realistically ("I appreciate your honesty, but trust/rules take time to rebuild").
+- **ACT 0 — `0:00–0:30` Hard-Cut Taboo Cold Open (`SC_001–SC_003`, `3` `10s` cards = `6` hard-cut sub-beats):**
+  - `SC_001` (`0–10s`): **Frame-1 (`0:00.0`) Title Taboo in Motion** (e.g., Zoe in fiery red gown talking on speakerphone at the wedding altar) -> `5.0s` hard cut to **Tight `60%` Bride/Groom Outrage Face-CU** (`0%` grayscale freeze bios!).
+  - `SC_002` (`10–20s`): Secondary taboo escalation (place-card swap / tilted cake) -> `5.0s` hard cut to **Tight Macro Prop/Phone Crisis ECU**!
+  - `SC_003` (`20–30s`): Quick warm glimpse of Maya steadying the crisis (`0–5s`) -> `5.0s` hard cut to **Tight `60%` Contrast Cliffhanger CU** (`"Same wedding, two bridesmaids—first, watch how Zoe ruined everything!"`).
+- **ACT 1 — Continuous Bad Lead / Villain Escalation (`SC_004–SC_052`, `~49` `10s` cards | `100%` BAD, `0%` GOOD ON SCREEN!):**
+  - Good Lead stays `100%` off-screen to build maximum viewer anticipation.
+  - Escalates across **7 distinct human-taboo micro-sins** (`Sin 1` arrival/dress taboo -> `Sin 2` humiliating vulnerable person -> `Sin 3` space/seat theft -> `Sin 4` demeaning hardworking staff -> `Sin 5` moral low point: lie, sabotage, or framing innocent person -> `Sin 6` peak public ceremony disruption -> `Sin 7` **`VG-05` 1-Scene Realistic Social Consequence Climax** where public receipt exposes her!).
+- **ACT 2 — Continuous Good Lead 1-to-1 Parallel Healing Mirror (`SC_053–SC_089`, `~37` `10s` cards | `100%` GOOD, `0%` BAD ON SCREEN!):**
+  - Opens with a crisp temporal rewind (`editor_overlay`: `"EARLIER AT THE SAME WEDDING — MAYA'S STORY"`).
+  - Maya visits the **exact same `7` stops** and heals the **exact same `7` victims** 1-to-1 through concrete physical kindness and problem-solving.
+- **ACT 3 — Triggered Realization, Itemized Named Apologies & Stage-3 Celebration (`SC_090–SC_101`, `~12` `10s` cards):**
+  - Earned reflection trigger (`ML-K5` golden-hour sunset steps) -> **Itemized Named Apologies** to `4–5` specific victims (naming the exact harm + taking 1 concrete restitution action; generic `"Sorry everyone"` BANNED!) -> **1 Realistic Boundary** (*"Thank you for telling the truth, Zoe, though rebuilding trust will take time"*) -> warm Stage-3 venue celebration.
+- **ACT 4 — `VG-06` End-Only `MAX 1` Lively `55%/45%` Bokeh YPP Finale (`SC_102`, **`1` single `10s` card ONLY!**):**
+  - **NEVER drag endings across 5–6 blank-easel or 8-goodbye scenes!**
+  - **Left `55%`:** Maya (and redeemed cast) actively toasting/celebrating with the Stage-3 Hero Prop in warm golden-hour terrace light, sharing a genuine laugh and **1 crisp wave/goodbye** (`16–21w` total dialogue).
+  - **Right `45%`:** Clean, deeply blurred golden sunset garden / city string-light bokeh negative space (`0` 3D whiteboards, `0` easels, `0` fake `"SUBSCRIBE"` boxes!) where NLE `editor_overlay` displays the **5 Story A2 Vocabulary Words + Team Maya 💙 vs Team Zoe 🩷 Comment Dilemma**!
 
-   • ACT 4 — END-ONLY YPP-BULLETPROOF ESL FINALE + COMMENT BAIT (17:00–18:30 | ~5–6 Clips in 10s):
-     - 60s Clean Editor-Rendered ESL Review: 5 Story Vocabulary Words + simple 1-line A2 definitions + 2-sentence life lesson (ZERO mid-story interruption, 100% educational value!).
-     - 20s In-Character Heart Vote & Debate Question: Playful Team Maya vs Team Zoe (or New Villain) banter + 1 specific dilemma question for comments!
+---
 
-12.5  YPP FAST-MONETIZATION FORTRESS (5 NON-NEGOTIABLE RULES):
-   1. End-Only 60s Structured 5-Word Vocabulary Review in EVERY video (Anna & Zoe YPP shield).
-   2. Upload 1 dedicated 5-minute "Behind-The-Scenes: Complete 3D Story Production Process" video on the channel proving human scripting, direction, editing, and audio craftsmanship (EasyFamilyStory fast-monetization proof).
-   3. Zero cross-channel collab/template spam between sister channels (prevents Lewis Holly demonetization).
-   4. Zero mid-video fake outros, zero mid-story preachy narrator breaks, and zero repetitive "today!" end-spam.
-   5. Rich SEO/YPP Video Description: 5–10 Useful Polite Phrases, Bad Manners to Avoid, Key Vocabulary List, and 1 Specific Viewer Debate Question.
+## 5. Tracking Tags & YPP Description Export
 
-12.6  8 READY-TO-PRODUCE ELASTIC PARALLEL-MIRROR PITCHES (ZERO REPEAT VS UPLOADED SLATE!):
-   1. Friend's Wedding Bridesmaid / Guest Drama (World B — 0% Parents)
-   2. Rebellious Daughter Ashamed of Her Parents at Home & Mall (World A — Parents Active!)
-   3. New Year's Gym & Fitness Studio Chaos (World C/D — 0% Parents, High Jan Trend!)
-   4. New Year's Eve House Party Countdown Disaster (World B — Seasonal Booster!)
-   5. Luxury Spa & Hair Salon Straightener Meltdown (World D — CCTV Expose!)
-   6. First Day Working as a Waitress / Cafe Barista (World C — Workplace Drama!)
-   7. First Day at University & Cheer/Drama Club (World C — Kicked Out of Class & Team!)
-   8. Volunteering at a Senior Old Age Retirement Home (World C — Emotional Tearjerker!)
+Tag each Parallel Mirror card cleanly in `gag_or_beat_tag`:
+- `[ACT 1 — SIN #X/7 | VICTIM: <Name> | RECEIPT SEED]`
+- `[ACT 2 — HEAL MIRROR #X/7 | HEALS VICTIM: <Name>]`
+- `[ACT 3 — ITEMIZED APOLOGY #X | SPECIFIC HARM + BOUNDARY]`
+- `[ACT 4 — VG-06 END-ONLY MAX-1 55/45 BOKEH YPP FINALE]`
 
-===============================================================================
-🚀 SECTION 15 — v12.0 ELASTIC PARALLEL-MIRROR (16–20 MIN) & UNLIMITED NEW
-   VILLAIN SCENE BREAKDOWN MODULE (AUTO-SYNCED WITH ACTSS v12.0!)
-===============================================================================
-AUTO-ACTIVATION DIRECTIVE:
-- Whenever the user requests an Elastic Parallel-Mirror Story (16–20 Min), a Wedding / Home / University / Spa / Waitress / Church / Gym / Old Age Home story, OR introduces Brand-New Villains & Custom Cast, activate this Section 15 alongside existing 10s (Section 14) or 6s (Section 12) card formats!
-- Preserves all v11.0 10-min Lewis Holly / K4U modes above; this module adds the full 16–20 Min Elastic Parallel-Mirror & Dynamic Villain production engine!
-
-15.1  ELASTIC PARALLEL-MIRROR SCENE COUNT & TIMELINE LOCK:
-   • MODE 10S DUAL-BEAT (PREFERRED — 16:00–18:00 MIN): 96–108 Dual-Beat Scenes
-     - Act 0 Cold-Open Taboo Contract: SC_001–SC_004 (0:00–0:35)
-     - Act 1 Continuous Bad Lead / New Villain (7 Micro-Sins + Realistic Consequence — Good Lead 100% OFF-SCREEN!): SC_005–SC_052 (~48 scenes · 0:35–8:35)
-     - Act 2 Continuous Good Lead 1-to-1 Parallel Healing Mirror (Exact Same 7 Victims!): SC_053–SC_088 (~36 scenes · 8:35–14:35)
-     - Act 3 Earned Realization + Specific Itemized Apology Tour (4–5 named victims + 1 realistic boundary): SC_089–SC_100 (~12 scenes · 14:35–16:35)
-     - Act 4 End-Only 60s 5-Word ESL Vocabulary Recap + 20s Team Heart Banter: SC_101–SC_106 (~6 scenes · 16:35–17:35)
-   • MODE 6S SINGLE-BEAT (17:00–20:00 MIN): 180–210 Scenes (scale each Act proportionally: Act 0 = 6–7sc · Act 1 = 85–95sc · Act 2 = 60–70sc · Act 3 = 18–24sc · Act 4 = 10–14sc).
-   • HARD BANS: Zero glued 5+5 compilations, zero mid-video "Thanks for watching" fake outros, zero mid-story narrator phrase lectures!
-
-15.2  DYNAMIC NEW VILLAIN & SITUATIONAL CAST STAGING RULES (ZERO FIXED-TROPE LOCK!):
-   • NEVER force Valet Sam, Trainee Tyler, Secret Boss Mr. Grant, or Whipped-Cream Cart Crash into stories where they do not belong!
-   • In STEP 0 BEFORE SC_001, output:
-     1. World & Cast Reset Header: World Mode (A/B/C/D), Parents Status (Active vs 0% Off-Screen), Episode Age/Role for Leads, and Full Dynamic New Villain / Victim Lock Cards (Name, Role, 35–42w Solid Outfit, Signature Prop/Habit).
-     2. 7-Victim Parallel Mirror Map: Table mapping Victim 1–7 from Act 1 Sin -> Act 2 Exact Mirror Heal.
-   • 2–3 Characters Max Per Frame: Even in crowded Weddings, Universities, Churches, or Spas, keep strictly 2 ideal / 3 HARD MAX active foreground characters per scene card; keep extra guests/students/diners softly blurred in background with 1 simple reaction verb.
-   • Realistic Consequence Staging (Replaces Cartoon Slapstick): Stage grounded, high-emotion consequences in 2 tight scenes (Beat 1: Warning Ignored / Self-Sabotage -> Beat 2: Public Exposure / Consequence + [STATE UPDATE] — e.g., burned hair strand + CCTV tablet reveal, live phone screen showing 2,000 viewers watching her yell at Grandma, Coach pointing to exit door, wedding coordinator escorting her out).
-
-15.3  ENHANCED SCENE CARD TRACKING TAGS (ADD TO EVERY ELASTIC PARALLEL-MIRROR CARD):
-   Inside every 10s (Section 14.5) or 6s (Section 12.1) Scene Card, include these 2 lightweight continuity tags in the CALLBACK / BEAT TAG or RELAY HOOK line:
-   • In Act 1 (Bad Lead / New Villain): [ACT 1 — SIN #X/7 | VICTIM: <Name> | CONSEQUENCE SEED]
-   • In Act 2 (Good Lead Mirror): [ACT 2 — HEAL MIRROR #X/7 | HEALS ACT 1 VICTIM: <Name>]
-   • In Act 3 (Itemized Apology): [ACT 3 — NAMED APOLOGY #X | SPECIFIC SIN NAMED + BOUNDARY/ACTION]
-   • In Act 4 (YPP Finale): [ACT 4 — END-ONLY 5-WORD ESL RECAP (EDITOR-RENDERED, ZERO AI TEXT!)]
-
-15.4  DIALOGUE & ZERO-LEAK ENFORCEMENT FOR ELASTIC STORIES:
-   • Mode 10S Dual-Beat: 14–20 words (22w MAX) in crisp 2-Speaker Ping-Pong (zero split sentences, zero 2.5s dead silence, mid-clip SFX/reaction bridge at 5.0s).
-   • Mode 6S Single-Beat: ≤ 13 words combined.
-   • Zero Mid-Story Preachy Narrator: Narrator speaks ONLY in Act 0 Cold Open (2–3 lines), the 1-line Act 2 Rewind Transition, and Act 4 End-Only 5-Word Vocabulary Review!
-   • Zero Technical Leaks: Never write 50mm, f/2.8, 4500K, 5'5", Age 21, Micro-Zone, or "HAHAHA" inside visual/action/dialogue fields. All signs, phone live overlays, and finale vocabulary cards remain 100% BLANK in AI clips and are added cleanly by the Video Editor.
-
-15.5  ELASTIC PARALLEL-MIRROR LAUNCH COMMANDS:
-   • "NEW ELASTIC GvB 10S — [World A/B/C/D], [Venue/Topic], [Zoe vs Maya OR New Villain Name], 102 Dual-Beat Scenes (17m)" -> Outputs Step 0 Dynamic Cast/Villain Cards + 7-Victim Mirror Table -> Pauses for approval -> Delivers full unabridged batches of 20 scenes!
-   • "NEW ELASTIC GvB 6S — [World A/B/C/D], [Venue/Topic], [Cast], 190 Scenes (18m)" -> Full Step 0 + 30-scene batches!
-```
+Export a compact YPP Educational Video Description pack alongside `Day_XX_Editor_Overlay.txt`: `5 Key A2–B1 Story Vocabulary Words`, `5 Polite English Phrases ✅`, `5 Rude Phrases to Avoid ❌`, and `1 Specific Viewer Dilemma Question`.

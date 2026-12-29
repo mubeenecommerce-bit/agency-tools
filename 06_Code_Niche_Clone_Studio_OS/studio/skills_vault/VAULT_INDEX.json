@@ -1,0 +1,393 @@
+{
+  "schema_version": "14.0",
+  "updated_at_utc": "2026-12-28T14:45:38.397322+00:00",
+  "zero_blender_verified": true,
+  "deduplicated": true,
+  "total_items": 64,
+  "skills": [
+    {
+      "id": "drive::cartoon-short-kit",
+      "type": "drive_engine",
+      "path": "D:\\Code_Video_Studio_OS\\skills_vault\\drive_kits\\cartoon-short-kit",
+      "trigger": "Pure-Code Drive Engine: cartoon-short-kit (0% Blender)"
+    },
+    {
+      "id": "drive::drive_kit_new",
+      "type": "drive_engine",
+      "path": "D:\\Code_Video_Studio_OS\\skills_vault\\drive_kits\\drive_kit_new",
+      "trigger": "Pure-Code Drive Engine: drive_kit_new (0% Blender)"
+    },
+    {
+      "id": "drive::Gracy_AI_USA_Story_And_Video_Skill_Pack_v2",
+      "type": "drive_engine",
+      "path": "D:\\Code_Video_Studio_OS\\skills_vault\\drive_kits\\Gracy_AI_USA_Story_And_Video_Skill_Pack_v2",
+      "trigger": "Pure-Code Drive Engine: Gracy_AI_USA_Story_And_Video_Skill_Pack_v2 (0% Blender)"
+    },
+    {
+      "id": "drive::story-animation-studio",
+      "type": "drive_engine",
+      "path": "D:\\Code_Video_Studio_OS\\skills_vault\\drive_kits\\story-animation-studio",
+      "trigger": "Pure-Code Drive Engine: story-animation-studio (0% Blender)"
+    },
+    {
+      "id": "drive::toon-town-3d",
+      "type": "drive_engine",
+      "path": "D:\\Code_Video_Studio_OS\\skills_vault\\drive_kits\\toon-town-3d",
+      "trigger": "Pure-Code Drive Engine: toon-town-3d (0% Blender)"
+    },
+    {
+      "id": "drive::uk-cat-comedy-short",
+      "type": "drive_engine",
+      "path": "D:\\Code_Video_Studio_OS\\skills_vault\\drive_kits\\uk-cat-comedy-short",
+      "trigger": "Pure-Code Drive Engine: uk-cat-comedy-short (0% Blender)"
+    },
+    {
+      "id": "drive::what-if-kit",
+      "type": "drive_engine",
+      "path": "D:\\Code_Video_Studio_OS\\skills_vault\\drive_kits\\what-if-kit",
+      "trigger": "Pure-Code Drive Engine: what-if-kit (0% Blender)"
+    },
+    {
+      "id": "drive_v14::01_character-life-story-skill",
+      "type": "drive_v14_toi_lore",
+      "path": "D:\\Code_Video_Studio_OS\\skills_vault\\drive_kits\\_v14_harvested\\01_character-life-story-skill",
+      "trigger": "v14 TOI/What-If/BornInLore Kit: 01_character-life-story-skill"
+    },
+    {
+      "id": "drive_v14::02_what-if-studio-skill",
+      "type": "drive_v14_toi_lore",
+      "path": "D:\\Code_Video_Studio_OS\\skills_vault\\drive_kits\\_v14_harvested\\02_what-if-studio-skill",
+      "trigger": "v14 TOI/What-If/BornInLore Kit: 02_what-if-studio-skill"
+    },
+    {
+      "id": "drive_v14::03_what-if-born-as-claude-prompts",
+      "type": "drive_v14_toi_lore",
+      "path": "D:\\Code_Video_Studio_OS\\skills_vault\\drive_kits\\_v14_harvested\\03_what-if-born-as-claude-prompts",
+      "trigger": "v14 TOI/What-If/BornInLore Kit: 03_what-if-born-as-claude-prompts"
+    },
+    {
+      "id": "drive_v14::04_what-if-born-as-folder",
+      "type": "drive_v14_toi_lore",
+      "path": "D:\\Code_Video_Studio_OS\\skills_vault\\drive_kits\\_v14_harvested\\04_what-if-born-as-folder",
+      "trigger": "v14 TOI/What-If/BornInLore Kit: 04_what-if-born-as-folder"
+    },
+    {
+      "id": "drive_v14::05_zaw-toi-histoire-15lang-master-prompt",
+      "type": "drive_v14_toi_lore",
+      "path": "D:\\Code_Video_Studio_OS\\skills_vault\\drive_kits\\_v14_harvested\\05_zaw-toi-histoire-15lang-master-prompt",
+      "trigger": "v14 TOI/What-If/BornInLore Kit: 05_zaw-toi-histoire-15lang-master-prompt"
+    },
+    {
+      "id": "drive_v14::08_maxwell-roundhead-soft3d-stories",
+      "type": "drive_v14_toi_lore",
+      "path": "D:\\Code_Video_Studio_OS\\skills_vault\\drive_kits\\_v14_harvested\\08_maxwell-roundhead-soft3d-stories",
+      "trigger": "v14 TOI/What-If/BornInLore Kit: 08_maxwell-roundhead-soft3d-stories"
+    },
+    {
+      "id": "drive_v14::11_enorhyta-inkorama-animation",
+      "type": "drive_v14_toi_lore",
+      "path": "D:\\Code_Video_Studio_OS\\skills_vault\\drive_kits\\_v14_harvested\\11_enorhyta-inkorama-animation",
+      "trigger": "v14 TOI/What-If/BornInLore Kit: 11_enorhyta-inkorama-animation"
+    },
+    {
+      "id": "drive_v14::16_mrdragon-born-in-lore-studio",
+      "type": "drive_v14_toi_lore",
+      "path": "D:\\Code_Video_Studio_OS\\skills_vault\\drive_kits\\_v14_harvested\\16_mrdragon-born-in-lore-studio",
+      "trigger": "v14 TOI/What-If/BornInLore Kit: 16_mrdragon-born-in-lore-studio"
+    },
+    {
+      "id": "drive_v14::17_goretska-reas-reverse-engineer-style",
+      "type": "drive_v14_toi_lore",
+      "path": "D:\\Code_Video_Studio_OS\\skills_vault\\drive_kits\\_v14_harvested\\17_goretska-reas-reverse-engineer-style",
+      "trigger": "v14 TOI/What-If/BornInLore Kit: 17_goretska-reas-reverse-engineer-style"
+    },
+    {
+      "id": "drive_v14::18_yoyotooons-2d-in-3d-codex-starter",
+      "type": "drive_v14_toi_lore",
+      "path": "D:\\Code_Video_Studio_OS\\skills_vault\\drive_kits\\_v14_harvested\\18_yoyotooons-2d-in-3d-codex-starter",
+      "trigger": "v14 TOI/What-If/BornInLore Kit: 18_yoyotooons-2d-in-3d-codex-starter"
+    },
+    {
+      "id": "drive_v14::19_nullclips-cartoon-3d-skill",
+      "type": "drive_v14_toi_lore",
+      "path": "D:\\Code_Video_Studio_OS\\skills_vault\\drive_kits\\_v14_harvested\\19_nullclips-cartoon-3d-skill",
+      "trigger": "v14 TOI/What-If/BornInLore Kit: 19_nullclips-cartoon-3d-skill"
+    },
+    {
+      "id": "gh::62656456/ai-film-skills",
+      "type": "github_pure_code",
+      "path": "D:\\Code_Video_Studio_OS\\skills_vault\\github_repos\\62656456__ai-film-skills",
+      "trigger": "Pure-Code GitHub Skill: 62656456/ai-film-skills"
+    },
+    {
+      "id": "gh::62656456/ai-storyboard-director-v5.2",
+      "type": "github_pure_code",
+      "path": "D:\\Code_Video_Studio_OS\\skills_vault\\github_repos\\62656456__ai-storyboard-director-v5.2",
+      "trigger": "Pure-Code GitHub Skill: 62656456/ai-storyboard-director-v5.2"
+    },
+    {
+      "id": "gh::AgentCut1/agentcut-kits",
+      "type": "github_pure_code",
+      "path": "D:\\Code_Video_Studio_OS\\skills_vault\\github_repos\\AgentCut1__agentcut-kits",
+      "trigger": "Pure-Code GitHub Skill: AgentCut1/agentcut-kits"
+    },
+    {
+      "id": "gh::AlixAutomation/What-If-Skill",
+      "type": "github_pure_code",
+      "path": "D:\\Code_Video_Studio_OS\\skills_vault\\github_repos\\AlixAutomation__What-If-Skill",
+      "trigger": "Pure-Code GitHub Skill: AlixAutomation/What-If-Skill"
+    },
+    {
+      "id": "gh::annnguyentt/anatomy-reveal-skill",
+      "type": "github_pure_code",
+      "path": "D:\\Code_Video_Studio_OS\\skills_vault\\github_repos\\annnguyentt__anatomy-reveal-skill",
+      "trigger": "Pure-Code GitHub Skill: annnguyentt/anatomy-reveal-skill"
+    },
+    {
+      "id": "gh::artemnovitckii/claude-animation-skills",
+      "type": "github_pure_code",
+      "path": "D:\\Code_Video_Studio_OS\\skills_vault\\github_repos\\artemnovitckii__claude-animation-skills",
+      "trigger": "Pure-Code GitHub Skill: artemnovitckii/claude-animation-skills"
+    },
+    {
+      "id": "gh::AustinZ21/cinematic-skills",
+      "type": "github_pure_code",
+      "path": "D:\\Code_Video_Studio_OS\\skills_vault\\github_repos\\AustinZ21__cinematic-skills",
+      "trigger": "Pure-Code GitHub Skill: AustinZ21/cinematic-skills"
+    },
+    {
+      "id": "gh::bradautomates/claude-video",
+      "type": "github_pure_code",
+      "path": "D:\\Code_Video_Studio_OS\\skills_vault\\github_repos\\bradautomates__claude-video",
+      "trigger": "Pure-Code GitHub Skill: bradautomates/claude-video"
+    },
+    {
+      "id": "gh::charlie947/motion-graphics-skills",
+      "type": "github_pure_code",
+      "path": "D:\\Code_Video_Studio_OS\\skills_vault\\github_repos\\charlie947__motion-graphics-skills",
+      "trigger": "Pure-Code GitHub Skill: charlie947/motion-graphics-skills"
+    },
+    {
+      "id": "gh::cloudai-x/threejs-skills",
+      "type": "github_pure_code",
+      "path": "D:\\Code_Video_Studio_OS\\skills_vault\\github_repos\\cloudai-x__threejs-skills",
+      "trigger": "Pure-Code GitHub Skill: cloudai-x/threejs-skills"
+    },
+    {
+      "id": "gh::cth9191/animate",
+      "type": "github_pure_code",
+      "path": "D:\\Code_Video_Studio_OS\\skills_vault\\github_repos\\cth9191__animate",
+      "trigger": "Pure-Code GitHub Skill: cth9191/animate"
+    },
+    {
+      "id": "gh::debpalash/VoiceStudio",
+      "type": "github_pure_code",
+      "path": "D:\\Code_Video_Studio_OS\\skills_vault\\github_repos\\debpalash__VoiceStudio",
+      "trigger": "Pure-Code GitHub Skill: debpalash/VoiceStudio"
+    },
+    {
+      "id": "gh::elvarofficial/teardown",
+      "type": "github_pure_code",
+      "path": "D:\\Code_Video_Studio_OS\\skills_vault\\github_repos\\elvarofficial__teardown",
+      "trigger": "Pure-Code GitHub Skill: elvarofficial/teardown"
+    },
+    {
+      "id": "gh::greensock/gsap-skills",
+      "type": "github_pure_code",
+      "path": "D:\\Code_Video_Studio_OS\\skills_vault\\github_repos\\greensock__gsap-skills",
+      "trigger": "Pure-Code GitHub Skill: greensock/gsap-skills"
+    },
+    {
+      "id": "gh::haiderfarooq3/cel-story",
+      "type": "github_pure_code",
+      "path": "D:\\Code_Video_Studio_OS\\skills_vault\\github_repos\\haiderfarooq3__cel-story",
+      "trigger": "Pure-Code GitHub Skill: haiderfarooq3/cel-story"
+    },
+    {
+      "id": "gh::heygen-com/hyperframes",
+      "type": "github_pure_code",
+      "path": "D:\\Code_Video_Studio_OS\\skills_vault\\github_repos\\heygen-com__hyperframes",
+      "trigger": "Pure-Code GitHub Skill: heygen-com/hyperframes"
+    },
+    {
+      "id": "gh::iamaanahmad/agents-video-editing-skills",
+      "type": "github_pure_code",
+      "path": "D:\\Code_Video_Studio_OS\\skills_vault\\github_repos\\iamaanahmad__agents-video-editing-skills",
+      "trigger": "Pure-Code GitHub Skill: iamaanahmad/agents-video-editing-skills"
+    },
+    {
+      "id": "gh::iart-ai/motion-skills",
+      "type": "github_pure_code",
+      "path": "D:\\Code_Video_Studio_OS\\skills_vault\\github_repos\\iart-ai__motion-skills",
+      "trigger": "Pure-Code GitHub Skill: iart-ai/motion-skills"
+    },
+    {
+      "id": "gh::JDhruv14/line-art-animation",
+      "type": "github_pure_code",
+      "path": "D:\\Code_Video_Studio_OS\\skills_vault\\github_repos\\JDhruv14__line-art-animation",
+      "trigger": "Pure-Code GitHub Skill: JDhruv14/line-art-animation"
+    },
+    {
+      "id": "gh::JohnHeibel/ClaudeAnimationBase",
+      "type": "github_pure_code",
+      "path": "D:\\Code_Video_Studio_OS\\skills_vault\\github_repos\\JohnHeibel__ClaudeAnimationBase",
+      "trigger": "Pure-Code GitHub Skill: JohnHeibel/ClaudeAnimationBase"
+    },
+    {
+      "id": "gh::JuneYaooo/rea-video",
+      "type": "github_pure_code",
+      "path": "D:\\Code_Video_Studio_OS\\skills_vault\\github_repos\\JuneYaooo__rea-video",
+      "trigger": "Pure-Code GitHub Skill: JuneYaooo/rea-video"
+    },
+    {
+      "id": "gh::kakoyo10/kako-2d-studio",
+      "type": "github_pure_code",
+      "path": "D:\\Code_Video_Studio_OS\\skills_vault\\github_repos\\kakoyo10__kako-2d-studio",
+      "trigger": "Pure-Code GitHub Skill: kakoyo10/kako-2d-studio"
+    },
+    {
+      "id": "gh::kelano86/what-if-animation",
+      "type": "github_pure_code",
+      "path": "D:\\Code_Video_Studio_OS\\skills_vault\\github_repos\\kelano86__what-if-animation",
+      "trigger": "Pure-Code GitHub Skill: kelano86/what-if-animation"
+    },
+    {
+      "id": "gh::kodlaciz/siluet-stili",
+      "type": "github_pure_code",
+      "path": "D:\\Code_Video_Studio_OS\\skills_vault\\github_repos\\kodlaciz__siluet-stili",
+      "trigger": "Pure-Code GitHub Skill: kodlaciz/siluet-stili"
+    },
+    {
+      "id": "gh::lcspaiva87/claude-svg-animation-skill",
+      "type": "github_pure_code",
+      "path": "D:\\Code_Video_Studio_OS\\skills_vault\\github_repos\\lcspaiva87__claude-svg-animation-skill",
+      "trigger": "Pure-Code GitHub Skill: lcspaiva87/claude-svg-animation-skill"
+    },
+    {
+      "id": "gh::lemomo-ai/lemo-opuscar",
+      "type": "github_pure_code",
+      "path": "D:\\Code_Video_Studio_OS\\skills_vault\\github_repos\\lemomo-ai__lemo-opuscar",
+      "trigger": "Pure-Code GitHub Skill: lemomo-ai/lemo-opuscar"
+    },
+    {
+      "id": "gh::LottieFiles/motion-design-skill",
+      "type": "github_pure_code",
+      "path": "D:\\Code_Video_Studio_OS\\skills_vault\\github_repos\\LottieFiles__motion-design-skill",
+      "trigger": "Pure-Code GitHub Skill: LottieFiles/motion-design-skill"
+    },
+    {
+      "id": "gh::mattpocock/skills",
+      "type": "github_pure_code",
+      "path": "D:\\Code_Video_Studio_OS\\skills_vault\\github_repos\\mattpocock__skills",
+      "trigger": "Pure-Code GitHub Skill: mattpocock/skills"
+    },
+    {
+      "id": "gh::Mohcen56/ytb-edit-kit",
+      "type": "github_pure_code",
+      "path": "D:\\Code_Video_Studio_OS\\skills_vault\\github_repos\\Mohcen56__ytb-edit-kit",
+      "trigger": "Pure-Code GitHub Skill: Mohcen56/ytb-edit-kit"
+    },
+    {
+      "id": "gh::mromidev/claude-animated-shorts",
+      "type": "github_pure_code",
+      "path": "D:\\Code_Video_Studio_OS\\skills_vault\\github_repos\\mromidev__claude-animated-shorts",
+      "trigger": "Pure-Code GitHub Skill: mromidev/claude-animated-shorts"
+    },
+    {
+      "id": "gh::nateherkai/herk-edit-kit",
+      "type": "github_pure_code",
+      "path": "D:\\Code_Video_Studio_OS\\skills_vault\\github_repos\\nateherkai__herk-edit-kit",
+      "trigger": "Pure-Code GitHub Skill: nateherkai/herk-edit-kit"
+    },
+    {
+      "id": "gh::nexu-io/html-video",
+      "type": "github_pure_code",
+      "path": "D:\\Code_Video_Studio_OS\\skills_vault\\github_repos\\nexu-io__html-video",
+      "trigger": "Pure-Code GitHub Skill: nexu-io/html-video"
+    },
+    {
+      "id": "gh::nexu-io/openmotion",
+      "type": "github_pure_code",
+      "path": "D:\\Code_Video_Studio_OS\\skills_vault\\github_repos\\nexu-io__openmotion",
+      "trigger": "Pure-Code GitHub Skill: nexu-io/openmotion"
+    },
+    {
+      "id": "gh::nocodehack/animation-engine",
+      "type": "github_pure_code",
+      "path": "D:\\Code_Video_Studio_OS\\skills_vault\\github_repos\\nocodehack__animation-engine",
+      "trigger": "Pure-Code GitHub Skill: nocodehack/animation-engine"
+    },
+    {
+      "id": "gh::nocodehack/make-short",
+      "type": "github_pure_code",
+      "path": "D:\\Code_Video_Studio_OS\\skills_vault\\github_repos\\nocodehack__make-short",
+      "trigger": "Pure-Code GitHub Skill: nocodehack/make-short"
+    },
+    {
+      "id": "gh::playlikemen/roblox-reels-skill",
+      "type": "github_pure_code",
+      "path": "D:\\Code_Video_Studio_OS\\skills_vault\\github_repos\\playlikemen__roblox-reels-skill",
+      "trigger": "Pure-Code GitHub Skill: playlikemen/roblox-reels-skill"
+    },
+    {
+      "id": "gh::rahimsamreen313-glitch/viral-shorts-skill",
+      "type": "github_pure_code",
+      "path": "D:\\Code_Video_Studio_OS\\skills_vault\\github_repos\\rahimsamreen313-glitch__viral-shorts-skill",
+      "trigger": "Pure-Code GitHub Skill: rahimsamreen313-glitch/viral-shorts-skill"
+    },
+    {
+      "id": "gh::reactvideoeditor/hyperframes-templates",
+      "type": "github_pure_code",
+      "path": "D:\\Code_Video_Studio_OS\\skills_vault\\github_repos\\reactvideoeditor__hyperframes-templates",
+      "trigger": "Pure-Code GitHub Skill: reactvideoeditor/hyperframes-templates"
+    },
+    {
+      "id": "gh::remotion-dev/skills",
+      "type": "github_pure_code",
+      "path": "D:\\Code_Video_Studio_OS\\skills_vault\\github_repos\\remotion-dev__skills",
+      "trigger": "Pure-Code GitHub Skill: remotion-dev/skills"
+    },
+    {
+      "id": "gh::techfireco/what-if-story-video",
+      "type": "github_pure_code",
+      "path": "D:\\Code_Video_Studio_OS\\skills_vault\\github_repos\\techfireco__what-if-story-video",
+      "trigger": "Pure-Code GitHub Skill: techfireco/what-if-story-video"
+    },
+    {
+      "id": "gh::Tejashmakwana/motionmaxxing",
+      "type": "github_pure_code",
+      "path": "D:\\Code_Video_Studio_OS\\skills_vault\\github_repos\\Tejashmakwana__motionmaxxing",
+      "trigger": "Pure-Code GitHub Skill: Tejashmakwana/motionmaxxing"
+    },
+    {
+      "id": "gh::vibe-motion/skills",
+      "type": "github_pure_code",
+      "path": "D:\\Code_Video_Studio_OS\\skills_vault\\github_repos\\vibe-motion__skills",
+      "trigger": "Pure-Code GitHub Skill: vibe-motion/skills"
+    },
+    {
+      "id": "gh::Vincentwei1021/video-shotcraft",
+      "type": "github_pure_code",
+      "path": "D:\\Code_Video_Studio_OS\\skills_vault\\github_repos\\Vincentwei1021__video-shotcraft",
+      "trigger": "Pure-Code GitHub Skill: Vincentwei1021/video-shotcraft"
+    },
+    {
+      "id": "gh::xposed73/kokoro-manim-voiceover",
+      "type": "github_pure_code",
+      "path": "D:\\Code_Video_Studio_OS\\skills_vault\\github_repos\\xposed73__kokoro-manim-voiceover",
+      "trigger": "Pure-Code GitHub Skill: xposed73/kokoro-manim-voiceover"
+    },
+    {
+      "id": "gh::zhenbai123/GPT-code-video-skills",
+      "type": "github_pure_code",
+      "path": "D:\\Code_Video_Studio_OS\\skills_vault\\github_repos\\zhenbai123__GPT-code-video-skills",
+      "trigger": "Pure-Code GitHub Skill: zhenbai123/GPT-code-video-skills"
+    },
+    {
+      "id": "gh::zhuyansen/awesome-claude-video-skills",
+      "type": "github_pure_code",
+      "path": "D:\\Code_Video_Studio_OS\\skills_vault\\github_repos\\zhuyansen__awesome-claude-video-skills",
+      "trigger": "Pure-Code GitHub Skill: zhuyansen/awesome-claude-video-skills"
+    }
+  ]
+}

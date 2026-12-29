@@ -1,0 +1,12 @@
+{
+  "name": "code-niche-clone-studio",
+  "displayName": "Coding Niches Clone Studio",
+  "version": "14.0.0",
+  "logo": "assets/logo.svg",
+  "description": "Coding Niches Clone & Pure-Code Video Maker Studio v14.0 (D:\\Code_Video_Studio_OS\\): 100% Pure Code, STRICTLY ZERO BLENDER, 13 Production Engines (@TOI-Histoire Exact, Inkorama v2.0, Roundhead Soft-3D, Cel-Story Intel Iris Xe 25ms/frame, What-If Kit Anime Impact, Toon-Town 3D, Born As X Life Story, Born-in-Lore 2.5D Level-12, Ricks Clips, Rea-Video Any-Reference Cloner), 64 Deduplicated Vault Items (46 GitHub Repos + 18 Drive Kits), 15-Language 13x Auto-Dubbing Blueprint, 9-Agent Director Mode, and 1-Click Antigravity Chat Execution.",
+  "suggestedPrompts": [
+    "Open Coding Niches Clone Studio v14.0 GUI (/code-niche-studio) to build a @TOI-Histoire, Miko, Born-in-Lore 2.5D, or Clone-Any-Reference pure-code video.",
+    "Clone a reference YouTube cartoon/documentary style in pure code using JuneYaooo/rea-video + 30fps contact sheets + SKILL_14 v14.0 (ZERO Blender).",
+    "Build a 15-second Stills-First TOI 'One Impossible Rule' demo using story-animation-studio / cel-story (Intel Iris Xe D3D11) with 40-Point Anti-Jank Firewall."
+  ]
+}

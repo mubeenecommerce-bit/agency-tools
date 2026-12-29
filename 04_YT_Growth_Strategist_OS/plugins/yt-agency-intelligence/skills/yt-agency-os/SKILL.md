@@ -10,6 +10,13 @@ description: YT Growth Strategist v3.0 — Zero-API, Zero-Swarm, Links-Only YouT
 - When the user asks to open the tool/GUI, call `open_yt_intelligence` (inline) or `open_yt_intelligence_pane` (side pane).
 - Remember: **ZERO external API keys** and **ZERO `/swarm`**. All work runs sequentially inside Antigravity Chat using local CLI tools + your own vision (`read_file` on extracted JPEG contact sheets/thumbnails).
 
+## 4-Layer "Never-Stuck" YouTube Transcript & Channel Discovery Routing (Zero Analytics / Zero API Key)
+Whenever fetching a channel's latest 4+ videos or pulling transcripts for quick audits, comparisons, or Stage 01–02 enrichment, follow this automatic fallback chain so rate-limits or disabled captions NEVER block an audit:
+1. **Layer 0 (Instant Single Video):** Native Gemini URL Context when inspecting 1 single video link quickly in chat.
+2. **Layer 1 (Primary Fast Paginated MCP):** `youtube-transcript` (`jkawamoto/mcp-youtube-transcript`) — pulls clean, paginated timestamped transcripts in seconds without context overflow.
+3. **Layer 2 (Channel Lister & Auto-Caption Backup MCP):** `yt-dlp-mcp` (`manshaaazar/yt-dlp-mcp`) + local `yt-dlp` — lists a channel's latest N video URLs (or YouTube RSS) and extracts manual/auto captions when Layer 1 hits a block.
+4. **Layer 3 (No-Captions Whisper Failsafe MCP):** `youtube-whisper-mcp` (`Eli-xir/youtube-transcript-mcp`) + local `faster-whisper` — downloads lightweight audio and generates timestamped speech-to-text whenever a creator has turned subtitles completely OFF.
+
 ## 5-Stage Sequential Pipeline (`01 → 05`)
 Always update live GUI progress via `update_intelligence_progress(job_id=..., phase=..., percent=..., status="running")` after each stage!
 

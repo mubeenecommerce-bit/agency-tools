@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "WORLD_MAP",
+  "type": "object",
+  "required": ["world_id", "zones", "parallax_layers", "light_sources"],
+  "properties": {
+    "world_id": { "type": "string" },
+    "dimensions": { "type": "object" },
+    "zones": { "type": "array" },
+    "parallax_layers": { "type": "object" },
+    "collision_bounds": { "type": "array" },
+    "light_sources": { "type": "array" }
+  }
+}

@@ -1,79 +1,75 @@
-# 🚀 SECTION 14 — MANDATORY 10-SECOND DUAL-BEAT AUTO SCENE BREAKDOWN MODULE
-**(v11.5 K4U-GRADE 10S DUAL-MODE UPGRADE — MILLER vs VANCE ADULTS 19–36)**
+# Cluster 3 Good vs Bad `MODE 10S DUAL-BEAT` Production Module (`@MillerFamilyEnglishTV`)
 
-> Additive module alongside immutable `cluster3_gvb_adult_v11.md` (`Sections 01–13` untouched — Supreme Rule #0).
-
-```text
-AUTO-ACTIVATION DIRECTIVE (READ BEFORE STEP 0):
-- Before Scene 01, lock Duration Mode in STEP 0:
-  * MODE 6S (Single-Beat): Follow Sections 01–13 as-is (120 scenes = 10–11m | 216 scenes = 18–20m).
-  * MODE 10S (Dual-Beat — 10-Second Clips / Omni 1.2): AUTOMATICALLY activate ALL rules in this Section 14. NEVER feed a 6-second 1-line scene card into a 10-second generator!
-
-14.1  10-SECOND UNBROKEN STORY MATH (NO GLUED 5+5 STORIES!)
-- Primary Target (10.5–11.5 Min Unbroken Single-Venue Story): 60–65 Dual-Beat Scenes (NOT 120!)
-  * Ratio Lock: ~28 Bad (45%) · ~25 Good (40%) · ~9 Setup/Remorse/Quiz (15%).
-  * Act 1 Cold Open Stunt: SC_001–SC_005 (50s)
-  * Act 2 Continuous Bad Block (Good OFF-screen!): SC_006–SC_024 (3:10m)
-  * Act 3 Good Grand Entrance + A-B-A-B Friction: SC_025–SC_040 (2:40m — ZERO mid-video outro!)
-  * Act 4 Single-Scene Karma Impact + Callback Rebellion + Secret Boss + Sunset Remorse + Named Apology: SC_041–SC_055 (2:30m)
-  * Act 5 Visual Wonder Upgrade + Sam Tear Callback + End-Only 25s Quiz: SC_056–SC_062 (1:10m)
-- Phase 2 K4U Mega-Arc (18–20 Min): 110–120 Dual-Beat Scenes (NOT 216!).
-- HARD BAN: Zero 2-story glued compilations and ZERO mid-video fake outros or mid-video quizzes!
-
-14.2  K4U-STYLE 10-SECOND DIALOGUE LAW (ZERO REPEATS, ZERO SPLIT SENTENCES!)
-- Word Count Target: 14–20 words total per 10s scene | HARD MAX: 22 words.
-- Speech Cadence: 110–115 WPM | Sharp, natural real-world adult A2–B1 English (zero childish lecturing, zero "TODAY!" spam!).
-- MANDATORY 2-SPEAKER PING-PONG CLASH (85% of all 10s scenes — K4U SECRET!):
-  * 0.0s–0.6s: Physical walk/prop gesture + crisp foley SFX.
-  * 0.6s–4.6s: Speaker A delivers Complete Line 1 (8–10 words).
-  * 4.6s–5.6s: Clean Reverse OTS Cut at 5.0s + Micro-Prop/SFX Beat (1.0s sharp beat — ZERO 2.5s dead silence!).
-  * 5.6s–9.3s: Speaker B delivers Complete Line 2 (7–10 words).
-  * 9.3s–10.0s: Sharp facial reaction hold + ambient tail (0.7s audio buffer).
-- SOLO MONOLOGUE / SUNSET CONFESSION (15% of scenes):
-  * 0.8s–4.5s Complete Thought 1 (7–9w) -> 1.0s emotional exhale / wiping napkin -> 5.5s–9.2s Complete Thought 2 (7–9w).
-
-14.3  "NO STATIC TABLE" LOCOMOTION, MICRO-PROPS & SINGLE-SCENE KARMA
-- NO STATIC TABLE LAW: Moving venues (striding, pushing carts, doors, elevators, counters); Seated venues (standing up dramatically, tossing napkin/menu, sliding chair, reaching across, knocking pen cup, passing trays).
-- Signature Micro-Prop Acting (Mandatory every 2–3 scenes):
-  * Bad Lead (Zoe/Ruby/Victor/Max): bubblegum pop, gold compact mirror, selfie block, sunglasses drop, brass bell slam, black VIP card slap.
-  * Good Lead (Maya/Clara/David/Leo): holding doors open, lifting headphones, picking up dropped items, uprighting knocked signs, offering clean napkins.
-- Single-Scene 10s Karma Impact Law:
-  * 0.0s–4.0s: Bad Lead walks backward filming selfie + heel skids on wet marble + gasp line.
-  * 4.0s–5.0s: Cut to Low-Angle Impact Shot.
-  * 5.0s–10.0s: Waist-deep landing in whipped-cream pastry cart + [STATE UPDATE: thick white cream across blazer & sunglasses] + stunned lobby silence & tiny cream bubble pop!
-- Clean 10s Camera & Anti-Clone Lock: 1 Clean Reverse OTS Cut at 5.0s (80%) OR 1 Smooth Continuous Walking Track (20%). Strictly 2 ideal, 3 HARD MAX + blurred background crowd verb.
-
-14.4  ZERO-LEAK VISUAL SANITIZER (100% CLEAN ADULT CINEMA FRAME!)
-- 50mm, 35mm, 85mm, 450mm, f/2.8 -> "medium tracking shot", "reverse over-the-shoulder close-up", "softly blurred lobby background"
-- 4500K, 4800K, 1400K, ML-K1 -> "bright crisp marble hotel daylight", "warm golden sunset glow"
-- 6'0", 5'9", 5'5", Age 19, Age 21, Age 35 -> "tall broad-shouldered man", "stylish young woman", "older uniformed valet"
-- Micro-Zone 2C, Micro-Zone 4BLOCK, Clean Recap, SC_079 -> "sunlit marble hotel lobby beside the reception desk"
-- Blank physical surfaces only for signs/badges/quizzes; Editor adds all text!
-- "HAHAHA", "HEHEHE" -> SFX/Action ONLY.
-
-14.5  OFFICIAL 10-SECOND GOOD vs BAD DUAL-BEAT SCENE CARD TEMPLATE (MODE 10S)
-SCENE: SC_XX | ACT X | TIME: MM:SS–MM:SS | SIDE: BAD / GOOD / BOTH | MODE: 10S DUAL-BEAT
-1. CAST & COUNT (+ Blurred Crowd Verb) | 2. OUTFIT & STATE (35–42w, ONCE) | 3. ACTIVE & MICRO-PROPS (ZERO AI TEXT)
-4. VENUE & LIGHTING (PLAIN ENGLISH) | 5. CAMERA (1 REVERSE CUT AT 5.0s OR 1 TRACK)
-6. DUAL-BEAT PHYSICAL ACTION (NO STATIC TABLE!): Half 1 (0–5s) | Half 2 (5–10s)
-7. AUDIO & SFX BRIDGE: 0–1.0s | 4.6–5.6s Mid-Clip Bridge | 5.6–10s
-8. DIALOGUE (2-SPEAKER PING-PONG — 14–20w TARGET, 22w MAX): Line 1 (0.8s–4.6s) | Line 2 (5.6s–9.3s)
-9. EDITOR OVERLAY (POST ONLY) | 10. RELAY HOOK -> NEXT
-```
+> **Unified `10S Dual-Beat` Reference Module for `cluster3` (`@MillerFamilyEnglishTV` — Standalone Adults `18–36`, `0%` Kids/Toddlers)**
+> Cleanly unifies **Engine A (16–18 Min Elastic 2-Lead `Zoe vs Maya` + Unlimited New Villains 4-Act Parallel Mirror, `96–108` `10s` scenes)** and **Engine B (10–11 Min Classic 1-vs-1 Adult Drama, `60–65` `10s` scenes)** with Anti-Starvation WPM (`16–21w`, Max `22w`, `98–112 WPM`), `0:00–0:30` Adult Taboo Hard-Cut Hook (`VG-01` & `VG-02`), `0%` Mid-Story Teaching (`VG-03`), Expanded Zero-Leak Sanitizer (`VG-04` — killing `"4900K"`, `"MICRO-ZONE 5B"`, and `"END-ONLY MORAL ZONE"` stone carvings!), Grounded Realistic Social Consequence Law (`VG-05`), and End-Only `MAX 1` `55%/45%` Golden-Hour Bokeh YPP Finale (`VG-06`).
 
 ---
 
-## 🚀 SECTION 14.6 — ADDITIVE v12.0 ELASTIC 2-LEAD PARALLEL MIRROR, STRONGER HOOK & NEW VILLAINS UPGRADE
-*(Nothing above in Sections 14.1–14.5 or v11.0 Sections 01–13 is removed! Both **Classic A-B-A-B** and **v12.0 Elastic Parallel Mirror** are supported — default to **v12.0** for viral growth!)*
+## 1. Unbroken Single-Venue Adult Story Math (`0%` Glued Mini-Stories, `0%` COPPA Kid Mixing!)
 
-- **Full Module:** `references/mode_10s_modules/cluster3_v12_elastic_parallel_mirror.md` & `channels/miller_gvb/systems/v12_elastic_mirror.md`.
-- **Elastic Anchor Duo (`Zoe` Bad Lead + `Maya` Good Lead):** Face/hair/voice stay permanent; age (`18–26`), role, wardrobe (`35–42w`), parents (`ACTIVE` only in World A Home/Holiday, `0% OFF-SCREEN` in Worlds B/C/D), and **brand-new villains / co-conspirators / situational cast** are 100% unlocked per episode!
-- **Stronger 35s Taboo-Contrast Hook (`taboo-contrast-35s`):** `00:00–00:12` shocking blood-boiling taboo peak (Zoe) → `00:12–00:24` warm kindness contrast (Maya) → `00:24–00:35` high-stakes open-loop promise. Passes **Comment-Rage + Stakes-Escalation + 2-Lead Contrast** checks!
-- **16–20 Min 4-Act Parallel Mirror (`96–108` 10s Dual-Beat scenes):**
-  - `Act 0` (`3–4` sc): 35s Taboo-Contrast Cold Open
-  - `Act 1` (`45–48` sc): **100% Pure Zoe (0% Maya)** — 7–8 escalating human-taboo micro-sins (incl. sabotage/theft moral low point!) + 1-scene realistic social karma!
-  - `Act 2` (`35–38` sc): **100% Pure Maya (0% Zoe)** — **1-to-1 Healing Rule** (exact same 7 victims!)
-  - `Act 3` (`12–14` sc): Self-reflection + **Itemized Specific Apologies** + **1 realistic boundary**
-  - `Act 4` (`5–6` sc): **YPP End-Only 5-Word ESL Recap** (blank AI board + editor overlay) + **Team Maya 💙 vs Team Zoe 🩷** dilemma!
-- **YPP Fortress:** Zero mid-video fake outros, zero mid-story lectures, zero `"TODAY!"` filler spam, export compact SEO educational description block (`Polite Phrases ✅`, `Bad Manners ❌`, `5 Vocab Words`, `Comment Question`).
-- **60-Day Blocked Venues:** School Bus, Airport, Hospital Pharmacy, Pool & Zoo, Ice Cream & Bakery, Restaurant & Store, Subway & Bus.
+- **IRONCLAD SINGLE-STORY & ADULT-CAST LAW:**
+  - **100% Unbroken Single-Venue Episode:** Never glue two `8.5m + 8.5m` mini-stories together, never play a boy toy-train story before a Town Hall selfie title (`M4` `sb_QYHxSCBA` failure!), never insert `"Meet Max... Meet Leo"` grayscale character-bio freeze cards, and **NEVER** put a mid-video `"Thanks for visiting... today"` fake outro!
+  - **100% Adult Cast (`18–36`):** Zero toddler/child leads mixed into Good vs Bad episodes (protects adult social-drama CTR and avoids COPPA confusion!).
+- **Engine A (Default Growth Engine — `16:00–18:00 Min` 4-Act Parallel Mirror, `96–108` `10s` Dual-Beat Scenes):**
+  - `Act 0` (`SC_001–SC_003` or `SC_004`, `30–40s`): **Blood-Boiling Adult Taboo Hard-Cut Cold Open** (`VG-01` Frame-1 Title Taboo in motion -> `VG-02` `60%` Face-CU reactions -> brief Maya warm contrast tease -> single-venue open loop).
+  - `Act 1` (`~46–50` `10s` scenes): **100% Pure Bad Lead / New Villain (`0%` Good Lead on screen!)** — `7` escalating human-taboo micro-sins + **1-scene Realistic Social Consequence Climax (`VG-05`)**.
+  - `Act 2` (`~36–38` `10s` scenes): **100% Pure Good Lead (`0%` Bad Lead on screen!)** — crisp 1-line rewind into **1-to-1 Parallel Healing** of the exact same `7` victims!
+  - `Act 3` (`~12–15` `10s` scenes): Earned reflection trigger + **Itemized Specific Named Apologies** (`4–5` victims) + **1 Realistic Boundary** + warm Stage-3 venue celebration.
+  - `Act 4` (`Final Scene ONLY — MAX 1 single 10s card!`): **`VG-06` End-Only `55%/45%` Golden-Hour Bokeh YPP Finale** (`Left 55%` Maya & redeemed cast warm toast/wave + `Right 45%` clean creamy golden bokeh for NLE **5-Word A2 Vocabulary Card + Team Maya 💙 vs Team Zoe 🩷 Comment Dilemma** — `0` 3D whiteboards/easels, `<= 1` crisp goodbye!).
+- **Engine B (Compact 1-vs-1 Engine — `10:00–11:00 Min` A-B-A-B Friction, `60–65` `10s` Dual-Beat Scenes):**
+  - Ratio Lock: `~45–46%` Bad (`~28 sc`) · `~40%` Good (`~25 sc`) · `~14–15%` Cold Open / Remorse / Single Final `VG-06` Bokeh Card (`~9 sc`).
+- **`MODE 6S` Scaling (When requested):** `110–120` scenes (`10–11m`) or `180–210` scenes (`17–20m`), `7–11w` target (`13w` max).
+
+---
+
+## 2. True-A2 Adult Drama Dialogue Law (`16–21w` Target, `22w` Max, `98–112 WPM`)
+
+- **Why `16–21w` (`98–112 WPM`) Beats Every Competitor:** `@EasyFamilyStory` races at `135–149 WPM` (too fast for A2 learners!), while `@EnglishwithAnnaZoe` crashed to `4,927` views when an episode starved at `50.5 WPM`. Locking `16–21w` across `10s` (`8–11w` Line 1 + `8–10w` Line 2) delivers soap-opera adult urgency at crystal-clear A2–B1 listening speed!
+- **Mandatory 2-Speaker Ping-Pong Clash (`85%` of all `10s` scenes):**
+  - `0.0s–0.8s`: Active stride/prop gesture + crisp foley SFX.
+  - `0.8s–4.5s`: **Speaker A** delivers Complete Line 1 (`8–11 words`).
+  - `4.5s–5.7s`: **`0-Frame` Hard Reverse-OTS / `60%` Face-CU Cut at `5.0s`** + signature micro-prop foley (`sfx_mid_bridge` — ZERO `2.5s` dead silence, ZERO mid-story `"Your turn"` echo bars!).
+  - `5.7s–9.2s`: **Speaker B** delivers Complete Line 2 (`8–10 words`, finishing by `9.2s`).
+- **Solo Realization / Sunset Confession (`15%` of scenes):**
+  - `0.8s–4.4s` Complete Thought 1 (`8–10w`) -> `4.4s–5.7s` quiet emotional sigh / folding apron foley -> `5.7s–9.2s` Complete Thought 2 (`8–10w`).
+- **Hard Bans:** Zero `"This is Zoe. She thinks rules are for other people"` narrator clichés, zero raw TTS gibberish, zero `"TODAY!"` spam, zero spoken `"HAHAHA"`/`"UGH"`, and zero Python template-slop!
+
+---
+
+## 3. "No Static Table" Locomotion, Micro-Props & `VG-05` Realistic Consequence / Grounded Fall Law
+
+- **NO STATIC TABLE LAW:** Moving venues (`striding past velvet ropes`, `pushing luggage carts`, `stepping out of glass elevators`); Seated venues (`standing up abruptly`, `sliding chair back`, `tapping crystal glass`, `placing warm soup bowl down`, `offering folded handkerchief`). Scrub `stands`, `waits`, `sits quietly`, `looks at`, `talks to`.
+- **Signature Micro-Prop Acting (Every `2–3` scenes):**
+  - *Bad Lead / New Villain:* speakerphone held high during ceremony, blank gold compact snap, sunglasses slide, place-card swap, impatient counter bell tap.
+  - *Good Lead:* holding heavy doors for elderly/staff, lifting headphones off respectfully, kneeling to comfort crying flower girl, quietly steadying a tilting cake tier.
+- **`VG-05` 1-Scene Realistic Social Consequence & Grounded Fall Law (`0` Mid-Air Ragdolls, `0` Recycled Whipped-Cream Carts!):**
+  - **Primary Consequence (Grounded Adult Social Receipt):** `0.0–4.5s` Bad Lead smugly denies wrongdoing or ignores safety warning -> `5.0s` **hard cut** to tight macro insert / projector reveal (wedding photographer's continuous camera roll playing on screen, livestream audio echoing over venue speakers, salon CCTV tablet, or Bride/Manager stepping forward) + sharp crowd gasp in `sfx_mid_bridge` -> `5.5–10.0s` tight `60%` Face-CU of villain's color draining in public embarrassment + `[STATE UPDATE]`.
+  - **Physical Slip Variant (`VG-05` Grounded-to-Cut):** If a physical heel-slip occurs, **both shoes remain on the marble floor during the `0–4.5s` wobble** -> `5.0s` **hard cut away** to Bystander `60%` Gasp Face-CU / Dropped Handbag Macro Insert + crash foley -> `5.5–10.0s` character **already seated on floor** from Frame 1 (`0` `mid-air`, `0` `airborne`, `0` `ragdoll`, `0` `feet pop upward`!).
+- **Clean `10s` Camera & Anti-Clone Lock:** Option 1 (`85%`): `0-frame` hard cut at `5.0s` (`Medium Tracking / OTS` → `Tight 60% Face-CU / Reverse OTS`). Option 2 (`15%`): 1 smooth `3/4` walking track (`0%` ghost cross-dissolves, `2 ideal / 3 HARD MAX` foreground chars + `1` blurred active `background_crowd_verb`!).
+
+---
+
+## 4. Expanded Adult Cinema Zero-Leak Visual Sanitizer (`VG-04`)
+
+- **`"END-ONLY"`, `"MORAL ZONE"`, `"MICRO-ZONE 5B/5C"`, `"EXIT-ZONE"`, `"09 Sunny..."`, `"4900K"`, `"4500K"`, `"ML-K1"`** → **100% BANNED** inside visual/setting/action prose! Always use plain lowercase venue descriptions (`"sunlit white marble wedding courtyard with floral arches and warm morning light"`).
+- **`"halo"` / `"halo rim light"`** → `"warm golden edge light"`
+- **`whiteboard`, `flashcard`, `chalkboard`, `blank wooden easel`, `"subscribe"` UI wireframes** → **100% BANNED in 3D!** Use `VG-06` Left-`55%` celebration + Right-`45%` creamy golden bokeh!
+- **`35mm`, `50mm`, `85mm`, `f/2.8`, `5'9"`, `6'0"`, `Age 19`, `Age 21`, `SC_079`, spoken `"HAHAHA"`** → **100% BANNED!**
+
+---
+
+## 5. Canonical Cluster 3 `10S DUAL-BEAT` Card Structure (`14-Line` Compatible)
+
+```text
+SCENE: SC_XX | ACT X | TIME: MM:SS–MM:SS | SIDE: BAD / GOOD / BOTH / SETUP | MODE: 10S DUAL-BEAT
+1. ZONE HEADER & LIGHTING CODE (ML-K1..K6 HEADER ONLY) + PLAIN LOWERCASE VENUE/LIGHT PROSE
+2. CAST & STAGING (1–2 IDEAL, 3 MAX | FG LEFT | FG RIGHT | EYE-LINE + BLURRED CROWD VERB)
+3. OUTFIT LOCK (FULL 35–42w DESIGNER SOLID CLOTHES-ONLY + [STATE: ...])
+4. SIGNATURE PROP & STATE (ZERO 3D WHITEBOARDS/EASELS, ZERO AI TEXT)
+5. CAMERA (0-FRAME HARD CUT AT 5.0s OR 1 3/4 TRACK — NO mm/f-STOP): Half 1 (0–5s) | Half 2 (5–10s)
+6. DUAL-BEAT PHYSICAL ACTION (NO STATIC TABLE, ZERO MID-AIR FALLS): Half 1 (0–5s) | Half 2 (5–10s)
+7. AUDIO / LOUD SFX BRIDGE / BGM: Opening | 4.5–5.7s Mid-Clip Bridge | Closing
+8. DIALOGUE (2-SPEAKER PING-PONG — 16–21w TARGET, 22w MAX): Line 1 (0.8–4.5s) | Line 2 (5.7–9.2s)
+9. CALLBACK / MIRROR TRACKING TAG (SIN #X/7 | HEAL MIRROR #X/7 | NAMED APOLOGY #X | END-ONLY BOKEH FINALE)
+10. EDITOR OVERLAY (POST-PRODUCTION NLE ONLY) & CONTINUITY HANDOFF -> NEXT
+```

@@ -355,8 +355,9 @@
     <span class="badge gold">⚡ 5-Agent · Zero-API</span>
     <span class="sp"></span>
     <div class="nav-seg">
-      <button id="navCollectBtn" class="on" type="button">📥 Collector</button>
-      <button id="navReviewBtn" type="button">📊 Review &amp; QA</button>
+      <button id="navCollectBtn" class="on" type="button">📥 1. Collector</button>
+      <button id="navMcpBtn" type="button">🔌 2. MCP Hub &amp; Clone Lab</button>
+      <button id="navReviewBtn" type="button">📊 3. Review &amp; QA</button>
     </div>
     <button id="openPromptBtn" class="ghost" type="button" title="System Prompt (.md)">📜 Prompt</button>
     <button id="openOutBtn" class="ghost" type="button" title="Open Output Folder">📂 Folder</button>
@@ -534,7 +535,108 @@
     </section>
   </main>
 
-  <!-- ==================== VIEW 2: REVIEW & QA ==================== -->
+  <!-- ==================== VIEW 2: MCP HUB & YOUTUBE CLONE / ADAPTATION LAB ==================== -->
+  <main id="viewMcpHub" class="hide">
+    <section class="card">
+      <div class="card-hd">
+        <h2><i>🧬</i>Competitor Channel, Story &amp; System Adaptation Lab (4-Layer YouTube)</h2>
+        <span class="sp"></span>
+        <span class="badge gold">Zero Analytics Access · Read-Only Safe</span>
+      </div>
+
+      <div class="lock-banner" style="margin-top:0;margin-bottom:10px;">
+        <span>🛡️ <b>4-Layer Never-Stuck Routing:</b> Layer 0 Native URL &rarr; Layer 1 <code>jkawamoto</code> Fast Paginated &rarr; Layer 2 <code>yt-dlp-mcp</code> Channel/Auto-Subs &rarr; Layer 3 <code>faster-whisper</code> Audio Failsafe</span>
+      </div>
+
+      <div class="grid3">
+        <div>
+          <span class="field-lbl">Adaptation Goal</span>
+          <select id="adaptGoalSel">
+            <option value="adapt_stories">📖 Adapt Competitor Stories &rarr; Original YPP-Safe Stories</option>
+            <option value="clone_channel">🆕 Clone Competitor Channel &rarr; New Custom System (.md)</option>
+            <option value="upgrade_system">⚡ Upgrade Existing Channel Rules (Additive Only · Rule #0 Safe)</option>
+          </select>
+        </div>
+        <div>
+          <span class="field-lbl">Target Slow English Channel</span>
+          <select id="adaptTargetChSel"></select>
+        </div>
+        <div class="grid2" style="gap:7px;">
+          <div>
+            <span class="field-lbl">Latest Videos</span>
+            <select id="adaptMaxVidsSel">
+              <option value="1">1 Video</option>
+              <option value="2">2 Videos</option>
+              <option value="4" selected>Last 4 Videos</option>
+              <option value="6">Last 6 Videos</option>
+            </select>
+          </div>
+          <div>
+            <span class="field-lbl">Clip Mode</span>
+            <select id="adaptClipModeSel">
+              <option value="10s" selected>🎬 10s Dual</option>
+              <option value="6s">⚡ 6s Single</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid2" style="margin-top:8px;">
+        <div>
+          <span class="field-lbl">New Custom Channel Name (If Cloning Channel)</span>
+          <input id="adaptNewChName" type="text" placeholder="e.g., Sunny Kids Adventures (Optional)" />
+        </div>
+        <div>
+          <span class="field-lbl">Adaptation Instructions / Twist (Optional)</span>
+          <input id="adaptNotesInput" type="text" placeholder="e.g., Keep hook tension, change setting to airport..." />
+        </div>
+      </div>
+
+      <span class="field-lbl" style="margin-top:9px;">YouTube Channel Link (<code>@handle</code> / <code>/videos</code>) OR 1–6 Video Links</span>
+      <textarea id="adaptUrlsInput" style="min-height:74px;" placeholder="https://www.youtube.com/@CompetitorChannel&#10;OR paste 1–4 YouTube video URLs (space or newline separated)..."></textarea>
+
+      <div class="row" style="margin-top:9px;">
+        <button id="btnFetch4Layer" class="pri-dark" type="button">🔎 Live Fetch Transcripts (4-Layer Preview)</button>
+        <button id="btnPushToCollector" class="pri-grn hide" type="button">📥 Push Transcripts/Topics &rarr; Page 1 Collector</button>
+        <span class="sp"></span>
+        <button id="btnAdaptThisChat" class="pri-gold" type="button">⚡ Adapt &amp; Run in This Chat</button>
+        <button id="btnAdaptNewChat" type="button">✨ Run in Fresh New Chat</button>
+      </div>
+
+      <div id="ytFetchResultsBox" class="hide" style="margin-top:11px;"></div>
+    </section>
+
+    <section class="card">
+      <div class="card-hd">
+        <h2><i>🛡️</i>4-Layer "Never-Stuck" YouTube Stack Status</h2>
+        <span class="sp"></span>
+        <button id="btnRefreshMcpHub" type="button" style="padding:4px 10px;font-size:11.5px;">🔄 Refresh Status</button>
+      </div>
+      <div id="ytLayersGrid" class="story-grid" style="margin-bottom:0;"></div>
+    </section>
+
+    <section class="card">
+      <div class="card-hd">
+        <h2><i>🔌</i>All Useful MCPs for Slow English Breakdown &amp; Channel Cloning</h2>
+        <span class="sp"></span>
+        <span class="badge grn" id="mcpCountBadge">0 Connected</span>
+      </div>
+      <div class="ch-bar" style="justify-content:space-between;margin-bottom:10px;">
+        <div class="row" id="mcpCatBar">
+          <button type="button" class="pri-gold" data-mcp-cat="all">All MCPs</button>
+          <button type="button" data-mcp-cat="youtube">🎥 YouTube &amp; Research</button>
+          <button type="button" data-mcp-cat="visual">🎨 Visual &amp; Storyboard</button>
+          <button type="button" data-mcp-cat="voice">🎙️ Voice &amp; TTS Timing</button>
+          <button type="button" data-mcp-cat="cloud">☁️ Cloud &amp; Brain</button>
+          <button type="button" data-mcp-cat="pipeline">🎬 Slow English Pipeline</button>
+        </div>
+        <input id="mcpSearchInput" type="text" placeholder="🔍 Filter MCPs..." style="width:170px;padding:5px 9px;" />
+      </div>
+      <div id="mcpCatalogGrid" class="story-grid" style="grid-template-columns: repeat(auto-fill, minmax(275px, 1fr)); margin-bottom:0;"></div>
+    </section>
+  </main>
+
+  <!-- ==================== VIEW 3: REVIEW & QA ==================== -->
   <main id="viewReview" class="hide">
     <section class="card">
       <div class="card-hd">
@@ -752,6 +854,9 @@
     let lockedJob = null;
     let fsState = { current_path: "", parent_path: "", quick_places: [], drives: [], folders: [] };
     let revState = { jobs: [], currentJobDir: "", scenes: [], report: {}, showAll: false, flagged: {} };
+    let mcpHubState = { total_mcps: 0, connected_mcps: 0, youtube_layers: [], catalog: [], latest_research: null };
+    let activeMcpCat = "all";
+    let lastFetchedVideos = [];
 
     function toast(msg) {
       const el = $("toast");
@@ -831,24 +936,34 @@
         }
       }
       if (Array.isArray(st.jobs)) populateJobsSelect(st.jobs, st.review_job_dir);
+      if (st.mcp_hub) mcpHubState = st.mcp_hub;
       renderChannelSelect();
       renderAll();
+      renderMcpHub();
       if (st.initial_view === "review") switchView("review", st.review_job_dir);
+      else if (st.initial_view === "mcphub") switchView("mcphub");
     }
 
     function switchView(v, jobDirOpt) {
+      const isCol = v === "collect";
+      const isMcp = v === "mcphub";
       const isRev = v === "review";
-      $("viewCollect").classList.toggle("hide", isRev);
+      $("viewCollect").classList.toggle("hide", !isCol);
+      $("viewMcpHub").classList.toggle("hide", !isMcp);
       $("viewReview").classList.toggle("hide", !isRev);
-      $("navCollectBtn").classList.toggle("on", !isRev);
+      $("navCollectBtn").classList.toggle("on", isCol);
+      $("navMcpBtn").classList.toggle("on", isMcp);
       $("navReviewBtn").classList.toggle("on", isRev);
+      if (isMcp) renderMcpHub();
       if (isRev) loadReview(jobDirOpt || $("selReviewJob").value || "");
     }
 
     function renderChannelSelect() {
-      $("slotChannelSel").innerHTML = channels.map(c =>
+      const opts = channels.map(c =>
         `<option value="${esc(c.id)}">${esc(c.name)} (${c.default_scenes} sc · ${c.default_clip_sec}s)</option>`
       ).join("");
+      $("slotChannelSel").innerHTML = opts;
+      if ($("adaptTargetChSel")) $("adaptTargetChSel").innerHTML = opts;
     }
 
     function renderAll() {
@@ -1011,9 +1126,175 @@
         : `${totalFilled} Day(s) save honge — saara breakdown Antigravity Chat (5-Agent + Strict System Lock) mein chalega!`;
     }
 
-    // ---- Collector Events ----
+    // ---- Collector & MCP Hub Events ----
     $("navCollectBtn").onclick = () => switchView("collect");
+    $("navMcpBtn").onclick = () => switchView("mcphub");
     $("navReviewBtn").onclick = () => switchView("review");
+
+    function renderMcpHub() {
+      const hub = mcpHubState || {};
+      const layers = hub.youtube_layers || [];
+      const catList = hub.catalog || [];
+      $("mcpCountBadge").textContent = `${hub.connected_mcps || 0}/${hub.total_mcps || catList.length} Active`;
+
+      $("ytLayersGrid").innerHTML = layers.map(l => {
+        const ok = String(l.status || "").includes("ACTIVE") || String(l.status || "").includes("READY");
+        return `
+          <div class="scene-card" style="margin:0;border-left:4px solid ${ok ? "var(--grn)" : "var(--gold)"};">
+            <div class="scene-hd">
+              <strong style="font-size:12px;">${esc(l.layer)}</strong>
+              <span class="badge ${l.mcp_connected || l.status === "ACTIVE" ? "grn" : "gold"}" style="font-size:10px;">${esc(l.status)}</span>
+            </div>
+            <div style="font-size:11.5px;font-weight:700;color:var(--ink-2);margin-bottom:3px;">${esc(l.name)}</div>
+            <div style="font-size:11px;color:var(--mu);">${esc(l.when_used)}</div>
+          </div>`;
+      }).join("");
+
+      const q = ($("mcpSearchInput")?.value || "").toLowerCase().trim();
+      const filtered = catList.filter(item =>
+        (activeMcpCat === "all" || item.category === activeMcpCat) &&
+        (!q || JSON.stringify(item).toLowerCase().includes(q))
+      );
+
+      $("mcpCatalogGrid").innerHTML = filtered.map((m, idx) => `
+        <div class="scene-card" style="margin:0;display:flex;flex-direction:column;justify-content:space-between;border-left:3.5px solid ${m.connected ? "var(--grn)" : "var(--gold)"};">
+          <div>
+            <div class="scene-hd">
+              <strong style="font-size:12.5px;">${esc(m.name)}</strong>
+              <span class="badge ${m.connected ? "grn" : "gold"}" style="font-size:10px;">${m.connected ? "🟢 " : "🟡 "}${esc(m.badge)}</span>
+            </div>
+            <div style="margin-bottom:5px;"><span class="badge blue" style="font-size:10px;padding:1.5px 7px;">${esc(m.category_label)}</span></div>
+            <div style="font-size:11.5px;color:var(--ink-2);margin-bottom:8px;">${esc(m.use_for_breakdown)}</div>
+          </div>
+          <div class="row" style="justify-content:space-between;">
+            <code style="font-size:10.5px;">${esc(m.id)}</code>
+            <button type="button" style="padding:3px 8px;font-size:11px;" data-copy-mcp-idx="${idx}">📋 Copy Prompt</button>
+          </div>
+        </div>
+      `).join("") || `<div class="scene-card" style="color:var(--mu);">No MCPs match your filter.</div>`;
+
+      $("mcpCatalogGrid").querySelectorAll("[data-copy-mcp-idx]").forEach(btn => {
+        btn.onclick = async () => {
+          const item = filtered[Number(btn.dataset.copyMcpIdx)];
+          if (item?.sample_prompt) {
+            await copyText(item.sample_prompt);
+            toast(`📋 Copied prompt for ${item.name}!`);
+          }
+        };
+      });
+
+      if (!lastFetchedVideos.length && hub.latest_research?.videos?.length) {
+        lastFetchedVideos = hub.latest_research.videos;
+        renderFetchedVideos(hub.latest_research);
+      }
+    }
+
+    function renderFetchedVideos(payload) {
+      const box = $("ytFetchResultsBox");
+      const vids = payload?.videos || [];
+      if (!vids.length) {
+        box.classList.add("hide");
+        $("btnPushToCollector").classList.add("hide");
+        return;
+      }
+      box.classList.remove("hide");
+      $("btnPushToCollector").classList.toggle("hide", !vids.some(v => v.ok));
+      box.innerHTML = vids.map(v => `
+        <div class="scene-card" style="border-left:4px solid ${v.ok ? "var(--grn)" : "var(--red)"};">
+          <div class="scene-hd">
+            <strong>🎬 ${esc(v.title || v.video_id)}</strong>
+            <span class="row">
+              <span class="badge ${v.ok ? "grn" : "red"}">${esc(v.layer || "Unknown")}</span>
+              ${v.duration_label ? `<span class="badge gold">${esc(v.duration_label)} · ${esc(v.word_count || 0)}w · ~${esc(v.estimated_wpm || 0)} WPM</span>` : ""}
+            </span>
+          </div>
+          ${v.hook_30s ? `<div style="font-size:11.5px;color:var(--ink-2);margin-top:4px;"><b>⚡ 0–30s Hook:</b> "${esc(v.hook_30s.slice(0, 260))}${v.hook_30s.length > 260 ? "..." : ""}"</div>` : ""}
+          ${v.ok ? `<details style="margin-top:6px;font-size:11.5px;"><summary style="cursor:pointer;font-weight:700;color:var(--gold-deep);">📜 View Timestamped Transcript (${esc(v.segments_count || 0)} segments)</summary><div class="code-pre" style="margin-top:5px;max-height:190px;">${esc(v.transcript_timestamped || "")}</div></details>` : `<div style="font-size:11.5px;color:var(--red);margin-top:4px;">${esc(v.error || "Failed")}</div>`}
+        </div>
+      `).join("");
+    }
+
+    $("mcpCatBar").querySelectorAll("[data-mcp-cat]").forEach(btn => {
+      btn.onclick = () => {
+        activeMcpCat = btn.dataset.mcpCat || "all";
+        $("mcpCatBar").querySelectorAll("[data-mcp-cat]").forEach(b => b.classList.toggle("pri-gold", b === btn));
+        renderMcpHub();
+      };
+    });
+    $("mcpSearchInput").oninput = renderMcpHub;
+
+    $("btnRefreshMcpHub").onclick = async () => {
+      try {
+        const r = await callTool("get_mcp_hub_state", {});
+        if (r.mcp_hub) { mcpHubState = r.mcp_hub; renderMcpHub(); toast("🔄 MCP Hub status refreshed!"); }
+      } catch (e) { toast("Refresh error: " + e.message); }
+    };
+
+    $("btnFetch4Layer").onclick = async () => {
+      const raw = ($("adaptUrlsInput").value || "").trim();
+      if (!raw) { toast("Pehle YouTube channel ya video URL paste karein!"); return; }
+      const btn = $("btnFetch4Layer");
+      btn.disabled = true; btn.textContent = "⏳ Fetching via 4-Layer Stack...";
+      try {
+        const res = await callTool("fetch_youtube_4layer", {
+          raw_input: raw,
+          max_videos: Number($("adaptMaxVidsSel").value || 4),
+          allow_whisper: true,
+        });
+        lastFetchedVideos = res.videos || [];
+        renderFetchedVideos(res);
+        toast(`✅ Fetched ${res.succeeded_count || 0}/${res.requested_count || 0} video transcript(s)!`);
+      } catch (e) {
+        toast("Fetch failed: " + e.message);
+      } finally {
+        btn.disabled = false; btn.textContent = "🔎 Live Fetch Transcripts (4-Layer Preview)";
+      }
+    };
+
+    $("btnPushToCollector").onclick = () => {
+      const okVids = (lastFetchedVideos || []).filter(v => v.ok);
+      if (!okVids.length) { toast("No fetched transcripts yet!"); return; }
+      const targetCh = $("adaptTargetChSel").value || curSlot().channel_id;
+      let slotIdx = slots.findIndex(s => s.channel_id === targetCh);
+      if (slotIdx < 0) {
+        slots.push(makeSlot(targetCh));
+        slotIdx = slots.length - 1;
+      }
+      activeSlotIdx = slotIdx;
+      const d = curDay();
+      d.durationMode = $("adaptClipModeSel").value || "10s";
+      const formatted = okVids.map((v, i) =>
+        `=== COMPETITOR REFERENCE VIDEO ${i + 1}: ${v.title} (${v.url} | ${v.duration_label || ""} | ~${v.estimated_wpm || 0} WPM) ===\n` +
+        `[ADAPTATION RULE: Create a 100% ORIGINAL YPP-safe Slow English story inspired by the pacing/conflict below — zero verbatim copying!]\n` +
+        `0-30s Hook: ${v.hook_30s || ""}\n` +
+        `Transcript Summary / Beats:\n${(v.transcript_plain || "").slice(0, 3500)}`
+      ).join("\n\n");
+      d.raw_text = d.raw_text ? (d.raw_text + "\n\n" + formatted) : formatted;
+      renderAll();
+      switchView("collect");
+      toast(`📥 Pushed ${okVids.length} video reference(s) into Collector!`);
+    };
+
+    async function triggerAdaptation(targetChat) {
+      const raw = ($("adaptUrlsInput").value || "").trim();
+      if (!raw) { toast("Pehle YouTube channel ya video URL paste karein!"); return; }
+      try {
+        const res = await callTool("build_adaptation_prompt", {
+          raw_urls: raw,
+          goal: $("adaptGoalSel").value || "adapt_stories",
+          target_channel_id: $("adaptTargetChSel").value || curSlot().channel_id,
+          new_channel_name: ($("adaptNewChName").value || "").trim(),
+          max_videos: Number($("adaptMaxVidsSel").value || 4),
+          clip_mode: $("adaptClipModeSel").value || "10s",
+          notes: ($("adaptNotesInput").value || "").trim(),
+        });
+        if (res.ok && res.prompt) {
+          await sendToChat(res.prompt, targetChat);
+        }
+      } catch (e) { toast("Error: " + e.message); }
+    }
+    $("btnAdaptThisChat").onclick = () => triggerAdaptation("current");
+    $("btnAdaptNewChat").onclick = () => triggerAdaptation("new");
     $("quick4Btn").onclick = () => {
       const used = new Set(slots.map(x => x.channel_id));
       let added = 0;

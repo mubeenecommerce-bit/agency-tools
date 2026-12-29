@@ -1,0 +1,29 @@
+{
+  "id": "06_Vox_Tactical_Map_Doc",
+  "title": "Vox / Johnny Harris Tactical Map & Doc",
+  "engine": "Remotion Maps + HyperFrames",
+  "benchmark": "Geopolitics, Naval & War Docs",
+  "zero_blender": true,
+  "palette_2plus1": {
+    "bg": "#0C1520",
+    "p1": "#38BDF8",
+    "p2": "#1E293B",
+    "accent": "#F59E0B",
+    "ink": "#090F17",
+    "shadow": "#1E293B"
+  },
+  "recommended_templates": [
+    "T051",
+    "T052",
+    "T053",
+    "T054",
+    "T055",
+    "T058",
+    "T004",
+    "T005",
+    "T074",
+    "T100"
+  ],
+  "requires_2min_pro_proof": true,
+  "director_mode_supported": true
+}

@@ -1,0 +1,29 @@
+{
+  "id": "09_PS2_Retro_VHS_Cinema",
+  "title": "PS2 / Retro VHS / Sims Stylized Cinema",
+  "engine": "Three.js Low-Poly + WebGL CRT/VHS",
+  "benchmark": "Nostalgic Gen-Z Lore (CH_002)",
+  "zero_blender": true,
+  "palette_2plus1": {
+    "bg": "#120E1D",
+    "p1": "#818CF8",
+    "p2": "#312E81",
+    "accent": "#FB7185",
+    "ink": "#090612",
+    "shadow": "#2E1065"
+  },
+  "recommended_templates": [
+    "T030",
+    "T026",
+    "T009",
+    "T086",
+    "T087",
+    "T090",
+    "T095",
+    "T097",
+    "T099",
+    "T100"
+  ],
+  "requires_2min_pro_proof": true,
+  "director_mode_supported": true
+}

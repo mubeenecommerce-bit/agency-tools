@@ -30,6 +30,7 @@ Before ANY video edit, Whisper transcription, motion render, 2-minute proof, or 
 - `skills/SKILL_FE_01_7GATE_CODE_RESCUE.md` — 7-Gate AI Flaw Code-Rescue (`clip_flaw_inspector.py` -> `motion_renderer_v12.py`)
 - `skills/SKILL_FE_02_ANTI_SLOP_25_35_LAW.md` — 25–35% Documentary Restraint, 2+1 Brand Hex Lock, Safe Zone `44/56/72/56px`
 - `skills/SKILL_FE_03_PURE_CODE_DIRECTOR.md` — 7 Pure-Code Engines (ZERO Blender), 100 Templates (`T001–T100`), 2-Min Pro Proof Gate
+- `skills/SKILL_FE_07_VIRAL_TOI_CARTOON_ENGINE.md` — **v13.0 Supreme Viral TOI / Miko / Power-Style / Calm-Genius 3D Cartoon Master OS** (5 Installed Pure-Code Engines: `what-if-kit` Articulated 3D Toon, `story-animation-studio` @TOI-Histoire Exact + 80+ CC0 SFX, `toon-town-3d`, `AgentCut1/agentcut-kits` 4 Pure-Code Kits [ZERO Blender] + All 7 Viral Creator Playbooks + Anti-Jank 15-Point Firewall + Global Clock + 4-Shot Impact Hit + 15s Demo Gate + `LESSONS_LEARNED_RULES.md`)
 - `skills/SKILL_FE_04_HARDWARE_FFMPEG_COLAB.md` — Cloud-First Render Router (Colab -> Kaggle -> QuickSync Override), `-14.0 LUFS`, Zombie Shield
 - `skills/SKILL_FE_05_AUTO_PLUG_&_MARKET.md` — Auto-Plug New Faceless Channel + Market-Proof Updater with Snapshot Rollback
 - `skills/SKILL_FE_06_SELF_EVOLUTION_LOOP.md` — Independent QC Auditor (`faceless_qc_auditor.py`) + Day-by-Day Self-Learner

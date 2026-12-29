@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CHARACTER_SHEET_SVG",
+  "type": "object",
+  "required": ["character_id", "name", "head_to_body_ratio", "views", "expressions", "phonemes", "pivots"],
+  "properties": {
+    "character_id": { "type": "string" },
+    "name": { "type": "string" },
+    "head_to_body_ratio": { "type": "number" },
+    "ink_hex": { "type": "string" },
+    "shadow_hex": { "type": "string" },
+    "views": { "type": "array", "items": { "type": "string" } },
+    "expressions": { "type": "array", "items": { "type": "string" }, "minItems": 18 },
+    "phonemes": { "type": "array", "items": { "type": "string" } },
+    "pivots": { "type": "object" }
+  }
+}

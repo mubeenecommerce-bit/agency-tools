@@ -1,11 +1,12 @@
 {
   "name": "scene-breakdown-studio",
   "displayName": "🎬 Slow English Breakdown",
-  "version": "1.1.0",
-  "description": "✨ Clean White & Sunny Gold In-Chat Studio for Zero-API, Zero-Swarm 5-Agent Slow English Scene Breakdowns (Tony Baby, Anna/Daisy, Robert, Miller Baby, Watson, Jack, Carter, Andrew, Miller GvB & Custom). Strict per-channel system isolation locked to D:\\scene brekadwon sysetm\\.",
+  "version": "1.2.0",
+  "description": "✨ Clean White & Sunny Gold In-Chat Studio v1.2 for Zero-API, Zero-Swarm 5-Agent Slow English Scene Breakdowns + Page 2 MCP Power Hub & 4-Layer YouTube Channel/Story Adaptation Lab. Strict per-channel system isolation locked to D:\\scene brekadwon sysetm\\.",
   "logo": "assets/logo.svg",
   "suggestedPrompts": [
     "Open Slow English Scene Breakdown Studio in chat.",
+    "Open Slow English MCP Hub & YouTube Clone Lab.",
     "Open Slow English Scene Breakdown Review & QA dashboard.",
     "Verify Supreme Rule #0 master file integrity."
   ]

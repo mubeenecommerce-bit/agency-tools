@@ -1,0 +1,29 @@
+{
+  "id": "02_2D_In_3D_Ink_World",
+  "title": "2D Characters in 3D Ink World",
+  "engine": "Three.js WebGL + Remotion",
+  "benchmark": "Mr omi / 29M-View Mystery & History",
+  "zero_blender": true,
+  "palette_2plus1": {
+    "bg": "#171429",
+    "p1": "#3B82F6",
+    "p2": "#4C1D95",
+    "accent": "#F59E0B",
+    "ink": "#18122B",
+    "shadow": "#3B0764"
+  },
+  "recommended_templates": [
+    "T021",
+    "T022",
+    "T023",
+    "T027",
+    "T028",
+    "T011",
+    "T082",
+    "T097",
+    "T098",
+    "T100"
+  ],
+  "requires_2min_pro_proof": true,
+  "director_mode_supported": true
+}

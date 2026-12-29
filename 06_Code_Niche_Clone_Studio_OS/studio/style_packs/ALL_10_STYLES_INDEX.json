@@ -1,0 +1,292 @@
+[
+  {
+    "id": "01_TOI_Miko_WhatIf_Cartoon",
+    "title": "TOI / Miko 'What If' Cartoon",
+    "engine": "SVG Rig + Three.js Toon (ZERO Blender)",
+    "benchmark": "@TOI-Histoire (3.3M-11M views)",
+    "zero_blender": true,
+    "palette_2plus1": {
+      "bg": "#1B152C",
+      "p1": "#2563EB",
+      "p2": "#9D174D",
+      "accent": "#F59E0B",
+      "ink": "#261844",
+      "shadow": "#3B2460"
+    },
+    "recommended_templates": [
+      "T011",
+      "T012",
+      "T013",
+      "T014",
+      "T015",
+      "T016",
+      "T021",
+      "T022",
+      "T081",
+      "T100"
+    ],
+    "requires_2min_pro_proof": true,
+    "director_mode_supported": true
+  },
+  {
+    "id": "02_2D_In_3D_Ink_World",
+    "title": "2D Characters in 3D Ink World",
+    "engine": "Three.js WebGL + Remotion",
+    "benchmark": "Mr omi / 29M-View Mystery & History",
+    "zero_blender": true,
+    "palette_2plus1": {
+      "bg": "#171429",
+      "p1": "#3B82F6",
+      "p2": "#4C1D95",
+      "accent": "#F59E0B",
+      "ink": "#18122B",
+      "shadow": "#3B0764"
+    },
+    "recommended_templates": [
+      "T021",
+      "T022",
+      "T023",
+      "T027",
+      "T028",
+      "T011",
+      "T082",
+      "T097",
+      "T098",
+      "T100"
+    ],
+    "requires_2min_pro_proof": true,
+    "director_mode_supported": true
+  },
+  {
+    "id": "03_Roblox_LowPoly_Story",
+    "title": "'In This Town' Roblox / Low-Poly Story",
+    "engine": "Three.js WebGL Low-Poly",
+    "benchmark": "Viral Low-Poly & Town Stories (5M+)",
+    "zero_blender": true,
+    "palette_2plus1": {
+      "bg": "#111827",
+      "p1": "#0EA5E9",
+      "p2": "#334155",
+      "accent": "#FACC15",
+      "ink": "#0F172A",
+      "shadow": "#312E81"
+    },
+    "recommended_templates": [
+      "T024",
+      "T023",
+      "T025",
+      "T027",
+      "T028",
+      "T076",
+      "T083",
+      "T091",
+      "T095",
+      "T100"
+    ],
+    "requires_2min_pro_proof": true,
+    "director_mode_supported": true
+  },
+  {
+    "id": "04_Stickman_SVG_Ink",
+    "title": "Stickman / Ink-Line Narrative",
+    "engine": "SVG Line-Art + GSAP + HyperFrames",
+    "benchmark": "Stickman Psychology & Money (2M+)",
+    "zero_blender": true,
+    "palette_2plus1": {
+      "bg": "#F4EFE6",
+      "p1": "#1F2937",
+      "p2": "#475569",
+      "accent": "#DC2626",
+      "ink": "#18181B",
+      "shadow": "#64748B"
+    },
+    "recommended_templates": [
+      "T016",
+      "T015",
+      "T076",
+      "T077",
+      "T066",
+      "T071",
+      "T084",
+      "T089",
+      "T096",
+      "T100"
+    ],
+    "requires_2min_pro_proof": true,
+    "director_mode_supported": true
+  },
+  {
+    "id": "05_HandPainted_Parallax_p5",
+    "title": "Hand-Painted / Kurzgesagt 2D Parallax",
+    "engine": "p5.js + p5.brush + HyperFrames",
+    "benchmark": "Zero-Slop Editorial Explainers",
+    "zero_blender": true,
+    "palette_2plus1": {
+      "bg": "#121A2B",
+      "p1": "#0EA5E9",
+      "p2": "#1E3A8A",
+      "accent": "#F97316",
+      "ink": "#0B1120",
+      "shadow": "#1E293B"
+    },
+    "recommended_templates": [
+      "T001",
+      "T002",
+      "T046",
+      "T049",
+      "T071",
+      "T085",
+      "T089",
+      "T097",
+      "T099",
+      "T100"
+    ],
+    "requires_2min_pro_proof": true,
+    "director_mode_supported": true
+  },
+  {
+    "id": "06_Vox_Tactical_Map_Doc",
+    "title": "Vox / Johnny Harris Tactical Map & Doc",
+    "engine": "Remotion Maps + HyperFrames",
+    "benchmark": "Geopolitics, Naval & War Docs",
+    "zero_blender": true,
+    "palette_2plus1": {
+      "bg": "#0C1520",
+      "p1": "#38BDF8",
+      "p2": "#1E293B",
+      "accent": "#F59E0B",
+      "ink": "#090F17",
+      "shadow": "#1E293B"
+    },
+    "recommended_templates": [
+      "T051",
+      "T052",
+      "T053",
+      "T054",
+      "T055",
+      "T058",
+      "T004",
+      "T005",
+      "T074",
+      "T100"
+    ],
+    "requires_2min_pro_proof": true,
+    "director_mode_supported": true
+  },
+  {
+    "id": "07_ZackD_3D_Mechanical_Anatomy",
+    "title": "3D Mechanical & Anatomy X-Ray Cutaway",
+    "engine": "Three.js + SVG X-Ray Cutaways",
+    "benchmark": "Auto X-Ray (CH_010) & Science (CH_014)",
+    "zero_blender": true,
+    "palette_2plus1": {
+      "bg": "#07131D",
+      "p1": "#38BDF8",
+      "p2": "#0F2940",
+      "accent": "#EF4444",
+      "ink": "#040B11",
+      "shadow": "#0F172A"
+    },
+    "recommended_templates": [
+      "T031",
+      "T032",
+      "T033",
+      "T034",
+      "T040",
+      "T041",
+      "T042",
+      "T043",
+      "T061",
+      "T100"
+    ],
+    "requires_2min_pro_proof": true,
+    "director_mode_supported": true
+  },
+  {
+    "id": "08_Manim_Tech_Finance",
+    "title": "3Blue1Brown / Fireship Dark Tech & Finance",
+    "engine": "Manim Community + Motion Canvas + Remotion",
+    "benchmark": "AI Tech, Math & Macro Finance",
+    "zero_blender": true,
+    "palette_2plus1": {
+      "bg": "#090D16",
+      "p1": "#38BDF8",
+      "p2": "#1E293B",
+      "accent": "#22C55E",
+      "ink": "#05070C",
+      "shadow": "#1E293B"
+    },
+    "recommended_templates": [
+      "T050",
+      "T061",
+      "T062",
+      "T063",
+      "T066",
+      "T068",
+      "T069",
+      "T070",
+      "T093",
+      "T100"
+    ],
+    "requires_2min_pro_proof": true,
+    "director_mode_supported": true
+  },
+  {
+    "id": "09_PS2_Retro_VHS_Cinema",
+    "title": "PS2 / Retro VHS / Sims Stylized Cinema",
+    "engine": "Three.js Low-Poly + WebGL CRT/VHS",
+    "benchmark": "Nostalgic Gen-Z Lore (CH_002)",
+    "zero_blender": true,
+    "palette_2plus1": {
+      "bg": "#120E1D",
+      "p1": "#818CF8",
+      "p2": "#312E81",
+      "accent": "#FB7185",
+      "ink": "#090612",
+      "shadow": "#2E1065"
+    },
+    "recommended_templates": [
+      "T030",
+      "T026",
+      "T009",
+      "T086",
+      "T087",
+      "T090",
+      "T095",
+      "T097",
+      "T099",
+      "T100"
+    ],
+    "requires_2min_pro_proof": true,
+    "director_mode_supported": true
+  },
+  {
+    "id": "10_Clone_Any_Reference_Auto",
+    "title": "Clone-Any-Reference Auto-Director",
+    "engine": "30fps Forensics + 9-Agent Director Mode",
+    "benchmark": "Any Future Breakout YouTube Video",
+    "zero_blender": true,
+    "palette_2plus1": {
+      "bg": "#0B1120",
+      "p1": "#38BDF8",
+      "p2": "#1E293B",
+      "accent": "#F59E0B",
+      "ink": "#090D16",
+      "shadow": "#1E1B4B"
+    },
+    "recommended_templates": [
+      "T001",
+      "T011",
+      "T021",
+      "T031",
+      "T051",
+      "T061",
+      "T071",
+      "T081",
+      "T091",
+      "T100"
+    ],
+    "requires_2min_pro_proof": true,
+    "director_mode_supported": true
+  }
+]

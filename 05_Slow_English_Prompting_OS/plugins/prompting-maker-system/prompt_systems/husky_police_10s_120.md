@@ -1,0 +1,30 @@
+# HUSKY POLICE — VEO 3 & GOOGLE OMNI 1.2 CANON (v7.0 ZERO-LEAK DUAL-MODE)
+- **Channel Spec:** Cluster 1 Action Rescue Adventure | Supports **BOTH `10s Dual-Beat` (`Omni 1.2`) AND `6s Single-Beat` (`Veo 3` / `Google Flow`)** A-to-Z | Pixar-Disney 3D Animated Rescue & Safety Adventure.
+- **Family Lock:** Officer Husky (Lead Rescue Hero).
+- **Visual Keywords:** Pixar-Disney 3D animated | clay-like sculpted plush fur & smooth matte rendering | hyper-cute expressive proportions | warm golden edge light | vibrant sunlit lighting.
+- **Relative Visual Scale Hierarchy (Zero Numbers):** Upright heroic rescue dog Officer Husky stands sturdy child-hero height beside patrol cars and rescue cones; any adult citizens stand taller while young pups or kittens reach Officer Husky's knee level.
+- **Note to User:** You can paste additional Husky Police sidekick DNA cards below anytime using zero-leak plain visual English — the engine loads this file automatically whenever a Husky Police script is detected!
+
+## DUAL-MODE PARAMETER TABLE (`10s DUAL-BEAT` + `6s SINGLE-BEAT`)
+| Mode | Engine | Word Target & Hard Cap | Speech Cadence | Beat Structure & Audio Bridge |
+| :--- | :--- | :--- | :--- | :--- |
+| **`10s Dual-Beat` (Default)** | Google Omni 1.2 (`MASTER_10S_OMNI_1_2_TEMPLATE.md` v7.0) | **`15–18w`** (**Hard Max `19w`**) | **`92–102 WPM`** | Beat A (`7–9w`, `1.0–4.5s`) -> crisp `5.0s` `0-frame` hard cut + loud **`4.4–5.6s` `non_speech_acoustic_fill` / `sfx_mid_bridge`** -> Beat B (`7–9w`, `5.8–9.2s`). Zero `2.5s` dead-air silence sandwiches! |
+| **`6s Single-Beat` (Flow)** | Veo 3 / Google Flow (`240` scenes/day) | **`7–11w`** (**Hard Max `12w`**) | Relaxed A2 Slow English | 1 crisp continuous beat finishing by `5.2s`, 7-Step Object Physics Chain (`SEE -> REACH -> CONTACT -> GRIP -> MOVE -> RELEASE/HOLD -> REACTION`), loud siren/foley tail (`5.2–6.0s`). |
+
+## DEFAULT HERO CANON (COPY VERBATIM — ZERO LEAKS · `60+w` FOR `6s` / `35–45w` CORE FOR `10s`)
+### OFFICER HUSKY (Lead Rescue Hero, upright heroic rescue dog)
+- **DNA:** Pixar-Disney 3D animated anthropomorphic Siberian Husky police rescue hero, clay-like sculpted plush fur rendering with warm subsurface sheen, hyper-cute expressive proportions. Officer Husky is an upright heroic rescue dog with a sturdy athletic build, fluffy silver-grey and snow-white fur with crisp facial mask markings catching warm golden edge light, huge bright ice-blue eyes with sparkling dual catch-lights, expressive eyebrows, shiny black nose, fluffy curled tail, and confident protective heroic posture in crisp stylized Pixar CGI finish.
+- **Outfits:** (1 Patrol Default) Crisp navy-blue police rescue uniform shirt with shiny plain gold shield badge on chest (smooth blank metal surface), utility safety belt with walkie-talkie, tailored navy trousers, polished dark safety boots, matching navy police cap with blank gold emblem.
+- **Voice:** Warm heroic friendly baritone-tenor, clear slow A2 English safety delivery, calm and reassuring.
+
+## ENVIRONMENT & NEGATIVES
+- **Primary Setting:** Bright sunlit cartoon town square, clean paved streets, cheerful rescue patrol car with flashing blue-and-red beacon lights, green park paths, cozy storefronts with clean blank awnings.
+- **Negative Constraints:** standing still, static pose, frozen characters, slow-motion drift, double exposure fade, repeating dialogue, audio loop, floating glowing angel ring above head, zero-gravity floating body, hovering feet, wooden classroom board, blank display stand, printed poster text, carved wall letters, fake subscription button, photorealistic animal, live-action footage, split screen, grid layout, subtitles, watermark, deformed paws or hands, floating feet, moonwalking, lip movement on silent characters, dark horror shadows, blood, gore, real weapons, danger, injury.
+
+## PRO 3D CAMERA MOVEMENT, VISUAL GATES (`VG-01..VG-06`) & CONTINUITY RULES
+- **TIER 1 (Absolute):** 100% Stylized 3D Pixar-Disney CGI, Single Full-Bleed 16:9 Frame, 100% Child-Safe No-Danger Lock, Strict Script Fidelity (`1–2` foreground ideal, `3 HARD MAX`).
+- **TIER 2 (Pro 3D Camera Movement & Beauty Lock):** Smooth `3/4` side tracking glides (zero front-walking moonwalk), crisp `5.0s` `0-frame` hard cuts to `60%` Tight Expressive Facial Close-Ups or rescue-prop macro inserts (`0` ghost fades), warm subsurface Pixar shading, dual eye catch-lights, and `"warm golden edge light"` on fur. Active dynamic stepping/leaning blocking — never stiff or frozen!
+- **TIER 3 (Zero-Leak Positive-Field Law — `VG-03` & `VG-04`):** Pure plain cinematic visual English ONLY. Strip ALL angelic-ring terms, color-temperature numbers, lens millimeter specs, aperture f-numbers, imperial/metric heights, numeric ages, numbered location headers, zone tags, 3D classroom boards/display stands/word cards, hex codes, and rendering buzzwords. Prefix hero props with `"Exactly ONE..."`; keep all signs, badges, and patrol screens smooth and blank.
+- **TIER 4 (`VG-05` 3-Phase Grounded-to-Cut Fall Law):** Phase 1 (`0.0–4.5s`): grounded balance wobble with paws/boots firmly on the ground -> Phase 2 (`4.5–5.5s`): crisp `5.0s` hard cut away to bystander gasp `60%` CU or bouncing prop macro + loud `4.4–5.6s` `non_speech_acoustic_fill` / `sfx_mid_bridge` foley -> Phase 3 (`5.5–10.0s`): already-seated safe comic aftermath.
+- **TIER 5 (`VG-06` End-Only `MAX 1` Lively `55%/45%` Golden-Bokeh Finale):** Zero mid-story teaching stops! Final scene ONLY (`MAX 1` clip): Left `55%` active golden-hour rescue celebration around the trophy prop + one cheerful wave; Right `45%` deeply blurred warm golden sunset park and string-light bokeh (`0` 3D boards/stands).
+- **TIER 6 (Story Closet, New Cast & Queue Lock):** Repeat full `outfit_and_state` / `outfit_dna` in every scene (never `"same as before"`). Register new characters in `new_characters_registry.md` with zero-leak visual DNA. Final `Day_XX_Veo_Studio_Queue.txt` contains ONLY ONE top heading line, then raw `{ ... }` JSON objects separated by EXACTLY 2 blank lines (`\n\n\n`).

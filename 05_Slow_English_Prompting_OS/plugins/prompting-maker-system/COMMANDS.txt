@@ -1,0 +1,12 @@
+# ==============================================================================
+# PROMPTING MAKER SYSTEM v2.1 + PROGRESS REPORT — READY COMMANDS
+# ==============================================================================
+
+# 1. PROMPTING MAKER STUDIO KHOLNE KE LIYE:
+Open Prompting Maker System GUI in chat
+
+# 2. PROGRESS REPORT MONITOR KHOLNE KE LIYE (Running Chats + Completed History):
+Open Progress Report dashboard in chat
+
+# 3. LOCKED ISOLATED JOB CHALANE KE LIYE (Automatic from GUI Launch Button):
+Use the prompting-maker-os skill (Gemini 4 Hydrogen Low-Token Mode). Read ONLY my locked workspace/jobs/<job_id>/job.json and its locked prompt_system_file, process each Day in order without skipping, validate every 10 scenes, compile each Day, and open Progress Report at completion.

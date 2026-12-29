@@ -1,0 +1,29 @@
+{
+  "id": "03_Roblox_LowPoly_Story",
+  "title": "'In This Town' Roblox / Low-Poly Story",
+  "engine": "Three.js WebGL Low-Poly",
+  "benchmark": "Viral Low-Poly & Town Stories (5M+)",
+  "zero_blender": true,
+  "palette_2plus1": {
+    "bg": "#111827",
+    "p1": "#0EA5E9",
+    "p2": "#334155",
+    "accent": "#FACC15",
+    "ink": "#0F172A",
+    "shadow": "#312E81"
+  },
+  "recommended_templates": [
+    "T024",
+    "T023",
+    "T025",
+    "T027",
+    "T028",
+    "T076",
+    "T083",
+    "T091",
+    "T095",
+    "T100"
+  ],
+  "requires_2min_pro_proof": true,
+  "director_mode_supported": true
+}

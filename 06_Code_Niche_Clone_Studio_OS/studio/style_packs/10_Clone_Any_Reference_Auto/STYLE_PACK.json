@@ -1,0 +1,29 @@
+{
+  "id": "10_Clone_Any_Reference_Auto",
+  "title": "Clone-Any-Reference Auto-Director",
+  "engine": "30fps Forensics + 9-Agent Director Mode",
+  "benchmark": "Any Future Breakout YouTube Video",
+  "zero_blender": true,
+  "palette_2plus1": {
+    "bg": "#0B1120",
+    "p1": "#38BDF8",
+    "p2": "#1E293B",
+    "accent": "#F59E0B",
+    "ink": "#090D16",
+    "shadow": "#1E1B4B"
+  },
+  "recommended_templates": [
+    "T001",
+    "T011",
+    "T021",
+    "T031",
+    "T051",
+    "T061",
+    "T071",
+    "T081",
+    "T091",
+    "T100"
+  ],
+  "requires_2min_pro_proof": true,
+  "director_mode_supported": true
+}

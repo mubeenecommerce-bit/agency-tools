@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "SHOT_SCRIPT_MASTER",
+  "type": "object",
+  "required": ["project_id", "style_pack", "fps", "duration_sec", "shots"],
+  "properties": {
+    "project_id": { "type": "string" },
+    "style_pack": { "type": "string" },
+    "fps": { "type": "integer", "enum": [25, 30, 60] },
+    "duration_sec": { "type": "number" },
+    "palette": { "type": "object" },
+    "shots": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["shot_id", "start_sec", "end_sec", "world_zone", "blocking", "camera_move", "light_mood", "anim_beats", "sfx_cue", "music_state"],
+        "properties": {
+          "shot_id": { "type": "string" },
+          "start_sec": { "type": "number" },
+          "end_sec": { "type": "number" },
+          "world_zone": { "type": "string" },
+          "blocking": { "type": "object" },
+          "camera_move": { "type": "string" },
+          "light_mood": { "type": "string" },
+          "anim_beats": { "type": "array" },
+          "sfx_cue": { "type": "string" },
+          "music_state": { "type": "string" },
+          "spoken_line": { "type": "string" }
+        }
+      }
+    }
+  }
+}

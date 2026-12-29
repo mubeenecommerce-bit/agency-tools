@@ -1,0 +1,29 @@
+{
+  "id": "05_HandPainted_Parallax_p5",
+  "title": "Hand-Painted / Kurzgesagt 2D Parallax",
+  "engine": "p5.js + p5.brush + HyperFrames",
+  "benchmark": "Zero-Slop Editorial Explainers",
+  "zero_blender": true,
+  "palette_2plus1": {
+    "bg": "#121A2B",
+    "p1": "#0EA5E9",
+    "p2": "#1E3A8A",
+    "accent": "#F97316",
+    "ink": "#0B1120",
+    "shadow": "#1E293B"
+  },
+  "recommended_templates": [
+    "T001",
+    "T002",
+    "T046",
+    "T049",
+    "T071",
+    "T085",
+    "T089",
+    "T097",
+    "T099",
+    "T100"
+  ],
+  "requires_2min_pro_proof": true,
+  "director_mode_supported": true
+}

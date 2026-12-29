@@ -23,6 +23,7 @@ description: Master Hub Plugin v9.0 — Permanent HARD Master Floors (Act 6-8+p 
 6. **Skill 05 — Unified Triple-Flow Engine:** `skills/SKILL_05_UNIFIED_FLOW_CONNECTOR_ENGINE.md` (Tier 1A `flow-connector` PRO `fast5`/`steady` + Tier 1B `GTAI-1/flow-mcp` CDP `9333` + Tier 1C Built-In Browser `2K` 4-image batch + `page.reload()`)
 7. **Skill 06 — MCP, Plugins & Team Auto-Update Guide:** `skills/SKILL_06_MCP_AND_TEAM_ONBOARDING_GUIDE.md` (Owner + Worker setup, `google-workspace-persistent`, 3-Layer Sync Shield, 10s health check)
 8. **Skill 07 — Niche-Bending 100x Viral Outlier Engine:** `skills/SKILL_07_NICHE_BENDING_100X_VIRAL_ENGINE.md` (`10+` page master operational playbook: 5 Bending Axes, `1x -> 100x` outlier forge, 4 non-repeating daily viral methods, 10-channel playbook)
+9. **Skill 09 — `@TOI-Histoire`, What-If & Pure-Code Cartoon Niche Engine (`v14.0`):** `skills/SKILL_09_TOI_WHATIF_&_PURE_CODE_NICHE_ENGINE.md` (13 Pure-Code Zero-Blender Engines `E1..E13` in `D:\Code_Video_Studio_OS\`, Tech Fire 76,000-frame `1.6–1.9s` / `620-shot` specs, One Impossible Rule + 15-Language `13x` Auto-Dubbing Blueprint, Original Mascot Anti-IP Law, linked to `code-niche-clone-studio` `/code-niche-studio`)
 
 ## SPECIALIST AGENTS (LOAD ONLY ACTIVE PHASE — ZERO `/swarm`)
 - `agents/00A_ypp_uniqueness_and_value_shield.md`

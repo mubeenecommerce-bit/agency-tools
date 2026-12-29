@@ -1,0 +1,29 @@
+{
+  "id": "04_Stickman_SVG_Ink",
+  "title": "Stickman / Ink-Line Narrative",
+  "engine": "SVG Line-Art + GSAP + HyperFrames",
+  "benchmark": "Stickman Psychology & Money (2M+)",
+  "zero_blender": true,
+  "palette_2plus1": {
+    "bg": "#F4EFE6",
+    "p1": "#1F2937",
+    "p2": "#475569",
+    "accent": "#DC2626",
+    "ink": "#18181B",
+    "shadow": "#64748B"
+  },
+  "recommended_templates": [
+    "T016",
+    "T015",
+    "T076",
+    "T077",
+    "T066",
+    "T071",
+    "T084",
+    "T089",
+    "T096",
+    "T100"
+  ],
+  "requires_2min_pro_proof": true,
+  "director_mode_supported": true
+}

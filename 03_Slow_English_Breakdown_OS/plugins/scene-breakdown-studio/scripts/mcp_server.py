@@ -185,10 +185,274 @@ def _list_jobs() -> list[dict[str, Any]]:
     return found[:60]
 
 
+def _get_mcp_hub_catalog() -> dict[str, Any]:
+    global_cfg_path = Path.home() / ".gemini" / "config" / "mcp_config.json"
+    plugins_root = Path.home() / ".gemini" / "config" / "plugins"
+    global_servers: dict[str, Any] = {}
+    if global_cfg_path.exists():
+        global_servers = (_load_json(global_cfg_path, {}) or {}).get("mcpServers") or {}
+
+    installed_plugins: set[str] = set()
+    if plugins_root.exists():
+        for pdir in plugins_root.iterdir():
+            if pdir.is_dir() and (pdir / "plugin.json").exists():
+                # Respect strict Owner-Only isolation (never expose owner-only plugins here)
+                if "jarvis" in pdir.name.lower():
+                    continue
+                installed_plugins.add(pdir.name)
+
+    import importlib.util
+    has_yt_api = bool(importlib.util.find_spec("youtube_transcript_api"))
+    has_ytdlp = bool(importlib.util.find_spec("yt_dlp"))
+    has_whisper = bool(importlib.util.find_spec("faster_whisper"))
+
+    def _has_global(*keys: str) -> bool:
+        low_map = {k.lower(): k for k in global_servers}
+        return any(k.lower() in low_map for k in keys)
+
+    l1_mcp = _has_global("youtube-transcript", "mcp-youtube-transcript", "jkawamoto-youtube-transcript")
+    l2_mcp = _has_global("yt-dlp", "yt-dlp-mcp", "ytdlp-mcp")
+    l3_mcp = _has_global("youtube-whisper-mcp", "youtube-transcript-mcp", "elixir-youtube-transcript")
+
+    layers = [
+        {
+            "layer": "Layer 0 — Instant Single Video",
+            "name": "Native Gemini URL Context + Built-in Vision",
+            "source": "Google Antigravity Built-In",
+            "status": "ACTIVE",
+            "when_used": "Jab sirf 1 single YouTube video link ka quick review ya summary chahiye.",
+        },
+        {
+            "layer": "Layer 1 — Primary Fast Transcripts",
+            "name": "jkawamoto/mcp-youtube-transcript + Local youtube-transcript-api",
+            "source": "Global MCP + Local Python 3.14",
+            "status": "MCP + LOCAL ACTIVE" if l1_mcp else ("LOCAL ENGINE READY (MCP Pending)" if has_yt_api else "PENDING"),
+            "mcp_connected": l1_mcp,
+            "local_ready": has_yt_api,
+            "when_used": "Sabse pehle: bina API key ke paginated timestamped transcripts seconds mein nikalta hai (zero context overflow).",
+        },
+        {
+            "layer": "Layer 2 — Heavy Channel & Auto-Caption Backup",
+            "name": "manshaaazar/yt-dlp-mcp + Local yt-dlp",
+            "source": "Global MCP + Local Python 3.14",
+            "status": "MCP + LOCAL ACTIVE" if l2_mcp else ("LOCAL ENGINE READY (MCP Pending)" if has_ytdlp else "PENDING"),
+            "mcp_connected": l2_mcp,
+            "local_ready": has_ytdlp,
+            "when_used": "Channel ki latest 4–6 videos list karne, YouTube search karne, aur Layer 1 rate-limit par auto-captions nikalne ke liye.",
+        },
+        {
+            "layer": "Layer 3 — No-Captions Audio Failsafe",
+            "name": "Eli-xir/youtube-transcript-mcp + Local faster-whisper",
+            "source": "Global MCP + Local faster-whisper",
+            "status": "MCP + LOCAL ACTIVE" if l3_mcp else ("LOCAL ENGINE READY (MCP Pending)" if has_whisper else "PENDING"),
+            "mcp_connected": l3_mcp,
+            "local_ready": has_whisper,
+            "when_used": "Jab creator ne subtitles/captions bilkul OFF rakhe hon — audio se khud timestamped speech-to-text banata hai.",
+        },
+    ]
+
+    catalog = [
+        # --- YouTube & Competitor Research ---
+        {
+            "id": "yt_4layer_builtin",
+            "name": "4-Layer YouTube Engine (Built-In Studio Tool)",
+            "category": "youtube",
+            "category_label": "🎥 YouTube & Research",
+            "connected": has_yt_api and has_ytdlp,
+            "badge": "BUILT-IN ACTIVE" if (has_yt_api and has_ytdlp) else "CHECK PYTHON",
+            "use_for_breakdown": "Channel URL se latest 4 videos, 0–30s hooks, WPM aur full timestamped transcripts nikal kar naye channels/stories clone karta hai.",
+            "sample_prompt": "Use fetch_youtube_4layer on <CHANNEL_OR_VIDEO_URL> (max_videos=4), extract hook pacing, WPM, character dynamics, and adapt into a Slow English Scene Breakdown plan.",
+        },
+        {
+            "id": "youtube-transcript",
+            "name": "jkawamoto/mcp-youtube-transcript (Layer 1 MCP)",
+            "category": "youtube",
+            "category_label": "🎥 YouTube & Research",
+            "connected": l1_mcp,
+            "badge": "CONNECTED" if l1_mcp else "READY TO INSTALL",
+            "use_for_breakdown": "Long 15–30 min competitor videos ki paginated clean transcripts bina context overflow ke fetch karta hai.",
+            "sample_prompt": "Fetch paginated transcript via youtube-transcript MCP for <VIDEO_URL> and analyze its 4-Act structure and hook lines.",
+        },
+        {
+            "id": "yt-dlp-mcp",
+            "name": "manshaaazar/yt-dlp-mcp (Layer 2 All-in-One MCP)",
+            "category": "youtube",
+            "category_label": "🎥 YouTube & Research",
+            "connected": l2_mcp,
+            "badge": "CONNECTED" if l2_mcp else "READY TO INSTALL",
+            "use_for_breakdown": "Competitor channel ki latest videos list, search, metadata, aur rate-limit-proof auto-captions nikalta hai.",
+            "sample_prompt": "Use yt-dlp-mcp to list the latest 4 videos of <CHANNEL_URL>, pull transcripts, and compare their hooks and pacing.",
+        },
+        {
+            "id": "youtube-whisper-mcp",
+            "name": "Eli-xir/youtube-transcript-mcp (Layer 3 Whisper MCP)",
+            "category": "youtube",
+            "category_label": "🎥 YouTube & Research",
+            "connected": l3_mcp,
+            "badge": "CONNECTED" if l3_mcp else "READY TO INSTALL",
+            "use_for_breakdown": "Captions-first + local faster-whisper failsafe jab baby/cartoon competitor videos par subtitles disabled hon.",
+            "sample_prompt": "Transcribe <VIDEO_URL> with Whisper fallback so we can clone its exact dialogue pacing and SFX beats.",
+        },
+        {
+            "id": "yt-agency-intelligence",
+            "name": "YT Growth Strategist v3.0 (ytai)",
+            "category": "youtube",
+            "category_label": "🎥 YouTube & Research",
+            "connected": "yt-agency-intelligence" in installed_plugins,
+            "badge": "CONNECTED" if "yt-agency-intelligence" in installed_plugins else "PLUGIN OFF",
+            "use_for_breakdown": "Outlier score (>=3x), VPH, Comment Forensics aur FFmpeg contact-sheet visual audit se naye viral story angles nikalta hai.",
+            "sample_prompt": "Open YT Growth Strategist and run outlier + hook forensics on <CHANNEL_URL> to feed our next Slow English batch.",
+        },
+        # --- Visual & Storyboard ---
+        {
+            "id": "flow-connector",
+            "name": "Flow Connector PRO (Tier 1A)",
+            "category": "visual",
+            "category_label": "🎨 Visual & Storyboard",
+            "connected": _has_global("flow-connector"),
+            "badge": "PRO ACTIVE" if _has_global("flow-connector") else "OFFLINE",
+            "use_for_breakdown": "Naye custom channel ke character outfit references aur 2K storyboard look-tests generate karta hai.",
+            "sample_prompt": "Use flow-connector to generate a bright Pixar-Disney 3D character reference sheet for our new Slow English custom channel cast.",
+        },
+        {
+            "id": "flow",
+            "name": "GTAI-1/flow-mcp Free 23-Tool Studio (Tier 1B)",
+            "category": "visual",
+            "category_label": "🎨 Visual & Storyboard",
+            "connected": _has_global("flow"),
+            "badge": "CONNECTED (23 TOOLS)" if _has_global("flow") else "OFFLINE",
+            "use_for_breakdown": "flow_agent_images, character sheets aur scene continuity stills test karne ke liye 0-credit parallel batch deta hai.",
+            "sample_prompt": "Use flow MCP (flow_agent_images) to preview 4 character wardrobe looks before locking bible.md.",
+        },
+        # --- Voice & TTS Timing ---
+        {
+            "id": "edge-tts",
+            "name": "Microsoft Edge Neural TTS MCP",
+            "category": "voice",
+            "category_label": "🎙️ Voice & TTS Timing",
+            "connected": _has_global("edge-tts"),
+            "badge": "CONNECTED" if _has_global("edge-tts") else "OFFLINE",
+            "use_for_breakdown": "Slow English A1–A2 dialogue lines (<=12w / <=18w 10s Dual-Beat) ka exact spoken duration (<9.3s) audio bana kar test karta hai.",
+            "sample_prompt": "Test these 10s Dual-Beat Slow English lines with edge-tts to verify Line 1 + pause + Line 2 finishes before 9.3 seconds.",
+        },
+        {
+            "id": "ttsforfree",
+            "name": "TTSForFree Multi-Voice & Dubbing MCP",
+            "category": "voice",
+            "category_label": "🎙️ Voice & TTS Timing",
+            "connected": _has_global("ttsforfree"),
+            "badge": "CONNECTED" if _has_global("ttsforfree") else "OFFLINE",
+            "use_for_breakdown": "Multi-character family dialogue (`Day_XX_ElevenLabs_VO.txt`), custom voices aur SRT transcription ke liye.",
+            "sample_prompt": "Use ttsforfree multi_voice_to_speech to preview our Day_01_ElevenLabs_VO.txt family dialogue.",
+        },
+        {
+            "id": "freetts",
+            "name": "FreeTTS Script-to-Tracks & Dialogue MCP",
+            "category": "voice",
+            "category_label": "🎙️ Voice & TTS Timing",
+            "connected": _has_global("freetts"),
+            "badge": "CONNECTED" if _has_global("freetts") else "OFFLINE",
+            "use_for_breakdown": "dialogue_to_speech, suggest_voice aur audio transcription se character voice casting check karta hai.",
+            "sample_prompt": "Use freetts suggest_voice and dialogue_to_speech for our Slow English Mom, Dad, and Toddler cast.",
+        },
+        {
+            "id": "voicehue",
+            "name": "VoiceHue Studio & Subtitle Translator MCP",
+            "category": "voice",
+            "category_label": "🎙️ Voice & TTS Timing",
+            "connected": _has_global("voicehue"),
+            "badge": "CONNECTED" if _has_global("voicehue") else "OFFLINE",
+            "use_for_breakdown": "create_dialogue, dub_audio aur multi-language subtitle translation ke liye.",
+            "sample_prompt": "Use voicehue create_dialogue to generate a quick timing preview for Episode 1.",
+        },
+        # --- Cloud, Reasoning & Browser ---
+        {
+            "id": "google-workspace-persistent",
+            "name": "Google Workspace Persistent (Docs / Sheets / Drive)",
+            "category": "cloud",
+            "category_label": "☁️ Cloud & Brain",
+            "connected": _has_global("google-workspace-persistent"),
+            "badge": "PERSISTENT READY" if _has_global("google-workspace-persistent") else "OFFLINE",
+            "use_for_breakdown": "Google Docs se team story outlines read karne, Master Sheet sync karne, aur Sharing ZIP Google Drive par bhejne ke liye.",
+            "sample_prompt": "Read our latest Slow English story topics from Google Docs/Sheets via google-workspace-persistent and load them for breakdown.",
+        },
+        {
+            "id": "sequential-thinking",
+            "name": "Sequential Thinking Deep Planner MCP",
+            "category": "cloud",
+            "category_label": "☁️ Cloud & Brain",
+            "connected": _has_global("sequential-thinking"),
+            "badge": "CONNECTED" if _has_global("sequential-thinking") else "OFFLINE",
+            "use_for_breakdown": "Naye competitor channel ka deep structural reverse-engineering aur 180–480 scene multi-act math plan karne ke liye.",
+            "sample_prompt": "Use sequential-thinking to reverse-engineer this competitor channel's retention curve into a 10s Dual-Beat Slow English system.",
+        },
+        {
+            "id": "playwright",
+            "name": "Playwright Live Browser Automation MCP",
+            "category": "cloud",
+            "category_label": "☁️ Cloud & Brain",
+            "connected": _has_global("playwright"),
+            "badge": "CONNECTED" if _has_global("playwright") else "OFFLINE",
+            "use_for_breakdown": "JS-rendered competitor channel tabs, community posts, aur thumbnails inspect karne ke liye.",
+            "sample_prompt": "Use browser / playwright to inspect the competitor channel's Popular tab titles and thumbnails.",
+        },
+        {
+            "id": "colab-mcp",
+            "name": "Google Colab NVIDIA GPU MCP",
+            "category": "cloud",
+            "category_label": "☁️ Cloud & Brain",
+            "connected": _has_global("colab-mcp"),
+            "badge": "CONNECTED" if _has_global("colab-mcp") else "OFFLINE",
+            "use_for_breakdown": "Heavy batch Whisper audio transcription aur downstream Slow English Video Editor GPU rendering ke liye.",
+            "sample_prompt": "Check Colab GPU connection for heavy batch transcription or Slow English episode rendering.",
+        },
+        # --- Slow English Downstream Pipeline ---
+        {
+            "id": "prompting-maker-system",
+            "name": "Prompting Maker System v4.0 (Veo / Omni 1.2)",
+            "category": "pipeline",
+            "category_label": "🎬 Slow English Pipeline",
+            "connected": "prompting-maker-system" in installed_plugins,
+            "badge": "CONNECTED" if "prompting-maker-system" in installed_plugins else "PLUGIN OFF",
+            "use_for_breakdown": "Breakdown ke clean Day_01..Day_0N.txt files ko 6s/10s Veo & Omni 1.2 JSON prompts mein convert karta hai (Stage 2).",
+            "sample_prompt": "Open Prompting Maker System to turn our completed Day_01.txt breakdown into 10s Omni 1.2 JSON prompts.",
+        },
+        {
+            "id": "slow-english-video-editor",
+            "name": "Slow English Video Editor v12.0 (0.15s Lip-Sync)",
+            "category": "pipeline",
+            "category_label": "🎬 Slow English Pipeline",
+            "connected": "slow-english-video-editor" in installed_plugins,
+            "badge": "CONNECTED (ISOLATED)" if "slow-english-video-editor" in installed_plugins else "PLUGIN OFF",
+            "use_for_breakdown": "Final clips + Editor Overlay Sheet ko A1–A2 karaoke subtitles, 0.15s sacred lip-sync aur -14 LUFS ke saath render karta hai (Stage 3).",
+            "sample_prompt": "Open Slow English Video Editor to assemble our clips with Day_01_Editor_Overlay.txt and A1-A2 karaoke subtitles.",
+        },
+        {
+            "id": "progress-report",
+            "name": "Slow English Progress Report Monitor",
+            "category": "pipeline",
+            "category_label": "🎬 Slow English Pipeline",
+            "connected": "progress-report" in installed_plugins,
+            "badge": "CONNECTED" if "progress-report" in installed_plugins else "PLUGIN OFF",
+            "use_for_breakdown": "Multi-chat Day 1–7 prompting aur completed deliverables live track karta hai.",
+            "sample_prompt": "Open Progress Report to inspect all running and completed Slow English Days.",
+        },
+    ]
+
+    connected_count = sum(1 for item in catalog if item["connected"])
+    return {
+        "total_mcps": len(catalog),
+        "connected_mcps": connected_count,
+        "youtube_layers": layers,
+        "catalog": catalog,
+        "latest_research": _load_json(DATA_DIR / "latest_yt_research.json", None),
+    }
+
+
 def _get_studio_state(initial_view: str = "collect", review_job_dir: str = "") -> dict[str, Any]:
     settings = _load_json(SETTINGS_FILE, DEFAULT_SETTINGS)
     return {
-        "version": "1.0.0",
+        "version": "1.2.0",
         "initial_view": initial_view,
         "review_job_dir": review_job_dir,
         "workspace_root": str(WORKSPACE_ROOT),
@@ -197,6 +461,7 @@ def _get_studio_state(initial_view: str = "collect", review_job_dir: str = "") -
         "channels": _get_all_channels(),
         "draft": _load_json(DRAFTS_FILE, None),
         "jobs": _list_jobs(),
+        "mcp_hub": _get_mcp_hub_catalog(),
     }
 
 
@@ -327,6 +592,85 @@ def open_breakdown_review(job_dir: str = "") -> CallToolResult:
 @mcp.tool(name="get_studio_state", meta=APP_ONLY_META)
 def get_studio_state() -> CallToolResult:
     return _tool_result("Loaded studio state.", _get_studio_state())
+
+
+@mcp.tool(name="get_mcp_hub_state", meta=APP_ONLY_META)
+def get_mcp_hub_state() -> CallToolResult:
+    return _tool_result("Refreshed MCP Hub & 4-Layer YouTube status.", {"ok": True, "mcp_hub": _get_mcp_hub_catalog()})
+
+
+@mcp.tool(
+    name="fetch_youtube_4layer",
+    description="4-Layer 'Never-Stuck' YouTube fetcher: takes a channel URL (@handle) or 1-6 video URLs and returns latest video metadata, 0-30s hooks, WPM, and clean timestamped transcripts (Layer 1 youtube-transcript-api -> Layer 2 yt-dlp captions -> Layer 3 faster-whisper failsafe).",
+    meta=BOTH_META,
+)
+def fetch_youtube_4layer(raw_input: str, max_videos: int = 4, allow_whisper: bool = True) -> CallToolResult:
+    import yt_4layer_fetch as yt4  # noqa: E402
+
+    res = yt4.run_4layer_pipeline(
+        raw_input=raw_input,
+        max_videos=max(1, min(8, int(max_videos or 4))),
+        allow_whisper=bool(allow_whisper),
+        max_chars_per_video=16000,
+    )
+    _save_json(DATA_DIR / "latest_yt_research.json", res)
+    summary = f"4-Layer YouTube Fetch: {res.get('succeeded_count', 0)}/{res.get('requested_count', 0)} video(s) ready."
+    return _tool_result(summary, res)
+
+
+@mcp.tool(name="build_adaptation_prompt", meta=APP_ONLY_META)
+def build_adaptation_prompt(
+    raw_urls: str,
+    goal: str = "clone_channel",
+    target_channel_id: str = "robert_family",
+    new_channel_name: str = "",
+    max_videos: int = 4,
+    clip_mode: str = "10s",
+    notes: str = "",
+) -> CallToolResult:
+    urls_clean = (raw_urls or "").strip()
+    if not urls_clean:
+        return _tool_result("YouTube URL required.", {"ok": False, "error": "Paste at least 1 YouTube channel or video URL."})
+    ch_map = {c["id"]: c for c in _get_all_channels()}
+    tgt = ch_map.get(target_channel_id) or {"id": target_channel_id, "name": target_channel_id, "cluster": "custom"}
+    goal_labels = {
+        "clone_channel": "CLONE COMPETITOR CHANNEL -> CREATE NEW CUSTOM SLOW ENGLISH SYSTEM (.md)",
+        "adapt_stories": "ADAPT COMPETITOR STORIES -> ORIGINAL YPP-SAFE SLOW ENGLISH STORIES + SCENE BREAKDOWN",
+        "upgrade_system": "ADDITIVE SYSTEM UPGRADE -> RESEARCH OUTLIER HOOKS & PACING (PRESERVE SUPREME RULE #0 BACKUP)",
+    }
+    lines = [
+        f"4-LAYER YOUTUBE ADAPTATION LAB — {goal_labels.get(goal, goal_labels['adapt_stories'])}",
+        "",
+        f"Target URLs / Channel: {urls_clean}",
+        f"Max Latest Videos to Fetch: {max(1, min(8, int(max_videos or 4)))}",
+        f"Duration Mode: {'MODE 10S DUAL-BEAT' if clip_mode == '10s' else 'MODE 6S SINGLE-BEAT'}",
+        f"Target Slow English Channel: {tgt.get('name')} [{tgt.get('id')}] (Cluster: {tgt.get('cluster')})",
+    ]
+    if new_channel_name.strip():
+        lines.append(f"New Custom Channel Name: {new_channel_name.strip()}")
+    if notes.strip():
+        lines.append(f"Owner Notes: {notes.strip()}")
+    lines.extend([
+        "",
+        "MANDATORY 4-LAYER 'NEVER-STUCK' YOUTUBE ROUTING PROTOCOL:",
+        "  1. Layer 0 (Single Video Quick Context): Native URL understanding if 1 short link.",
+        "  2. Layer 1 (Primary Fast MCP): Use `youtube-transcript` (`jkawamoto/mcp-youtube-transcript`) — or built-in `fetch_youtube_4layer` — for paginated clean transcripts.",
+        "  3. Layer 2 (Channel List & Rate-Limit Backup): Use `yt-dlp-mcp` (`manshaaazar/yt-dlp-mcp`) / `fetch_youtube_4layer` to list latest N channel videos & pull auto-captions.",
+        "  4. Layer 3 (No-Captions Failsafe): Use `youtube-whisper-mcp` (`Eli-xir/youtube-transcript-mcp`) / local `faster-whisper` when subtitles are OFF.",
+        "",
+        "EXECUTION STEPS IN CHAT:",
+        "  - Read D:\\scene brekadwon sysetm\\AGENTS.md and .agents\\skills\\scene-breakdown\\SKILL.md.",
+        "  - Fetch all transcripts & 0-30s hooks across the target video(s) without stopping.",
+        "  - Analyze Hook pattern, WPM, dialogue length, character chemistry, conflict escalation, and payoff.",
+    ])
+    if goal == "clone_channel":
+        lines.append("  - Design an original silhouette-distinct cast + complete Slow English Scene Breakdown Master `.md` system (Zero IP copy, YPP/COPPA safe, 10s Dual-Beat ready) and register it via `add_custom_channel` after owner review!")
+    elif goal == "upgrade_system":
+        lines.append("  - Propose ONLY additive retention/hook/gag upgrades (NEVER delete or tamper with immutable `_master_systems/*.md` — save any new variant as a separate `systems/<variant>.md` file with backup!).")
+    else:
+        lines.append("  - Transform the competitor video premise(s) into 100% original, YPP-safe Slow English story outlines locked to our target channel's cast, show the Pre-Flight summary in Roman Urdu, and ask to start the 5-Agent Scene Breakdown!")
+    prompt = "\n".join(lines)
+    return _tool_result("Adaptation command ready.", {"ok": True, "prompt": prompt})
 
 
 @mcp.tool(name="save_folder_setting", meta=APP_ONLY_META)

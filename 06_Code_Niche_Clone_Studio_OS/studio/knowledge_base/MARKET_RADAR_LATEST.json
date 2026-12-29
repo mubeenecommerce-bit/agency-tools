@@ -1,0 +1,19 @@
+{
+  "checked_at": "2026-12-28T12:38:55",
+  "zero_blender_policy": true,
+  "npm_latest": {
+    "remotion": "4.0.551",
+    "@remotion/cli": "4.0.551",
+    "three": "0.188.0",
+    "gsap": "3.15.1",
+    "p5": "2.4.0",
+    "lottie-web": "5.13.0"
+  },
+  "tracked_repos": [
+    "heygen-com/hyperframes",
+    "remotion-dev/skills",
+    "zhuyansen/awesome-claude-video-skills",
+    "mromidev/claude-animated-shorts",
+    "iart-ai/motion-skills"
+  ]
+}

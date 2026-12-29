@@ -1,0 +1,11 @@
+{
+  "name": "prompting-maker-system",
+  "displayName": "Slow English Prompting Maker v5.0",
+  "version": "5.0.0",
+  "description": "Pure-White Zero-Counting Studio v5.0 for Slow English Channels: dumb-collector Day 1-7 AS-IS .txt saver (zero GUI scene counting/blocking), 10s Dual-Beat & 6s Single-Beat selector, Dual-Mode (White GUI + Direct Chat), mandatory Antigravity Pre-Start Confirmation Gate, live Progress Report sync, and 1-file-per-day Veo Studio Queue.",
+  "suggestedPrompts": [
+    "Open Prompting Maker System GUI in chat",
+    "Open Scene & Days Breakdown GUI in chat",
+    "Open Progress Report dashboard to view active chats and finished files"
+  ]
+}

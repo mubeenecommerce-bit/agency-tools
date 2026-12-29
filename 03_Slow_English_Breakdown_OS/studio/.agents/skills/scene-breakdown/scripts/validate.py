@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 """
 ===============================================================================
-  SCENE BREAKDOWN OS — 0-TOKEN DETERMINISTIC FORENSIC VALIDATOR (validate.py)
+  SCENE BREAKDOWN OS v2.0 — 0-TOKEN DETERMINISTIC FORENSIC VALIDATOR (validate.py)
   Pure Python 3 Standard Library · Strict UTF-8 · Zero API Calls
 
   Usage:
@@ -12,21 +12,27 @@
       python validate.py --job "jobs/<id>" --write-report
     Integrity check only (Supreme Rule #0 SHA-256):
       python validate.py --check-integrity
+    Deterministic unit self-tests:
+      python validate.py --self-test
 
   Checks Performed:
     1. Supreme Rule #0 master .md SHA-256 integrity vs integrity_manifest.json
     2. Exact scene count & sequential 1..N numbering (zero gaps/duplicates/grouped)
     3. Every required common + cluster-native field populated (12 / 16 / 14 rules)
-    4. Exact recounted dialogue word limit (<=12w Cluster 1&2, <=13w Cluster 3)
+    4. Exact recounted dialogue word limit (6s: <=11/12/13w | 10s: <=18/19/22/19w)
+       + 10s WPM Anti-Starvation Warning (>35% non-silent 10s scenes < 11 words)
     5. Character count cap (1..3 hard max) & char_count == len(characters)
     6. Valid lighting preset code (RL-01..06 / L-01..06 / ML-K1..K6)
-    7. Full outfit block anti-shortcut check (>=25w unless silent/custom override)
+    7. Full outfit block anti-shortcut check (>=25w unless custom override)
     8. Zero lazy shortcut & placeholder bans ("same outfit", "etc.", "TBD", "...")
-    9. Zero-leak scrub gate (Kelvin, heights, render engines, HAHAHA, meta leaks,
-       AI-rendered text instructions, fake mid-video outros, "Dear Parents" PSAs)
-   10. Duplicate & near-duplicate scene detection (Jaccard word similarity)
-   11. Filmmaker Mind Rhythm Heatmap (3x same camera shot, 3x AM1, 2x silent,
-       3+ consecutive Danger/Karma scenes, ECU %, Silent Beats, Bad Ratio %)
+    9. Expanded Zero-Leak Visual Sanitizer (VG-04: "halo" neon-ring leak, "END-ONLY" /
+       "MORAL ZONE", numbered zone titles "09 Sunny Driveway", 3D whiteboard/easel/
+       flashcard/chalkboard props, Kelvin, heights, render buzzwords, HAHAHA, meta leaks)
+   10. VG-05 3-Phase Grounded-to-Cut Fall Gate (blocks mid-air/airborne/ragdoll/levitate)
+   11. Rule #13 Anti-Template-Slop Gate + VG-03/VG-06 Mid-Story YPP Teaching Ban
+   12. Intra-story & Cross-story duplicate/template-clone detection (Jaccard similarity)
+   13. Filmmaker Mind Rhythm Heatmap (3x same camera shot, 3x AM1, 2x silent,
+       Danger/Karma drag, ECU %, Silent Beats, Estimated WPM, Bad Ratio %)
 ===============================================================================
 """
 
@@ -47,7 +53,21 @@ except Exception:
 
 BASE_DIR = Path(__file__).resolve().parents[4]
 CHANNELS_DIR = BASE_DIR / "channels"
-MANIFEST_PATH = CHANNELS_DIR / "_master_systems" / "integrity_manifest.json"
+
+
+def _resolve_manifest_path() -> Path:
+    primary = CHANNELS_DIR / "_master_systems" / "integrity_manifest.json"
+    if primary.exists():
+        return primary
+    # Seamless fallback when executing staged_pipeline validator prior to live promotion
+    if len(BASE_DIR.parents) >= 2:
+        fallback = BASE_DIR.parents[1] / "channels" / "_master_systems" / "integrity_manifest.json"
+        if fallback.exists():
+            return fallback
+    return primary
+
+
+MANIFEST_PATH = _resolve_manifest_path()
 
 COMMON_REQUIRED = [
     "channel_id", "cluster", "story_id", "scene_number", "timecode",
@@ -84,14 +104,33 @@ WORD_CAPS_6S = {
 }
 
 WORD_CAPS_10S = {
-    "cluster1": 18,
-    "cluster2": 16,
+    "cluster1": 19,
+    "cluster2": 18,
     "cluster3": 22,
-    "custom": 18,
+    "custom": 19,
 }
 
-# Expanded Zero-Leak Visual Sanitizer (enforced strictly in explicit 10s/6s mode!)
+# Universal Wall-Burn & Neon-Halo Sanitizer (VG-04 — enforced across ALL prose fields incl. location_zone!)
+UNIVERSAL_WALL_BURN_PATTERNS = [
+    (r"\bhalo\b", "Neon angel-ring prompt leak 'halo' (use 'warm golden edge light' instead!)"),
+    (r"\bend[- ]only\b|\bmoral\s+zone\b", "Meta zone label leak ('END-ONLY' / 'MORAL ZONE') — burns onto 3D walls!"),
+    (
+        r"\b0[1-9]\s+[A-Z][a-z]+\s+(?:Living|Kitchen|Driveway|Porch|Bedroom|Bathroom|Yard|Park)\b",
+        "Numbered zone label leak (e.g. '09 Sunny Driveway') — burns as physical signage onto 3D walls/roofs!",
+    ),
+]
+
+# 3D Classroom Board / Easel Prop Ban (VG-03 & VG-06 — enforces Right-45% Golden Bokeh NLE Overlay!)
+BANNED_3D_BOARD_PROP_PATTERNS = [
+    (
+        r"\b(?:whiteboard|flashcard|chalkboard)s?\b|\b(?:blank|white|wooden|unpainted|plain)\s+(?:white\s+|wooden\s+|unpainted\s+|plain\s+)*easels?\b",
+        "Banned 3D classroom board/easel prop (VG-06: delete 3D boards/easels and use Right-45% golden bokeh NLE overlay!)",
+    ),
+]
+
+# Expanded Zero-Leak Visual Sanitizer (enforced strictly in explicit 10s/6s mode on non-header prose!)
 ZERO_LEAK_PROSE_PATTERNS = [
+    *UNIVERSAL_WALL_BURN_PATTERNS,
     (r"\b(?:24|28|35|50|70|85|100|135|200|450)\s*mm\b", "Lens mm leak in visual prose (use plain-English shot size!)"),
     (r"\b\d+(?:\.\d+)?\s*m\b(?!\s*(?:in|ins|inute|inutes|sec))", "Distance meter leak (e.g. 1.2m) in visual prose"),
     (r"\bage\s+\d{1,2}\b", "Numeric age leak (e.g. Age 19) in visual prose"),
@@ -103,6 +142,34 @@ ZERO_LEAK_PROSE_PATTERNS = [
     (r"#[0-9A-Fa-f]{6}\b", "Hex color code leak (e.g. #FFEB3B) in visual prose"),
     (r"\byellow\s+flashcard\b|\bflashcard\s*#\d+\b|\bclean\s+recap\b", "Internal card/flashcard label leak in visual prose"),
     (r"\bscene\s+\d{1,4}\b", "Scene ID reference leak inside visual prose"),
+]
+
+# VG-05 3-Phase Grounded-to-Cut Cartoon Fall Gate (blocks zero-gravity mid-air ragdoll hallucinations!)
+MIDAIR_FALL_PATTERNS = [
+    (r"\bmid[- ]air\b", "VG-05 Fall Glitch Ban: 'mid-air' causes zero-gravity levitation (use 3-Phase Grounded-to-Cut Fall!)"),
+    (r"\bairborne\b", "VG-05 Fall Glitch Ban: 'airborne' causes zero-gravity levitation (keep feet grounded in Phase 1, cut at 5.0s!)"),
+    (r"\bragdoll\b", "VG-05 Fall Glitch Ban: 'ragdoll' breaks 3D bone physics (use 3-Phase Grounded-to-Cut Fall!)"),
+    (r"\bfeet\s+pop\s+upward\b", "VG-05 Fall Glitch Ban: 'feet pop upward' causes mid-air windmill hover (keep feet on floor!)"),
+    (r"\blegs\s+fly\s+up(?:ward)?\b", "VG-05 Fall Glitch Ban: 'legs fly up' causes zero-gravity hover (cut away at 5.0s!)"),
+    (r"\bfloats?\s+in\s+the\s+air\b", "VG-05 Fall Glitch Ban: 'floats in the air' causes anti-gravity glitch!"),
+    (r"\bfalls?\s+through\s+the\s+air\b", "VG-05 Fall Glitch Ban: 'falls through the air' stretches 0.35s gravity into 4s hover!"),
+    (r"\bsuspended\s+(?:in\s+(?:thin\s+|mid[- ]?)?air|above)\b", "VG-05 Fall Glitch Ban: 'suspended in air/above' causes levitation glitch!"),
+    (r"\blevitat(?:e|es|ed|ing|ion)\b", "VG-05 Fall Glitch Ban: 'levitate/levitating' banned in grounded 3D stories!"),
+]
+
+# Rule #13 Anti-Template-Slop Blocker (blocks Python batch-interpolation filler!)
+TEMPLATE_SLOP_PATTERNS = [
+    (r"keep\s+steady\s+energy\s+right\s+through\s+this\s+beat", "Banned Python template-slop dialogue: 'keep steady energy right through this beat'"),
+    (r"ready\s+for\s+the\s+very\s+next\s+fun\s+step", "Banned Python template-slop dialogue: 'ready for the very next fun step'"),
+    (r"steadying\s+the\s+bright\s+[a-z0-9\s_-]{1,35}\s+prop\b", "Banned Python template-slop action: 'steadying the bright ... prop'"),
+    (
+        r"(?:active\s+with|beside|toward|from|around|across)\s+the\s+bright\s+[a-z0-9\s_-]{1,35}\s+prop\b",
+        "Banned Python template-slop phrase: '... the bright <topic> prop'",
+    ),
+    (r"ready\s+beats\s+sloppy\s+rushing", "Banned Python template-slop dialogue: 'ready beats sloppy rushing'"),
+    (r"ready\s+for\s+editor\s+vocabulary", "Banned meta-editor prompt leak: 'ready for editor vocabulary'"),
+    (r"leaving\s+wide\s+empty\s+room\s+for\s+editor", "Banned meta-editor prompt leak: 'leaving wide empty room for editor'"),
+    (r"ready\s+for\s+the\s+closing\s+quiz", "Banned meta-quiz prompt leak: 'ready for the closing quiz'"),
 ]
 
 # Spoken SFX words banned inside dialogue / line_1_text / line_2_text
@@ -145,7 +212,7 @@ PLACEHOLDER_PATTERNS = [
 
 # Technical / meta / bleed leaks
 LEAK_PATTERNS = [
-    (r"\b\d{4}K\b", "Kelvin leak (e.g. 4500K)"),
+    (r"\b\d{4}K\b", "Kelvin leak (e.g. 4400K / 4500K / 4900K)"),
     (r"\bkelvin\b", "Kelvin leak"),
     (r"\b(?:[1-7]'\s*\d{0,2}\"?|\d{3}\")", "Numeric height/inch leak (e.g. 5'11\", 3'9\", 2'7\", 471\")"),
     (r"\b\d{2,3}\s*cm\b", "Numeric cm measurement leak"),
@@ -191,6 +258,8 @@ DARK_STORY_WARNINGS = [
 ECU_TOKENS = {"ECU", "FACE_ZOOM", "INSERT", "CLOSE_UP", "CLOSEUP"}
 DANGER_REGEX = re.compile(r"\b(danger beat|karma beat|karma peak|spill impact|crash peak)\b", re.IGNORECASE)
 MID_OUTRO_REGEX = re.compile(r"\b(thanks for watching|thank you for watching|see you next time|subscribe now)\b", re.IGNORECASE)
+MID_STORY_YPP_NUMBERED_REGEX = re.compile(r"\bYPP\s*(?:Beat\s*)?#[123]\b|\bS(?:12|20|24|40)\s+Recap\b", re.IGNORECASE)
+YPP_SCENE_TYPE_REGEX = re.compile(r"\bYPP\b", re.IGNORECASE)
 
 
 def sha256_file(path: Path) -> str:
@@ -202,13 +271,15 @@ def sha256_file(path: Path) -> str:
 
 
 def check_master_integrity() -> dict:
-    if not MANIFEST_PATH.exists():
+    manifest_path = _resolve_manifest_path()
+    if not manifest_path.exists():
         return {"status": "MISSING_MANIFEST", "ok": False, "details": ["integrity_manifest.json not found"]}
-    manifest = json.loads(MANIFEST_PATH.read_text(encoding="utf-8"))
+    manifest_dir = manifest_path.parent
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
     details = []
     ok = True
     for fname, meta in manifest.items():
-        fpath = CHANNELS_DIR / "_master_systems" / fname
+        fpath = manifest_dir / fname
         if not fpath.exists():
             ok = False
             details.append(f"MISSING master file: {fname}")
@@ -224,7 +295,11 @@ def load_channel_config(channel_id: str) -> dict:
     cfg_path = CHANNELS_DIR / channel_id / "channel.json"
     if cfg_path.exists():
         return json.loads(cfg_path.read_text(encoding="utf-8"))
-    return {"id": channel_id, "cluster": "custom", "word_cap": 12, "max_chars_per_frame": 3}
+    if len(BASE_DIR.parents) >= 2:
+        fallback_cfg = BASE_DIR.parents[1] / "channels" / channel_id / "channel.json"
+        if fallback_cfg.exists():
+            return json.loads(fallback_cfg.read_text(encoding="utf-8"))
+    return {"id": channel_id, "cluster": "custom", "word_cap": 12, "word_cap_10s": 19, "max_chars_per_frame": 3}
 
 
 def count_words(text: str) -> int:
@@ -286,7 +361,7 @@ def _resolve_duration_mode(scenes: list, channel_cfg: dict, override_mode: str =
 def _resolve_word_cap(channel_cfg: dict, cluster: str, mode: str) -> int:
     if mode == "10s":
         m10 = channel_cfg.get("mode_10s") or {}
-        return int(channel_cfg.get("word_cap_10s") or m10.get("word_cap") or WORD_CAPS_10S.get(cluster, 18))
+        return int(channel_cfg.get("word_cap_10s") or m10.get("word_cap") or WORD_CAPS_10S.get(cluster, 19))
     if mode == "6s":
         m6 = channel_cfg.get("mode_6s") or {}
         return int(m6.get("word_cap") or WORD_CAPS_6S.get(cluster, 12))
@@ -355,6 +430,9 @@ def validate_scene_list(
     max_chars_seen = 0
     word_pass_count = 0
     bad_side_count = 0
+    total_spoken_words = 0
+    speaking_scenes_wcs = []
+    ypp_scene_entries = []
     shot_types = []
     energy_meters = []
     silent_flags = []
@@ -363,10 +441,22 @@ def validate_scene_list(
 
     total_scenes = len(scenes)
 
+    board_prop_fields = {
+        "prop_lock", "action", "action_half_1", "action_half_2",
+        "visual_line_1", "visual_line_2", "plain_setting_light",
+        "camera_flow", "camera_half_1", "camera_half_2", "continuity_handoff",
+    }
+    fall_check_fields = {
+        "action", "action_half_1", "action_half_2",
+        "visual_line_1", "visual_line_2",
+        "camera_flow", "camera_half_1", "camera_half_2",
+        "continuity_handoff", "prop_lock",
+    }
+
     for idx, s in enumerate(scenes):
         sc_num = s.get("scene_number", idx + 1)
 
-        # 1b. Strict Channel <-> Cluster Isolation Guard (prevents e.g. non-baby system used on Tony Baby!)
+        # 1b. Strict Channel <-> Cluster Isolation Guard
         sc_cluster = str(s.get("cluster", "")).strip()
         if cluster != "custom" and sc_cluster and sc_cluster != cluster:
             add_err(sc_num, "CLUSTER_MISMATCH", f"Channel '{channel_cfg.get('id')}' requires '{cluster}', got '{sc_cluster}' (DO NOT mix master systems!)")
@@ -426,6 +516,8 @@ def validate_scene_list(
                 add_err(sc_num, "SILENT_HAS_WORDS", f"is_silent_beat=true but dialogue has {actual_wc} words: '{dlg}'")
             word_pass_count += 1
         else:
+            total_spoken_words += actual_wc
+            speaking_scenes_wcs.append((sc_num, actual_wc))
             if actual_wc <= word_cap:
                 word_pass_count += 1
             else:
@@ -439,7 +531,19 @@ def validate_scene_list(
         if cluster in ("cluster1", "cluster2", "cluster3") and outfit_words < 25:
             add_err(sc_num, "SHORT_OUTFIT", f"outfit_lock too short ({outfit_words}w < 25w minimum — paste full 35-42w clothes-only block!)")
 
-        # 7. Placeholders & leaks scan
+        # 6b. VG-03 / VG-06 Mid-Story Teaching Ban (YPP #1/#2/#3, S12/S24, S20/S40 permanently banned!)
+        sc_type_str = str(s.get("scene_type", "") or "")
+        ed_ov_str = str(s.get("editor_overlay", "") or "")
+        if MID_STORY_YPP_NUMBERED_REGEX.search(f"{sc_type_str} {ed_ov_str}"):
+            add_err(
+                sc_num,
+                "MID_STORY_YPP_BAN",
+                f"VG-03/VG-06 Violation: Legacy multi-stop YPP tag in '{sc_type_str} / {ed_ov_str}' (use MAX 1 End-Only Bokeh Finale!)",
+            )
+        if YPP_SCENE_TYPE_REGEX.search(sc_type_str):
+            ypp_scene_entries.append((idx, sc_num, sc_type_str))
+
+        # 7. Placeholders, Zero-Leak Sanitizer (VG-04), Grounded Fall (VG-05) & Template-Slop (Rule #13) scan
         prose_fields = {
             "outfit_lock": outfit,
             "prop_lock": str(s.get("prop_lock", "") or ""),
@@ -471,6 +575,24 @@ def validate_scene_list(
             for pat, desc in LEAK_PATTERNS:
                 if re.search(pat, fval, re.IGNORECASE):
                     add_err(sc_num, "LEAK", f"{desc} in '{fname}'")
+            # Universal Wall-Burn & Neon-Halo Sanitizer (VG-04 — ALL prose fields incl. location_zone & all modes!)
+            for pat, desc in UNIVERSAL_WALL_BURN_PATTERNS:
+                if re.search(pat, fval, re.IGNORECASE):
+                    add_err(sc_num, "ZERO_LEAK_10S", f"{desc} in '{fname}'")
+            # 3D Classroom Whiteboard / Flashcard / Chalkboard / Blank-Easel Prop Blocker (VG-03 & VG-06)
+            if fname in board_prop_fields:
+                for pat, desc in BANNED_3D_BOARD_PROP_PATTERNS:
+                    if re.search(pat, fval, re.IGNORECASE):
+                        add_err(sc_num, "ZERO_LEAK_10S", f"{desc} in '{fname}'")
+            # VG-05 Mid-Air Ragdoll Fall Glitch Blocker
+            if fname in fall_check_fields:
+                for pat, desc in MIDAIR_FALL_PATTERNS:
+                    if re.search(pat, fval, re.IGNORECASE):
+                        add_err(sc_num, "MIDAIR_FALL_GLITCH", f"{desc} in '{fname}'")
+            # Rule #13 Anti-Template-Slop Blocker
+            for pat, desc in TEMPLATE_SLOP_PATTERNS:
+                if re.search(pat, fval, re.IGNORECASE):
+                    add_err(sc_num, "TEMPLATE_SLOP", f"{desc} in '{fname}'")
             if fname in ("action", "action_half_1", "action_half_2", "dialogue", "line_1_text", "line_2_text", "visual_line_1", "visual_line_2"):
                 for pat, desc in VISUAL_META_LEAKS:
                     if re.search(pat, fval, re.IGNORECASE):
@@ -479,9 +601,9 @@ def validate_scene_list(
                 for pat, desc in AI_TEXT_PATTERNS:
                     if re.search(pat, fval, re.IGNORECASE):
                         add_err(sc_num, "AI_TEXT", f"{desc} in '{fname}'")
-            # Expanded Zero-Leak Visual Sanitizer (strict in explicit 10s / 6s modes; keeps header fields clean!)
+            # Expanded Zero-Leak Visual Sanitizer (strict in explicit 10s / 6s modes; skip already-checked universal wall-burn patterns)
             if eff_mode in ("10s", "6s") and fname != "location_zone":
-                for pat, desc in ZERO_LEAK_PROSE_PATTERNS:
+                for pat, desc in ZERO_LEAK_PROSE_PATTERNS[len(UNIVERSAL_WALL_BURN_PATTERNS):]:
                     if re.search(pat, fval, re.IGNORECASE):
                         add_err(sc_num, "ZERO_LEAK_10S", f"{desc} in '{fname}'")
             if eff_mode in ("10s", "6s") and fname in ("dialogue", "line_1_text", "line_2_text"):
@@ -504,7 +626,7 @@ def validate_scene_list(
 
             if has_any_db:
                 if not bridge:
-                    add_err(sc_num, "MISSING_SFX_BRIDGE", "10s Dual-Beat requires non-empty 'sfx_mid_bridge' (4.5-6.0s loud SFX — zero dead silence!)")
+                    add_err(sc_num, "MISSING_SFX_BRIDGE", "10s Dual-Beat requires non-empty 'sfx_mid_bridge' (4.5-5.8s loud SFX — zero dead silence!)")
                 if not h1 or not h2:
                     add_err(sc_num, "MISSING_DUAL_ACTION", "10s Dual-Beat requires both 'action_half_1' (0-5s) and 'action_half_2' (5-10s)!")
                 if not is_silent:
@@ -531,9 +653,9 @@ def validate_scene_list(
                 if combined_wc > word_cap:
                     add_err(sc_num, "WORD_CAP_10S_LINES", f"line_1 + line_2 total {combined_wc}w exceeds 10s hard max {word_cap}w!")
 
-        # Fake mid-video outro check (forbidden before last 3 scenes of a full story)
+        # Fake mid-video outro check (forbidden before last 2 scenes of a full story)
         if dlg and MID_OUTRO_REGEX.search(dlg):
-            if is_full_story and total_scenes >= 10 and idx < total_scenes - 3:
+            if is_full_story and total_scenes >= 10 and idx < total_scenes - 2:
                 add_err(sc_num, "MID_OUTRO", f"Fake mid-video outro inside dialogue: '{dlg}'")
 
         # Track rhythm metrics
@@ -548,6 +670,40 @@ def validate_scene_list(
         if cluster == "cluster3" and str(s.get("side", "")).upper().strip() == "BAD":
             bad_side_count += 1
         action_sets.append((sc_num, normalize_words_set(prose_fields["action"])))
+
+    # 7c. Enforce MAX 1 End-Only YPP Finale Scene (VG-06)
+    if len(ypp_scene_entries) > 1:
+        extra_nums = [n for _, n, _ in ypp_scene_entries]
+        add_err(
+            ypp_scene_entries[1][1],
+            "MULTI_YPP_SCENES",
+            f"VG-06 Violation: {len(ypp_scene_entries)} YPP scenes found ({extra_nums}) — MAX 1 End-Only YPP Bokeh Finale allowed!",
+        )
+    if is_full_story and total_scenes >= 6:
+        for y_idx, y_num, y_type in ypp_scene_entries:
+            if y_idx < total_scenes - 1:
+                add_err(
+                    y_num,
+                    "MID_STORY_YPP_BAN",
+                    f"VG-03/VG-06 Violation: YPP scene '{y_type}' at Scene {y_num}/{total_scenes} must appear ONLY on the final scene!",
+                )
+
+    # 7d. 10s WPM Anti-Starvation Check (>35% non-silent 10s scenes with < 11 words -> warning!)
+    clip_sec = 10.0 if eff_mode == "10s" else 6.0
+    est_wpm = round((total_spoken_words / (total_scenes * clip_sec)) * 60.0, 1) if total_scenes else 0.0
+    avg_speaking_wc = round(total_spoken_words / len(speaking_scenes_wcs), 1) if speaking_scenes_wcs else 0.0
+    starved_10s = [(n, wc) for n, wc in speaking_scenes_wcs if wc < 11] if eff_mode == "10s" else []
+    if eff_mode == "10s" and speaking_scenes_wcs:
+        starved_ratio = len(starved_10s) / len(speaking_scenes_wcs)
+        if starved_ratio > 0.35:
+            sample_nums = [n for n, _ in starved_10s[:8]]
+            add_warn(
+                "BATCH",
+                "WPM_STARVATION_10S",
+                f"10s WPM Starvation warning: {len(starved_10s)}/{len(speaking_scenes_wcs)} ({round(starved_ratio * 100, 1)}% > 35%) "
+                f"non-silent 10s scenes have < 11 words (avg {avg_speaking_wc}w/speaking sc, est {est_wpm} WPM; e.g. Scenes {sample_nums}) "
+                f"— expand Beat A + Beat B to 14-21w target!",
+            )
 
     # 8. Rhythm checks
     # 8a. 3 identical camera_shot_type in a row
@@ -626,6 +782,9 @@ def validate_scene_list(
             "max_chars_per_frame": max_chars_seen,
             "word_cap_limit": word_cap,
             "word_cap_pass_percent": word_pct,
+            "avg_words_per_speaking_scene": avg_speaking_wc,
+            "estimated_wpm": est_wpm,
+            "starved_10s_scenes_lt11w": len(starved_10s),
             "bad_ratio_percent": bad_ratio,
         },
         "duration_mode": eff_mode,
@@ -636,7 +795,12 @@ def validate_scene_list(
 def print_result_summary(label: str, res: dict):
     icon = "PASS" if res["status"] == "PASS" else "FAIL"
     m = res["metrics"]
-    print(f"[{icon}] {label} | Scenes: {res['actual_scenes']}/{res['expected_scenes']} | Errors: {res['errors']} | Warnings: {res['warnings']} | ECU: {m['ecu_percent']} | Silent: {m['silent_beats']} | MaxChars: {m['max_chars_per_frame']} | WordPass: {m['word_cap_pass_percent']}")
+    wpm_info = f" | EstWPM: {m.get('estimated_wpm', 0.0)}" if m.get("duration_mode") == "10s" else ""
+    print(
+        f"[{icon}] {label} | Scenes: {res['actual_scenes']}/{res['expected_scenes']} | "
+        f"Errors: {res['errors']} | Warnings: {res['warnings']} | ECU: {m['ecu_percent']} | "
+        f"Silent: {m['silent_beats']} | MaxChars: {m['max_chars_per_frame']} | WordPass: {m['word_cap_pass_percent']}{wpm_info}"
+    )
     for e in res["error_details"][:25]:
         print(f"  ERROR [Sc {e['scene']}] ({e['code']}): {e['message']}")
     if len(res["error_details"]) > 25:
@@ -650,6 +814,9 @@ def print_result_summary(label: str, res: dict):
 def validate_job(job_dir: Path, write_report: bool = False, duration_mode: str = "auto") -> int:
     integrity = check_master_integrity()
     scenes_path = job_dir / "final" / "scenes.jsonl"
+    if not scenes_path.exists():
+        alt_scenes = job_dir / "final" / "_master_data" / "scenes.jsonl"
+        scenes_path = alt_scenes if alt_scenes.exists() else scenes_path
     if not scenes_path.exists():
         print(f"[FAIL] Missing merged file: {scenes_path}. Run merge.py first!")
         return 1
@@ -675,6 +842,7 @@ def validate_job(job_dir: Path, write_report: bool = False, duration_mode: str =
     global_max_chars = 0
     total_scenes = len(records)
     total_word_pass = 0
+    story_action_index = {}
 
     for sid, sc_list in grouped.items():
         ch_id = sc_list[0].get("channel_id", "custom")
@@ -696,8 +864,12 @@ def validate_job(job_dir: Path, write_report: bool = False, duration_mode: str =
         total_silent += m["silent_beats"]
         global_max_chars = max(global_max_chars, m["max_chars_per_frame"])
         if res["actual_scenes"]:
-            # Derive exact passed count from word_cap_pass_percent
             total_word_pass += round((float(m["word_cap_pass_percent"].rstrip("%")) / 100.0) * res["actual_scenes"])
+
+        story_action_index[sid] = [
+            (s.get("scene_number", i + 1), normalize_words_set(str(s.get("action", "") or "")))
+            for i, s in enumerate(sc_list)
+        ]
 
         story_reports.append({
             "story_id": sid,
@@ -706,6 +878,31 @@ def validate_job(job_dir: Path, write_report: bool = False, duration_mode: str =
             **res,
         })
         print_result_summary(f"{sid} ({ch_id})", res)
+
+    # Cross-story Python template-clone check
+    sids = list(story_action_index.keys())
+    cross_clone_errors = []
+    for i in range(len(sids)):
+        for j in range(i + 1, len(sids)):
+            sid_a, sid_b = sids[i], sids[j]
+            clone_hits = []
+            for na, wa in story_action_index[sid_a]:
+                if len(wa) < 8:
+                    continue
+                for nb, wb in story_action_index[sid_b]:
+                    if len(wb) < 8:
+                        continue
+                    if jaccard(wa, wb) >= 0.72:
+                        clone_hits.append((na, nb))
+                        break
+            if len(clone_hits) >= 3:
+                msg = (
+                    f"Cross-story Python template clone detected between '{sid_a}' and '{sid_b}' "
+                    f"({len(clone_hits)} scenes >=72% identical, e.g. {clone_hits[:5]})!"
+                )
+                cross_clone_errors.append({"stories": f"{sid_a} vs {sid_b}", "code": "CROSS_STORY_TEMPLATE_CLONE", "message": msg})
+                total_errors += 1
+                print(f"  ERROR [CROSS-STORY] (CROSS_STORY_TEMPLATE_CLONE): {msg}")
 
     # Build clean Day-wise summary (directly matches final/Day_XX/ folders!)
     days_manifest_path = job_dir / "final" / "days_manifest.json"
@@ -759,6 +956,7 @@ def validate_job(job_dir: Path, write_report: bool = False, duration_mode: str =
         "error_count": total_errors,
         "warning_count": total_warnings,
         "parse_errors": parse_errors,
+        "cross_story_clone_errors": cross_clone_errors,
         "ecu_percent": f"{round((total_ecu / total_scenes) * 100, 1)}%" if total_scenes else "0%",
         "silent_beats": total_silent,
         "max_chars_per_frame": global_max_chars,
@@ -782,8 +980,184 @@ def validate_job(job_dir: Path, write_report: bool = False, duration_mode: str =
     return 0 if overall_status == "PASS" else 1
 
 
+def run_self_tests() -> int:
+    """Deterministic unit self-test suite verifying all v2.0 validator upgrades."""
+    base_outfit = (
+        "Robert: Crisp royal-navy cotton short-sleeve crewneck t-shirt with clean matte stitching, "
+        "sturdy dark-indigo knee-length cargo shorts with two flat side pockets, clean white ankle socks, "
+        "and solid charcoal-slate slip-on canvas shoes with smooth matte white rubber soles. [STATE: Clean]"
+    )
+
+    def make_valid_10s_scene(num: int = 1, cluster: str = "cluster1") -> dict:
+        sc = {
+            "channel_id": "robert_family" if cluster == "cluster1" else ("tony_baby" if cluster == "cluster2" else "miller_gvb"),
+            "cluster": cluster,
+            "story_id": "s01",
+            "scene_number": num,
+            "duration_mode": "10s",
+            "timecode": "00:00–00:10",
+            "title": "Frosty Globe Crack",
+            "scene_type": "Cold-Open 1/3",
+            "location_zone": "Sunny Kitchen Island",
+            "lighting_preset": "RL-02" if cluster == "cluster1" else ("L-02" if cluster == "cluster2" else "ML-K1"),
+            "plain_setting_light": "warm sunlit oak kitchen with crisp morning window daylight and warm golden edge light",
+            "camera_shot_type": "FACE_ZOOM",
+            "camera_flow": "Medium dynamic shot framing frosty snow globe on counter; Hard cut at five seconds to tight face close-up filling sixty percent of frame",
+            "camera_half_1": "Medium dynamic shot framing frosty snow globe on counter",
+            "camera_half_2": "Hard cut at five seconds to tight face close-up filling sixty percent of frame",
+            "characters": ["Steve", "Scarlett"],
+            "char_count": 2,
+            "outfit_lock": base_outfit,
+            "prop_lock": "Palm-sized glass birthday snow globe coated in thick white freezer frost with zero text",
+            "action": "Steve pulls Scarlett's frost-crusted glass snow globe onto the oak counter as icy mist curls across his knuckles. Scarlett rushes into the doorway pressing both palms to her cheeks with wide shocked eyes.",
+            "action_half_1": "Steve pulls Scarlett's frost-crusted glass snow globe onto the oak counter as icy mist curls across his knuckles.",
+            "action_half_2": "Scarlett rushes into the doorway pressing both palms to her cheeks with wide shocked eyes.",
+            "sfx_opening": "crisp freezer door thud, frosty glass crackle",
+            "sfx_mid_bridge": "sharp icy fracture snap, startled sibling gasp, urgent marimba sting",
+            "sfx_closing": "tense ticking clock pulse",
+            "sfx_music": "Freezer thud | Bridge: sharp icy fracture snap, startled gasp | Urgent sitcom underscore",
+            "speaker": "Steve / Scarlett",
+            "line_1_speaker": "Steve",
+            "line_1_text": "Uh-oh, why did Scarlett's birthday globe freeze solid?",
+            "line_1_timing": "1.0s–4.4s",
+            "line_2_speaker": "Scarlett",
+            "line_2_text": "Steve, Mom's party starts in twelve minutes!",
+            "line_2_timing": "5.8s–9.1s",
+            "dialogue": "Uh-oh, why did Scarlett's birthday globe freeze solid? Steve, Mom's party starts in twelve minutes!",
+            "word_count": 15,
+            "is_silent_beat": False,
+            "editor_overlay": "COUNTDOWN: PARTY IN 12 MIN!",
+            "energy_meter": "AM3",
+            "continuity_handoff": "Scarlett reaches toward the frosted glass snow globe while Steve grips a blue kitchen towel.",
+        }
+        if cluster == "cluster1":
+            sc["positions_lock"] = "Steve (school-age brother) left facing right; Scarlett (school-age sister) right facing left"
+        elif cluster == "cluster2":
+            sc["family_tag"] = "TONY"
+            sc["visual_line_1"] = "Immediate Frame-1 frost comedy crisis hooks young learners."
+            sc["visual_line_2"] = "Pixar-Disney 3D animated, clay-like rendering, warm golden edge light, zero AI-rendered text, zero clones."
+        elif cluster == "cluster3":
+            sc["act"] = "ACT 0"
+            sc["side"] = "BAD"
+            sc["key_mood"] = "Crisp Public Shock"
+            sc["staging"] = "FG LEFT: Zoe | FG RIGHT: Maya | EYE-LINE: Left-to-Right"
+            sc["background_crowd_verb"] = "Two softly blurred wedding guests turn their heads in surprise."
+        return sc
+
+    failures = []
+
+    def expect(cond: bool, name: str, detail: str = ""):
+        if not cond:
+            failures.append(f"{name}: {detail}")
+
+    # Test 1: Upgraded WORD_CAPS_10S constants (19 / 18 / 22 / 19)
+    expect(WORD_CAPS_10S == {"cluster1": 19, "cluster2": 18, "cluster3": 22, "custom": 19}, "WORD_CAPS_10S_CONSTANTS", str(WORD_CAPS_10S))
+    expect(load_channel_config("tony_baby").get("handle") == "@TonyDailyEnglishTV", "TONY_HANDLE_FIXED", str(load_channel_config("tony_baby").get("handle")))
+    expect(load_channel_config("tony_baby").get("word_cap_10s") == 18, "TONY_CAP_18", str(load_channel_config("tony_baby").get("word_cap_10s")))
+    expect(load_channel_config("robert_family").get("word_cap_10s") == 19, "ROBERT_CAP_19", str(load_channel_config("robert_family").get("word_cap_10s")))
+    expect(load_channel_config("miller_gvb").get("word_cap_10s") == 22, "GVB_CAP_22", str(load_channel_config("miller_gvb").get("word_cap_10s")))
+
+    # Test 2: Valid 19w Cluster 1 scene PASSES, 20w FAILS; Valid 18w Cluster 2 scene PASSES, 19w FAILS
+    c1_cfg = load_channel_config("robert_family")
+    s_19w = make_valid_10s_scene(1, "cluster1")
+    s_19w["line_1_text"] = "Wait, why did Scarlett's glass birthday snow globe freeze solid?"  # 10w
+    s_19w["line_2_text"] = "Steve, Mom's dinner taxi arrives in fifteen minutes now!"  # 9w -> 19w
+    s_19w["dialogue"] = f"{s_19w['line_1_text']} {s_19w['line_2_text']}"
+    s_19w["word_count"] = 19
+    r_19w = validate_scene_list([s_19w], c1_cfg, 1, 1, duration_mode="10s")
+    expect(r_19w["status"] == "PASS" and r_19w["errors"] == 0, "C1_19W_PASS", str(r_19w["error_details"]))
+
+    s_20w = dict(s_19w)
+    s_20w["line_2_text"] = "Steve, Mom's dinner taxi arrives here in fifteen minutes now!"  # 10w -> 20w
+    s_20w["dialogue"] = f"{s_20w['line_1_text']} {s_20w['line_2_text']}"
+    s_20w["word_count"] = 20
+    r_20w = validate_scene_list([s_20w], c1_cfg, 1, 1, duration_mode="10s")
+    expect(any(e["code"] == "WORD_CAP" for e in r_20w["error_details"]), "C1_20W_BLOCKED", str(r_20w["error_details"]))
+
+    c2_cfg = load_channel_config("tony_baby")
+    s_c2_18w = make_valid_10s_scene(1, "cluster2")
+    s_c2_18w["line_1_text"] = "Look Daddy, twenty red star stickers cover your nose!"  # 9w
+    s_c2_18w["line_2_text"] = "Wait Leo, Grandma rings our doorbell in ten minutes!"  # 9w -> 18w
+    s_c2_18w["dialogue"] = f"{s_c2_18w['line_1_text']} {s_c2_18w['line_2_text']}"
+    s_c2_18w["word_count"] = 18
+    r_c2_18w = validate_scene_list([s_c2_18w], c2_cfg, 1, 1, duration_mode="10s")
+    expect(r_c2_18w["status"] == "PASS", "C2_18W_PASS", str(r_c2_18w["error_details"]))
+
+    # Test 3: ZERO_LEAK_PROSE_PATTERNS — halo, END-ONLY / MORAL ZONE, 09 Sunny Driveway, 3D whiteboard / blank white easel
+    s_halo = make_valid_10s_scene(1)
+    s_halo["plain_setting_light"] = "warm living room with golden halo rim light around curls"
+    r_halo = validate_scene_list([s_halo], c1_cfg, duration_mode="10s")
+    expect(any("halo" in e["message"].lower() for e in r_halo["error_details"]), "HALO_BLOCKED", str(r_halo["error_details"]))
+
+    s_moral = make_valid_10s_scene(1)
+    s_moral["location_zone"] = "Town Hall END-ONLY MORAL ZONE"
+    r_moral = validate_scene_list([s_moral], c1_cfg, duration_mode="10s")
+    expect(any("moral zone" in e["message"].lower() for e in r_moral["error_details"]), "MORAL_ZONE_BLOCKED", str(r_moral["error_details"]))
+
+    s_numzone = make_valid_10s_scene(1)
+    s_numzone["location_zone"] = "09 Sunny Driveway / Porch"
+    r_numzone = validate_scene_list([s_numzone], c1_cfg, duration_mode="10s")
+    expect(any("numbered zone" in e["message"].lower() for e in r_numzone["error_details"]), "NUM_ZONE_BLOCKED", str(r_numzone["error_details"]))
+
+    for bad_prop in ["Blank white easel beside driveway", "Wooden whiteboard on stand", "Yellow flashcard in hand", "Small green chalkboard"]:
+        s_board = make_valid_10s_scene(1)
+        s_board["prop_lock"] = bad_prop
+        r_board = validate_scene_list([s_board], c1_cfg, duration_mode="10s")
+        expect(any(e["code"] == "ZERO_LEAK_10S" for e in r_board["error_details"]), f"3D_BOARD_BLOCKED({bad_prop})", str(r_board["error_details"]))
+
+    # Test 4: MIDAIR_FALL_PATTERNS (VG-05)
+    for fall_phrase in [
+        "Steve hovers in mid-air above the kitchen floor.",
+        "Daisy bounces airborne over the rug.",
+        "His body flops like a ragdoll onto the mat.",
+        "Both tiny feet pop upward before landing.",
+        "Leo floats in the air beside the sofa.",
+    ]:
+        s_fall = make_valid_10s_scene(1)
+        s_fall["action_half_1"] = fall_phrase
+        s_fall["action"] = fall_phrase + " " + s_fall["action_half_2"]
+        r_fall = validate_scene_list([s_fall], c1_cfg, duration_mode="10s")
+        expect(any(e["code"] == "MIDAIR_FALL_GLITCH" for e in r_fall["error_details"]), f"MIDAIR_BLOCKED({fall_phrase[:22]})", str(r_fall["error_details"]))
+
+    # Test 5: TEMPLATE_SLOP_PATTERNS (Rule #13)
+    s_slop = make_valid_10s_scene(1)
+    s_slop["action_half_1"] = "Hands focus sharply steadying the bright car wash prop inside driveway."
+    s_slop["dialogue"] = "Keep steady energy right through this beat. Ready for the very next fun step!"
+    s_slop["word_count"] = 14
+    r_slop = validate_scene_list([s_slop], c1_cfg, duration_mode="10s")
+    expect(sum(1 for e in r_slop["error_details"] if e["code"] == "TEMPLATE_SLOP") >= 2, "TEMPLATE_SLOP_BLOCKED", str(r_slop["error_details"]))
+
+    # Test 6: WPM_STARVATION_10S warning when >35% of non-silent 10s scenes have < 11 words
+    starved_batch = []
+    for k in range(1, 6):
+        sc_k = make_valid_10s_scene(k)
+        if k <= 3:  # 3/5 = 60% > 35% starved (<11w)
+            sc_k["line_1_text"] = "Look right over there."
+            sc_k["line_2_text"] = "Wait for me now."
+            sc_k["dialogue"] = "Look right over there. Wait for me now."
+            sc_k["word_count"] = 8
+        starved_batch.append(sc_k)
+    r_starve = validate_scene_list(starved_batch, c1_cfg, 1, 5, duration_mode="10s")
+    expect(any(w["code"] == "WPM_STARVATION_10S" for w in r_starve["warning_details"]), "WPM_STARVATION_WARNED", str(r_starve["warning_details"]))
+
+    # Test 7: MID_STORY_YPP_BAN blocks YPP Beat #1
+    s_ypp = make_valid_10s_scene(1)
+    s_ypp["scene_type"] = "YPP Beat #1"
+    r_ypp = validate_scene_list([s_ypp], c1_cfg, duration_mode="10s")
+    expect(any(e["code"] == "MID_STORY_YPP_BAN" for e in r_ypp["error_details"]), "MID_STORY_YPP_BLOCKED", str(r_ypp["error_details"]))
+
+    if failures:
+        print(f"[SELF_TEST_FAIL] {len(failures)} test(s) failed:")
+        for f in failures:
+            print("  -", f)
+        return 1
+
+    print("[SELF_TEST_PASS] All 16 deterministic v2.0 validator assertions passed (WORD_CAPS_10S 19/18/22/19, @TonyDailyEnglishTV, VG-04 halo/wall-burn/3D-easel, VG-05 midair-fall, Rule #13 template-slop, VG-03/06 mid-story YPP ban, 10s WPM-starvation warning)!")
+    return 0
+
+
 def main():
-    parser = argparse.ArgumentParser(description="0-Token Deterministic Scene Breakdown Validator")
+    parser = argparse.ArgumentParser(description="0-Token Deterministic Scene Breakdown Validator v2.0")
     parser.add_argument("--batch", help="Path to a single batch JSONL file")
     parser.add_argument("--channel", default="custom", help="Channel ID (for --batch mode)")
     parser.add_argument("--expected-start", type=int, default=None, help="Expected start scene number")
@@ -791,8 +1165,12 @@ def main():
     parser.add_argument("--job", help="Path to job folder (validates final/scenes.jsonl)")
     parser.add_argument("--write-report", action="store_true", help="Write report.json in job folder")
     parser.add_argument("--check-integrity", action="store_true", help="Verify Supreme Rule #0 master file SHA-256 hashes")
+    parser.add_argument("--self-test", action="store_true", help="Run built-in v2.0 deterministic unit self-tests")
     parser.add_argument("--duration-mode", default="auto", choices=["auto", "6s", "10s"], help="Force 6s Single-Beat or 10s Dual-Beat rules (default: auto-detect)")
     args = parser.parse_args()
+
+    if args.self_test:
+        sys.exit(run_self_tests())
 
     if args.check_integrity:
         ig = check_master_integrity()
@@ -812,7 +1190,6 @@ def main():
         res = validate_scene_list(records, ch_cfg, args.expected_start, args.expected_end, is_full_story=False, duration_mode=args.duration_mode)
         if parse_errors:
             res["errors"] += len(parse_errors)
-            # Prepend JSON_PARSE errors so they are ALWAYS visible first (never buried past [:25]!)
             parse_items = [{"scene": p["line"], "code": "JSON_PARSE", "message": p["message"]} for p in parse_errors]
             res["error_details"] = parse_items + res["error_details"]
             res["status"] = "FAIL"

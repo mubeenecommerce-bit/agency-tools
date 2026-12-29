@@ -15,9 +15,17 @@ description: >-
 Single Source of Truth: **`D:\scene brekadwon sysetm\`**
 
 ## 1. Opening the Studio UI (Always Inside Antigravity!)
-- **Open Collector inline in chat:** call `open_breakdown_studio`
+- **Open Collector + Page 2 (`🔌 MCP Hub & Clone Lab`) inline in chat:** call `open_breakdown_studio`
 - **Open in Side Pane / Sidebar:** call `open_breakdown_pane`
 - **Open Review & QA Dashboard for a job:** call `open_breakdown_review(job_dir="...")`
+
+## 1B. 4-Layer "Never-Stuck" YouTube Research & Channel/Story Adaptation Routing
+Whenever the user pastes a YouTube channel link (`@handle`) or 1–6 video links to clone a channel style, adapt competitor stories into original YPP-safe Slow English stories, or additively upgrade a system:
+1. **Layer 0 (Single Video Quick Context):** Native Gemini URL Context when reviewing 1 single short video link.
+2. **Layer 1 (Primary Fast Paginated Transcripts):** Call `youtube-transcript` MCP (`jkawamoto/mcp-youtube-transcript`) — or built-in `fetch_youtube_4layer` (`yt_4layer_fetch.py`) — first for zero-API-cost paginated timestamped transcripts.
+3. **Layer 2 (Channel Video List & Rate-Limit Backup):** Call `yt-dlp-mcp` (`manshaaazar/yt-dlp-mcp`) — or `fetch_youtube_4layer` — to list a channel's latest 4–6 video URLs and pull manual/auto captions without downloading video MP4s.
+4. **Layer 3 (No-Captions Whisper Failsafe):** If subtitles/captions are disabled, automatically fall back to `youtube-whisper-mcp` (`Eli-xir/youtube-transcript-mcp`) or `fetch_youtube_4layer`'s local `faster-whisper` audio transcription.
+5. **YPP & Supreme Rule #0 Safety:** Never copy competitor IP/names verbatim (always adapt into our locked family cast or a silhouette-distinct custom channel cast via `add_custom_channel`), and NEVER overwrite immutable `channels/_master_systems/*.md` (save upgrades as additive `systems/<variant>.md` with auto-backup).
 
 ## 2. Running a Saved Job (`RUN JOB: ...` or Chat Mode)
 1. Read `D:\scene brekadwon sysetm\AGENTS.md` (Supreme Rule #0 + 8 Ironclad Rules).

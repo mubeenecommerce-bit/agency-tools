@@ -85,14 +85,22 @@ PLUGINS_ROOT = Path.home() / ".gemini" / "config" / "plugins"
 NF_ROOT = Path(r"D:\Niche_Factory_Studio") if Path("D:\\").exists() else (Path.home() / "Niche_Factory_Studio")
 VE_ROOT = Path(r"D:\Video_Editor_Studio") if Path("D:\\").exists() else (Path.home() / "Video_Editor_Studio")
 SE_ROOT = Path(r"D:\scene brekadwon sysetm") if Path("D:\\").exists() else (Path.home() / "scene brekadwon sysetm")
+CODE_STUDIO_ROOT = Path(r"D:\Code_Video_Studio_OS") if Path("D:\\").exists() else (Path.home() / "Code_Video_Studio_OS")
+GWS_TOKEN_PATH = Path.home() / ".gemini" / "google_workspace_persistent" / "token.json"
+GWS_SCOPES = [
+    "https://www.googleapis.com/auth/drive",
+    "https://www.googleapis.com/auth/spreadsheets",
+    "https://www.googleapis.com/auth/documents",
+]
 
 SYSTEM_SUBDIRS = {
     "niche_factory": "01_Niche_Factory_OS",
     "faceless_editor": "02A_Faceless_Editor_OS",
     "slow_english_editor": "02B_Slow_English_Editor_OS",
-    "video_editor": "02_Video_Editor_OS",
     "slow_english": "03_Slow_English_Breakdown_OS",
     "yt_growth": "04_YT_Growth_Strategist_OS",
+    "slow_english_prompting": "05_Slow_English_Prompting_OS",
+    "code_niche_studio": "06_Code_Niche_Clone_Studio_OS",
 }
 
 TEXT_EXTS = {".md", ".txt", ".json", ".py", ".bat", ".js", ".css", ".html", ".svg"}
@@ -108,6 +116,9 @@ FORBIDDEN_PARTS = {
     "Music_Faceless", "SFX", "Video_Editor_Studio_Exports", "Video_Editor_Assets",
     "test_2min", "config", "jobs", "gui_data", "memory", "final", "batches",
     "data", "exports", "imports", "reports", "vault", "video_cache", "snapshots",
+    "system_upgrade_v2", "chromium_runtime", "ffmpeg_bin", "projects", "assets_bank",
+    "github_repos", "drive_kits", "prompting_backups", "visual_audits_html",
+    "smoke_test", "motion_cache_prerendered",
 }
 FORBIDDEN_NAMES = {
     ".env", "active_job.json", "completed_history.json", "editor_config.json",
@@ -211,22 +222,113 @@ def _load_user_profile() -> dict:
     return {}
 
 
+def _get_persistent_google_creds():
+    """Load & auto-refresh global persistent Google Workspace OAuth credentials (token.json)."""
+    if not GWS_TOKEN_PATH.is_file():
+        return None
+    try:
+        from google.auth.transport.requests import Request
+        from google.oauth2.credentials import Credentials
+
+        creds = Credentials.from_authorized_user_file(str(GWS_TOKEN_PATH), GWS_SCOPES)
+        if creds and creds.expired and creds.refresh_token:
+            creds.refresh(Request())
+            tmp = GWS_TOKEN_PATH.with_suffix(".json.tmp")
+            tmp.write_text(creds.to_json(), encoding="utf-8")
+            tmp.replace(GWS_TOKEN_PATH)
+        if creds and creds.valid:
+            return creds
+    except Exception:
+        return None
+    return None
+
+
+def _drive_upload_or_update(local_path: Path, parent_id: str = "", file_id: str = "", remote_name: str = "") -> tuple[bool, str, str]:
+    """Upload or update in-place via Persistent Drive API v3 (CLI fallback if token.json missing).
+    Returns: (ok, file_id, message)
+    """
+    creds = _get_persistent_google_creds()
+    if creds is not None:
+        try:
+            from googleapiclient.discovery import build
+            from googleapiclient.http import MediaFileUpload
+
+            svc = build("drive", "v3", credentials=creds, cache_discovery=False)
+            mime = "application/zip" if local_path.suffix.lower() == ".zip" else "application/json"
+            media = MediaFileUpload(str(local_path), mimetype=mime, resumable=True)
+            if file_id:
+                res = svc.files().update(fileId=file_id, media_body=media, fields="id,name,size").execute()
+                return True, str(res.get("id", file_id)), f"updated {res.get('name', local_path.name)}"
+            body: dict = {"name": remote_name or local_path.name}
+            if parent_id:
+                body["parents"] = [parent_id]
+            res = svc.files().create(body=body, media_body=media, fields="id,name,size").execute()
+            new_id = str(res.get("id", ""))
+            return True, new_id, f"uploaded {res.get('name', local_path.name)} (ID: {new_id})"
+        except Exception as exc:
+            return False, file_id, str(exc)[:300]
+
+    # CLI fallback
+    if not shutil.which("gdrive"):
+        return False, file_id, "Neither persistent token.json nor gdrive CLI available"
+    if file_id:
+        ok, out = _run_cli_retry(["gdrive", "mutate", "update", file_id, str(local_path)])
+        return ok, file_id, out
+    ok, out = _run_cli_retry(["gdrive", "mutate", "upload", str(local_path), "--parent", parent_id])
+    m = re.search(r"ID:\s*([A-Za-z0-9_\-]+)", out)
+    return ok, (m.group(1) if m else ""), out
+
+
+def _sheets_batch_update(spreadsheet_id: str, requests: list[dict]) -> tuple[bool, str]:
+    """Execute Sheets batchUpdate via Persistent Sheets API v4 (CLI fallback if token.json missing)."""
+    creds = _get_persistent_google_creds()
+    if creds is not None:
+        try:
+            from googleapiclient.discovery import build
+
+            svc = build("sheets", "v4", credentials=creds, cache_discovery=False)
+            svc.spreadsheets().batchUpdate(spreadsheetId=spreadsheet_id, body={"requests": requests}).execute()
+            return True, "sheets_api_v4_ok"
+        except Exception as exc:
+            return False, str(exc)[:300]
+    if not shutil.which("gsheets"):
+        return False, "Neither persistent token.json nor gsheets CLI available"
+    tmp_f = Path(tempfile.gettempdir()) / "agency_sheet_sync.json"
+    tmp_f.write_text(json.dumps({"requests": requests}), encoding="utf-8")
+    return _run_cli_retry(["gsheets", "mutate", "raw-batch", spreadsheet_id, "-f", str(tmp_f)], retries=3, delay=5)
+
+
 def detect_identities() -> dict:
-    """Detect Google Drive status/email, Google Sheets status, GitHub login, and PC hostname."""
+    """Detect Google Drive/Sheets status via persistent OAuth first (CLI fallback), GitHub login, and PC hostname."""
     prof = _load_user_profile()
     drive_ok = False
     sheets_ok = False
     gh_user = ""
     detected_email = os.getenv("AGY_ACCOUNT") or prof.get("email") or ""
 
-    if shutil.which("gdrive"):
+    creds = _get_persistent_google_creds()
+    if creds is not None:
+        try:
+            from googleapiclient.discovery import build
+
+            drv = build("drive", "v3", credentials=creds, cache_discovery=False)
+            about = drv.about().get(fields="user(emailAddress)").execute()
+            drive_ok = True
+            sheets_ok = True
+            oauth_email = ((about.get("user") or {}).get("emailAddress") or "").strip()
+            if oauth_email:
+                detected_email = oauth_email
+        except Exception:
+            pass
+
+    if not drive_ok and shutil.which("gdrive"):
         ok, out = _run_cli_retry(["gdrive", "readonly", "quota"], retries=2, delay=4)
         drive_ok = ok
         if ok and not detected_email:
             em_m = EMAIL_RE.search(out)
             if em_m:
                 detected_email = em_m.group(0)
-    if shutil.which("gsheets"):
+    if not sheets_ok and shutil.which("gsheets"):
         cfg = _load_cfg()
         if cfg.get("sheet_id"):
             ok, _ = _run_cli_retry(["gsheets", "readonly", "list-sheets", cfg["sheet_id"]], retries=2, delay=4)
@@ -246,6 +348,7 @@ def detect_identities() -> dict:
     return {
         "drive_signed_in": drive_ok,
         "sheets_signed_in": sheets_ok,
+        "auth_mode": "persistent_oauth" if creds is not None and drive_ok else "cli",
         "github_user": gh_user,
         "user_email": detected_email or "unknown@needs-profile",
         "pc_hostname": socket.gethostname(),
@@ -374,32 +477,9 @@ def stage_unified_repo() -> dict:
         for sdir in ("gui", "assets", "rules", "skills", "channel_systems", "overlays_slow_english", "database", "scripts"):
             counts["slow_english_editor"] += _copy_clean_tree(see_plugin / sdir, see_dst / "plugins" / "slow-english-video-editor" / sdir)
 
-    # 2. Legacy Video Editor OS (retained only if present before archival)
-    ve_dst = REPO_DIR / "02_Video_Editor_OS"
-    ve_plugin = PLUGINS_ROOT / "video-editor-studio"
-    if ve_plugin.is_dir():
-        for fname in ("plugin.json", "mcp_config.json", "requirements.txt", "INSTALL_SYSTEM.bat", "OPEN_VIDEO_EDITOR.bat", "studio_gui.py", "README_ROMAN_URDU_GUIDE.md", "COMMANDS.txt"):
-            fp = ve_plugin / fname
-            if fp.is_file():
-                _copy_sanitized(fp, ve_dst / "plugins" / "video-editor-studio" / fname)
-                counts["video_editor"] += 1
-        for sdir in ("gui", "assets", "rules", "skills", "agents", "guides", "channel_systems", "motion_templates", "scripts"):
-            counts["video_editor"] += _copy_clean_tree(ve_plugin / sdir, ve_dst / "plugins" / "video-editor-studio" / sdir)
-        if (ve_plugin / "channels").is_dir():
-            for src in sorted((ve_plugin / "channels").rglob("*")):
-                if src.is_file() and src.name.lower() in ("style.md", "lessons.md"):
-                    _copy_sanitized(src, ve_dst / "plugins" / "video-editor-studio" / src.relative_to(ve_plugin))
-                    counts["video_editor"] += 1
-    if (VE_ROOT / "github_sync_repo" / "TEAM_SETUP.bat").is_file():
-        _copy_sanitized(VE_ROOT / "github_sync_repo" / "TEAM_SETUP.bat", ve_dst / "TEAM_SETUP.bat")
-        counts["video_editor"] += 1
-    if (VE_ROOT / "scripts" / "auto_sync.py").is_file():
-        _copy_sanitized(VE_ROOT / "scripts" / "auto_sync.py", ve_dst / "scripts" / "auto_sync.py")
-        counts["video_editor"] += 1
-
-    # 3. Slow English Scene Breakdown OS
+    # 3. Slow English Scene Breakdown OS (exclude runtime + forensic audit folders)
     se_dst = REPO_DIR / "03_Slow_English_Breakdown_OS"
-    counts["slow_english"] += _copy_clean_tree(SE_ROOT, se_dst / "studio", skip_root_dirs=("jobs", "gui_data", "memory"))
+    counts["slow_english"] += _copy_clean_tree(SE_ROOT, se_dst / "studio", skip_root_dirs=("jobs", "gui_data", "memory", "system_upgrade_v2"))
     counts["slow_english"] += _copy_clean_tree(PLUGINS_ROOT / "scene-breakdown-studio", se_dst / "plugins" / "scene-breakdown-studio")
 
     # 4. YT Growth Strategist OS (System Brain ONLY — zero .env/data/exports/memory/reports/vault!)
@@ -412,6 +492,58 @@ def stage_unified_repo() -> dict:
             counts["yt_growth"] += 1
     for sdir in ("agents", "assets", "gui", "rules", "scripts", "skills"):
         counts["yt_growth"] += _copy_clean_tree(yt_plugin / sdir, yt_dst / "plugins" / "yt-agency-intelligence" / sdir)
+
+    # 5. Slow English Prompting Maker OS v5.0 (Pure-White Zero-Counting + Progress Report)
+    sep_dst = REPO_DIR / "05_Slow_English_Prompting_OS"
+    counts["slow_english_prompting"] += _copy_clean_tree(
+        PLUGINS_ROOT / "prompting-maker-system",
+        sep_dst / "plugins" / "prompting-maker-system",
+        skip_root_dirs=("workspace", "prompting_backups", "backups"),
+    )
+    counts["slow_english_prompting"] += _copy_clean_tree(
+        PLUGINS_ROOT / "progress-report",
+        sep_dst / "plugins" / "progress-report",
+    )
+
+    # 6. Coding Niches Clone & Pure-Code Video Studio OS v14.0 (System Brain ONLY — zero binaries/media!)
+    cn_dst = REPO_DIR / "06_Code_Niche_Clone_Studio_OS"
+    counts["code_niche_studio"] += _copy_clean_tree(
+        PLUGINS_ROOT / "code-niche-clone-studio",
+        cn_dst / "plugins" / "code-niche-clone-studio",
+    )
+    if CODE_STUDIO_ROOT.is_dir():
+        top_skill = CODE_STUDIO_ROOT / "SKILL_12_PURE_CODE_VIDEO_MAKER_OS_v11.md"
+        if top_skill.is_file():
+            _copy_sanitized(top_skill, cn_dst / "studio" / top_skill.name)
+            counts["code_niche_studio"] += 1
+        for sdir in ("director_studio", "gui", "knowledge_base", "scripts", "style_packs"):
+            counts["code_niche_studio"] += _copy_clean_tree(CODE_STUDIO_ROOT / sdir, cn_dst / "studio" / sdir)
+        for vfile in ("VAULT_INDEX.json", "SKILL_AUDIT_REPORT.md", "code_mcps_status.json"):
+            vf = CODE_STUDIO_ROOT / "skills_vault" / vfile
+            if vf.is_file():
+                dst_vf = cn_dst / "studio" / "skills_vault" / vfile
+                _copy_sanitized(vf, dst_vf)
+                if vfile == "code_mcps_status.json":
+                    try:
+                        mc_obj = json.loads(dst_vf.read_text(encoding="utf-8"))
+                        if isinstance(mc_obj.get("active_mcps"), list):
+                            mc_obj["active_mcps"] = [m for m in mc_obj["active_mcps"] if "jarvis" not in str(m).lower()]
+                        dst_vf.write_text(json.dumps(mc_obj, indent=2), encoding="utf-8", newline="\n")
+                    except Exception:
+                        pass
+                counts["code_niche_studio"] += 1
+        fv_dst = cn_dst / "studio" / "scripts" / "finalize_vault.py"
+        if fv_dst.is_file():
+            fv_lines = [ln for ln in fv_dst.read_text(encoding="utf-8").splitlines() if "jarvis" not in ln.lower()]
+            fv_dst.write_text("\n".join(fv_lines) + "\n", encoding="utf-8", newline="\n")
+        counts["code_niche_studio"] += _copy_clean_tree(
+            CODE_STUDIO_ROOT / "skills_vault" / "curated_skills",
+            cn_dst / "studio" / "skills_vault" / "curated_skills",
+        )
+        cat_f = CODE_STUDIO_ROOT / "templates_100" / "CATALOG_100_TEMPLATES.json"
+        if cat_f.is_file():
+            _copy_sanitized(cat_f, cn_dst / "studio" / "templates_100" / cat_f.name)
+            counts["code_niche_studio"] += 1
 
     # 5. Shared unified sync script + Cloud-GPU Pre-Flight Shield + Agency 3-Layer Sync Shield plugin
     for shared_py in ("agency_sync.py", "preflight_cloud_gpu_gate.py", "cloud_first_render_router.py", "laptop_light_shield.py"):
@@ -502,21 +634,16 @@ def build_latest_zip(system_key: str) -> Path | None:
 def _upload_bootstrap_config(cfg: dict) -> dict:
     """Keep private ID-only bootstrap config (NO passwords/tokens!) synced to Drive `00_BOOTSTRAP_CONFIG`."""
     bfolder = cfg.get("drive_bootstrap_config_folder_id", "")
-    if not bfolder or not shutil.which("gdrive"):
-        return {"ok": False, "reason": "bootstrap folder or gdrive missing"}
+    if not bfolder:
+        return {"ok": False, "reason": "bootstrap folder missing"}
     fid = cfg.get("drive_bootstrap_config_file_id", "")
-    if fid:
-        ok, out = _run_cli_retry(["gdrive", "mutate", "update", fid, str(CONFIG_PATH)])
-        return {"ok": ok, "file_id": fid, "out": out}
-    ok, out = _run_cli_retry(["gdrive", "mutate", "upload", str(CONFIG_PATH), "--parent", bfolder])
-    m = re.search(r"ID:\s*([A-Za-z0-9_\-]+)", out)
-    if ok and m:
-        cfg["drive_bootstrap_config_file_id"] = m.group(1)
+    ok, res_id, msg = _drive_upload_or_update(CONFIG_PATH, parent_id=bfolder, file_id=fid)
+    if ok and not fid and res_id:
+        cfg["drive_bootstrap_config_file_id"] = res_id
         CONFIG_PATH.write_text(json.dumps(cfg, indent=2), encoding="utf-8")
-        # Update content once more so the file itself contains its own ID
-        _run_cli_retry(["gdrive", "mutate", "update", m.group(1), str(CONFIG_PATH)])
-        return {"ok": True, "file_id": m.group(1), "new": True}
-    return {"ok": False, "out": out}
+        _drive_upload_or_update(CONFIG_PATH, parent_id=bfolder, file_id=res_id)
+        return {"ok": True, "file_id": res_id, "new": True}
+    return {"ok": ok, "file_id": res_id, "out": msg}
 
 
 def append_audit_log_sheet(
@@ -531,8 +658,8 @@ def append_audit_log_sheet(
     gh_status: str,
     drive_status: str,
 ) -> tuple[bool, str]:
-    if not shutil.which("gsheets") or not cfg.get("sheet_id"):
-        return False, "gsheets not available"
+    if not cfg.get("sheet_id"):
+        return False, "sheet_id not configured"
     now_utc = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d %H:%M:%S UTC")
     today = datetime.date.today().isoformat()
     log_id = f"LOG_{datetime.datetime.now().strftime('%Y%m%d_%H%M%S')}"
@@ -542,18 +669,14 @@ def append_audit_log_sheet(
         socket.gethostname(), action, changed_files[:400], summary[:400],
         gh_status[:120], drive_status[:120], "LOGGED_OK",
     ]
-    req = {
-        "requests": [{
-            "appendCells": {
-                "sheetId": tab_id,
-                "rows": [{"values": [{"userEnteredValue": {"stringValue": str(v)}} for v in row_vals]}],
-                "fields": "userEnteredValue",
-            }
-        }]
-    }
-    tf = Path(tempfile.gettempdir()) / "agency_audit_append.json"
-    tf.write_text(json.dumps(req), encoding="utf-8")
-    return _run_cli_retry(["gsheets", "mutate", "raw-batch", cfg["sheet_id"], "-f", str(tf)], retries=3, delay=5)
+    reqs = [{
+        "appendCells": {
+            "sheetId": tab_id,
+            "rows": [{"values": [{"userEnteredValue": {"stringValue": str(v)}} for v in row_vals]}],
+            "fields": "userEnteredValue",
+        }
+    }]
+    return _sheets_batch_update(cfg["sheet_id"], reqs)
 
 
 def sync_drive_and_sheet(
@@ -569,48 +692,44 @@ def sync_drive_and_sheet(
     cfg = _load_cfg()
     result = {"drive_updated": [], "drive_errors": [], "sheet_updated": False, "audit_logged": False, "sheet_error": ""}
 
-    if shutil.which("gdrive"):
-        for sk in system_keys:
-            info = (cfg.get("drive_latest_zips") or {}).get(sk)
-            if not info:
-                continue
-            zip_p = build_latest_zip(sk)
-            if not (zip_p and zip_p.is_file()):
-                continue
-            if inbox_fallback and cfg.get("drive_team_inbox_folder_id"):
-                slug = re.sub(r"[^A-Za-z0-9]+", "_", user_email.split("@")[0])[:16] or "team"
-                ts = datetime.datetime.now().strftime("%Y%m%d_%H%M%S")
-                inbox_name = Path(tempfile.gettempdir()) / f"{sk}_UPDATE_{slug}_{ts}.zip"
-                shutil.copy2(zip_p, inbox_name)
-                ok, out = _run_cli_retry(["gdrive", "mutate", "upload", str(inbox_name), "--parent", cfg["drive_team_inbox_folder_id"]])
-                if ok:
-                    result["drive_updated"].append(f"INBOX:{inbox_name.name}")
-                else:
-                    result["drive_errors"].append(f"INBOX:{sk}: {out}")
-                inbox_name.unlink(missing_ok=True)
+    for sk in system_keys:
+        info = (cfg.get("drive_latest_zips") or {}).get(sk)
+        if not info:
+            continue
+        zip_p = build_latest_zip(sk)
+        if not (zip_p and zip_p.is_file()):
+            continue
+        if inbox_fallback and cfg.get("drive_team_inbox_folder_id"):
+            slug = re.sub(r"[^A-Za-z0-9]+", "_", user_email.split("@")[0])[:16] or "team"
+            ts = datetime.datetime.now().strftime("%Y%m%d_%H%M%S")
+            inbox_name = Path(tempfile.gettempdir()) / f"{sk}_UPDATE_{slug}_{ts}.zip"
+            shutil.copy2(zip_p, inbox_name)
+            ok, _, out = _drive_upload_or_update(inbox_name, parent_id=cfg["drive_team_inbox_folder_id"])
+            if ok:
+                result["drive_updated"].append(f"INBOX:{inbox_name.name}")
             else:
-                fid = info.get("file_id", "")
-                if fid:
-                    ok, out = _run_cli_retry(["gdrive", "mutate", "update", fid, str(zip_p)])
-                    if ok:
-                        result["drive_updated"].append(f"{info['filename']} ({fid})")
-                    else:
-                        result["drive_errors"].append(f"{info['filename']}: {out}")
-                elif cfg.get("drive_sharing_latest_folder_id"):
-                    ok, out = _run_cli_retry(["gdrive", "mutate", "upload", str(zip_p), "--parent", cfg["drive_sharing_latest_folder_id"]])
-                    m = re.search(r"ID:\s*([A-Za-z0-9_\-]+)", out)
-                    if ok and m:
-                        cfg["drive_latest_zips"][sk]["file_id"] = m.group(1)
-                        CONFIG_PATH.write_text(json.dumps(cfg, indent=2), encoding="utf-8")
-                        _upload_bootstrap_config(cfg)
-                        result["drive_updated"].append(f"{info['filename']} (NEW ID: {m.group(1)})")
-                    else:
-                        result["drive_errors"].append(f"{info['filename']}: {out}")
-            time.sleep(2)
-    else:
-        result["drive_errors"].append("gdrive CLI not signed in on this PC")
+                result["drive_errors"].append(f"INBOX:{sk}: {out}")
+            inbox_name.unlink(missing_ok=True)
+        else:
+            fid = info.get("file_id", "")
+            if fid:
+                ok, _, out = _drive_upload_or_update(zip_p, parent_id=cfg.get("drive_sharing_latest_folder_id", ""), file_id=fid)
+                if ok:
+                    result["drive_updated"].append(f"{info['filename']} ({fid})")
+                else:
+                    result["drive_errors"].append(f"{info['filename']}: {out}")
+            elif cfg.get("drive_sharing_latest_folder_id"):
+                ok, new_id, out = _drive_upload_or_update(zip_p, parent_id=cfg["drive_sharing_latest_folder_id"], remote_name=info["filename"])
+                if ok and new_id:
+                    cfg["drive_latest_zips"][sk]["file_id"] = new_id
+                    CONFIG_PATH.write_text(json.dumps(cfg, indent=2), encoding="utf-8")
+                    _upload_bootstrap_config(cfg)
+                    result["drive_updated"].append(f"{info['filename']} (NEW ID: {new_id})")
+                else:
+                    result["drive_errors"].append(f"{info['filename']}: {out}")
+        time.sleep(1)
 
-    if shutil.which("gsheets") and cfg.get("sheet_id"):
+    if cfg.get("sheet_id"):
         today = datetime.date.today().isoformat()
         reqs = []
         if not inbox_fallback:
@@ -618,8 +737,9 @@ def sync_drive_and_sheet(
                 info = (cfg.get("drive_latest_zips") or {}).get(sk)
                 if not info:
                     continue
-                sys_ver = ver_obj.get("systems", {}).get(sk, {}).get("version", ver_obj.get("current_version", ""))
+                sys_ver = info.get("active_version") or ver_obj.get("systems", {}).get(sk, {}).get("version", ver_obj.get("current_version", ""))
                 ri = int(info["sheet_row_index"])
+                status_lbl = info.get("status_label") or "Active"
                 reqs.append({
                     "updateCells": {
                         "range": {"sheetId": int(cfg.get("sheet_hub_tab_id", 6)), "startRowIndex": ri, "endRowIndex": ri + 1, "startColumnIndex": 0, "endColumnIndex": 13},
@@ -629,15 +749,15 @@ def sync_drive_and_sheet(
                             {"userEnteredValue": {"stringValue": info["system_name"]}},
                             {"userEnteredValue": {"stringValue": info["system_type"]}},
                             {"userEnteredValue": {"stringValue": sys_ver}},
-                            {"userEnteredValue": {"stringValue": "3-Layer Auto-Sync (Sign-In + GitHub + Drive + Audit Log)"}},
-                            {"userEnteredValue": {"stringValue": cfg["repo_url"]}},
+                            {"userEnteredValue": {"stringValue": "3-Layer Auto-Sync (Persistent OAuth + GitHub + Drive + Audit Log)"}},
+                            {"userEnteredValue": {"stringValue": f"{cfg['repo_url']}/tree/main/{SYSTEM_SUBDIRS.get(sk, '')}"}},
                             {"userEnteredValue": {"stringValue": f"https://drive.google.com/drive/folders/{cfg['drive_root_folder_id']}"}},
                             {"userEnteredValue": {"stringValue": f"https://drive.google.com/drive/folders/{cfg['drive_sharing_latest_folder_id']}"}},
                             {"userEnteredValue": {"stringValue": info["local_pc_label"]}},
                             {"userEnteredValue": {"stringValue": info["excluded_label"]}},
                             {"userEnteredValue": {"stringValue": f"{author} ({user_email})"}},
                             {"userEnteredValue": {"stringValue": today}},
-                            {"userEnteredValue": {"stringValue": "Active"}},
+                            {"userEnteredValue": {"stringValue": status_lbl}},
                         ]}],
                     }
                 })
@@ -655,9 +775,7 @@ def sync_drive_and_sheet(
                 "fields": "userEnteredValue",
             }
         })
-        tmp_f = Path(tempfile.gettempdir()) / "agency_sheet_sync.json"
-        tmp_f.write_text(json.dumps({"requests": reqs}), encoding="utf-8")
-        ok, out = _run_cli_retry(["gsheets", "mutate", "raw-batch", cfg["sheet_id"], "-f", str(tmp_f)], retries=3, delay=5)
+        ok, out = _sheets_batch_update(cfg["sheet_id"], reqs)
         result["sheet_updated"] = ok
         if not ok:
             result["sheet_error"] = out
@@ -673,7 +791,7 @@ def sync_drive_and_sheet(
         if not a_ok:
             result["sheet_error"] += f" | audit: {a_out}"
     else:
-        result["sheet_error"] = "gsheets CLI not signed in on this PC"
+        result["sheet_error"] = "sheet_id not configured"
 
     return result
 
@@ -690,6 +808,10 @@ def push_update(system_target: str, version: str, summary: str, author: str = ""
     if git_exe and (REPO_DIR / ".git").exists():
         rem = subprocess.run([git_exe, "-C", str(REPO_DIR), "remote"], capture_output=True, text=True)
         if "origin" in (rem.stdout or ""):
+            st_p = subprocess.run([git_exe, "-C", str(REPO_DIR), "status", "--porcelain"], capture_output=True, text=True)
+            if st_p.stdout.strip():
+                subprocess.run([git_exe, "-C", str(REPO_DIR), "reset", "--hard", "HEAD"], capture_output=True, text=True)
+                subprocess.run([git_exe, "-C", str(REPO_DIR), "clean", "-fd"], capture_output=True, text=True)
             rb = subprocess.run([git_exe, "-C", str(REPO_DIR), "pull", "--rebase", "origin", "main"], capture_output=True, text=True)
             rebase_msg = "rebased OK" if rb.returncode == 0 else (rb.stderr or rb.stdout).strip()[:200]
 
@@ -804,6 +926,12 @@ def _apply_zip_bytes(data: bytes, target_filter: str = "") -> int:
                 dest = SE_ROOT / rel[len("03_Slow_English_Breakdown_OS/studio/"):]
             elif rel.startswith("04_YT_Growth_Strategist_OS/plugins/"):
                 dest = PLUGINS_ROOT / rel[len("04_YT_Growth_Strategist_OS/plugins/"):]
+            elif rel.startswith("05_Slow_English_Prompting_OS/plugins/"):
+                dest = PLUGINS_ROOT / rel[len("05_Slow_English_Prompting_OS/plugins/"):]
+            elif rel.startswith("06_Code_Niche_Clone_Studio_OS/plugins/"):
+                dest = PLUGINS_ROOT / rel[len("06_Code_Niche_Clone_Studio_OS/plugins/"):]
+            elif rel.startswith("06_Code_Niche_Clone_Studio_OS/studio/"):
+                dest = CODE_STUDIO_ROOT / rel[len("06_Code_Niche_Clone_Studio_OS/studio/"):]
             elif rel.startswith("00_SHARED_SYNC/plugins/"):
                 dest = PLUGINS_ROOT / rel[len("00_SHARED_SYNC/plugins/"):]
             elif rel == "00_SHARED_SYNC/agency_sync.py":
@@ -852,6 +980,12 @@ def _apply_remote_zip(zip_url: str, remote_mf: dict[str, str], local_mf: dict[st
                 dest = SE_ROOT / rel[len("03_Slow_English_Breakdown_OS/studio/"):]
             elif rel.startswith("04_YT_Growth_Strategist_OS/plugins/"):
                 dest = PLUGINS_ROOT / rel[len("04_YT_Growth_Strategist_OS/plugins/"):]
+            elif rel.startswith("05_Slow_English_Prompting_OS/plugins/"):
+                dest = PLUGINS_ROOT / rel[len("05_Slow_English_Prompting_OS/plugins/"):]
+            elif rel.startswith("06_Code_Niche_Clone_Studio_OS/plugins/"):
+                dest = PLUGINS_ROOT / rel[len("06_Code_Niche_Clone_Studio_OS/plugins/"):]
+            elif rel.startswith("06_Code_Niche_Clone_Studio_OS/studio/"):
+                dest = CODE_STUDIO_ROOT / rel[len("06_Code_Niche_Clone_Studio_OS/studio/"):]
             elif rel.startswith("00_SHARED_SYNC/plugins/"):
                 dest = PLUGINS_ROOT / rel[len("00_SHARED_SYNC/plugins/"):]
             elif rel == "00_SHARED_SYNC/agency_sync.py":
@@ -908,15 +1042,26 @@ def sync_team_inbox_updates(cfg: dict, system_filter: str = "") -> list[dict]:
 def read_sheet_recent_changes(cfg: dict, system_key: str = "video_editor", limit: int = 5) -> list[dict]:
     """Read latest team changes for `system_key` from `AGENCY_MASTER_PILLAR_SHEET` -> `07_Team_Change_Audit_Log`!"""
     sid = cfg.get("sheet_id", "")
-    if not sid or not shutil.which("gsheets"):
+    if not sid:
         return []
-    ok, out = _run_cli_retry(["gsheets", "readonly", "read", sid, "07_Team_Change_Audit_Log!A1:N200", "--json"], retries=2, delay=4)
-    if not ok or not out.strip():
-        return []
-    try:
-        rows = json.loads(out)
-    except Exception:
-        return []
+    rows = None
+    creds = _get_persistent_google_creds()
+    if creds is not None:
+        try:
+            from googleapiclient.discovery import build
+
+            svc = build("sheets", "v4", credentials=creds, cache_discovery=False)
+            resp = svc.spreadsheets().values().get(spreadsheetId=sid, range="07_Team_Change_Audit_Log!A1:N200").execute()
+            rows = resp.get("values", [])
+        except Exception:
+            rows = None
+    if rows is None and shutil.which("gsheets"):
+        ok, out = _run_cli_retry(["gsheets", "readonly", "read", sid, "07_Team_Change_Audit_Log!A1:N200", "--json"], retries=2, delay=4)
+        if ok and out.strip():
+            try:
+                rows = json.loads(out)
+            except Exception:
+                rows = None
     if not isinstance(rows, list) or len(rows) < 2:
         return []
     hdr = rows[0]

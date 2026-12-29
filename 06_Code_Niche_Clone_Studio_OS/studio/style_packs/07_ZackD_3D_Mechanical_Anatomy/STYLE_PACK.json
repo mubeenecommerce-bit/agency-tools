@@ -1,0 +1,29 @@
+{
+  "id": "07_ZackD_3D_Mechanical_Anatomy",
+  "title": "3D Mechanical & Anatomy X-Ray Cutaway",
+  "engine": "Three.js + SVG X-Ray Cutaways",
+  "benchmark": "Auto X-Ray (CH_010) & Science (CH_014)",
+  "zero_blender": true,
+  "palette_2plus1": {
+    "bg": "#07131D",
+    "p1": "#38BDF8",
+    "p2": "#0F2940",
+    "accent": "#EF4444",
+    "ink": "#040B11",
+    "shadow": "#0F172A"
+  },
+  "recommended_templates": [
+    "T031",
+    "T032",
+    "T033",
+    "T034",
+    "T040",
+    "T041",
+    "T042",
+    "T043",
+    "T061",
+    "T100"
+  ],
+  "requires_2min_pro_proof": true,
+  "director_mode_supported": true
+}

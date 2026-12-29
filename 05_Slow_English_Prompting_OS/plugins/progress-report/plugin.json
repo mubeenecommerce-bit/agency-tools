@@ -1,0 +1,11 @@
+{
+  "name": "progress-report",
+  "displayName": "Progress Report",
+  "version": "1.0.0",
+  "description": "Live Multi-Chat Production Monitor & Completed History Dashboard for Prompting Maker System: tracks running chats, done vs remaining scenes, finished clickable outputs (.txt/.docx/.md), and errors.",
+  "suggestedPrompts": [
+    "Open Progress Report dashboard in chat",
+    "Show all currently running Prompting Maker chats and remaining scenes",
+    "Show completed Prompting Maker runs and open output folder"
+  ]
+}

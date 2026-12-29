@@ -16,7 +16,9 @@ Bridge `faceless-editor-studio` directly into `D:\Code_Video_Studio_OS\` (`templ
 Indexed automatically in `motion_templates/PURE_CODE_100_MANIFEST.json`:
 - `01_TOI_Miko_WhatIf_Cartoon` · `02_2D_In_3D_Ink_World` · `03_Roblox_LowPoly_Story` · `04_Stickman_SVG_Ink` · `05_HandPainted_Parallax_p5` · `06_Vox_Tactical_Map_Doc` · `07_ZackD_3D_Mechanical_Anatomy` · `08_Manim_Tech_Finance` · `09_PS2_Retro_VHS_Cinema` · `10_Clone_Any_Reference_Auto`.
 
-## Mandatory 2-Minute Pro Proof Gate (`run_2min_pure_code_proof`)
+## Mandatory 2-Minute Pro Proof Gate (`run_2min_pure_code_proof`) & v12.5 Anti-Jank Cartoon Law
 Before unlocking a full 15–22 min pure-code production for a new style/channel:
 1. Pass Gate #0 (`check_preflight_mcp_gpu_gate`).
-2. Render a 2-minute proof (`run_2min_pure_code_proof`), audit 7 visual gates (Palette, Ink, Colored Shadows, Grain, Proportions, DOF, Eased Camera), and get explicit user approval (`ACCEPT — IT'S PRO`).
+2. For ALL TOI / What-If / Superhero / 3D Cartoon stories, **FIRST read `skills/SKILL_FE_07_VIRAL_TOI_CARTOON_ENGINE.md` and `D:\Code_Video_Studio_OS\director_studio\LESSONS_LEARNED_RULES.md`**!
+3. **NEVER build bare unbeveled `BoxGeometry` sets or stiff front-only sprites from scratch** — default directly to our installed articulated 3D Toon Engine at `D:\Code_Video_Studio_OS\skills_vault\drive_kits\what-if-kit\what-if-kit\engine\` (`people.js`, `core.js`, `sets.js`, `sets2.js`, `film.js`) + `toon-town-3d` with beveled hull outlines (`{ hull: 1, b: 0.05 }`), 3-layer FG/MG/BG depth, optical DOF (`ap: 0.03–0.05`), 4-shot Impact Hits, and **15-second Demo -> 1–2 Min Pro Proof -> Full Episode** escalation!
+4. Render `--stills` FIRST, pass 2-Reviewer Visual Audit (Geometry/Clipping/Z-fighting + Lighting/DOF/Acting), log every caught mistake into `LESSONS_LEARNED_RULES.md`, and get explicit user approval (`ACCEPT — IT'S PRO`).

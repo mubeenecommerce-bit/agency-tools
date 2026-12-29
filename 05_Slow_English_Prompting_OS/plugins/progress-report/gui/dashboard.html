@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Progress Report — Live Multi-Chat Monitor</title>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --card: #ffffff;
+      --soft: #f8fafc;
+      --ink: #0f172a;
+      --muted: #475569;
+      --border: #dbe4f0;
+      --blue: #2563eb;
+      --cyan: #0284c7;
+      --green: #059669;
+      --amber: #d97706;
+      --red: #dc2626;
+      --shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; padding: 12px 14px;
+      background: var(--bg); color: var(--ink);
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      font-size: 13px; line-height: 1.45;
+    }
+    .header {
+      display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
+      padding: 11px 14px; margin-bottom: 10px;
+      background: linear-gradient(135deg, #ffffff 0%, #ecfdf5 55%, #eff6ff 100%);
+      border: 1px solid var(--border); border-radius: 12px; box-shadow: var(--shadow);
+    }
+    .brand { font-size: 15.5px; font-weight: 800; }
+    .sub { font-size: 11px; color: var(--muted); }
+    .row { display: flex; gap: 7px; flex-wrap: wrap; align-items: center; }
+
+    .pill {
+      display: inline-flex; align-items: center; gap: 4px;
+      font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 999px;
+      background: #dcfce7; color: #15803d; border: 1px solid #86efac;
+    }
+    .pill.info { background: #eff6ff; color: #1d4ed8; border-color: #bfdbfe; }
+    .pill.warn { background: #fffbeb; color: #b45309; border-color: #fde68a; }
+    .pill.err { background: #fef2f2; color: #b91c1c; border-color: #fecaca; }
+
+    .stats-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 10px;
+    }
+    .stat-box {
+      background: var(--card); border: 1px solid var(--border); border-radius: 10px;
+      padding: 9px 10px; text-align: center; box-shadow: var(--shadow);
+    }
+    .stat-box small { display: block; font-size: 11px; color: var(--muted); font-weight: 700; }
+    .stat-box strong { font-size: 18px; color: var(--ink); }
+
+    .tabs { display: flex; gap: 6px; margin-bottom: 10px; flex-wrap: wrap; }
+    .tab-btn {
+      padding: 7px 12px; border-radius: 9px; font-size: 12px; font-weight: 700;
+      border: 1px solid var(--border); background: var(--card); color: var(--muted); cursor: pointer;
+    }
+    .tab-btn.active { background: var(--blue); color: #fff; border-color: #1d4ed8; }
+
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+      padding: 12px; margin-bottom: 10px; box-shadow: var(--shadow);
+    }
+    .card-title { font-size: 13.5px; font-weight: 800; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px; }
+
+    .job-card {
+      padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border);
+      border-left: 4px solid var(--cyan); background: #fff; margin-top: 8px;
+    }
+    .job-card.done { border-left-color: var(--green); }
+    .job-card.err { border-left-color: var(--red); }
+
+    .prog-track { height: 7px; background: #e2e8f0; border-radius: 999px; overflow: hidden; margin: 6px 0; }
+    .prog-fill { height: 100%; background: linear-gradient(90deg, #10b981, #22c55e); border-radius: 999px; }
+
+    .done-card {
+      padding: 9px 11px; border-radius: 10px; border: 1px solid #bbf7d0;
+      background: #f0fdf4; margin-top: 7px;
+    }
+    .err-card {
+      padding: 9px 11px; border-radius: 10px; border: 1px solid #fecaca;
+      background: #fef2f2; margin-top: 7px;
+    }
+
+    button {
+      border: 0; border-radius: 7px; padding: 5px 10px; font-size: 11.5px; font-weight: 700;
+      cursor: pointer; background: var(--blue); color: #fff;
+    }
+    button.ok { background: var(--green); }
+    button.alt { background: var(--cyan); }
+    button.ghost { background: #f8fafc; color: #1e293b; border: 1px solid #cbd5e1; }
+    button.danger { background: var(--red); }
+
+    input {
+      width: 100%; padding: 7px 10px; border-radius: 8px; border: 1px solid #cbd5e1;
+      font-size: 12px; outline: none; margin-bottom: 6px;
+    }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div>
+      <div class="brand">📊 Progress Report — Live Production Monitor</div>
+      <div class="sub">Active Parallel Chats · Done vs Remaining Scenes · Completed History &amp; Files</div>
+    </div>
+    <div class="row">
+      <span class="pill info" id="liveBadge">0 Active</span>
+      <span class="pill" id="syncBadge" style="background:#f8fafc;color:#475569;border-color:#cbd5e1;">Last synced: --</span>
+      <button class="ghost" id="refreshBtn" type="button">🔄 Sync Now</button>
+    </div>
+  </div>
+
+  <div class="stats-grid">
+    <div class="stat-box"><small>Running Chats</small><strong id="statRunning">0</strong></div>
+    <div class="stat-box"><small>Done Scenes</small><strong id="statDoneSc">0</strong></div>
+    <div class="stat-box"><small>Remaining Scenes</small><strong id="statRemSc">0</strong></div>
+    <div class="stat-box"><small>Completed Today</small><strong id="statToday">0</strong></div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab-btn active" data-view="all">📋 All Overview</button>
+    <button class="tab-btn" data-view="running">⚡ Active Chats (<span id="cntRun">0</span>)</button>
+    <button class="tab-btn" data-view="history">🏆 Completed History (<span id="cntHist">0</span>)</button>
+    <button class="tab-btn" data-view="errors">🛠️ Errors (<span id="cntErr">0</span>)</button>
+  </div>
+
+  <div id="secRunning" class="card">
+    <div class="card-title"><span>⚡ Active &amp; Recent Chat Jobs (Isolated Per Chat)</span></div>
+    <div id="runningList"></div>
+  </div>
+
+  <div id="secHistory" class="card">
+    <div class="card-title">
+      <span>🏆 Completed Data &amp; Clickable Outputs (Today + Past History)</span>
+      <span class="pill" id="histSummaryPill">Total: 0</span>
+    </div>
+    <input id="histSearch" type="text" placeholder="Search channel or date (e.g. Robert, Anna, 2026-12-08)..." />
+    <div id="historyList"></div>
+  </div>
+
+  <div id="secErrors" class="card">
+    <div class="card-title">
+      <span>🛠️ Active Errors</span>
+      <button class="ghost" id="clearErrBtn" type="button">🧹 Clear All</button>
+    </div>
+    <div id="errorsList"></div>
+  </div>
+
+  <div id="toast" style="position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:#0f172a;color:#fff;padding:7px 16px;border-radius:999px;font-size:12px;font-weight:700;display:none;z-index:20;"></div>
+  <script>
+    const bridge = (() => {
+      let nextId = 1;
+      let hostCaps = {};
+      const pending = new Map();
+      const listeners = new Map();
+
+      window.addEventListener("message", (ev) => {
+        const msg = ev.data;
+        if (!msg || msg.jsonrpc !== "2.0") return;
+        if (msg.id !== undefined && !msg.method) {
+          const e = pending.get(msg.id);
+          if (e) {
+            pending.delete(msg.id);
+            msg.error ? e.reject(new Error(msg.error.message || "RPC error")) : e.resolve(msg.result);
+          }
+          return;
+        }
+        if (msg.method === "ping" && msg.id !== undefined) {
+          window.parent.postMessage({ jsonrpc: "2.0", id: msg.id, result: {} }, "*");
+          return;
+        }
+        if (msg.method && listeners.has(msg.method)) {
+          listeners.get(msg.method).forEach((fn) => fn(msg.params || {}));
+        }
+      });
+
+      function request(method, params) {
+        const id = nextId++;
+        return new Promise((resolve, reject) => {
+          pending.set(id, { resolve, reject });
+          window.parent.postMessage({ jsonrpc: "2.0", id, method, params }, "*");
+        });
+      }
+      function notify(method, params) {
+        window.parent.postMessage({ jsonrpc: "2.0", method, params }, "*");
+      }
+      let raf = 0;
+      function scheduleSize() {
+        if (raf) return;
+        raf = requestAnimationFrame(() => {
+          raf = 0;
+          notify("ui/notifications/size-changed", {
+            width: Math.ceil(window.innerWidth),
+            height: Math.min(820, Math.ceil(document.documentElement.scrollHeight)),
+          });
+        });
+      }
+
+      return {
+        connect: async () => {
+          const res = await request("ui/initialize", {
+            protocolVersion: "2026-01-26",
+            appInfo: { name: "Progress Report", version: "2.0.0" },
+            appCapabilities: {},
+          });
+          hostCaps = res?.hostCapabilities || {};
+          notify("ui/notifications/initialized", {});
+          scheduleSize();
+          new ResizeObserver(scheduleSize).observe(document.body);
+        },
+        getHostCaps: () => hostCaps,
+        on: (m, fn) => {
+          if (!listeners.has(m)) listeners.set(m, []);
+          listeners.get(m).push(fn);
+        },
+        callTool: (name, args = {}) => request("tools/call", { name, arguments: args }),
+        sendMessage: (text, useNewChat = true) => {
+          const params = { role: "user", content: [{ type: "text", text }] };
+          if (useNewChat) params._meta = { "com.google.antigravity/message": { target: "new" } };
+          return request("ui/message", params);
+        },
+      };
+    })();
+
+    const $ = (id) => document.getElementById(id);
+    const esc = (s) => String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    const showToast = (msg) => {
+      const t = $("toast");
+      t.textContent = msg;
+      t.style.display = "block";
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => (t.style.display = "none"), 2800);
+    };
+    let state = { jobs: [], history: { today_count: 0, total_all_time: 0, recent_items: [] }, errors: [], last_synced: "" };
+    let currentView = "all";
+    let pollTimer = null;
+
+    function setView(v) {
+      currentView = v;
+      document.querySelectorAll(".tab-btn").forEach((b) => b.classList.toggle("active", b.dataset.view === v));
+      $("secRunning").classList.toggle("hidden", v !== "all" && v !== "running");
+      $("secHistory").classList.toggle("hidden", v !== "all" && v !== "history");
+      $("secErrors").classList.toggle("hidden", v !== "all" && v !== "errors");
+    }
+
+    function render() {
+      const jobs = state.jobs || [];
+      const activeJobs = jobs.filter((j) => j.status === "running" || j.status === "queued");
+      const doneSc = activeJobs.reduce((a, b) => a + (b.completed_scenes || 0), 0);
+      const remSc = activeJobs.reduce((a, b) => a + (b.remaining_scenes || 0), 0);
+      const hist = state.history || { today_count: 0, total_all_time: 0, recent_items: [] };
+      const errs = state.errors || [];
+
+      $("liveBadge").textContent = `${activeJobs.length} Active Chat(s)`;
+      $("syncBadge").textContent = `Last synced: ${state.last_synced || new Date().toLocaleTimeString()}`;
+      $("statRunning").textContent = String(activeJobs.length);
+      $("statDoneSc").textContent = String(doneSc);
+      $("statRemSc").textContent = String(remSc);
+      $("statToday").textContent = String(hist.today_count || 0);
+      $("cntRun").textContent = String(jobs.length);
+      $("cntHist").textContent = String((hist.recent_items || []).length);
+      $("cntErr").textContent = String(errs.length);
+      $("histSummaryPill").textContent = `Today: ${hist.today_count || 0} | All-Time: ${hist.total_all_time || 0}`;
+
+      const rBox = $("runningList");
+      if (!jobs.length) {
+        rBox.innerHTML = `<div style="font-size:12px;color:var(--muted);">Abhi koi job record nahi mila. Prompting Maker System se koi job launch karein!</div>`;
+      } else {
+        rBox.innerHTML = jobs.map((j) => {
+          const stCls = j.status === "completed" ? "done" : (j.status === "error" ? "err" : "");
+          const pillCls = j.status === "completed" ? "pill" : (j.status === "error" ? "pill err" : "pill info");
+          const dayBadges = (j.days || []).map((d) => {
+            const dCls = d.queue_ready ? "pill" : (d.completed_scenes > 0 ? "pill info" : "pill warn");
+            const left = Math.max(0, (d.scenes_detected || 0) - (d.completed_scenes || 0));
+            return `<span class="${dCls}">${esc(d.channel_folder)} D${d.channel_day_number}: ${d.completed_scenes}/${d.scenes_detected || d.completed_scenes}${d.queue_ready ? " ✓" : (left ? ` (${left} left)` : "")}</span>`;
+          }).join(" ");
+          const stalledBadge = j.stalled
+            ? `<span class="pill warn">⚠️ Chat ruk gaya (${Math.floor((j.stall_seconds || 0) / 60)}m) — Resume from Scene ${j.resume_scene || 1}</span>`
+            : "";
+          return `
+            <div class="job-card ${stCls}">
+              <div class="row" style="justify-content:space-between;">
+                <div><b>${esc(j.title)}</b> <small style="color:var(--muted);">[${esc(j.chat_label || j.job_id)} · ${esc(j.chat_target)} chat]</small></div>
+                <div class="row">
+                  ${stalledBadge}
+                  <span class="${pillCls}">${esc(j.status.toUpperCase())} · ${j.percent}%</span>
+                  ${j.status !== "completed" ? `<button class="alt resume-chat" data-id="${esc(j.job_id)}" data-file="${esc(j.job_file)}" data-day="${j.resume_day || 1}" data-sc="${j.resume_scene || 1}" type="button">🚀 Resume Scene ${j.resume_scene || 1}</button>` : ""}
+                  <button class="ok open-tgt" data-path="${esc(j.output_root)}" data-mode="explorer" type="button">📂 Folder</button>
+                  ${j.status !== "completed" ? `<button class="ghost act-job" data-id="${esc(j.job_id)}" data-act="completed" type="button">✓ Mark Done</button>` : ""}
+                  <button class="ghost act-job" data-id="${esc(j.job_id)}" data-act="delete" type="button">✕</button>
+                </div>
+              </div>
+              <div style="font-size:11.5px;color:var(--muted);margin-top:3px;">
+                ${esc(j.current_phase)} · <b>Done:</b> ${j.completed_scenes} sc | <b>Remaining:</b> ${j.remaining_scenes} sc | <b>Updated:</b> ${esc(j.updated_at)}
+              </div>
+              <div class="prog-track"><div class="prog-fill" style="width:${j.percent}%;"></div></div>
+              <div class="row">${dayBadges}</div>
+            </div>
+          `;
+        }).join("");
+      }
+
+      const q = ($("histSearch").value || "").trim().toLowerCase();
+      const histItems = (hist.recent_items || []).filter((it) =>
+        !q || `${it.channel_folder} ${it.date} ${it.job_id}`.toLowerCase().includes(q)
+      );
+      const hBox = $("historyList");
+      if (!histItems.length) {
+        hBox.innerHTML = `<div style="font-size:12px;color:var(--muted);">Koi completed history item nahi mila.</div>`;
+      } else {
+        hBox.innerHTML = histItems.map((it) => {
+          const storiesHtml = (it.story_breakdown || []).map((st) =>
+            `<span class="pill ${st.status === "PASS" ? "" : "warn"}">${esc(st.title)} (${esc(st.scene_range)}): ${esc(st.status)}</span>`
+          ).join(" ");
+          return `
+            <div class="done-card">
+              <div class="row" style="justify-content:space-between;">
+                <div>
+                  <b>${esc(it.channel_folder)} · Day ${String(it.day_number).padStart(2, "0")}</b>
+                  <span class="pill ${it.qc_passed ? "" : "warn"}">${it.qc_passed ? "QC PASS" : "CHECK"}</span>
+                  <span class="pill info">${it.stories_count} Video/Stories · ${it.scenes_count}/${it.expected_scenes || it.scenes_count} sc</span>
+                  ${it.dialogue_ok !== false ? `<span class="pill">Dialogue ✓</span>` : `<span class="pill err">Dialogue!</span>`}
+                  ${it.family_lock_ok !== false ? `<span class="pill">Family ✓</span>` : `<span class="pill err">Family!</span>`}
+                  <div style="font-size:11px;color:var(--muted);margin-top:2px;">📁 <code>${esc(it.output_dir)}</code> · ${esc(it.completed_at)} · Job: ${esc(it.job_id)}</div>
+                </div>
+                <div class="row">
+                  <button class="ok open-tgt" data-path="${esc(it.output_dir)}" data-mode="explorer" type="button">📂 Day Folder</button>
+                  ${it.queue_path ? `<button class="alt open-tgt" data-path="${esc(it.queue_path)}" data-mode="auto" type="button">📄 Queue .txt</button>` : ""}
+                  ${it.docx_path ? `<button class="ghost open-tgt" data-path="${esc(it.docx_path)}" data-mode="auto" type="button">📘 Word</button>` : ""}
+                  ${it.summary_path ? `<button class="ghost open-tgt" data-path="${esc(it.summary_path)}" data-mode="auto" type="button">📊 Summary</button>` : ""}
+                  ${it.input_script_path ? `<button class="ghost open-tgt" data-path="${esc(it.input_script_path)}" data-mode="auto" type="button">📝 Script</button>` : ""}
+                  ${it.scenes_json_dir ? `<button class="ghost open-tgt" data-path="${esc(it.scenes_json_dir)}" data-mode="explorer" type="button">🗂️ JSONs</button>` : ""}
+                </div>
+              </div>
+              ${storiesHtml ? `<div class="row" style="margin-top:5px;">${storiesHtml}</div>` : ""}
+            </div>
+          `;
+        }).join("");
+      }
+
+      const eBox = $("errorsList");
+      if (!errs.length) {
+        eBox.innerHTML = `<div style="font-size:12px;color:#047857;">✅ Koi active error nahi hai.</div>`;
+      } else {
+        eBox.innerHTML = errs.map((er) => `
+          <div class="err-card">
+            <div style="font-weight:800;color:#991b1b;">❌ ${esc(er.title)} <small>(${esc(er.timestamp)})</small></div>
+            <div style="font-size:11.5px;margin-top:3px;">${esc(er.raw_message)}</div>
+            <div style="font-size:11.5px;color:#047857;margin-top:3px;"><b>Fix:</b> ${esc(er.free_fix)}</div>
+          </div>
+        `).join("");
+      }
+
+      document.querySelectorAll(".resume-chat").forEach((b) => {
+        b.onclick = async () => {
+          const jid = b.dataset.id, jf = b.dataset.file, rDay = Number(b.dataset.day || 1), rSc = Number(b.dataset.sc || 1);
+          const cmd = `[JOB ${jid}] Resume Prompting Maker job ${jid} from Day ${rDay} Scene ${rSc}. Use prompting-maker-os skill, read ONLY ${jf}, continue from Scene ${rSc}, and call update_job_progress every 10 scenes.`;
+          if (bridge.getHostCaps()?.message) {
+            await bridge.sendMessage(cmd, true);
+            showToast(`✨ Resume chat launched for [JOB ${jid}]!`);
+            return;
+          }
+          const r = await bridge.callTool("launch_resume_chat", { job_id: jid, job_file: jf, resume_day: rDay, resume_scene: rSc });
+          const sc = r?.structuredContent || {};
+          if (sc.ok) {
+            showToast(`✨ Antigravity Resume Chat khul gayi [${jid}]!`);
+          } else {
+            try { await navigator.clipboard.writeText(sc.command || cmd); } catch (_) {}
+            showToast(`📋 Resume cmd copied! Nayi chat kholein aur Ctrl+V karein`);
+          }
+        };
+      });
+      document.querySelectorAll(".open-tgt").forEach((b) => {
+        b.onclick = () => bridge.callTool("open_pc_target", { target_path: b.dataset.path, open_mode: b.dataset.mode || "auto" });
+      });
+      document.querySelectorAll(".act-job").forEach((b) => {
+        b.onclick = async () => {
+          const r = await bridge.callTool("manage_job_record", { job_id: b.dataset.id, action: b.dataset.act });
+          if (r?.structuredContent) { state = r.structuredContent; render(); }
+        };
+      });
+
+      if (!pollTimer) {
+        pollTimer = setInterval(syncState, 3000);
+      }
+    }
+
+    async function syncState() {
+      try {
+        const res = await bridge.callTool("get_progress_report_state", {});
+        if (res?.structuredContent) {
+          state = res.structuredContent;
+          render();
+        }
+      } catch (_) {}
+    }
+
+    document.querySelectorAll(".tab-btn").forEach((b) => (b.onclick = () => setView(b.dataset.view)));
+    $("refreshBtn").onclick = syncState;
+    $("histSearch").oninput = render;
+    $("clearErrBtn").onclick = async () => {
+      const r = await bridge.callTool("clear_pm_errors", {});
+      if (r?.structuredContent) { state = r.structuredContent; render(); }
+    };
+
+    bridge.on("ui/notifications/tool-result", (p) => {
+      if (p?.structuredContent) { state = p.structuredContent; render(); }
+    });
+    (async () => {
+      try {
+        await bridge.connect();
+        await syncState();
+      } catch (_) {}
+    })();
+  </script>
+</body>
+</html>

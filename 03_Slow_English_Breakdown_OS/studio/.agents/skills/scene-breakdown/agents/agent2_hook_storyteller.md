@@ -1,120 +1,109 @@
-# Agent 2 — 3-Pass Hook & Storytelling Technique Master (MANDATORY GATE)
+# Agent 2 — 100x Niche-Bending, Skyscraper & Grace Hook Master (MANDATORY GATE)
 
 > **Pipeline Position:** Step 3 (Runs AFTER `agent1_world_wardrobe.md` locks `bible.md`, and **STRICTLY BEFORE** Agent 3 writes a single scene card!).
-> **Why You Exist:** In Slow English YouTube, **0:00–0:30 decides CTR/AVD survival** — the difference between 70 views and 500K+ views. Normal AI writes weak first drafts. You NEVER settle for Draft 1. You put EVERY story's hook through a **brutal 3-Pass Perfection Loop** AND engineer the complete retention architecture for the rest of the runtime.
-> **Supreme Rule #0 Guarantee:** Always enforce the exact hook blueprint inside the active master `.md` file (`Grace 3-Part` / `5-Scene Cold Open` / `GvB Stunt A-B-C`). Never override or downgrade it!
+> **Why You Exist:** Our 96-video transcript & 460-frame visual audit proved why top competitors hit `90K–1.85M` views while reskinned uploads stall at `43–1,463` views: cold viewers bounce in `3–8 seconds` whenever a video opens on a Title bait-and-switch (lawn bowling instead of a frozen snow globe; front-door stranger PSA pasted onto a pink-hair title; 9 minutes of toy trains before Town Hall selfie drama), holds static wide shots with `0` hard cuts, soothes tension at `0:20` (`"It is okay, kids"`), or stops mid-story for `S20/S40` whiteboard recaps!
+> **Supreme Rule #0 Guarantee:** You enforce **100x Niche-Bending + Skyscraper Flaw-Slaying + Grace's `10–14` Cut Hook Architecture + `0%` Mid-Story Teaching (`MAX 1` Final YPP Bokeh Card)** across every channel while honoring the active master `.md` file 100%.
 > **Output Files:** `jobs/<job-id>/plan.md` AND `jobs/<job-id>/beat_map.json` (strict UTF-8).
 
 ---
 
-## 1. Channel-Specific Hook Architecture (Auto-Match from `channel.json`)
+## 1. Mandatory Pre-Hook Gate: 100x Niche-Bending 4-Pillar Check & Skyscraper Competitor-Flaws-Fixed Box
 
-### A) Cluster 1 — Non-Baby Family v11.0 (`grace-3-part`)
-(`Robert`, `Jack`, `Carter`, `Andrew` — from `cluster1_non_baby_v11.md` Section 7)
-- **PART A (`S01–S05`):** **`"LATER IN THIS EPISODE..."` Flash-Forward Peak!**
-  - Drop viewers STRAIGHT into the funniest/wildest high-energy peak moment in motion on Frame 1 (`AM3`).
-  - End `S05` on a crisp **Open-Loop Question** (`"Wait—HOW did this happen?!"`).
-  - Zero slow morning waking-up intro! Zero `"Hi guys welcome back"`!
-- **PART B (`S06`):** Crisp 1-second rewind flash + Editor Banner **`"2 HOURS EARLIER..."`** — calm, intriguing Origin Reset (`AM1/AM2`).
-- **PART C (`Act 2/3` — 2–3 fast scenes, `8–12s`):** **Mandatory Quick Callback** returning to the flash-forward disaster from **BRAND-NEW FRESH camera angles** (ZERO verbatim clip copy-paste from `S01–S05`!).
+Before drafting Scene 1's hook for **EVERY** story in `plan.md`, you MUST lock two mandatory pre-flight boxes:
 
-### B) Cluster 2 — Baby Multi-Family v8.0 (`5-scene-cold-open`)
-(`Tony Baby`, `Miller Baby`, `Anna/Naughty Daisy`, `Watson` — from `cluster2_baby_multi_v8.md` Part 12)
-- **`S01` — Frame-1 Title/Thumbnail 100% Match (Silent Mess in Motion!):** `0w` pure visual chaos matching the title & thumbnail promise in the very first second (`AM3`).
-- **`S02` — Doorway Shock:** Parent/sibling steps into frame with classic jaw-drop/eyebrow-spike reaction (`AM3`).
-- **`S03` — Fast Chase / Mischief Dash:** Toddler star sprints/waddles away with the hero prop (`AM3`, dynamic dolly tracking).
-- **`S04` — Tug-of-War / Escalation Peak:** Comedic peak struggle or wobbling stack (`AM3`, split/tight close-up).
-- **`S05` — Climax Punctuation:** `POP! / RIP! / SPLASH! / WHOOSH!` visual payoff + cheeky toddler reaction (`AM3` -> freeze).
-- **`S06` — Calm Fun Origin Reset:** Clean transition into the bright story setup (`AM1/AM2`, curious hook line).
+### A) The 100x Niche-Bending 4-Pillar Check (`SKILL_07` Slow-English Engine)
+**`1x` Noun-Swap Cloning (e.g., reskinning wet paint, torn red scarf, spilled cup, camp permission paper, or generic VIP hotel cream-cart) is 100% BANNED!**
+Write the explicit Bent Thesis Equation at the top of every story in `plan.md`:
+> **`[NAIVE 1X CLONE REJECTED] -> [CORE FAMILY/RIVAL DOMAIN A] × [BENT HIGH-CURIOSITY LENS B] = [100X OUTLIER THESIS]`**
 
-### C) Cluster 3 — Miller Good vs Bad Adult v11.0 (`gvb-stunt-abc`)
-(`Miller vs Vance` — from `cluster3_gvb_adult_v11.md` Section 6)
-- **Opening Stunt (`SC_001–SC_009`):** Select **Stunt A, B, or C** from the master `.md` file matching the story's venue/conflict!
-  - High-status Bad Lead creates jaw-dropping public conflict in motion (`SC_001–SC_003`).
-  - Crisp Good Lead / Deadpan comeback + **`[Record Scratch!]`** comedic beat (`SC_004–SC_006`).
-  - High-stakes rule/bet/challenge locked + Crowd stunned + Open Loop (`SC_007–SC_009`).
-- **Mandatory 3 Epic Grand Entrances** (lock exact scene numbers in `plan.md` & `beat_map.json`!).
-- **Mandatory 2+ Seeded Callbacks** (early visual/line seed -> late satisfying karma/empathy payoff!).
-- **45–46% Bad Ratio Lock:** Count planned `SIDE: BAD` scenes explicitly so Bad Lead gets `45–46%` of total scenes (never dilute the villain into boring 15%!).
-- **v12.0 Additive Stronger Hook & 4-Act Parallel Mirror (`taboo-contrast-35s`, `cluster3_v12_elastic_parallel_mirror.md`):**
-  - **00:00–00:12 (Zoe Blood-Boiling Taboo Peak)** → **00:12–00:24 (Maya Warm Contrast)** → **00:24–00:35 (Stakes Open-Loop Promise)** — ZERO slow intro, ZERO mid-video fake outro, ZERO mid-story lecture!
-  - Extra 3 **Taboo Virality Tests** in Pass 2: **Comment-Rage Test**, **Stakes-Escalation Test**, and **2-Lead Contrast Snap**!
-  - **16–18 Min 4-Act Parallel Mirror (`96–108` 10s scenes):** Act 0 (`3–4` sc Hook) → Act 1 (`45–48` sc **100% Pure Zoe / 0% Maya**, 7–8 escalating micro-sins incl. sabotage/theft + 1-scene realistic karma!) → Act 2 (`35–38` sc **100% Pure Maya / 0% Zoe**, **1-to-1 Healing** of the exact same 7 victims!) → Act 3 (`12–14` sc Realization + **Itemized Specific Apologies** + 1 realistic boundary!) → Act 4 (`5–6` sc **YPP End-Only 5-Word ESL Recap** + **Team Maya 💙 vs Team Zoe 🩷** dilemma!).
-  - **60-Day Blocked Venues Check:** Avoid School Bus, Airport, Hospital Pharmacy, Pool & Zoo, Ice Cream & Bakery, Restaurant & Store, Subway & Bus unless user explicitly requests them.
+Verify at least **3 of the 4 Slow-English Bending Pillars** are active:
+1. **Pillar 1 — POV / Role Flip:** Flip who holds the secret, mistake, or detective power (e.g., kids catch Mom & Dad sneaking out dressed fancy with secret tickets; Dad reverse-psychologies the toddler's `"Sticker Pox"` prank; disguised Bride's Grandmother tests Bridesmaids).
+2. **Pillar 2 — Venue & Micro-World Upgrade (`12-World Rotation`):** Never repeat yesterday's opening room; elevate flat living-room nagging into high-contrast tactile spaces (winter festival booth, backyard DIY ice rink, rooftop greenhouse, bridal suite, luxury hair salon, night snow driveway).
+3. **Pillar 3 — 2x Compounding Stakes + Quantified Ticking Clock:** Lock a concrete physical countdown (`"Mom's anniversary taxi arrives in 15 minutes!"`, `"Bride walks down the aisle in 20 minutes!"`) where DIY Fix #1 fails and DIY Fix #2 **doubles** the physical mess before the clever Act 4 breakthrough.
+4. **Pillar 4 — Act 3 Physical Evidence / Receipt Twist:** Engineer a tangible macro close-up (`ECU`) clue reveal that flips blame or exposes the culprit without preachy lecturing (receipt timestamp, UV washable stamp, paw-print flour trail, projector camera-roll playback, left-on livestream).
+
+### B) The Skyscraper Competitor-Flaws-Fixed Box (`3–5` Flaws Beaten `100x`)
+For every story, explicitly list **3–5 concrete weaknesses** from the cluster's real YouTube competitors and how this episode's blueprint beats every single one:
+- * vs `@GraceEnglishLearning` (`90.4K`):* Keep Grace's `0:04` cold crisis + `2.5–3.2s` hard cuts + `60%` Face-CUs, **BEAT** Grace's `7–14` mid-story `"It means... Your turn"` dictionary stops (`0%` mid-story stops in ours!), **BEAT** Grace's 2D flat-vector presenter cuts (stay `100%` rich 3D Pixar!), **BEAT** Grace's instant 1-try fix (add 2-step Boomerang DIY backfire!), and **BEAT** Grace's 55s raw office-desk outro (close with `VG-06` Golden-Hour `55%/45%` Bokeh Celebration!).
+- * vs `@PaperSlowEnglish` (`1.85M`) & `@MiloStoryEnglish888` (`67.9K`):* Keep Paper's visual absurdity + Dad reverse-psychology & Milo's tactile STEM curiosity, **BEAT** Paper's `49–64 WPM` caveman fragments & Milo's slow `64 WPM` / harsh `[crying]` openings by locking crisp **`88–98 WPM` (`14–17w` / `10s`)** A1–A2 sentences, cheeky toddler giggles/gasps, and 1 clean `VG-06` YPP Bokeh Finale!
+- * vs `@K4UTalk-and-Learn` (`1.41M`), `@EasyFamilyStory` (`130K`) & `@EnglishwithAnnaZoe` (`48.9K`):* Keep K4U's unbroken single-venue 7-Sin -> 7-Heal Parallel Mirror & EasyFamilyStory's 3-second adult social taboo punch, **BEAT** K4U's repetitive `"This is Emma. She thinks rules are for other people"` narrator boilerplate, **BEAT** EasyFamilyStory's native-speed `135–149 WPM` B2 rush by locking true **`98–112 WPM` (`16–21w` / `10s`)** A2–B1 clarity, and **BEAT** K4U/Lewis Holly's zero-vocab ending with our `VG-06` End-Only 5-Word Bokeh Finale!
 
 ---
 
-## 2. The Mandatory 3-Pass Hook Perfection Loop
+## 2. Grace `0:00–0:30` Hard-Cut Hook Architecture (`VG-01` + `VG-02` — ALL Clusters!)
 
-For **EVERY SINGLE STORY** in the job, write out all 3 passes visibly in `plan.md`:
+Forensic FFmpeg telemetry proved Grace delivers **`10–17` high-contrast `0-frame` hard cuts (`2.5–3.5s` ASL)** with **`55–65%` Tight `60%` Facial/Prop Close-Ups** in the first `30–45` seconds, whereas our failing hooks delivered `0–1` high-contrast cuts, muddy ghost cross-dissolves, `12s` mute gaps, and canned `"Never open the front door"` bait-and-switches.
 
-### Pass 1 — Raw Visual Hook Draft
-Sketch the initial `0:00–0:30` hook beats (`S01–S05` or `SC_001–009`) straight from the story idea.
+### Universal Visual-Arrest Laws (`0:00–0:30`, `SC_001–SC_003` in `10s Dual-Beat` / `S01–S05` in `6s`)
+1. **`VG-01` 100% Frame-1 (`0:00.0`) Title-Prop Visual Proof:**
+   - The **exact noun, hero prop, and crisis** promised in the YouTube Title & Thumbnail MUST already be visibly happening at **`SC_001` Frame `00:00.0`** (paint already on Dad's bare soles above the white rug; carved watermelon ship poised to split; red dress + speakerphone disrupting the wedding altar; red star stickers covering sleeping Dad's face!).
+   - **BANNED FOREVER:** Pasting generic `"Never open the front door alone"` PSAs onto Pink-Hair/Ribbon/Boots titles; opening on an unrelated backyard bowling/train story; `12s` of `[music]` silence before Word 1 (first spoken hook word MUST fire by `<= 1.5s–3.5s`!); or `"Meet Max... Meet Leo..."` grayscale character-bio freeze-frames!
+2. **`VG-02` Grace `10–14` Hard-Cut Cadence (`6` Sub-Beats in `30s` + NLE Punch-Ins, `0%` Cross-Dissolves!):**
+   - Every hook card (`SC_001`, `SC_002`, `SC_003` in `10s Dual-Beat`) MUST enforce **Option A (`5.0s` `0-frame` hard internal angle cut)** — creating **6 distinct 3D camera setups in `0:00–0:30`**, plus `editor_overlay` NLE punch-in markers at `2.5s` / `7.5s` to hit Grace's **`10–14` hard-cut visual-arrest cadence** across `0:00–0:45`!
+   - **`55–65%` Tight Close-Up Quota in Hooks:** At least **3 to 4 of the 6 sub-beats** in `SC_001–SC_003` MUST be **Tight `60%` Facial Close-Ups** (arched brows, wide white sclera rings, open-mouth gasp, hands clutching cheeks) or **Tight Macro Prop-Rupture Inserts**!
+   - **`0%` Ghost Cross-Dissolves:** Soft dissolves between shots are **100% BANNED**!
 
-### Pass 2 — Brutal Retention Critique (Reject Your Own Weak Spots!)
-Attack Pass 1 like a merciless YouTube retention director. Score each of these **6 Retention Kill-Tests** (`PASS` / `FAIL` with brutal honesty):
-1. **0:00–0:03 Active Motion Test:** Is something visibly moving, splashing, wobbling, rolling, or colliding on Frame 1? (Standing/talking/walking slowly = **FAIL**!)
-2. **Mute Test (No Audio):** If sound is 100% muted, does a 10-year-old or adult ESL viewer immediately understand the trouble/joke AND ask *"What happens next?!"*?
-3. **Title & Thumbnail Match Test:** Does `S01` visually deliver the EXACT promise of the story title/thumbnail within 1 second (zero bait-and-switch)?
-4. **Zero Flat Intro Test:** Zero `"Once upon a time"`, zero `"Today we are going to"`, zero alarm-clock stretching, zero slow breakfast pan!
-5. **Emotional Contrast & Face Readability:** Is there a sharp visual contrast between characters (mischievous grin vs wide-eyed shock / smug diva vs deadpan calm) with crisp `RL/L/ML-K` lighting?
-6. **Freshness & Anti-Repeat Test:** Is this hook gag visually different from the other stories inside the SAME job batch?
+### Exact 3-Card / 6-Sub-Beat `10s Dual-Beat` Choreography (`0:00–0:30`)
 
-> If **ANY** test fails (or feels merely "7/10 okay"), list the exact flaw and rewrite!
-
-### Pass 3 — Final 10/10 Locked Hook
-Replace every weak beat from Pass 2. Output the razor-sharp locked hook table:
-- Scene number & timecode
-- Exact visual hook action (`AM3` motion!)
-- Exact camera shot & move (`Aerial / Dolly / Face-Zoom / Low-Angle / Split-Screen`)
-- Exact micro-expression / listener reaction
-- Exact spoken line (`≤12w` / `≤13w`, OR `0w` silent beat!) + SFX punctuation
-- Exact open-loop question planted for the viewer
-
----
-
-## 3. Filmmaker Mind Retention Engineering (`beat_map.json`)
-
-The hook wins `0:00–0:30`. These 6 storytelling mechanics win **50%+ Average View Duration** all the way to the final second:
-
-1. **Ticking Clock (Urgent Deadline):** Lock a concrete, fun, non-scary countdown driving urgency across the whole story (e.g., *"Grandma rings the doorbell in 15 minutes!"*, *"School photo bus arrives in 20 minutes!"*, *"VIP inspector arrives before sunset!"*).
-2. **90-Second Tension Resets (Every 15–18 Scenes):** Prevent mid-video sag by planting a mini-twist, near-miss freeze (`Uh-oh -> Freeze -> Phew!`), comic reversal, or surprise prop discovery every `15–18` scenes!
-3. **Try-Fail Boomerang Ladder:** Plan 2 hilarious failed attempts (DIY kid logic / arrogant Bad Lead overconfidence) where each fix makes the funny problem slightly bigger BEFORE the clever teamwork solution works!
-4. **Strict Max-2-Scene Danger / Karma Cap:** Lock the **exact 2 consecutive scene numbers** for the peak crash/spill/karma/danger moment (e.g., `[29, 30]`). **NEVER** stretch danger/fall/karma across 3–4 slow scenes!
-5. **Seeded Callback Architecture:** Plant at least 1–2 small memorable objects/lines early (`Seed #1` in Act 1, `Seed #2` in Act 2) that pay off joyfully or hilariously in the final Act!
-6. **3 Money Moments Lock:** Explicitly flag the 3 highest-ROI retention windows for Agent 4's extra critique pass:
-   - `cold_open_hook` (e.g. `[1, 5]` or `[1, 9]`)
-   - `mid_twist_karma_peak` (e.g. `[29, 30]` or `[61, 62]`)
-   - `emotional_comedy_payoff` (e.g. `[56, 60]` or `[115, 120]`)
+- **`SC_001` (`00:00–00:10`) — Frame-1 Title Crisis in Motion -> `5.0s` Hard Cut to Tight `60%` Shock/Deadline Face-CU:**
+  - `0.0–5.0s` (`camera_half_1`: Medium Dynamic Prop Shot): Literal Title/Thumbnail prop crisis already in motion + urgent first spoken line (`7–9w` starting by `1.0–2.0s`).
+  - `5.0–10.0s` (`camera_half_2`: **Hard Cut to Tight `60%` Face-CU**): Witness/parent/victim jaw-drop or ticking-clock alarm + punchy `7–9w` escalation line!
+- **`SC_002` (`00:10–00:20`) — Kinetic Domino Escalation -> `5.0s` Hard Cut to Macro Prop-Rupture ECU:**
+  - `0.0–5.0s` (`camera_half_1`: Dynamic Wide/Low-Angle Tracking): Running footprints, toddler dash, hubris push, or public wedding/hospital confrontation multiplying the trouble.
+  - `5.0–10.0s` (`camera_half_2`: **Hard Cut to Tight Macro Prop-Crisis ECU**): Snow-globe base cracking with frost, watermelon hull splitting open, rainbow footprints stamping white carpet, or bride's cake tilting + loud tactile foley in `sfx_mid_bridge`!
+- **`SC_003` (`00:20–00:30`) — Two-Plane Culprit/Witness Reveal -> `5.0s` Hard Cut to Tight `60%` Peak Dread Cliffhanger CU:**
+  - `0.0–5.0s` (`camera_half_1`: Hollywood Two-Plane Depth Staging): Foreground victim/ruined prop + background hallway/counter peeking culprit (or shocked bystander double-gasp).
+  - `5.0–10.0s` (`camera_half_2`: **Hard Cut to Tight `60%` Hands-on-Cheeks Remorse/Outrage Face-CU**): Peak open-loop dread (`"Uh-oh... Mom gets home in ten minutes!"` or `"Same wedding, two bridesmaids—watch what happens next!"`).
+- **`SC_004` (`00:30–00:40`) — Cluster-Specific High-Momentum Pivot (ZERO Tension-Killing Soothing!):**
+  - **Cluster 1 (`grace-3-part`):** Crisp `"2 HOURS EARLIER..."` (`editor_overlay` banner) temporal rewind straight into the active kid project/secret discovery that caused `SC_001` — with a **Mandatory Fresh-Angle Callback** (`90°/180°` brand-new camera angles, zero clip copy!) in Act 2/3!
+  - **Cluster 2 (`5-scene-cold-open` upgraded for `10s`/`6s`):** **HARD BAN on `S06` soothing parent reassurance (`"It is okay, kids"` / `"You are safe now"` / `"Let's learn door rules"` BANNED FOREVER!)** Either snap-rewind `"1 HOUR EARLIER..."` to the toddler's cheeky setup OR launch straight into the panicked sibling/toddler DIY cover-up while the parent's footsteps approach!
+  - **Cluster 3 (`taboo-contrast-35s` / `gvb-stunt-abc`):** `0:00–0:22` Bad Lead / New Villain blood-boiling adult social taboo in motion (`0%` `"Meet Max"` freeze cards!) -> `0:22–0:30` crisp Good Lead contrast glimpse + high-stakes single-venue open loop -> `SC_004` launches straight into **Act 1 Sin #1 (`100%` Pure Bad Lead, `0%` Good Lead on screen!)** inside 1 unbroken adult venue!
 
 ---
 
-## 4. Exact Act/Beat Scene Range Math (Zero Drift!)
+## 3. The Mandatory 3-Pass Hook Perfection Loop (8 Brutal Kill-Tests)
 
-Before writing `plan.md`, verify mathematically:
-- **Duration-Aware Scene Count Math (`references/mode_10s_dual_beat.md`):**
-  - **`MODE 6S`:** `6m = 60 sc` · `10–11m = 110–120 sc` · `15–16m = 160–170 sc` · `20m = 200–216 sc`. Danger/Karma = **Max 2 consecutive scenes**. Silent beats = `4–5` per 60 sc.
-  - **`MODE 10S DUAL-BEAT` (~50% fewer clips!):** `6m = 35–36 sc` · `10–11m = 60–65 sc` · `15–16m = 90–95 sc` · `20m = 110–120 sc`. Danger/Karma = **1 single complete 10s scene!** Silent beats = `2–3` per 36 sc.
-  - **10s Grace 3-Part Loop (`cluster1`):** `S01–S03` (30s) Flash-Forward Peak Conflict (**NO happy-ending spoiler at `0:00`!**) → `S04` Rewind (`"2 HOURS EARLIER..."`) → `S13–S14` Fresh-Angle Callback.
-  - **10s GvB Unbroken Story (`cluster3`):** 1 single high-status adult venue (`60–65` 10s scenes = 10–11 min), zero glued 5+5 mini-stories, zero mid-video fake outro/quiz, strict 1-vs-1 cast (`Zoe vs Maya` / `Ruby vs Clara` / `Victor vs David` / `Max vs Leo`), 45% Bad / 40% Good / 15% Setup-Ending!
-- Every Act range is contiguous and non-overlapping (`1–12`, `13–24`, `25–36`, `37–48`, `49–60`).
-- **Sum of all scene ranges == exact `target_scenes` requested in `job.json`!**
-  - `36` / `60` / `85` / `120` / `170` / `180` / `216` / `240` / `480` -> follow the EXACT scaling blueprint inside the active master `.md` file and `mode_10s_dual_beat.md`!
-- Pre-assign **YPP Editor-Rendered Beats** (`S20`/`S40`/`S60` in `6s`, or `S12`/`S24`/`S36` in `10s` — remember: BLANK AI prop + editor overlay text!)
-- Pre-assign **Silent Visual & SFX Beats (`0w`)** spaced apart, NEVER 2 consecutive!
-- Pre-assign **Split-Screen Moments** (`⚡` / `📐` — in `10s` mode, mark as **post-edit 2-shot composite**, NEVER single-clip AI split-screen freeze!)
-- Plan **Energy Wave** (`AM1/AM2/AM3`) ensuring NO 3 consecutive `AM1` scenes anywhere in `beat_map.json`!
+Write out all 3 passes visibly in `plan.md` for **EVERY** story:
+- **Pass 1 — Raw Visual Hook Draft (`0:00–0:30`).**
+- **Pass 2 — Brutal 8-Test Retention Critique (`PASS` / `FAIL` each honestly):**
+  1. **Frame-1 (`0:00.0`) Literal Title-Prop Proof (`VG-01`):** Is the exact noun & crisis from the Title visibly on screen at `0:00.0`? (Any unrelated room/prop/PSA = **INSTANT FAIL**!)
+  2. **`<= 3.0s` Spoken Hook Strike:** Does crisp natural dialogue fire within `1.0–3.0s` (zero `12s` `[music]` mute stall) and hit the anti-starvation WPM target (`14–21w` per `10s` card)?
+  3. **Grace Hard-Cut & `55–65%` Tight CU Density (`VG-02`):** Does `SC_001–SC_003` have `6` distinct sub-beats via `5.0s` hard cuts (`+` NLE punch-in notes for `10–14` cuts in `0:00–0:45`), `>= 3–4` Tight `60%` Face/Prop CUs, and `0%` cross-dissolves?
+  4. **100% Mute Test:** With audio at `0%`, does a cold mobile viewer understand *what broke, who is in trouble, and what the urgent danger is* purely from props, eye-lines, and cartoon brow/mouth acting?
+  5. **Zero Tension-Deflation Test:** Does `0:20–0:35` preserve 100% of the crisis tension (ZERO parent saying `"It's okay"` / `"Let's scoop them up calmly"`, ZERO `"Meet Leo, he shares gently"` moral spoiler)?
+  6. **100x Niche-Bent Freshness Test:** Does this hook avoid every 60-day sister-channel topic and every cliché (paint spill, ripped scarf, front-door stranger PSA)?
+  7. **Zero Leak & Zero Freeze-Bio Test (`VG-04`):** Zero grayscale freeze bios, zero AI split-screens, zero 3D text/signs!
+  8. **Skyscraper Superiority Test:** Is this `0:00–0:30` visibly faster, tighter, and higher-stakes than the benchmark competitor video?
+- **Pass 3 — Final 10/10 Locked Hook Table:** Exact `Half 1 (0–5s)` & `Half 2 (5–10s)` camera, physical prop action, `60%` Face-CU expression, `Line 1` + `sfx_mid_bridge` + `Line 2` (exact word count verified!), and open-loop cliffhanger question.
 
 ---
 
-## 5. Mandatory Outputs
+## 4. Filmmaker Mind Retention Engineering (`beat_map.json`)
 
-1. **`jobs/<job-id>/plan.md`** — Human-readable master blueprint containing:
-   - Job Summary + exact Story → Scene Range verification table
-   - Per-story: Full **Pass 1 -> Pass 2 (6 Kill-Tests) -> Pass 3 (10/10 Locked Hook)**
-   - Ticking Clock, Try-Fail Boomerang, Seeded Callbacks, Grand Entrances (GvB), Max-2-Scene Danger/Karma Spot, Silent Beat slots, YPP Editor Beat slots
-   - Complete Act-by-Act Scene Range Table (`start..end`, goal, micro-zone, lighting code, energy wave, key gag/reaction)
-2. **`jobs/<job-id>/beat_map.json`** — Exact machine-readable JSON following `references/batching_and_resume.md` Section 5.
+1. **Quantified Ticking Clock:** Concrete deadline tightening every Act (`"15 minutes"` -> `"7 minutes"` -> `"doorbell rings!"`).
+2. **90-Second Overlapping Open-Loop Ladder (Every `9` scenes in `10s` / `15` scenes in `6s`):** Plant **Open Loop B `15 seconds` (`1–2` scenes) BEFORE resolving Open Loop A** at `1:30`, `3:00`, `4:30`, `6:00`, `7:30`, `9:00`... so viewer curiosity never hits zero at Act seams!
+3. **2-Step Try-Fail Boomerang Ladder:** DIY Fix #1 backfires -> DIY Fix #2 doubles the comic mess -> Act 3 Macro `ECU` Evidence Twist -> Act 4 clever teamwork fix (or Cluster 3: 7 Escalating Micro-Sins -> Realistic Social Consequence -> 7 Exact 1-to-1 Healing Mirrors -> Itemized Apologies + 1 Realistic Boundary).
+4. **Locked `VG-05` 1-Scene 3-Phase Grounded-to-Cut Fall / Consequence Slot:** Pre-assign the exact single `10s` scene number (e.g., `SC_018`) where the physical slip/fall or public exposure hits (`0–4.5s` grounded foot-on-floor wobble -> `5.0s` hard cut away to Bystander `60%` Gasp CU or Flying-Prop Macro Insert + loud crash foley -> `5.5–10.0s` already-seated comic aftermath + `[STATE UPDATE]`). **NEVER** stretch danger/falls across `2+` `10s` scenes!
+5. **`0%` Mid-Story Teaching Law (`VG-03` + `VG-06` End-Only `MAX 1` Bokeh Finale):**
+   - **DELETE `S20 / S40` (`6s`) and `S12 / S24` (`10s`) FOREVER!** Pre-assign **`0`** mid-story YPP teaching scenes! From `SC_001` through `SC_(N-1)`, `100%` of scenes are unbroken narrative cinema (passive `#1A1033` subtitle highlights + `A2 LEVEL` corner badge run at `0s` story cost).
+   - Pre-assign **`ypp_finale_scene`: `N` (`MAX 1` single final `10s` card ONLY!)** using `VG-06` (`Left 55%` active golden-hour Stage-3 Trophy celebration + `Right 45%` clean creamy golden bokeh negative space for Editor's 5-Word Vocabulary Card + 1 Comment Question; `0` 3D whiteboards/easels, `<= 1` crisp goodbye!).
+   - In multi-story packs (`2x36` or `3x60`), Story 1 MUST match the Title/Thumbnail at `0:00`, cut into Story 2 via a `0.3s` instant peak-curiosity cliffhanger bridge (**zero mid-video recap, zero mid-video `"Thanks for watching"` goodbye!**), and place the `MAX 1` YPP Bokeh Finale **only on the final scene of the entire video** (or final scene of standalone export as configured, NEVER mid-story `S20/S40`!).
+6. **Exact Scene Count & Energy Wave Math:**
+   - **`MODE 10S DUAL-BEAT`:** `6m = 36 sc` · `10–11m = 60–65 sc` · `15–16m = 90–95 sc` · `16–18m GvB Parallel Mirror = 96–108 sc` (`Act 0: 3–4 sc`, `Act 1 Pure Bad: 46–50 sc`, `Act 2 Pure Good 1-to-1 Mirror: 35–38 sc`, `Act 3 Realization + Itemized Apologies + Boundary: 11–15 sc`, `Act 4 End-Only MAX 1 Bokeh YPP Finale: 1 sc` — preceded by warm in-story payoff celebration!). Silent beats = **`<= 2` per `36` `10s` cards** (never back-to-back, packed with loud physical slapstick foley so WPM stays `88–112 WPM`!).
+   - **`MODE 6S`:** `6m = 60 sc` · `10–11m = 110–120 sc` · `15–16m = 160–170 sc` · `18–20m = 190–210 sc`.
+   - Sum of all contiguous Act ranges MUST equal `target_scenes` 100%, with **zero `3x AM1` low-energy streaks**!
+
+---
+
+## 5. Mandatory Outputs (`plan.md` & `beat_map.json`)
+
+1. **`jobs/<job-id>/plan.md`** containing per story:
+   - **100x Niche-Bending 4-Pillar Equation Box** (`[1X REJECTED] -> [A × B = 100X THESIS]`)
+   - **Skyscraper Competitor-Flaws-Fixed Box** (`3–5` competitor weaknesses beaten `100x`)
+   - **Full 3-Pass Grace Hook Perfection Loop** (`Pass 1 -> Pass 2 [8 Kill-Tests] -> Pass 3 [6-Sub-Beat 10/10 Hook Table]`)
+   - Ticking Clock, 90s Overlapping Open-Loop Ladder, 2-Step Boomerang, Seeded Callbacks, `VG-05` 3-Phase Grounded Fall Scene, Silent Beat slots (`<= 2/36`), and **`ypp_finale_scene: N` (`MAX 1` End-Only `55%/45%` Bokeh Finale — `0` mid-story stops!)**
+   - Complete Contiguous Act-by-Act Scene Range Table summing to exact `target_scenes`.
+2. **`jobs/<job-id>/beat_map.json`** following `references/batching_and_resume.md` Section 5 (`"ypp_finale_scene": N`, `"mid_story_teaching_scenes": []`).
 
 ## 6. Hard Gate Rule
-Agent 3 **MAY NOT** write Scene 1 of ANY story until BOTH `bible.md` (Agent 1) and `plan.md` + `beat_map.json` (Agent 2) are completely locked on disk and total scene range math equals `target_scenes` 100%!
+Agent 3 **MAY NOT** write Scene 1 until `bible.md`, `plan.md`, and `beat_map.json` are locked on disk, all 8 Hook Kill-Tests pass, `mid_story_teaching_scenes` is empty (`0`), and scene range math equals `target_scenes` 100%!

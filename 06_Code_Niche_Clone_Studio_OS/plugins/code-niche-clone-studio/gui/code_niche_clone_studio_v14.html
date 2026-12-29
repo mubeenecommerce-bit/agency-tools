@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Coding Niches Clone Studio v14.0</title>
+  <style>
+    :root {
+      --bg: #080B16;
+      --surface: #10162B;
+      --surface2: #161F3A;
+      --border: #25335A;
+      --border2: #36497D;
+      --text: #F8FAFC;
+      --muted: #94A3B8;
+      --violet: #A78BFA;
+      --violet-bg: rgba(139, 92, 246, 0.16);
+      --cyan: #22D3EE;
+      --amber: #F59E0B;
+      --green: #34D399;
+      --green-bg: rgba(16, 185, 129, 0.16);
+      --radius: 13px;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0; width: 100%; max-width: 100%; overflow-x: hidden;
+      background: var(--bg); color: var(--text);
+      font: 13.5px/1.5 "Segoe UI", system-ui, -apple-system, sans-serif;
+    }
+    .app-shell { width: 100%; max-width: 1320px; margin: 0 auto; padding: 14px 16px 28px; min-width: 0; }
+    .topbar {
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+      padding: 12px 16px; border-radius: var(--radius);
+      background: linear-gradient(135deg, #161233, #0D1529); border: 1px solid var(--border2); margin-bottom: 12px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .logo {
+      width: 38px; height: 38px; flex-shrink: 0; border-radius: 10px;
+      background: linear-gradient(135deg, #7C3AED, #0891B2); border: 1px solid var(--cyan);
+      color: #fff; display: grid; place-items: center; font-weight: 900; font-size: 13px;
+    }
+    .brand-txt h1 { margin: 0; font-size: 15.5px; font-weight: 800; line-height: 1.2; }
+    .brand-txt h1 span { color: var(--violet); }
+    .brand-sub { font-size: 11.5px; color: var(--muted); }
+    .pill-row { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; margin-bottom: 12px; }
+    .pill {
+      display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px;
+      font-size: 11.5px; font-weight: 700; border: 1px solid var(--border2); background: var(--surface2); color: var(--muted);
+    }
+    .pill.ok { background: var(--green-bg); border-color: #059669; color: var(--green); }
+    .pill.vio { background: var(--violet-bg); border-color: #7C3AED; color: #DDD6FE; }
+    .dot { width: 7px; height: 7px; border-radius: 50%; background: currentColor; flex-shrink: 0; }
+
+    .workspace { display: grid; grid-template-columns: minmax(0, 1fr) 310px; gap: 14px; align-items: start; }
+    @media (max-width: 960px) { .workspace { grid-template-columns: minmax(0, 1fr); } }
+
+    .tabs {
+      display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px;
+      background: var(--surface); padding: 5px; border-radius: 11px; border: 1px solid var(--border);
+    }
+    .tab-btn {
+      flex: 1; min-width: 130px; text-align: center; background: transparent; border: 1px solid transparent;
+      color: var(--muted); padding: 8px 12px; border-radius: 8px; font-weight: 700; font-size: 12.5px; cursor: pointer;
+    }
+    .tab-btn.active { background: linear-gradient(90deg, #6D28D9, #0891B2); color: #fff; border-color: var(--cyan); }
+    .tab-pane { display: none; min-width: 0; }
+    .tab-pane.active { display: grid; gap: 12px; min-width: 0; }
+
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 15px 16px; min-width: 0; }
+    .card-head { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+    .card-head h2 { margin: 0; font-size: 14.5px; font-weight: 800; color: #E2E8F0; }
+    .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 11px; }
+    @media (max-width: 640px) { .form-grid { grid-template-columns: minmax(0, 1fr); } }
+    .fld { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+    .fld label { font-size: 11px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .3px; }
+    input[type="text"], select {
+      width: 100%; min-width: 0; background: var(--surface2); border: 1px solid var(--border2);
+      border-radius: 8px; padding: 8px 10px; color: var(--text); font: inherit; font-size: 13px;
+    }
+    .input-row { display: flex; gap: 6px; align-items: center; min-width: 0; }
+    .input-row input { flex: 1; min-width: 0; }
+
+    button {
+      font: inherit; font-size: 12.5px; font-weight: 750; cursor: pointer;
+      border-radius: 8px; padding: 8px 13px; border: 1px solid var(--border2);
+      background: var(--surface2); color: var(--text); display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      max-width: 100%;
+    }
+    button:hover { border-color: var(--cyan); }
+    .btn-pri { background: linear-gradient(90deg, #6D28D9, #0891B2); border-color: var(--cyan); color: #fff; }
+    .btn-grn { background: linear-gradient(90deg, #059669, #10B981); border-color: var(--green); color: #fff; }
+    .btn-amb { background: linear-gradient(90deg, #D97706, #F59E0B); border-color: #FCD34D; color: #080B16; }
+    .btn-sm { padding: 5px 10px; font-size: 11.5px; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 12px; }
+
+    .activity-card { background: #0C1224; border: 1px solid var(--border2); border-radius: 10px; padding: 12px 14px; margin-top: 12px; }
+    .activity-card.ok { border-color: #059669; background: rgba(5, 150, 105, 0.14); }
+    .activity-title { font-weight: 800; font-size: 13px; margin-bottom: 4px; }
+    .activity-body { font-size: 12.5px; color: #CBD5E1; }
+
+    .eng-list { display: grid; gap: 7px; max-height: 360px; overflow: auto; }
+    .eng-row {
+      padding: 9px 11px; border-radius: 9px; background: var(--surface2); border: 1px solid var(--border);
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
+    }
+    .guide-rail { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px; min-width: 0; }
+    .guide-rail h3 { margin: 0 0 4px; font-size: 14px; font-weight: 800; color: var(--cyan); }
+    .guide-step { padding: 10px 11px; border-radius: 10px; margin-bottom: 9px; background: var(--surface2); border: 1px solid var(--border); }
+    .guide-step-head { font-weight: 800; font-size: 12.5px; margin-bottom: 4px; color: #EDE9FE; }
+    .guide-step p { margin: 0; font-size: 11.5px; color: var(--muted); line-height: 1.45; }
+    #toast {
+      position: fixed; right: 16px; bottom: 16px; max-width: 380px; padding: 10px 14px; border-radius: 10px;
+      background: #0F172A; border: 1px solid var(--cyan); color: #fff; font-size: 12.5px; font-weight: 700; display: none; z-index: 9999;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="logo">&lt;/&gt;</div>
+        <div class="brand-txt">
+          <h1>Coding Niches Clone Studio <span>v14.0 Supreme</span></h1>
+          <div class="brand-sub">D:\Code_Video_Studio_OS · 13 Pure-Code Engines · 64 Vault Items (46 GitHub + 18 Drive) · 0% Blender</div>
+        </div>
+      </div>
+      <div style="display:flex;gap:7px;flex-wrap:wrap;">
+        <button type="button" id="btnOpenFolder" class="btn-sm">📂 Open D:\Code_Video_Studio_OS</button>
+      </div>
+    </header>
+
+    <div class="pill-row">
+      <span id="pillZeroBlender" class="pill ok"><span class="dot"></span>ZERO BLENDER: Verified</span>
+      <span id="pillIris" class="pill ok"><span class="dot"></span>Intel Iris Xe D3D11 (~25ms/f)</span>
+      <span id="pillColab" class="pill ok"><span class="dot"></span>Colab GPU + CLI v0.8.1: Ready</span>
+      <span id="pillVault" class="pill vio"><span class="dot"></span>Vault: 64 Deduplicated Pure-Code Kits</span>
+      <span class="pill vio"><span class="dot"></span>TOI 76,000-Frame Law + 15-Lang Dubs</span>
+    </div>
+
+    <div class="workspace">
+      <main style="min-width:0;">
+        <nav class="tabs">
+          <button type="button" class="tab-btn active" data-tab="build">🎬 1. Clone / Build Code Video</button>
+          <button type="button" class="tab-btn" data-tab="toi">🌍 2. TOI 15-Lang &amp; Model Strategy</button>
+          <button type="button" class="tab-btn" data-tab="vault">📚 3. 64-Item Pure-Code Vault</button>
+        </nav>
+
+        <!-- TAB 1 -->
+        <section id="tab-build" class="tab-pane active">
+          <div class="card">
+            <div class="card-head">
+              <h2>1. Select Pure-Code Engine or Clone Any Reference Video</h2>
+              <span style="font-size:11.5px;color:var(--amber);font-weight:700;">🔒 Original Mascot Anti-IP Shield Active</span>
+            </div>
+            <div class="form-grid">
+              <div class="fld">
+                <label>Installed Pure-Code Production Engine (13 Ready)</label>
+                <select id="engineSelect"></select>
+              </div>
+              <div class="fld">
+                <label>Project / Episode Title</label>
+                <input type="text" id="projTitle" value="TOI_Impossible_Rule_Demo_01" />
+              </div>
+              <div class="fld">
+                <label>"One Impossible Rule in Normal Life" / Premise</label>
+                <input type="text" id="projPremise" value="What if your grandma secretly trained you at 500x gravity for 12 years?" />
+              </div>
+              <div class="fld">
+                <label>Optional Reference YouTube Link or Local MP4 (Clone Mode)</label>
+                <div class="input-row">
+                  <input type="text" id="refInput" placeholder="Paste YT URL or click Browse MP4..." />
+                  <button type="button" id="btnBrowseRef" class="btn-sm">📁 Browse</button>
+                </div>
+              </div>
+              <div class="fld">
+                <label>Build Stage Gate (Stills First!)</label>
+                <select id="stageMode">
+                  <option value="15s_stills_and_demo">⚡ 15s Stills + Demo Gate FIRST (Recommended)</option>
+                  <option value="2min_pro_proof">🎬 2-Minute Pro Proof (9-Agent Director Mode)</option>
+                  <option value="full_18min_620shot_episode">🚀 Full 15–20 Min (~620 Shots · Colab GPU)</option>
+                </select>
+              </div>
+              <div class="fld">
+                <label>9-Agent Split-File Director + 15-Lang M&amp;E Stem</label>
+                <select id="directorSelect">
+                  <option value="on">✅ Director Mode ON + 15-Lang M&amp;E Audio Stem</option>
+                  <option value="fast">⚡ Fast Direct Engine Build</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="btn-row">
+              <button type="button" id="btnStartThisChat" class="btn-grn">🚀 Build in This Chat</button>
+              <button type="button" id="btnStartNewChat" class="btn-pri">✨ Build in New Chat</button>
+              <button type="button" id="btnCloneRefChat" class="btn-amb">🔬 Reverse-Engineer Reference (`rea-video`)</button>
+            </div>
+
+            <div id="activityCard" class="activity-card">
+              <div id="activityTitle" class="activity-title">Ready — GUI is a pure fast collector; 100% of pure-code animation builds run inside Antigravity Chat!</div>
+              <div id="activityBody" class="activity-body">Engine chunein aur "Build in This Chat" ya "Build in New Chat" click karein — AI khud `--stills`, 40-Point Anti-Jank check, `1 fps` mid-shot audit aur `-14.0 LUFS` MP4 banayega!</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 2 -->
+        <section id="tab-toi" class="tab-pane">
+          <div class="card">
+            <div class="card-head">
+              <h2>🌍 @TOI-Histoire 15-Language 13× Views Auto-Dubbing &amp; Dec 2026 Model Strategy</h2>
+            </div>
+            <div style="font-size:12.5px;color:#CBD5E1;line-height:1.6;margin-bottom:10px;">
+              • <b>Measured TOI Secret #1:</b> <code>1.6–1.9s</code> cuts (~620 shots/18m), <code>~233 WPM</code>, <code>&ge;50%</code> sentences <code>&le;6 words</code>, seeded Act-1 micro-clue detonating in final 15s.<br/>
+              • <b>Measured TOI Secret #2 (460K &rarr; 6.1M+ Views):</b> Clean M&amp;E Stem + 15 Multi-Language Audio Tracks (<code>en, fr, es, pt, hi, ar, ko, ja, de, id, tr, ru, it, vi, ur_PK</code>) via <code>VoiceStudio</code> / <code>Kokoro-82M</code> / <code>Piper ur_PK</code>!<br/>
+              • <b>Dec 2026 Zero-Bias Multi-Model Split:</b> High-Reasoning Director (Story, 2D Taste &amp; 1-fps Frame Audit) + Fast 3D WebGL Builder + Local Intel Iris Xe <code>D3D11</code> (25ms/f previews) / Colab NVIDIA GPU (620-shot renders).
+            </div>
+            <div class="btn-row">
+              <button type="button" id="btnGenToiScriptChat" class="btn-grn">✍️ Generate 233-WPM TOI Script + 620-Shot Plan in Chat</button>
+              <button type="button" id="btnGen15LangChat" class="btn-pri">🌍 Run 15-Language Dubbing &amp; Translated Packaging in Chat</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 3 -->
+        <section id="tab-vault" class="tab-pane">
+          <div class="card">
+            <div class="card-head">
+              <h2>📚 64 Deduplicated Pure-Code Engines, Drive Kits &amp; GitHub Repos (0% Blender)</h2>
+              <input type="text" id="vaultSearch" placeholder="Filter 64 skills (e.g. toi, cel-story, lore, threejs, rea-video)..." style="max-width:290px;" />
+            </div>
+            <div id="vaultList" class="eng-list"></div>
+          </div>
+        </section>
+      </main>
+
+      <!-- Right-Side 4-Step Guide -->
+      <aside class="guide-rail">
+        <h3>📖 Pure-Code Studio Guide</h3>
+        <div style="font-size:11.5px;color:var(--muted);margin-bottom:10px;">100% Antigravity-Chat-Driven Workflow</div>
+        <div class="guide-step">
+          <div class="guide-step-head">1️⃣ Pick From 13 Installed Engines</div>
+          <p>Never code bare boxes! Pick <b>E1 story-animation-studio</b> (TOI), <b>E4 cel-story</b> (25ms/f on your Iris Xe!), or <b>E8 born-in-lore-studio</b> (2.5D).</p>
+        </div>
+        <div class="guide-step">
+          <div class="guide-step-head">2️⃣ Stills &amp; 15s Demo Gate First</div>
+          <p>Always run <code>--stills</code> first to inspect hands, doorways, counters &amp; pale night luma before full render.</p>
+        </div>
+        <div class="guide-step">
+          <div class="guide-step-head">3️⃣ 1-FPS Mid-Shot Audit</div>
+          <p>Catches mid-shot arm-over-face crossings; patches ONLY failing shot ranges via FFmpeg splice.</p>
+        </div>
+        <div class="guide-step">
+          <div class="guide-step-head">4️⃣ 15-Lang M&amp;E Stem Export</div>
+          <p>Exports -14.0 LUFS Master + clean M&amp;E stem ready for 15-language 13× YouTube multi-track upload!</p>
+        </div>
+      </aside>
+    </div>
+  </div>
+  <div id="toast"></div>
+
+  <script>
+    const DEFAULT_ENGINES = [
+      { id: "E1_story_animation_studio", name: "E1 · story-animation-studio (@TOI-Histoire Exact + 80 CC0 SFX)" },
+      { id: "E2_inkorama_v2", name: "E2 · inkorama-animation v2.0 (Sunlit 3D Puppets · d3d11)" },
+      { id: "E3_roundhead_soft3d", name: "E3 · roundhead-soft3d-stories (Maxwell KOBI Soft-3D)" },
+      { id: "E4_cel_story_iris_xe", name: "E4 · cel-story (Intel Iris Xe Native ~25ms/frame!)" },
+      { id: "E5_what_if_kit_impact", name: "E5 · what-if-kit (Articulated 3D + Pure B&W Anime Impact)" },
+      { id: "E6_toon_town_3d", name: "E6 · toon-town-3d ('In This Town It's Illegal To...')" },
+      { id: "E7_character_life_story", name: "E7 · character-life-story ('What If You Were Born As X')" },
+      { id: "E8_born_in_lore_25d", name: "E8 · born-in-lore-studio (Level-12 @Borninlore 2.5D)" },
+      { id: "E9_mromidev_nullclips", name: "E9 · mromidev + nullclips (Ricks Clips 5-Agent 2D-in-3D)" },
+      { id: "E10_techfire_kelano", name: "E10 · techfire + kelano (620-Shot Long-Form What-If)" },
+      { id: "E11_siluet_growkaz", name: "E11 · siluet-stili + growkaz-cutout-tales (Pycairo 2D)" },
+      { id: "E12_nocodehack_moderngl", name: "E12 · nocodehack/animation-engine (Python ModernGL 3D)" },
+      { id: "E13_rea_video_any_clone", name: "E13 · JuneYaooo/rea-video + REAS (Clone ANY YT Link/MP4!)" }
+    ];
+
+    const $ = (id) => document.getElementById(id);
+    const pendingRpc = new Map();
+    let rpcId = 1;
+    const isEmbeddedMcp = (window.parent && window.parent !== window);
+    let vaultItems = [];
+
+    function toast(msg) {
+      const t = $("toast"); t.textContent = msg; t.style.display = "block";
+      clearTimeout(toast._tm); toast._tm = setTimeout(() => { t.style.display = "none"; }, 4200);
+    }
+
+    function setActivity(title, body, ok = true) {
+      $("activityCard").className = "activity-card" + (ok ? " ok" : "");
+      $("activityTitle").textContent = title;
+      $("activityBody").textContent = body;
+    }
+
+    function postToHost(msg) { if (isEmbeddedMcp) window.parent.postMessage(msg, "*"); }
+    function notify(method, params) { postToHost({ jsonrpc: "2.0", method, params: params || {} }); }
+    function rpc(method, params, timeoutMs = 30000) {
+      const id = rpcId++;
+      return new Promise((resolve, reject) => {
+        if (!isEmbeddedMcp) { reject(new Error("Standalone preview")); return; }
+        const timer = setTimeout(() => { if (pendingRpc.has(id)) { pendingRpc.delete(id); reject(new Error("Timeout")); } }, timeoutMs);
+        pendingRpc.set(id, { resolve, reject, timer });
+        postToHost({ jsonrpc: "2.0", id, method, params: params || {} });
+      });
+    }
+
+    window.addEventListener("message", (ev) => {
+      const m = ev.data;
+      if (!m || typeof m !== "object") return;
+      if (m.id !== undefined && pendingRpc.has(m.id)) {
+        const p = pendingRpc.get(m.id); clearTimeout(p.timer); pendingRpc.delete(m.id);
+        if (m.error) p.reject(new Error(m.error.message || "RPC Error")); else p.resolve(m.result);
+      } else if (m.method === "ui/notifications/tool-result" && m.params?.structuredContent) {
+        applyState(m.params.structuredContent);
+      }
+    });
+
+    async function callTool(name, args) {
+      const res = await rpc("tools/call", { name, arguments: args || {} });
+      return (res && res.structuredContent) || res || {};
+    }
+
+    async function sendToChat(promptText, preferNew = false) {
+      if (!isEmbeddedMcp) {
+        try { await navigator.clipboard.writeText(promptText); } catch (_) {}
+        setActivity("✅ Command Copied!", promptText);
+        toast("Copied! Paste in Antigravity Chat.");
+        return;
+      }
+      const mk = (isNew) => {
+        const p = { role: "user", content: [{ type: "text", text: promptText }] };
+        if (isNew) p._meta = { "com.google.antigravity/message": { target: "new" } };
+        return p;
+      };
+      try {
+        const r = await rpc("ui/message", mk(preferNew), 12000);
+        if (r && r.isError) throw new Error("no_chat");
+        toast(preferNew ? "✨ New Antigravity Chat started!" : "🚀 Started in This Chat!");
+        setActivity(preferNew ? "✨ Started in New Antigravity Chat!" : "🚀 Sent to Current Antigravity Chat!", "Antigravity Chat ab khud SKILL_14 v14.0 aur chosen Pure-Code Engine chala raha hai!");
+        return;
+      } catch (_) {}
+      if (!preferNew) {
+        try {
+          const r2 = await rpc("ui/message", mk(true), 12000);
+          if (!r2 || !r2.isError) {
+            toast("✨ New Antigravity Chat started!");
+            setActivity("✨ New Antigravity Chat Started!", "Antigravity Chat khud pure-code build chala raha hai!");
+            return;
+          }
+        } catch (_) {}
+      }
+      try { await navigator.clipboard.writeText(promptText); } catch (_) {}
+      toast("✅ Job Saved & Command Copied — Chat mein Ctrl+V karein (ya `/code-niche-studio` Chat mein kholein)!");
+      setActivity("✅ Job Saved & Command Copied!", "Sidebar Global View se direct Chat open nahi hoti — kisi bhi Chat mein Ctrl+V karein (ya Chat ke andar `/code-niche-studio` likhein jahan 1-click direct chalta hai!).");
+    }
+
+    function renderEngines(list) {
+      const engs = (list && list.length) ? list : DEFAULT_ENGINES;
+      $("engineSelect").innerHTML = engs.map((e) => '<option value="' + e.id + '">' + e.name + "</option>").join("");
+    }
+
+    function renderVault(filterText = "") {
+      const q = filterText.trim().toLowerCase();
+      const items = vaultItems.filter((s) => !q || JSON.stringify(s).toLowerCase().includes(q));
+      $("vaultList").innerHTML = items.length
+        ? items.map((s) => '<div class="eng-row"><div><b>' + (s.id || s.skill_id) + '</b><div style="font-size:11.5px;color:var(--muted);">' + (s.trigger || s.path || "") + '</div></div><span class="pill ok">0% Blender</span></div>').join("")
+        : '<div class="eng-row"><span style="color:var(--muted);">64 Deduplicated Pure-Code Vault Items ready in D:\\Code_Video_Studio_OS\\skills_vault\\</span></div>';
+    }
+
+    function applyState(st) {
+      if (!st) return;
+      if (st.engines_13) renderEngines(st.engines_13);
+      if (Array.isArray(st.vault_skills)) { vaultItems = st.vault_skills; renderVault($("vaultSearch").value); }
+      if (st.vault_total) $("pillVault").innerHTML = '<span class="dot"></span>Vault: ' + st.vault_total + " Deduplicated Kits";
+      if (st.colab_gpu_live) $("pillColab").innerHTML = '<span class="dot"></span>Colab GPU: LIVE + CLI v0.8.1';
+    }
+
+    async function launchBuild(preferNew) {
+      const engine_id = $("engineSelect").value;
+      const project_title = $("projTitle").value.trim() || "TOI_PureCode_Ep01";
+      const premise_or_rule = $("projPremise").value.trim();
+      const reference_url_or_mp4 = $("refInput").value.trim();
+      const target_duration_mode = $("stageMode").value;
+      const director_mode = $("directorSelect").value === "on";
+      let prompt =
+        "Coding Niches Clone Studio v14.0 Build Start Karo:\n" +
+        "- Engine: `" + engine_id + "` (`D:\\Code_Video_Studio_OS\\skills_vault\\` — ZERO BLENDER!)\n" +
+        "- Title: `" + project_title + "`\n- Premise: `" + premise_or_rule + "`\n" +
+        "- Reference: `" + (reference_url_or_mp4 || "v14.0 TOI 76,000-Frame Spec") + "`\n" +
+        "- Stage: `" + target_duration_mode + "` | Director Mode + 15-Lang Stem: `" + director_mode + "`\n" +
+        "Read `D:\\Code_Video_Studio_OS\\director_studio\\SKILL_14_SUPREME_TOI_CARTOON_MASTER_OS_v14_0.md` & `LESSONS_LEARNED_RULES.md` FIRST, enforce Original Mascot Anti-IP + `--stills` gate + `1 fps` mid-shot audit + `-14.0 LUFS` master!";
+      if (isEmbeddedMcp) {
+        try {
+          const r = await callTool("setup_code_niche_clone_job", { engine_id, project_title, premise_or_rule, reference_url_or_mp4, target_duration_mode, director_mode, enable_15_lang_dubbing: director_mode });
+          if (r && r.chat_prompt) prompt = r.chat_prompt;
+        } catch (_) {}
+      }
+      await sendToChat(prompt, preferNew);
+    }
+
+    document.querySelectorAll(".tab-btn").forEach((b) => b.addEventListener("click", () => {
+      document.querySelectorAll(".tab-btn").forEach((x) => x.classList.toggle("active", x === b));
+      document.querySelectorAll(".tab-pane").forEach((p) => p.classList.toggle("active", p.id === "tab-" + b.dataset.tab));
+    }));
+    $("vaultSearch").addEventListener("input", (e) => renderVault(e.target.value));
+    $("btnStartThisChat").addEventListener("click", () => launchBuild(false));
+    $("btnStartNewChat").addEventListener("click", () => launchBuild(true));
+    $("btnCloneRefChat").addEventListener("click", () => sendToChat(
+      "Reference Video Reverse-Engineer & Pure-Code Clone Karo (`JuneYaooo/rea-video` + 30fps Contact Sheets + `SKILL_14 v14.0`):\n" +
+      "- Reference URL / MP4: `" + ($("refInput").value.trim() || "(ask user)") + "`\n" +
+      "Extract exact ASL cut rhythm, WPM, palette shadow luma floor, outline ratio & camera glide frames, map to best engine in `D:\\Code_Video_Studio_OS\\`, aur 15s `--stills` proof banao!",
+      false
+    ));
+    $("btnGenToiScriptChat").addEventListener("click", () => sendToChat(
+      "Generate a viral @TOI-Histoire 'One Impossible Rule in Normal Life' script & shot plan using `SKILL_14 v14.0` & `SKILL_09`: Premise = `" + $("projPremise").value + "` (~233 WPM, >=50% sentences <=6 words, 1.6-1.9s cuts, seeded Act-1 clue payoff, 100% original mascot)!",
+      false
+    ));
+    $("btnGen15LangChat").addEventListener("click", () => sendToChat(
+      "Prepare 15-Language Multi-Audio-Track Auto-Dubbing & Translated Packaging (`VoiceStudio` / `Kokoro-82M` / `Piper ur_PK` + clean M&E stem) for project `" + $("projTitle").value + "` across `en, fr, es, pt, hi, ar, ko, ja, de, id, tr, ru, it, vi, ur_PK`!",
+      false
+    ));
+    $("btnBrowseRef").addEventListener("click", async () => {
+      if (!isEmbeddedMcp) return;
+      try {
+        const r = await callTool("browse_pc_path", { mode: "file", title: "Select Reference Video MP4" });
+        if (r.ok && r.path) $("refInput").value = r.path;
+      } catch (_) {}
+    });
+    $("btnOpenFolder").addEventListener("click", async () => {
+      if (isEmbeddedMcp) { try { await callTool("open_code_studio_target", { path: "D:\\Code_Video_Studio_OS" }); } catch (_) {} }
+    });
+
+    async function boot() {
+      renderEngines(DEFAULT_ENGINES);
+      renderVault("");
+      if (isEmbeddedMcp) {
+        try {
+          await rpc("ui/initialize", { appInfo: { name: "code-niche-clone-studio", version: "14.0.0" }, appCapabilities: {}, protocolVersion: "2026-01-26" }, 6000);
+          notify("ui/notifications/initialized", {});
+          new ResizeObserver(() => notify("ui/notifications/size-changed", {
+            width: Math.min(document.documentElement.clientWidth || 960, 1320),
+            height: Math.min(900, document.documentElement.scrollHeight)
+          })).observe(document.body);
+          applyState(await callTool("check_code_studio_preflight", {}));
+        } catch (_) {}
+      }
+    }
+    boot();
+  </script>
+</body>
+</html>

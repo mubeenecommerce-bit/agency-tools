@@ -1,0 +1,29 @@
+{
+  "id": "01_TOI_Miko_WhatIf_Cartoon",
+  "title": "TOI / Miko 'What If' Cartoon",
+  "engine": "SVG Rig + Three.js Toon (ZERO Blender)",
+  "benchmark": "@TOI-Histoire (3.3M-11M views)",
+  "zero_blender": true,
+  "palette_2plus1": {
+    "bg": "#1B152C",
+    "p1": "#2563EB",
+    "p2": "#9D174D",
+    "accent": "#F59E0B",
+    "ink": "#261844",
+    "shadow": "#3B2460"
+  },
+  "recommended_templates": [
+    "T011",
+    "T012",
+    "T013",
+    "T014",
+    "T015",
+    "T016",
+    "T021",
+    "T022",
+    "T081",
+    "T100"
+  ],
+  "requires_2min_pro_proof": true,
+  "director_mode_supported": true
+}

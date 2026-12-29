@@ -1,0 +1,1251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Slow English Prompting Maker v5.0</title>
+<style>
+:root{
+  --bg:#f8fafc;--card:#ffffff;--soft:#f1f5f9;--bd:#e2e8f0;--bd2:#cbd5e1;
+  --tx:#0f172a;--mu:#64748b;--pri:#4f46e5;--pri-h:#4338ca;
+  --ok:#059669;--ok-bg:#ecfdf5;--wn:#b45309;--wn-bg:#fffbeb;--bad:#dc2626;--bad-bg:#fef2f2;
+  color-scheme:light;
+}
+*{box-sizing:border-box}html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--tx);font:14px/1.5 Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;min-height:100vh}
+.top{
+  position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:12px;flex-wrap:wrap;
+  padding:11px 18px;background:#ffffff;border-bottom:1px solid var(--bd);
+}
+.brand{display:flex;align-items:center;gap:9px;font-weight:800;font-size:15px;color:var(--tx);letter-spacing:-.2px}
+.brand i{width:26px;height:26px;border-radius:7px;background:var(--pri);color:#fff;display:grid;place-items:center;font-style:normal;font-size:12px}
+.ver{font-size:11px;font-weight:700;padding:2px 7px;border-radius:99px;background:#eef2ff;color:var(--pri);border:1px solid #c7d2fe}
+.nav{display:flex;gap:4px;margin-left:6px;flex-wrap:wrap}
+.nav button{border:0;background:none;color:var(--mu);padding:6px 11px;border-radius:7px;font:600 13px inherit;cursor:pointer}
+.nav button:hover{background:var(--soft);color:var(--tx)}
+.nav button.on{background:#eef2ff;color:var(--pri)}
+.sp{flex:1}
+.dot{font-size:11.5px;font-weight:600;padding:3px 9px;border-radius:99px;background:var(--ok-bg);color:var(--ok);border:1px solid #a7f3d0}
+.dot.off{background:var(--wn-bg);color:var(--wn);border-color:#fde68a}
+.qbtn{width:28px;height:28px;border-radius:50%;border:1px solid var(--bd2);background:#fff;color:var(--tx);font:700 13px inherit;cursor:pointer;display:grid;place-items:center}
+.qbtn:hover{border-color:var(--pri);color:var(--pri)}
+main{max-width:980px;margin:0 auto;padding:20px 16px 64px}
+h1{margin:0 0 4px;font-size:21px;font-weight:800;letter-spacing:-.35px}
+.sub{margin:0 0 14px;color:var(--mu);font-size:13px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:17px;margin-bottom:13px}
+.card-h{display:flex;align-items:center;gap:8px;margin-bottom:11px;flex-wrap:wrap}
+.card-h h2{margin:0;font-size:13.5px;font-weight:700;color:var(--tx)}
+.chs{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:8px}
+.chb{
+  text-align:left;border:1px solid var(--bd);background:#fff;color:var(--tx);
+  border-radius:10px;padding:10px 12px;cursor:pointer;display:flex;flex-direction:column;gap:2px;font:inherit;transition:.12s;
+}
+.chb:hover{border-color:var(--bd2);background:#fafbfc}
+.chb.on{border-color:var(--pri);background:#eef2ff;box-shadow:0 0 0 1px var(--pri)}
+.chb b{font-size:13px}.chb small{color:var(--mu);font-size:11px}
+.clip-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:11px}
+@media(max-width:620px){.clip-grid{grid-template-columns:1fr}}
+.clipb{
+  text-align:left;border:1px solid var(--bd);background:#fff;color:var(--tx);
+  border-radius:10px;padding:11px 13px;cursor:pointer;display:flex;flex-direction:column;gap:2px;font:inherit;transition:.12s;
+}
+.clipb:hover{border-color:var(--bd2);background:#fafbfc}
+.clipb.on{border-color:var(--pri);background:#eef2ff;box-shadow:0 0 0 1px var(--pri)}
+.clipb b{font-size:13px;color:var(--tx)}.clipb small{color:var(--mu);font-size:11.5px}
+.note{margin-top:10px;padding:8px 12px;background:var(--soft);border-radius:8px;font-size:12px;color:#334155;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.pill{font-size:11px;font-weight:600;padding:2px 8px;border-radius:99px;display:inline-flex;align-items:center;gap:4px}
+.ok{background:var(--ok-bg);color:var(--ok);border:1px solid #a7f3d0}
+.wn{background:var(--wn-bg);color:var(--wn);border:1px solid #fde68a}
+.bad{background:var(--bad-bg);color:var(--bad);border:1px solid #fecaca}
+.inf{background:#eef2ff;color:var(--pri);border:1px solid #c7d2fe}
+.days{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px;align-items:center}
+.dy{border:1px solid var(--bd);background:#fff;color:var(--mu);padding:6px 13px;border-radius:8px;cursor:pointer;font:600 13px inherit;display:flex;gap:6px;align-items:center}
+.dy.on{background:var(--pri);border-color:var(--pri);color:#fff}
+.dy.has:not(.on){color:var(--ok);border-color:#a7f3d0;background:var(--ok-bg)}
+.dy .dmark{width:7px;height:7px;border-radius:50%;background:currentColor;display:inline-block}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:740px){.grid{grid-template-columns:1fr}}
+label{display:flex;align-items:center;gap:6px;font-weight:600;font-size:12.5px;color:#334155;margin-bottom:5px}
+label .fname{margin-left:auto;color:var(--mu);font-family:ui-monospace,Consolas,monospace;font-size:11px;font-weight:500}
+input[type="text"],input[type="number"],select,textarea{
+  width:100%;background:#fff;color:var(--tx);border:1px solid var(--bd2);border-radius:8px;
+  padding:9px 11px;font:inherit;outline:0;transition:.12s;
+}
+textarea{min-height:200px;font:12px/1.5 ui-monospace,Consolas,monospace;resize:vertical}
+input:focus,select:focus,textarea:focus{border-color:var(--pri);box-shadow:0 0 0 3px rgba(79,70,229,.12)}
+.chk{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;color:#334155;cursor:pointer;font-weight:600;margin:0}
+.chk input{width:15px;height:15px;accent-color:var(--pri);cursor:pointer}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:11px}
+.btn{border:1px solid transparent;border-radius:8px;padding:8px 14px;font:600 13px inherit;cursor:pointer;display:inline-flex;align-items:center;gap:6px;transition:.12s}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.pri{background:var(--pri);color:#fff}.pri:hover:not(:disabled){background:var(--pri-h)}
+.grn{background:var(--ok);color:#fff}.grn:hover:not(:disabled){background:#047857}
+.gh{background:#fff;color:var(--tx);border-color:var(--bd2)}.gh:hover:not(:disabled){background:var(--soft)}
+.dng{background:#fff;color:var(--bad);border-color:#fecaca}.dng:hover:not(:disabled){background:var(--bad-bg)}
+.sm{padding:5px 10px;font-size:12px}
+.lg{padding:13px 18px;font-size:14px;font-weight:700;justify-content:center}
+.loc{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:9px 12px;border-radius:10px;background:#fff;border:1px solid var(--bd);font-size:12.5px;color:#334155;margin-bottom:13px}
+.loc code{font-family:ui-monospace,Consolas,monospace;color:var(--pri);word-break:break-all;flex:1;min-width:180px;font-size:12px}
+.loc-edit{width:100%;display:flex;gap:8px;flex-wrap:wrap;margin-top:6px;padding-top:8px;border-top:1px dashed var(--bd2)}
+.loc-edit input{flex:1;min-width:220px;font-family:ui-monospace,Consolas,monospace;font-size:12px}
+.file-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.fchip{font-family:ui-monospace,Consolas,monospace;font-size:11.5px;padding:4px 9px;border-radius:7px;background:var(--soft);border:1px solid var(--bd);color:#1e293b;display:inline-flex;align-items:center;gap:5px}
+.fchip.saved{background:var(--ok-bg);border-color:#a7f3d0;color:#065f46}
+.banner{padding:10px 14px;border-radius:10px;border:1px solid #a7f3d0;background:var(--ok-bg);color:#065f46;margin-bottom:12px;font-size:12.5px}
+.banner.inf{border-color:#c7d2fe;background:#eef2ff;color:#312e81}
+.banner.wn{border-color:#fde68a;background:var(--wn-bg);color:#92400e}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{text-align:left;font-size:11.5px;color:var(--mu);font-weight:700;padding:8px;border-bottom:1px solid var(--bd)}
+td{padding:9px 8px;border-bottom:1px solid var(--bd)}
+tr:last-child td{border-bottom:0}
+.go-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+@media(max-width:600px){.go-grid{grid-template-columns:1fr}}
+.modal-bg{position:fixed;inset:0;background:rgba(15,23,42,.4);display:none;align-items:center;justify-content:center;z-index:50;padding:16px}
+.modal-bg.on{display:flex}
+.modal{background:#fff;border:1px solid var(--bd);border-radius:12px;max-width:500px;width:100%;padding:20px;box-shadow:0 20px 50px rgba(15,23,42,.15)}
+.modal h3{margin:0 0 8px;font-size:16px}.modal p{margin:0 0 14px;color:#475569;line-height:1.6}
+.toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,24px);background:#0f172a;color:#fff;font-weight:600;padding:9px 18px;border-radius:99px;opacity:0;transition:.2s;pointer-events:none;z-index:60;font-size:12.5px}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.save-st{font-size:12px;color:var(--ok);font-weight:600}
+.pbar{height:14px;background:var(--soft);border-radius:99px;overflow:hidden;border:1px solid var(--bd);margin:10px 0}
+.pbar i{display:block;height:100%;background:linear-gradient(90deg,var(--ok),#2563eb,var(--pri));transition:width .35s ease}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:10px 0}
+.kpi{background:var(--soft);border:1px solid var(--bd);border-radius:10px;padding:12px}
+.kpi b{font-size:22px;display:block;color:var(--pri);line-height:1.15}
+.kpi span{font-size:11.5px;color:var(--mu);font-weight:600}
+.day-prog{margin-top:10px;display:grid;gap:8px}
+.day-row{padding:10px 12px;border:1px solid var(--bd);border-radius:10px;background:#fff}
+.day-row-h{display:flex;justify-content:space-between;font-size:12.5px;font-weight:600;margin-bottom:5px}
+.day-row .pbar{height:8px;margin:0}
+.hide{display:none!important}
+code{font-family:ui-monospace,Consolas,monospace;font-size:12px;color:var(--pri)}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand"><i>▶</i><span>Slow English Prompting Maker</span><span class="ver">v5.0</span></div>
+  <nav class="nav" id="nav">
+    <button data-t="studio">Workspace</button>
+    <button data-t="live">Live Progress</button>
+    <button data-t="channels">Channels</button>
+    <button data-t="settings">Folder &amp; Jobs</button>
+  </nav>
+  <span class="sp"></span>
+  <span class="dot off" id="connBadge">Local</span>
+  <button class="qbtn" id="helpBtn" title="Guide">?</button>
+</header>
+
+<main id="app"></main>
+<input type="file" id="browserFileInput" accept=".txt,.md" multiple class="hide">
+
+<div class="modal-bg" id="helpModal">
+  <div class="modal">
+    <h3>Slow English Prompting Maker v5.0 — Zero-Counting Guide</h3>
+    <p>
+      <b>1. Pure Dumb Collector (Koi GUI Counting Nahi):</b> Channel aur Clip Mode (<code>10s Dual-Beat</code> ya <code>6s Single-Beat</code>) chunein, Day 1–7 ka script paste ya <code>.txt/.md</code> load karein. GUI koi scene counting, gap check, duplicate blocking, ya <code>@tag</code> error nahi lagati — bilkul <b>100% AS-IS</b> <code>Day_01.txt .. Day_07.txt</code> save karti hai.<br><br>
+      <b>2. Antigravity Pre-Start Confirmation Gate:</b> <b>Is Chat Mein Shuru Karein</b> ya <b>Nayi Chat Mein Shuru Karein</b> dabane par Antigravity Chat khud saari saved <code>.txt</code> files parhti hai, Days/Stories/Scenes aur locked <code>10s/6s</code> prompt system ki Roman Urdu report dikhati hai, aur aap ke <b>"Start"</b> bolne tak rukti hai!<br><br>
+      <b>3. Dual-Mode (GUI + Direct Chat):</b> Aap GUI ke baghair bhi seedha Chat mein story ya scene breakdown paste kar sakte hain — same Pre-Start Gate chalega!
+    </p>
+    <div class="row" style="justify-content:flex-end;margin:0"><button class="btn pri sm" id="helpClose">Theek hai</button></div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const FALLBACK_CHANNELS = [
+  { id:'robert', name:'Robert Family', handle:'Cluster 1 · No-Baby', emoji:'🏠', cluster:'Cluster 1 (No-Baby)', defaultClipSeconds:10, promptFile:'prompt_systems/robert_family_10s_120.md', notes:'Robert, Scarlett, Steve & Bruno — Dual-Mode 10s Dual-Beat (15-18w) + 6s Single-Beat.', isBuiltin:true },
+  { id:'jack', name:'Jack Family', handle:'Cluster 1 · Manhattan', emoji:'🏙️', cluster:'Cluster 1 (No-Baby)', defaultClipSeconds:10, promptFile:'prompt_systems/jack_family_10s_120.md', notes:'Jack, Emma, Lily & Noah (Manhattan Penthouse) — Dual-Mode 10s + 6s.', isBuiltin:true },
+  { id:'carter', name:'Carter Family', handle:'Cluster 1 · Miami', emoji:'🌴', cluster:'Cluster 1 (No-Baby)', defaultClipSeconds:10, promptFile:'prompt_systems/carter_family_10s_120.md', notes:'Michael, Isabella, Grace & Noah (Miami Mansion) — Dual-Mode 10s + 6s.', isBuiltin:true },
+  { id:'andrew', name:'Andrew Family', handle:'Cluster 1 · No-Baby', emoji:'🏡', cluster:'Cluster 1 (No-Baby)', defaultClipSeconds:10, promptFile:'prompt_systems/MASTER_10S_OMNI_1_2_TEMPLATE.md', notes:'Andrew Family (Cluster 1 No-Baby) — Dual-Mode 10s Dual-Beat (15-18w) + 6s Single-Beat.', isBuiltin:true },
+  { id:'tony_baby', name:'Tony Baby', handle:'Cluster 2 · Baby', emoji:'🦊', cluster:'Cluster 2 (Baby)', defaultClipSeconds:10, promptFile:'prompt_systems/tony_baby_6s_240.md', notes:'Baby Leo (Fox Onesie), Tony & Scarlet — Dual-Mode 10s (14-17w) + 6s Single-Beat.', isBuiltin:true },
+  { id:'miller_baby', name:'Miller Baby', handle:'Cluster 2 · Baby', emoji:'🧸', cluster:'Cluster 2 (Baby)', defaultClipSeconds:10, promptFile:'prompt_systems/miller_baby_6s_240.md', notes:'Baby Henry, Mr. Waffles, Olivia & Daniel — Dual-Mode 10s (14-17w) + 6s Single-Beat.', isBuiltin:true },
+  { id:'anna_chen', name:'Anna Chen / Naughty Daisy', handle:'Cluster 2 · Baby', emoji:'🌼', cluster:'Cluster 2 (Baby)', defaultClipSeconds:10, promptFile:'prompt_systems/anna_chen_10s_120.md', notes:'Anna, Leo, Naughty Talking Daisy & Sophie — Dual-Mode 10s (14-17w) + 6s.', isBuiltin:true },
+  { id:'passion_watson', name:'Passion / Watson', handle:'Cluster 2 · Baby', emoji:'💛', cluster:'Cluster 2 (Baby)', defaultClipSeconds:10, promptFile:'prompt_systems/watson_passion_10s_120.md', notes:'Watson Family (Charlie, Lilly, Amy, Ben) — Dual-Mode 10s (14-17w) + 6s.', isBuiltin:true },
+  { id:'miller_good_vs_bad', name:'Miller Good vs Bad', handle:'Cluster 3 · Good vs Bad', emoji:'⚖️', cluster:'Cluster 3 (Good vs Bad)', defaultClipSeconds:10, promptFile:'prompt_systems/miller_good_vs_bad_10s_120.md', notes:'Adult ESL Good vs Bad (18-36, Anti-Seat-Freeze) — Dual-Mode 10s (16-21w) + 6s.', isBuiltin:true },
+  { id:'miller_vs_vance', name:'Miller vs Vance', handle:'Cluster 3 · Rivalry', emoji:'🏆', cluster:'Cluster 3 (Good vs Bad)', defaultClipSeconds:10, promptFile:'prompt_systems/miller_vs_vance_10s_120.md', notes:'Miller vs Vance Adult ESL Rivalry — Dual-Mode 10s (16-21w) + 6s.', isBuiltin:true },
+  { id:'husky_police', name:'Husky Police', handle:'Rescue · Patrol', emoji:'🚓', cluster:'Special', defaultClipSeconds:10, promptFile:'prompt_systems/husky_police_10s_120.md', notes:'Officer Husky & Rescue Patrol — Dual-Mode 10s + 6s.', isBuiltin:true },
+  { id:'custom', name:'+ Custom Channel', handle:'Apna Custom .md', emoji:'✨', cluster:'Custom', defaultClipSeconds:10, promptFile:'prompt_systems/CUSTOM_CHANNEL_TEMPLATE.md', notes:'Koi bhi naya Slow English channel + apni custom prompt_systems .md lock karein.', isBuiltin:true }
+];
+
+const MCP = {
+  connected:false, caps:{}, nextId:1, pending:new Map(), onResult:null,
+  request(method, params, timeoutMs){
+    return new Promise((resolve,reject)=>{
+      const id = this.nextId++;
+      const t = setTimeout(()=>{ if(this.pending.has(id)){this.pending.delete(id);reject(new Error('timeout'));} }, timeoutMs || 45000);
+      this.pending.set(id,{resolve,reject,t});
+      window.parent.postMessage({jsonrpc:'2.0',id,method,params:params||{}},'*');
+    });
+  },
+  notify(method, params){ window.parent.postMessage({jsonrpc:'2.0',method,params:params||{}},'*'); },
+  async callTool(name, args){ return await this.request('tools/call',{name,arguments:args||{}}, 45000); },
+  async sendMessage(text, targetNew){
+    if(!this.connected || !this.caps.message) return false;
+    const msg = { role:'user', content:[{type:'text',text}] };
+    if(targetNew) msg._meta = {'com.google.antigravity/message':{target:'new'}};
+    await this.request('ui/message', msg, 20000);
+    return true;
+  },
+  scheduleSize(){
+    if(!this.connected) return;
+    requestAnimationFrame(()=>{
+      const h = Math.min(860, Math.max(220, Math.ceil(document.documentElement.scrollHeight)));
+      this.notify('ui/notifications/size-changed', { width: Math.ceil(window.innerWidth), height: h });
+    });
+  },
+  async init(){
+    window.addEventListener('message', ev=>{
+      const m = ev.data; if(!m || typeof m!=='object') return;
+      if(m.id!==undefined && !m.method && this.pending.has(m.id)){
+        const p = this.pending.get(m.id); clearTimeout(p.t); this.pending.delete(m.id);
+        m.error ? p.reject(new Error(m.error.message||'err')) : p.resolve(m.result);
+        return;
+      }
+      if(m.method==='ping' && m.id!==undefined){
+        window.parent.postMessage({jsonrpc:'2.0',id:m.id,result:{}},'*');
+        return;
+      }
+      if(m.method==='ui/notifications/tool-result' && m.params && this.onResult) this.onResult(m.params);
+    });
+    if(window.parent===window) return false;
+    try{
+      const r = await this.request('ui/initialize',{
+        appInfo:{name:'Slow English Prompting Maker v5.0',version:'5.0.0'},
+        appCapabilities:{},
+        protocolVersion:'2026-01-26'
+      }, 10000);
+      this.connected = true;
+      this.caps = (r && r.hostCapabilities) || {};
+      this.notify('ui/notifications/initialized',{});
+      this.scheduleSize();
+      try{ new ResizeObserver(()=>this.scheduleSize()).observe(document.body); }catch{}
+      return true;
+    }catch{ return false; }
+  }
+};
+
+const DRAFT_CHUNK = 180000;
+const S = {
+  view:'studio',
+  channelId:'robert',
+  customChannelName:'',
+  customPromptFile:'prompt_systems/CUSTOM_CHANNEL_TEMPLATE.md',
+  clipSeconds:10,
+  storyName:'',
+  requireFamilyImage:true,
+  day:1,
+  jobId:'',
+  jobFile:'',
+  jobDir:'',
+  saveFolder:'C:\\Users\\user\\Documents\\Prompting_Maker_Output',
+  defaultSaveFolder:'C:\\Users\\user\\Documents\\Prompting_Maker_Output',
+  channels:FALLBACK_CHANNELS,
+  promptFiles:[],
+  jobs:[],
+  days:{},
+  dayMeta:{},
+  savedFiles:[],
+  lastSaveResult:null,
+  activeJob:null,
+  liveDays:[],
+  liveSummary:null,
+  lastSynced:'',
+  saveState:'',
+  showLocEdit:false,
+  launching:false,
+  launchMode:'',
+  fallbackNotice:'',
+  editingCh:null
+};
+
+for(let n=1; n<=7; n++){
+  S.days[String(n)] = '';
+  S.dayMeta[String(n)] = { bytes:0, loaded:true };
+}
+
+const $ = q => document.querySelector(q);
+const esc = s => String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const P2 = n => String(n).padStart(2,'0');
+const fmtBytes = b => b < 1024 ? (b + ' B') : (b < 1048576 ? (b/1024).toFixed(1)+' KB' : (b/1048576).toFixed(2)+' MB');
+
+function toast(m){
+  const e = $('#toast');
+  e.textContent = m;
+  e.classList.add('on');
+  clearTimeout(window.__tt);
+  window.__tt = setTimeout(()=>e.classList.remove('on'), 2300);
+}
+function copyText(t){
+  const fallback = ()=>{
+    const a = document.createElement('textarea');
+    a.value = t;
+    document.body.appendChild(a);
+    a.select();
+    try{ document.execCommand('copy'); }catch{}
+    a.remove();
+  };
+  try{ navigator.clipboard.writeText(t).catch(fallback); }catch{ fallback(); }
+  toast('Copy ho gaya ✓');
+}
+function curCh(){
+  return S.channels.find(c=>c.id===S.channelId) || S.channels[0];
+}
+function curChannelLabel(){
+  const ch = curCh();
+  if(ch.id==='custom') return (S.customChannelName||'').trim() || 'Custom Channel';
+  return ch.name;
+}
+function lockedPromptDisplay(){
+  const ch = curCh();
+  const base = ch.id==='custom' ? (S.customPromptFile || 'prompt_systems/CUSTOM_CHANNEL_TEMPLATE.md') : (ch.promptFile || 'prompt_systems/CUSTOM_CHANNEL_TEMPLATE.md');
+  const shortBase = base.replace(/^prompt_systems\//,'');
+  if(S.clipSeconds >= 8 && shortBase !== 'MASTER_10S_OMNI_1_2_TEMPLATE.md'){
+    return `${shortBase} + MASTER_10S_OMNI_1_2_TEMPLATE.md`;
+  }
+  return shortBase;
+}
+function dayHasData(n){
+  const k = String(n);
+  const txt = S.days[k] || '';
+  const meta = S.dayMeta[k] || { bytes:0 };
+  return txt.trim().length > 0 || meta.bytes > 0;
+}
+function anyDayHasData(){
+  for(let n=1; n<=7; n++) if(dayHasData(n)) return true;
+  return false;
+}
+function currentFileList(){
+  if(S.savedFiles && S.savedFiles.length) return S.savedFiles;
+  const out = [];
+  for(let n=1; n<=7; n++){
+    if(dayHasData(n)){
+      const k = String(n);
+      const b = S.days[k] ? new Blob([S.days[k]]).size : (S.dayMeta[k]?.bytes || 0);
+      out.push({ day:n, relative_path:`inbox_scripts/Day_${P2(n)}.txt`, bytes:b, pending:true });
+    }
+  }
+  return out;
+}
+
+function applyServerState(st){
+  if(!st) return;
+  if(st.default_output_root) S.defaultSaveFolder = st.default_output_root;
+  if(st.settings && st.settings.output_root) S.saveFolder = st.settings.output_root;
+  if(st.settings && st.settings.require_family_image !== undefined) S.requireFamilyImage = st.settings.require_family_image !== false;
+  if(Array.isArray(st.channels_v5) && st.channels_v5.length) S.channels = st.channels_v5;
+  if(Array.isArray(st.prompt_files)) S.promptFiles = st.prompt_files;
+  if(Array.isArray(st.jobs_live)) S.jobs = st.jobs_live;
+  if(st.last_synced) S.lastSynced = st.last_synced;
+
+  const dr = st.ui_draft || {};
+  if(dr.v5_channel_id && S.channels.some(c=>c.id===dr.v5_channel_id)) S.channelId = dr.v5_channel_id;
+  else if(dr.v3_channel_key && S.channels.some(c=>c.id===dr.v3_channel_key)) S.channelId = dr.v3_channel_key;
+  if(dr.v5_clip_seconds === 6 || dr.v5_clip_seconds === 10) S.clipSeconds = dr.v5_clip_seconds;
+  if(dr.v5_story_name !== undefined) S.storyName = dr.v5_story_name || '';
+  if(dr.v5_custom_name !== undefined) S.customChannelName = dr.v5_custom_name || '';
+  if(dr.v5_custom_prompt_file) S.customPromptFile = dr.v5_custom_prompt_file;
+  if(dr.v5_cur_day >= 1 && dr.v5_cur_day <= 7) S.day = Number(dr.v5_cur_day);
+
+  if(Array.isArray(st.draft_days_meta)){
+    st.draft_days_meta.forEach(m=>{
+      const k = String(m.day);
+      if(!S.days[k]){
+        S.dayMeta[k] = { bytes: Number(m.bytes||0), loaded: Number(m.bytes||0) === 0 };
+      }
+    });
+  }
+  if(st.active_job && st.active_job.job_id){
+    S.activeJob = st.active_job;
+    if(!S.jobId){
+      S.jobId = st.active_job.job_id;
+      S.jobFile = st.active_job.job_file || '';
+      S.jobDir = st.active_job.user_job_dir || '';
+    }
+    if(Array.isArray(st.active_job_progress)) S.liveDays = st.active_job_progress;
+  }
+}
+
+let draftTimer = null;
+function saveDraftMeta(){
+  if(!MCP.connected) return;
+  clearTimeout(draftTimer);
+  draftTimer = setTimeout(()=>{
+    MCP.callTool('save_draft_state',{
+      draft:{
+        v5_channel_id: S.channelId,
+        v5_clip_seconds: S.clipSeconds,
+        v5_story_name: S.storyName,
+        v5_custom_name: S.customChannelName,
+        v5_custom_prompt_file: S.customPromptFile,
+        v5_cur_day: S.day,
+        output_root: S.saveFolder
+      }
+    }).catch(()=>{});
+  }, 400);
+}
+
+let daySaveTimer = null;
+async function persistDayDraftNow(dayNum){
+  const k = String(dayNum);
+  const txt = S.days[k] || '';
+  S.dayMeta[k] = { bytes: new Blob([txt]).size, loaded: true };
+  if(!MCP.connected){
+    S.saveState = 'Local draft';
+    updateSaveSt();
+    return;
+  }
+  if(txt.length <= DRAFT_CHUNK){
+    await MCP.callTool('save_raw_day',{ day_num: dayNum, content: txt });
+  } else {
+    for(let off=0; off<txt.length; off+=DRAFT_CHUNK){
+      await MCP.callTool('save_draft_day',{
+        slot_idx: 0,
+        day_idx: dayNum - 1,
+        content: txt.slice(off, off + DRAFT_CHUNK),
+        append: off > 0
+      });
+    }
+    await MCP.callTool('save_raw_day',{ day_num: dayNum, from_disk: true });
+  }
+  S.saveState = `Day ${dayNum} draft saved ✓`;
+  updateSaveSt();
+}
+
+function scheduleDraftSave(dayNum){
+  if(!MCP.connected){
+    S.saveState = 'Local draft';
+    updateSaveSt();
+    return;
+  }
+  S.saveState = 'Saving draft...';
+  updateSaveSt();
+  clearTimeout(daySaveTimer);
+  daySaveTimer = setTimeout(async()=>{
+    daySaveTimer = null;
+    try{ await persistDayDraftNow(dayNum); }
+    catch{ S.saveState = 'Draft save error'; updateSaveSt(); }
+  }, 450);
+}
+
+async function ensureDayLoaded(dayNum){
+  const k = String(dayNum);
+  const meta = S.dayMeta[k];
+  if(!meta || meta.loaded || meta.bytes <= 0 || !MCP.connected) return;
+  try{
+    const r = await MCP.callTool('load_draft_day',{ slot_idx: 0, day_idx: dayNum - 1 });
+    const txt = (r && r.structuredContent && r.structuredContent.content) || '';
+    S.days[k] = txt;
+    S.dayMeta[k] = { bytes: new Blob([txt]).size, loaded: true };
+  }catch{}
+}
+
+function updateSaveSt(){
+  const el = $('#saveSt');
+  if(el) el.textContent = S.saveState;
+}
+
+function renderFileChipsHtml(){
+  const list = currentFileList();
+  if(!list.length) return `<span style="font-size:12px;color:var(--mu)">Abhi koi .txt file nahi — upar kisi bhi Day mein data paste ya .txt load karein.</span>`;
+  return list.map(f=>`<span class="fchip ${f.pending?'':'saved'}">${f.pending?'○':'✓'} ${esc(f.relative_path || ('inbox_scripts/Day_'+P2(f.day)+'.txt'))} (${fmtBytes(f.bytes||0)})</span>`).join('');
+}
+
+function refreshFilesSection(){
+  const box = $('#savedFilesBox');
+  if(box) box.innerHTML = renderFileChipsHtml();
+  const jp = $('#jobPathCode');
+  if(jp) jp.textContent = S.jobDir || (S.saveFolder + '\\(auto job folder on save)');
+  const has = anyDayHasData();
+  const st = $('#startThis'), sn = $('#startNew');
+  if(st && !S.launching) st.disabled = !has;
+  if(sn && !S.launching) sn.disabled = !has;
+  document.querySelectorAll('.dy').forEach(btn=>{
+    const n = Number(btn.dataset.day);
+    btn.classList.toggle('has', dayHasData(n));
+  });
+}
+
+async function saveAllAsIs(){
+  clearTimeout(daySaveTimer);
+  daySaveTimer = null;
+  if(!anyDayHasData()){
+    toast('Pehle kam az kam ek Day ka data paste karein');
+    return null;
+  }
+  const ch = curCh();
+  if(!MCP.connected){
+    S.savedFiles = currentFileList().map(x=>Object.assign({}, x, { pending:false }));
+    S.saveState = `${S.savedFiles.length} .txt ready (local preview)`;
+    updateSaveSt();
+    refreshFilesSection();
+    return null;
+  }
+  // Ensure current Day is flushed to disk first if huge
+  const daysPayload = {};
+  for(let n=1; n<=7; n++){
+    const k = String(n);
+    if(!dayHasData(n)) continue;
+    const txt = S.days[k] || '';
+    if(txt.length > 0 && txt.length <= DRAFT_CHUNK){
+      daysPayload[k] = txt;
+    } else if(txt.length > DRAFT_CHUNK){
+      await persistDayDraftNow(n);
+      daysPayload[k] = { from_draft: true };
+    } else {
+      daysPayload[k] = { from_draft: true };
+    }
+  }
+  S.saveState = 'Saving 100% AS-IS .txt files...';
+  updateSaveSt();
+  const r = await MCP.callTool('save_as_is_job',{
+    days: daysPayload,
+    channel_key: ch.id,
+    channel_name: curChannelLabel(),
+    story_name: (S.storyName||'').trim(),
+    clip_seconds: S.clipSeconds,
+    save_folder: S.saveFolder,
+    prompt_file: ch.id==='custom' ? S.customPromptFile : (ch.promptFile||''),
+    require_family_image: S.requireFamilyImage,
+    job_id: S.jobId || ''
+  });
+  const sc = r && r.structuredContent;
+  if(!sc || sc.ok === false){
+    throw new Error((sc && sc.error) || 'Save fail ho gaya');
+  }
+  S.jobId = sc.job_id || '';
+  S.jobFile = sc.job_file || '';
+  S.jobDir = sc.job_dir || '';
+  S.savedFiles = Array.isArray(sc.saved_files) ? sc.saved_files : [];
+  S.lastSaveResult = sc;
+  S.activeJob = sc.job || S.activeJob;
+  S.saveState = `${S.savedFiles.length} Day .txt file(s) 100% AS-IS saved ✓`;
+  updateSaveSt();
+  refreshFilesSection();
+  return sc;
+}
+
+function buildFallbackCommand(mode){
+  if(S.lastSaveResult){
+    return mode === 'new' ? S.lastSaveResult.launch_command_new_chat : S.lastSaveResult.launch_command_this_chat;
+  }
+  const chName = curChannelLabel();
+  const clipLabel = S.clipSeconds >= 8 ? '10s Dual-Beat' : '6s Single-Beat';
+  const files = currentFileList().map(f=>`- ${f.relative_path}`).join('\n');
+  return `[JOB ${S.jobId||'DRAFT'}] ${mode==='new'?'NEW CHAT — ':''}Slow English Prompting Maker v5.0 (Use prompting-maker-os skill).\nChannel: ${chName} | Clip Mode: ${clipLabel} (${S.clipSeconds}s)\nLocked Prompt System: ${lockedPromptDisplay()}\nSave Folder: ${S.jobDir || S.saveFolder}\n\nSaved Day .TXT Files (100% AS-IS, ZERO GUI counting):\n${files}\n\nMANDATORY PRE-START CONFIRMATION GATE:\nRead all saved Day_0X.txt files + locked Prompt System .md, show a crystal-clear Roman Urdu Pre-Start Report (stories, days, scenes, channel & ${S.clipSeconds}s prompt system lock), and WAIT for the user to say 'Start' before writing Scene 1!`;
+}
+
+async function launchChat(mode){
+  if(S.launching) return;
+  if(!anyDayHasData()){ toast('Pehle kam az kam ek Day ka data paste karein'); return; }
+  S.launching = true;
+  S.launchMode = mode;
+  S.fallbackNotice = '';
+  render();
+  try{
+    const sc = await saveAllAsIs();
+    const cmd = sc
+      ? (mode === 'new' ? sc.launch_command_new_chat : sc.launch_command_this_chat)
+      : buildFallbackCommand(mode);
+    if(MCP.connected && await MCP.sendMessage(cmd, mode === 'new')){
+      toast(mode==='new' ? '✨ Nayi Chat mein bhej diya — Pre-Start Report dekhein!' : '⚡ Is Chat mein bhej diya — Pre-Start Report dekhein!');
+      setTimeout(()=>{
+        S.launching = false;
+        const st=$('#startThis'), sn=$('#startNew');
+        if(st) st.disabled = !anyDayHasData();
+        if(sn) sn.disabled = !anyDayHasData();
+      }, 2500);
+      return;
+    }
+    if(MCP.connected && mode === 'new'){
+      try{
+        const lr = await MCP.callTool('launch_job_in_chat',{ job_file: S.jobFile, prompt_text: cmd });
+        if(lr && lr.structuredContent && lr.structuredContent.ok){
+          toast('✨ Nayi Antigravity Chat khul gayi!');
+          S.launching = false;
+          render();
+          return;
+        }
+      }catch{}
+    }
+    copyText(cmd);
+    S.fallbackNotice = 'Command clipboard par copy ho gaya hai — Chat mein Ctrl+V karke Enter dabayein!';
+  }catch(e){
+    toast('Error: ' + e.message);
+  }
+  S.launching = false;
+  S.launchMode = '';
+  render();
+}
+
+async function openFolder(path){
+  copyText(path);
+  if(MCP.connected){
+    try{
+      await MCP.callTool('open_in_explorer',{ target_path: path });
+      toast('Folder khul gaya & path copy ✓');
+      return;
+    }catch{}
+  }
+  toast('Path copy: ' + path);
+}
+
+async function syncLiveProgress(){
+  if(!MCP.connected) return;
+  try{
+    const r = await MCP.callTool('scan_job_progress',{ job_file: S.jobFile || '' });
+    const sc = r && r.structuredContent;
+    if(sc){
+      S.liveDays = Array.isArray(sc.days) ? sc.days : [];
+      S.liveSummary = sc;
+      S.lastSynced = sc.last_synced || new Date().toLocaleTimeString();
+      if(sc.job_id) S.jobId = sc.job_id;
+      if(sc.job_file) S.jobFile = sc.job_file;
+    }
+  }catch{}
+}
+
+function render(){
+  document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on', b.dataset.t===S.view));
+  const cb = $('#connBadge');
+  cb.textContent = MCP.connected ? 'Connected' : 'Local';
+  cb.className = 'dot' + (MCP.connected ? '' : ' off');
+  let h = '';
+  if(S.view==='studio') h = rStudio();
+  else if(S.view==='live') h = rLive();
+  else if(S.view==='channels') h = rChannels();
+  else h = rSettings();
+  $('#app').innerHTML = h;
+  bindCommon();
+  if(S.view==='studio') bindStudio();
+  else if(S.view==='live') bindLive();
+  else if(S.view==='channels') bindChannels();
+  else bindSettings();
+  MCP.scheduleSize();
+}
+
+function rStudio(){
+  const ch = curCh();
+  const curTxt = S.days[String(S.day)] || '';
+  const curBytes = curTxt ? new Blob([curTxt]).size : (S.dayMeta[String(S.day)]?.bytes || 0);
+  const hasAny = anyDayHasData();
+  return `
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:6px">
+      <div>
+        <h1>Slow English Prompting Maker</h1>
+        <p class="sub" style="margin-bottom:4px">Pure-White Zero-Counting Studio: channel aur <b>10s / 6s</b> chunein, Day 1–7 paste karein (bilkul <b>100% as-is .txt</b> save — koi GUI counting nahi), aur Chat mein start karein.</p>
+      </div>
+      <button class="btn gh sm" id="newJobBtn">＋ Naya Job</button>
+    </div>
+
+    <div class="loc">
+      <span>📁 Save Folder:</span>
+      <code>${esc(S.saveFolder)}</code>
+      <button class="btn gh sm" id="topCopyRoot">Copy</button>
+      <button class="btn gh sm" id="topOpenRoot">Folder Kholein</button>
+      <button class="btn gh sm" id="toggleLocEdit">${S.showLocEdit?'Band Karein':'Change'}</button>
+      ${S.showLocEdit ? `
+        <div class="loc-edit">
+          <input type="text" id="inlineRoot" value="${esc(S.saveFolder)}" placeholder="Save folder path...">
+          <button class="btn gh sm" id="browseInlineRoot">Browse</button>
+          <button class="btn pri sm" id="saveInlineRoot">Save</button>
+          <button class="btn gh sm" id="resetInlineRoot">Auto Default</button>
+        </div>` : ''}
+    </div>
+
+    <div class="card">
+      <div class="card-h">
+        <h2>1. Slow English Channel &amp; Clip Mode</h2>
+        <span class="sp"></span>
+        <span class="pill inf">${esc(ch.cluster || 'Slow English')} · ${S.clipSeconds}s</span>
+      </div>
+      <div class="chs">
+        ${S.channels.map(c=>`
+          <button class="chb ${c.id===ch.id?'on':''}" data-ch="${esc(c.id)}">
+            <b>${esc(c.emoji||'🎬')} ${esc(c.name)}</b>
+            <small>${esc(c.handle||'')}</small>
+          </button>`).join('')}
+      </div>
+
+      ${ch.id==='custom' ? `
+        <div class="grid" style="margin-top:11px">
+          <div>
+            <label>Custom Channel Name</label>
+            <input type="text" id="customChName" value="${esc(S.customChannelName)}" placeholder="e.g. Smith Family English">
+          </div>
+          <div>
+            <label>Locked Prompt System .md</label>
+            <select id="customPromptSel">
+              ${(S.promptFiles.length ? S.promptFiles : ['prompt_systems/CUSTOM_CHANNEL_TEMPLATE.md']).map(pf=>`<option value="${esc(pf)}" ${pf===S.customPromptFile?'selected':''}>${esc(pf.replace('prompt_systems/',''))}</option>`).join('')}
+            </select>
+          </div>
+        </div>` : ''}
+
+      <div class="clip-grid">
+        <button class="clipb ${S.clipSeconds===10?'on':''}" data-clip="10">
+          <b>🎬 10s Dual-Beat (Recommended)</b>
+          <small>Master 10s Omni 1.2 · Dual-Beat pacing · Zero-Leak</small>
+        </button>
+        <button class="clipb ${S.clipSeconds===6?'on':''}" data-clip="6">
+          <b>⚡ 6s Single-Beat</b>
+          <small>Classic 6s Flow Credits · Single-Beat pacing</small>
+        </button>
+      </div>
+
+      <div class="note">
+        <span>🔒 Locked Prompt: <code>${esc(lockedPromptDisplay())}</code></span>
+        <span class="sp"></span>
+        <span>${esc(ch.notes||'')}</span>
+      </div>
+
+      <div class="grid" style="margin-top:11px;align-items:end">
+        <div>
+          <label>Story / Batch Label (optional)</label>
+          <input type="text" id="storyName" placeholder="e.g. Robert_Week12 or Story Title" value="${esc(S.storyName)}">
+        </div>
+        <div style="padding-bottom:8px">
+          <label class="chk">
+            <input type="checkbox" id="famImgToggle" ${S.requireFamilyImage?'checked':''}>
+            <span>🖼️ Pre-Start Family Reference Image (Optional)</span>
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-h">
+        <h2>2. Day 1–7 Scripts (100% As-Is .TXT Save — Zero Counting)</h2>
+        <span class="sp"></span>
+        <span class="save-st" id="saveSt">${esc(S.saveState)}</span>
+      </div>
+      <div class="days">
+        ${[1,2,3,4,5,6,7].map(n=>{
+          const has = dayHasData(n);
+          return `<button class="dy ${n===S.day?'on':''} ${has?'has':''}" data-day="${n}">${has?'<span class="dmark"></span>':''}Day ${n}</button>`;
+        }).join('')}
+        <span class="sp"></span>
+        <button class="btn gh sm" id="loadFilesBtn">📄 Load .txt / .md</button>
+      </div>
+      <div>
+        <label>Day ${S.day} Raw Script / Breakdown<span class="fname">inbox_scripts/Day_${P2(S.day)}.txt</span></label>
+        <textarea id="dayTa" spellcheck="false" placeholder="Day ${S.day} ka raw script ya breakdown yahan paste karein — bilkul waisa hi 100% AS-IS Day_${P2(S.day)}.txt mein save hoga. Koi scene counting, duplicate check ya blocking nahi!">${esc(curTxt)}</textarea>
+      </div>
+      <div class="row">
+        <span style="font-size:12px;color:var(--mu)" id="dayBytesInfo">${curBytes ? `Day ${S.day}: ${fmtBytes(curBytes)} · 100% AS-IS (zero counting)` : `Day ${S.day} khali hai — paste karein ya Load .txt / .md dabayein.`}</span>
+        <span class="sp"></span>
+        <button class="btn gh sm" id="clearDayBtn">Day ${S.day} Saaf</button>
+        <button class="btn pri sm" id="saveAllBtn">💾 Save All .TXT (As-Is)</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-h">
+        <h2>3. Saved .TXT Files &amp; Start Prompting</h2>
+        <span class="sp"></span>
+        <button class="btn gh sm" id="cpJobPath">Copy Path</button>
+        <button class="btn gh sm" id="opJobPath">Folder Kholein</button>
+      </div>
+      <div style="font-size:12px;color:var(--mu);margin-bottom:6px">
+        Job Folder: <code id="jobPathCode" style="word-break:break-all">${esc(S.jobDir || (S.saveFolder + '\\(auto job folder on save)'))}</code>
+      </div>
+      <div class="file-chips" id="savedFilesBox">${renderFileChipsHtml()}</div>
+
+      <div class="banner inf" style="margin-top:12px;margin-bottom:0">
+        <b>Mandatory Antigravity Pre-Start Gate:</b> GUI mein koi counting nahi hoti. Start dabane par saari <code>Day_0X.txt</code> files bilkul AS-IS save hongi, phir <b>Antigravity Chat</b> khud saare Days, Stories aur Scenes parh kar aap ko Roman Urdu report dikhayegi aur aap ke <b>"Start"</b> bolne ka intezar karegi!
+      </div>
+
+      ${S.fallbackNotice ? `<div class="banner wn" style="margin-top:10px;margin-bottom:0">${esc(S.fallbackNotice)}</div>` : ''}
+
+      <div class="go-grid">
+        <button class="btn pri lg" id="startThis" ${hasAny&&!S.launching?'':'disabled'}>${S.launching&&S.launchMode==='this'?'✓ Is Chat Mein Bhej Diya':'⚡ Is Chat Mein Shuru Karein (Start in This Chat)'}</button>
+        <button class="btn grn lg" id="startNew" ${hasAny&&!S.launching?'':'disabled'}>${S.launching&&S.launchMode==='new'?'✓ Nayi Chat Mein Bhej Diya':'✨ Nayi Chat Mein Shuru Karein (Start in New Chat)'}</button>
+      </div>
+
+      <div class="row" style="margin-top:10px;justify-content:space-between">
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="btn gh sm" id="goLiveBtn">📊 Live Progress</button>
+          <button class="btn gh sm" id="openPrPluginBtn">📈 Progress Report Plugin</button>
+        </div>
+        <button class="btn gh sm" id="cpCmdBtn">📋 Command Copy</button>
+      </div>
+    </div>`;
+}
+
+function rLive(){
+  const ls = S.liveSummary || {};
+  const live = ls.live || {};
+  const tot = Number(ls.total_scenes || live.total_scenes || 0);
+  const done = Number(ls.completed_scenes || live.completed_scenes || 0);
+  const rem = Math.max(0, tot - done);
+  const pct = tot > 0 ? Math.min(100, Math.round(done * 100 / tot)) : (ls.status==='completed' ? 100 : 0);
+  const status = ls.status || (S.savedFiles.length ? 'queued' : 'idle');
+  const phase = ls.current_phase || live.current_phase || 'Saved AS-IS — Ready for Antigravity Chat';
+  const curDay = ls.current_day || live.current_day || 1;
+  return `
+    <h1>Live Progress</h1>
+    <p class="sub"><code>job.json</code> aur <code>progress.json</code> se real-time live progress — Progress Report plugin ke saath synced.</p>
+    <div class="card">
+      <div class="card-h">
+        <h2>${esc(S.storyName || (S.activeJob && S.activeJob.channel_label) || S.jobId || 'No Active Job')}</h2>
+        <span class="sp"></span>
+        <span class="pill ${status==='completed'?'ok':(status==='running'?'inf':'wn')}">${esc(status)}</span>
+        <button class="btn gh sm" id="liveSyncBtn">↻ Sync Now</button>
+      </div>
+      <div style="font-size:13px;font-weight:700">${pct}% Complete <span style="font-weight:500;color:var(--mu)">(${done}/${tot} scenes · ${rem} baqi · synced ${esc(S.lastSynced||'--')})</span></div>
+      <div class="pbar"><i style="width:${pct}%"></i></div>
+      <div class="note"><span>📌 ${esc(phase)}</span></div>
+      <div class="kpis">
+        <div class="kpi"><b>${done}/${tot}</b><span>Scenes Complete</span></div>
+        <div class="kpi"><b>Day ${curDay}</b><span>Current Day</span></div>
+        <div class="kpi"><b>${S.savedFiles.length || (S.liveDays ? S.liveDays.length : 0)}</b><span>Saved Day .txt</span></div>
+        <div class="kpi"><b>${S.clipSeconds}s</b><span>Clip Mode</span></div>
+      </div>
+      ${S.liveDays && S.liveDays.length ? `
+        <div class="day-prog">
+          ${S.liveDays.map(d=>{
+            const dt = Number(d.total||0), dd = Number(d.done||0);
+            const dp = dt > 0 ? Math.min(100, Math.round(dd*100/dt)) : (dd > 0 ? 100 : 0);
+            return `
+              <div class="day-row">
+                <div class="day-row-h">
+                  <span>Day ${d.day_number} ${d.channel_folder ? '· '+esc(d.channel_folder) : ''}</span>
+                  <span style="color:var(--mu)">${dd} / ${dt || '?'} scenes (${dp}%)</span>
+                </div>
+                <div class="pbar"><i style="width:${dp}%"></i></div>
+              </div>`;
+          }).join('')}
+        </div>` : ''}
+      <div class="row">
+        <button class="btn pri sm" id="liveBackWs">← Workspace</button>
+        <button class="btn gh sm" id="liveOpenDir">📂 Folder Kholein</button>
+        <button class="btn gh sm" id="liveCompileBtn">📦 Validate &amp; Compile</button>
+        <button class="btn grn sm" id="liveOpenPrBtn">📈 Progress Report Plugin</button>
+      </div>
+    </div>`;
+}
+
+function rChannels(){
+  const ed = S.editingCh || { id:'', name:'', handle:'', emoji:'🎬', cluster:'Custom', defaultClipSeconds:10, promptFile:'prompt_systems/CUSTOM_CHANNEL_TEMPLATE.md', promptMd:'', notes:'' };
+  return `
+    <h1>Slow English Channels</h1>
+    <p class="sub">Sab Slow English channels dual-mode (<b>10s Dual-Beat</b> + <b>6s Single-Beat</b>) support karte hain. Neeche naya custom channel aur uski <code>.md</code> file add kar sakte hain.</p>
+    <div class="card">
+      <table>
+        <thead><tr><th>Channel</th><th>Cluster</th><th>Locked Prompt .md</th><th></th></tr></thead>
+        <tbody>
+          ${S.channels.filter(c=>c.id!=='custom').map(c=>`
+            <tr>
+              <td><b>${esc(c.emoji||'🎬')} ${esc(c.name)}</b><br><small style="color:var(--mu)">${esc(c.handle||'')}</small></td>
+              <td><span class="pill inf">${esc(c.cluster||'Slow English')}</span></td>
+              <td><code>${esc((c.promptFile||'').replace('prompt_systems/',''))}</code></td>
+              <td style="text-align:right">${!c.isBuiltin ? `<button class="btn gh sm" data-ed="${esc(c.id)}">Edit</button> <button class="btn dng sm" data-del="${esc(c.id)}">Delete</button>` : '<span class="pill ok">Built-in</span>'}</td>
+            </tr>`).join('')}
+        </tbody>
+      </table>
+    </div>
+    <div class="card">
+      <div class="card-h"><h2>${ed.id ? 'Edit Custom Channel' : '+ Naya Custom Channel Add Karein'}</h2></div>
+      <div class="grid">
+        <div><label>Channel Name</label><input type="text" id="ecName" value="${esc(ed.name)}" placeholder="e.g. Smith Family"></div>
+        <div><label>Subtitle / Cluster</label><input type="text" id="ecHandle" value="${esc(ed.handle)}" placeholder="Cluster 1 · No-Baby"></div>
+        <div><label>Emoji</label><input type="text" id="ecEmoji" value="${esc(ed.emoji||'🎬')}" placeholder="🎬"></div>
+        <div><label>Default Clip Mode</label><select id="ecClip"><option value="10" ${ed.defaultClipSeconds!==6?'selected':''}>10s Dual-Beat (Recommended)</option><option value="6" ${ed.defaultClipSeconds===6?'selected':''}>6s Single-Beat</option></select></div>
+      </div>
+      <div style="margin-top:10px"><label>Custom Prompt System .md (optional — paste karein)</label><textarea id="ecMd" style="min-height:110px" placeholder="Custom channel ki .md rules yahan paste karein...">${esc(ed.promptMd||'')}</textarea></div>
+      <div class="row"><span class="sp"></span><button class="btn gh sm" id="clrEd">Clear</button><button class="btn pri sm" id="saveChBtn">Channel Save</button></div>
+    </div>`;
+}
+
+function rSettings(){
+  return `
+    <h1>Folder &amp; Saved Jobs</h1>
+    <p class="sub">Main Save Folder set karein. Har saved job apni <code>inbox_scripts/Day_0X.txt</code> aur <code>job.json</code> isi folder mein banata hai.</p>
+    <div class="card">
+      <label>Main Save Folder Path</label>
+      <input type="text" id="setRoot" value="${esc(S.saveFolder)}">
+      <div style="margin-top:6px;font-size:12px;color:var(--mu)">Auto Default: <code>${esc(S.defaultSaveFolder)}</code></div>
+      <div class="row">
+        <button class="btn gh sm" id="browseSetRoot">Browse</button>
+        <button class="btn pri sm" id="saveRootBtn">Location Save</button>
+        <button class="btn gh sm" id="resetRootBtn">Reset to Auto Default</button>
+        <button class="btn gh sm" id="openRootBtn">Folder Kholein</button>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-h">
+        <h2>Saved Jobs (${S.jobs.length})</h2>
+        <span class="sp"></span>
+        <button class="btn gh sm" id="openPrFromJobs">📈 Progress Report Plugin</button>
+      </div>
+      <table>
+        <thead><tr><th>Job ID</th><th>Channel</th><th>Days</th><th>Progress</th><th>Status</th><th></th></tr></thead>
+        <tbody>
+          ${S.jobs.map(j=>`
+            <tr>
+              <td><b>${esc(j.job_id)}</b><br><small style="color:var(--mu)">${esc(j.created_at||'')}</small></td>
+              <td>${esc(j.title || j.channel_folder || '—')}</td>
+              <td>${j.total_days||0}d</td>
+              <td>${j.completed_scenes||0}/${j.total_scenes||'?'} (${j.percent||0}%)</td>
+              <td><span class="pill ${j.status==='completed'?'ok':(j.status==='running'?'inf':'wn')}">${esc(j.status||'queued')}</span></td>
+              <td style="text-align:right">
+                <button class="btn gh sm" data-lj="${esc(j.job_id)}">Open</button>
+                <button class="btn gh sm" data-rj="${esc(j.output_root || S.saveFolder)}">Folder</button>
+              </td>
+            </tr>`).join('') || '<tr><td colspan="6" style="color:var(--mu);text-align:center">Abhi koi saved job nahi.</td></tr>'}
+        </tbody>
+      </table>
+    </div>`;
+}
+
+async function openProgressReportPlugin(){
+  const cmd = 'Open Progress Report dashboard to view active chats and finished files';
+  if(MCP.connected && await MCP.sendMessage(cmd, false)){
+    toast('📈 Progress Report khul raha hai!');
+    return;
+  }
+  copyText(cmd);
+  toast('Command copy — Chat mein paste karein: ' + cmd);
+}
+
+function bindCommon(){
+  document.querySelectorAll('#nav button').forEach(b=>b.onclick=async()=>{
+    S.view = b.dataset.t;
+    if(S.view==='live') await syncLiveProgress();
+    if(S.view==='settings' && MCP.connected){
+      try{
+        const r = await MCP.callTool('get_maker_state',{});
+        if(r && r.structuredContent) applyServerState(r.structuredContent);
+      }catch{}
+    }
+    render();
+  });
+  $('#helpBtn').onclick = ()=>$('#helpModal').classList.add('on');
+  $('#helpClose').onclick = ()=>$('#helpModal').classList.remove('on');
+  $('#helpModal').onclick = e=>{ if(e.target.id==='helpModal') e.target.classList.remove('on'); };
+}
+
+function bindStudio(){
+  $('#topCopyRoot').onclick = ()=>copyText(S.saveFolder);
+  $('#topOpenRoot').onclick = ()=>openFolder(S.saveFolder);
+  $('#toggleLocEdit').onclick = ()=>{ S.showLocEdit = !S.showLocEdit; render(); };
+
+  if($('#browseInlineRoot')) $('#browseInlineRoot').onclick = async()=>{
+    if(!MCP.connected) return toast('Browse Antigravity chat mein chalta hai');
+    try{
+      const r = await MCP.callTool('pick_windows_folder',{ initial_dir: S.saveFolder });
+      const p = r && r.structuredContent && r.structuredContent.path;
+      if(p){ $('#inlineRoot').value = p; }
+    }catch(e){ toast('Error: '+e.message); }
+  };
+  if($('#saveInlineRoot')) $('#saveInlineRoot').onclick = async()=>{
+    const p = $('#inlineRoot').value.trim();
+    if(!p) return toast('Folder path khali nahi ho sakta');
+    S.saveFolder = p;
+    if(MCP.connected){
+      try{ await MCP.callTool('save_studio_settings',{ output_root: p }); }catch(e){ return toast('Error: '+e.message); }
+    }
+    S.showLocEdit = false;
+    saveDraftMeta();
+    toast('Save folder update ho gaya ✓');
+    render();
+  };
+  if($('#resetInlineRoot')) $('#resetInlineRoot').onclick = async()=>{
+    if(MCP.connected){
+      try{
+        const res = await MCP.callTool('save_studio_settings',{ reset_default: true });
+        if(res && res.structuredContent && res.structuredContent.settings) S.saveFolder = res.structuredContent.settings.output_root;
+      }catch(e){ return toast('Error: '+e.message); }
+    } else S.saveFolder = S.defaultSaveFolder;
+    S.showLocEdit = false;
+    saveDraftMeta();
+    toast('Auto default folder set ✓');
+    render();
+  };
+
+  $('#newJobBtn').onclick = async()=>{
+    clearTimeout(daySaveTimer); daySaveTimer = null;
+    if(MCP.connected){
+      try{ await MCP.callTool('reset_studio_draft',{ clear_active_lock: false }); }catch{}
+    }
+    for(let n=1; n<=7; n++){ S.days[String(n)] = ''; S.dayMeta[String(n)] = { bytes:0, loaded:true }; }
+    S.jobId = '';
+    S.jobFile = '';
+    S.jobDir = '';
+    S.storyName = '';
+    S.savedFiles = [];
+    S.lastSaveResult = null;
+    S.launching = false;
+    S.launchMode = '';
+    S.fallbackNotice = '';
+    S.saveState = 'Naya job ready';
+    S.day = 1;
+    render();
+  };
+
+  document.querySelectorAll('[data-ch]').forEach(b=>b.onclick=()=>{
+    S.channelId = b.dataset.ch;
+    S.savedFiles = [];
+    S.lastSaveResult = null;
+    saveDraftMeta();
+    render();
+  });
+
+  document.querySelectorAll('[data-clip]').forEach(b=>b.onclick=()=>{
+    S.clipSeconds = Number(b.dataset.clip) === 6 ? 6 : 10;
+    S.savedFiles = [];
+    S.lastSaveResult = null;
+    saveDraftMeta();
+    toast(S.clipSeconds===10 ? '🎬 10s Dual-Beat lock ho gaya' : '⚡ 6s Single-Beat lock ho gaya');
+    render();
+  });
+
+  if($('#customChName')) $('#customChName').oninput = e=>{ S.customChannelName = e.target.value; saveDraftMeta(); };
+  if($('#customPromptSel')) $('#customPromptSel').onchange = e=>{ S.customPromptFile = e.target.value; saveDraftMeta(); render(); };
+  $('#storyName').oninput = e=>{ S.storyName = e.target.value; saveDraftMeta(); };
+  $('#famImgToggle').onchange = e=>{
+    S.requireFamilyImage = e.target.checked;
+    if(MCP.connected) MCP.callTool('save_studio_settings',{ require_family_image: S.requireFamilyImage }).catch(()=>{});
+  };
+
+  document.querySelectorAll('[data-day]').forEach(b=>b.onclick=async()=>{
+    const nextDay = Number(b.dataset.day);
+    if(nextDay === S.day) return;
+    if(daySaveTimer !== null){
+      clearTimeout(daySaveTimer); daySaveTimer = null;
+      try{ await persistDayDraftNow(S.day); }catch{}
+    }
+    S.day = nextDay;
+    await ensureDayLoaded(nextDay);
+    saveDraftMeta();
+    render();
+  });
+
+  $('#dayTa').oninput = e=>{
+    const k = String(S.day);
+    S.days[k] = e.target.value;
+    S.dayMeta[k] = { bytes: new Blob([e.target.value]).size, loaded: true };
+    S.savedFiles = [];
+    S.lastSaveResult = null;
+    const bi = $('#dayBytesInfo');
+    if(bi) bi.textContent = S.dayMeta[k].bytes ? `Day ${S.day}: ${fmtBytes(S.dayMeta[k].bytes)} · 100% AS-IS (zero counting)` : `Day ${S.day} khali hai.`;
+    refreshFilesSection();
+    scheduleDraftSave(S.day);
+  };
+
+  $('#clearDayBtn').onclick = ()=>{
+    const k = String(S.day);
+    S.days[k] = '';
+    S.dayMeta[k] = { bytes:0, loaded:true };
+    S.savedFiles = [];
+    S.lastSaveResult = null;
+    scheduleDraftSave(S.day);
+    render();
+  };
+
+  $('#loadFilesBtn').onclick = async()=>{
+    if(!MCP.connected){
+      $('#browserFileInput').click();
+      return;
+    }
+    try{
+      const r = await MCP.callTool('pick_windows_files',{ slot_idx: 0, start_day_idx: S.day - 1 });
+      const items = (r && r.structuredContent && r.structuredContent.items) || [];
+      if(!items.length) return;
+      for(let i=0; i<items.length && (S.day + i)<=7; i++){
+        const dn = S.day + i;
+        const k = String(dn);
+        const it = items[i];
+        S.days[k] = it.content || '';
+        S.dayMeta[k] = { bytes: Number(it.bytes||0), loaded: Boolean(it._loaded) };
+        if(!it._loaded) await ensureDayLoaded(dn);
+      }
+      S.savedFiles = [];
+      S.lastSaveResult = null;
+      toast(`${items.length} file(s) 100% AS-IS load ho gayi ✓`);
+      render();
+    }catch(e){ toast('Load error: ' + e.message); }
+  };
+
+  $('#saveAllBtn').onclick = async()=>{
+    try{
+      await saveAllAsIs();
+      toast('Saari Day .txt files 100% AS-IS save ho gayin ✓');
+      render();
+    }catch(e){ toast('Save error: ' + e.message); }
+  };
+
+  $('#cpJobPath').onclick = ()=>copyText(S.jobDir || S.saveFolder);
+  $('#opJobPath').onclick = ()=>openFolder(S.jobDir || S.saveFolder);
+  $('#goLiveBtn').onclick = async()=>{ S.view = 'live'; await syncLiveProgress(); render(); };
+  $('#openPrPluginBtn').onclick = openProgressReportPlugin;
+  $('#cpCmdBtn').onclick = ()=>copyText(buildFallbackCommand('this'));
+  $('#startThis').onclick = ()=>launchChat('this');
+  $('#startNew').onclick = ()=>launchChat('new');
+}
+
+function bindLive(){
+  $('#liveBackWs').onclick = ()=>{ S.view = 'studio'; render(); };
+  $('#liveOpenDir').onclick = ()=>openFolder(S.jobDir || S.saveFolder);
+  $('#liveOpenPrBtn').onclick = openProgressReportPlugin;
+  $('#liveSyncBtn').onclick = async()=>{
+    await syncLiveProgress();
+    toast('Live progress synced ✓');
+    render();
+  };
+  $('#liveCompileBtn').onclick = async()=>{
+    if(!MCP.connected) return toast('Compile Antigravity chat mein chalta hai');
+    toast('Validate & Compile chal raha hai...');
+    try{
+      await MCP.callTool('validate_and_compile',{ day_number: 0, job_file: S.jobFile || '' });
+      await syncLiveProgress();
+      toast('Validate & Compile complete ✓');
+      render();
+    }catch(e){ toast('Compile error: ' + e.message); }
+  };
+}
+
+function bindChannels(){
+  document.querySelectorAll('[data-ed]').forEach(b=>b.onclick=()=>{
+    S.editingCh = Object.assign({}, S.channels.find(c=>c.id===b.dataset.ed));
+    render();
+  });
+  document.querySelectorAll('[data-del]').forEach(b=>b.onclick=async()=>{
+    if(MCP.connected){
+      try{
+        const r = await MCP.callTool('delete_custom_channel',{ channel_id: b.dataset.del });
+        if(r && r.structuredContent && Array.isArray(r.structuredContent.channels_v5)) S.channels = r.structuredContent.channels_v5;
+      }catch(e){ return toast('Error: '+e.message); }
+    } else S.channels = S.channels.filter(c=>c.id!==b.dataset.del || c.isBuiltin);
+    toast('Channel delete ho gaya');
+    render();
+  });
+  $('#clrEd').onclick = ()=>{ S.editingCh = null; render(); };
+  $('#saveChBtn').onclick = async()=>{
+    const name = $('#ecName').value.trim();
+    if(!name) return toast('Channel Name zaroori hai');
+    const payload = {
+      channel_id: (S.editingCh && S.editingCh.id) || '',
+      name,
+      handle: $('#ecHandle').value.trim() || 'Custom · 10s/6s',
+      emoji: $('#ecEmoji').value.trim() || '🎬',
+      default_clip_seconds: Number($('#ecClip').value) === 6 ? 6 : 10,
+      prompt_md_text: $('#ecMd').value
+    };
+    if(MCP.connected){
+      try{
+        const r = await MCP.callTool('save_custom_channel', payload);
+        if(r && r.structuredContent && Array.isArray(r.structuredContent.channels_v5)) S.channels = r.structuredContent.channels_v5;
+      }catch(e){ return toast('Error: '+e.message); }
+    } else {
+      const id = payload.channel_id || name.toLowerCase().replace(/[^a-z0-9]+/g,'_');
+      S.channels = S.channels.filter(c=>c.id!==id);
+      S.channels.splice(S.channels.length - 1, 0, { id, name, handle:payload.handle, emoji:payload.emoji, cluster:'Custom', defaultClipSeconds:payload.default_clip_seconds, promptFile:'workspace/custom_prompts/'+id+'.md', notes:'Custom Slow English channel.', isBuiltin:false });
+    }
+    S.editingCh = null;
+    toast('Custom channel save ho gaya ✓');
+    render();
+  };
+}
+
+function bindSettings(){
+  $('#browseSetRoot').onclick = async()=>{
+    if(!MCP.connected) return toast('Browse Antigravity chat mein chalta hai');
+    try{
+      const r = await MCP.callTool('pick_windows_folder',{ initial_dir: S.saveFolder });
+      const p = r && r.structuredContent && r.structuredContent.path;
+      if(p) $('#setRoot').value = p;
+    }catch(e){ toast('Error: '+e.message); }
+  };
+  $('#saveRootBtn').onclick = async()=>{
+    const p = $('#setRoot').value.trim();
+    if(!p) return toast('Folder path khali nahi ho sakta');
+    S.saveFolder = p;
+    if(MCP.connected){
+      try{ await MCP.callTool('save_studio_settings',{ output_root: p }); }catch(e){ return toast('Error: '+e.message); }
+    }
+    toast('Save folder update ho gaya ✓');
+    render();
+  };
+  $('#resetRootBtn').onclick = async()=>{
+    if(MCP.connected){
+      try{
+        const res = await MCP.callTool('save_studio_settings',{ reset_default: true });
+        if(res && res.structuredContent && res.structuredContent.settings) S.saveFolder = res.structuredContent.settings.output_root;
+      }catch(e){ return toast('Error: '+e.message); }
+    } else S.saveFolder = S.defaultSaveFolder;
+    toast('Auto default folder set ✓');
+    render();
+  };
+  $('#openRootBtn').onclick = ()=>openFolder($('#setRoot').value.trim() || S.saveFolder);
+  $('#openPrFromJobs').onclick = openProgressReportPlugin;
+
+  document.querySelectorAll('[data-lj]').forEach(b=>b.onclick=async()=>{
+    if(!MCP.connected) return;
+    try{
+      const r = await MCP.callTool('load_saved_job',{ job_id: b.dataset.lj });
+      const sc = r && r.structuredContent;
+      if(sc && sc.ok){
+        const j = sc.job || {};
+        S.jobId = j.job_id || '';
+        S.jobFile = j.job_file || '';
+        S.jobDir = j.user_job_dir || '';
+        S.storyName = j.story_name || '';
+        if(j.channel_key && S.channels.some(c=>c.id===j.channel_key)) S.channelId = j.channel_key;
+        if(j.clip_seconds === 6 || j.clip_seconds === 10) S.clipSeconds = j.clip_seconds;
+        for(let n=1; n<=7; n++){
+          const txt = (sc.days_text && sc.days_text[String(n)]) || '';
+          S.days[String(n)] = txt;
+          S.dayMeta[String(n)] = { bytes: new Blob([txt]).size, loaded: true };
+        }
+        S.savedFiles = Array.isArray(sc.saved_files) ? sc.saved_files : [];
+        S.liveDays = Array.isArray(sc.progress_days) ? sc.progress_days : [];
+        S.activeJob = j;
+        S.view = 'studio';
+        toast('Job load ho gaya ✓');
+        render();
+      }
+    }catch(e){ toast('Load error: '+e.message); }
+  });
+  document.querySelectorAll('[data-rj]').forEach(b=>b.onclick=()=>openFolder(b.dataset.rj));
+}
+
+$('#browserFileInput').onchange = async e=>{
+  const files = Array.from(e.target.files || []);
+  for(let i=0; i<files.length && (S.day + i)<=7; i++){
+    const dn = S.day + i;
+    const txt = await files[i].text();
+    S.days[String(dn)] = txt;
+    S.dayMeta[String(dn)] = { bytes: new Blob([txt]).size, loaded: true };
+  }
+  S.savedFiles = [];
+  S.lastSaveResult = null;
+  e.target.value = '';
+  toast(`${files.length} file(s) load ho gayin ✓`);
+  render();
+};
+
+setInterval(()=>{
+  if(S.view==='live' && MCP.connected && S.jobId) syncLiveProgress().then(()=>{ if(S.view==='live') render(); });
+}, 4500);
+
+MCP.onResult = res=>{
+  const sc = res && (res.structuredContent || (res.result && res.result.structuredContent));
+  if(sc){
+    applyServerState(sc);
+    ensureDayLoaded(S.day).then(()=>render());
+  }
+};
+
+(async()=>{
+  render();
+  if(await MCP.init()){
+    try{
+      const r = await MCP.callTool('get_maker_state',{});
+      if(r && r.structuredContent) applyServerState(r.structuredContent);
+      await ensureDayLoaded(S.day);
+    }catch{}
+    render();
+  }
+})();
+</script>
+</body>
+</html>
