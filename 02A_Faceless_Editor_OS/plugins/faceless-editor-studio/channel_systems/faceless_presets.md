@@ -120,7 +120,7 @@
 
 <!-- V51_AUTO_BLUEPRINTS_START -->
 
-## 4. v9.0 Unified Auto-Fetched Editing Fingerprints & Flow White-Dot Guards (16 Channels · Synced `2026-12-27`)
+## 4. v9.0 Unified Auto-Fetched Editing Fingerprints & Flow White-Dot Guards (16 Channels · Synced `2026-12-30`)
 > **AUTO-GENERATED** by `sync_all_agency_plugins.py` from `D:\Niche_Factory_Studio\niches\<slug>\EDIT_BLUEPRINT.json`. Do NOT edit manually — update `EDIT_BLUEPRINT.json` and re-sync!
 
 | ID | Channel | Hook/Body ASL | Tail Trim | Grain | Font Pair | Chart/HUD Theme | Music Bed | YPP Score | Hash |
